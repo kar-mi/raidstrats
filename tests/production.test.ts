@@ -37,7 +37,15 @@ test('production pages load scripts and styles from every route depth', async ()
         expect(response.headers.get('Content-Type')).toContain(asset.endsWith('.css') ? 'text/css' : 'javascript');
       }
     }
-    for (const path of ['/favicon.ico', '/assets/missing.svg']) {
+    const home = await (await fetch(`${origin}/`)).text();
+    const icons = [...home.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)].map(m => m[1]);
+    expect(icons.length).toBe(2);
+    for (const icon of [...icons, '/favicon.ico']) {
+      const response = await fetch(new URL(icon, origin));
+      expect({ icon, status: response.status }).toEqual({ icon, status: 200 });
+      expect(response.headers.get('Content-Type')).toMatch(/^image\/(svg\+xml|png)/);
+    }
+    for (const path of ['/missing.png', '/assets/missing.svg']) {
       const response = await fetch(`${origin}${path}`);
       expect({ path, status: response.status }).toEqual({ path, status: 404 });
       expect(response.headers.get('Content-Type') ?? '').not.toContain('text/html');
