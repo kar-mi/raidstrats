@@ -1,15 +1,31 @@
 <script lang="ts">
   import type { Catalog, Game } from '../types';
   import { pad, raidPath } from '../lib/routes';
+  import { filtersToSearch, hasFilters, matchesFilters, parseFilters, tagNames, type Filters } from '../lib/tags';
   import Glyph from './Glyph.svelte';
   import SampleNotice from './SampleNotice.svelte';
 
   let { catalog, game }: { catalog: Catalog; game: Game } = $props();
   let search = $state('');
+  // Links are full page loads, so the game never changes while this component is mounted.
+  // svelte-ignore state_referenced_locally
+  let filters = $state.raw<Filters>(parseFilters(location.search, game));
+  const filtering = $derived(hasFilters(filters));
+
+  function toggleTag(groupId: string, tagId: string) {
+    const selected = new Set(filters[groupId]);
+    if (!selected.delete(tagId)) selected.add(tagId);
+    setFilters({ ...filters, [groupId]: selected });
+  }
+  function setFilters(next: Filters) {
+    filters = next;
+    history.replaceState(history.state, '', `${location.pathname}${filtersToSearch(next, location.search)}${location.hash}`);
+  }
+  const clearFilters = () => setFilters(Object.fromEntries(Object.keys(filters).map(k => [k, new Set<string>()])));
 
   const allRaids = $derived(catalog.raids.filter(r => r.gameId === game.id));
   const term = $derived(search.trim().toLowerCase());
-  const raids = $derived(allRaids.filter(r => `${r.name} ${r.encounters.map(e => e.name).join(' ')}`.toLowerCase().includes(term)));
+  const raids = $derived(allRaids.filter(r => matchesFilters(r.tags, filters) && `${r.name} ${r.encounters.map(e => e.name).join(' ')}`.toLowerCase().includes(term)));
   const encounterCount = $derived(allRaids.reduce((n, r) => n + r.encounters.length, 0));
 </script>
 
@@ -39,6 +55,19 @@
       <span class="field-label">Find your next encounter</span>
       <label class="search"><Glyph name="search" size={19}/><span class="sr-only">Search raids or encounters</span><input type="search" placeholder="Search raids or encountersâ€¦" bind:value={search}/></label>
     </div>
+    {#if game.tagGroups?.length}
+      <div class="tag-filters">
+        {#each game.tagGroups as group (group.id)}
+          <div class="tag-row" role="group" aria-label="Filter by {group.name.toLowerCase()}">
+            <span class="field-label">{group.name}</span>
+            {#each group.tags as tag (tag.id)}
+              <button class="tag-chip" aria-pressed={filters[group.id]?.has(tag.id) ?? false} onclick={() => toggleTag(group.id, tag.id)}>{tag.name}</button>
+            {/each}
+          </div>
+        {/each}
+        {#if filtering}<button class="clear-filters" onclick={clearFilters}>Clear filters</button>{/if}
+      </div>
+    {/if}
     <div class="results-heading"><span>{game.name} <span class="muted">/ {game.tagline}</span></span><span aria-live="polite">{raids.length} {raids.length === 1 ? 'raid' : 'raids'}</span></div>
 
     <div class="raid-grid">
@@ -50,7 +79,7 @@
             <span class="card-game">{game.name}</span>
           </div>
           <div class="card-content">
-            <div class="card-meta"><span>{r.difficulty ?? 'Raid guide'}</span><span>{r.encounters.length} encounters</span></div>
+            <div class="card-meta"><span>{tagNames(game, r.tags).join(' · ') || (r.difficulty ?? 'Raid guide')}</span><span>{r.encounters.length} encounters</span></div>
             <h3>{r.name}</h3>
             <p>{r.description}</p>
             <div class="card-bottom"><span><Glyph name="book" size={16}/> Explore raid guide</span><span class="card-index">{pad(index + 1)}</span></div>
@@ -62,9 +91,14 @@
     {#if !raids.length}
       <div class="empty-state">
         <Glyph name="search" size={30}/>
-        <h3>{term ? 'No raids match your search.' : 'This field guide is still being written.'}</h3>
-        <p>{term ? 'Try a different raid or encounter name.' : 'New raid plans will appear here when they are added.'}</p>
-        {#if term}<button class="button secondary" onclick={() => (search = '')}>Clear search</button>{/if}
+        {#if term || filtering}
+          <h3>No raids match {term && filtering ? 'your search and filters' : term ? 'your search' : 'these filters'}.</h3>
+          <p>Try a different raid or encounter name, or fewer filters.</p>
+          <button class="button secondary" onclick={() => { search = ''; clearFilters(); }}>Clear {term && filtering ? 'search and filters' : term ? 'search' : 'filters'}</button>
+        {:else}
+          <h3>This field guide is still being written.</h3>
+          <p>New raid plans will appear here when they are added.</p>
+        {/if}
       </div>
     {/if}
     {#if allRaids.some(r => r.sample)}<SampleNotice/>{/if}

@@ -17,7 +17,16 @@ export function validateCatalog(input: unknown, assetExists: (src: string) => bo
   const diagrams = (value: unknown, path: string) => { if (value === undefined) return; list(value, path).forEach((v, i) => { const p = `${path}[${i}]`; const d = obj(v, p); asset(d.src, `${p}.src`); str(d.alt, `${p}.alt`); str(d.caption, `${p}.caption`); }); };
   const c = obj(input, 'catalog');
   const games = unique(list(c.games, 'games', true), 'games');
-  games.forEach((g, i) => { str(g.name, `games[${i}].name`); str(g.tagline, `games[${i}].tagline`); });
+  const gameTags = new Map<unknown, Set<string>>();
+  games.forEach((g, i) => {
+    str(g.name, `games[${i}].name`); str(g.tagline, `games[${i}].tagline`);
+    const tags = new Set<string>(); gameTags.set(g.id, tags);
+    if (g.tagGroups !== undefined) unique(list(g.tagGroups, `games[${i}].tagGroups`), `games[${i}].tagGroups`).forEach((tg, gi) => {
+      const gp = `games[${i}].tagGroups[${gi}]`; str(tg.name, `${gp}.name`);
+      unique(list(tg.tags, `${gp}.tags`, true), `${gp}.tags`).forEach((t, ti) => { str(t.name, `${gp}.tags[${ti}].name`); const key = t.id as string; if (tags.has(key)) fail(`${gp}.tags[${ti}].id`, `tag "${key}" is already used in another group`); tags.add(key); });
+    });
+  });
+  const tagList = (value: unknown, path: string, allowed: Set<string>, scope: string) => { if (value === undefined) return; const seen = new Set<string>(); list(value, path).forEach((x, i) => { const t = id(x, `${path}[${i}]`); if (!allowed.has(t)) fail(`${path}[${i}]`, `unknown tag "${t}" for this ${scope}`); if (seen.has(t)) fail(path, `duplicate tag "${t}"`); seen.add(t); }); };
   const gameIds = new Set(games.map(g => g.id));
   const raidIds = new Set<string>();
   list(c.raids, 'raids').forEach((v, ri) => {
@@ -28,6 +37,8 @@ export function validateCatalog(input: unknown, assetExists: (src: string) => bo
     if (typeof r.sample !== 'boolean') fail(`${p}.sample`, 'expected true or false');
     if (r.image !== undefined) asset(r.image, `${p}.image`);
     if (r.difficulty !== undefined) str(r.difficulty, `${p}.difficulty`);
+    tagList(r.tags, `${p}.tags`, gameTags.get(r.gameId)!, 'game');
+    const raidTags = new Set((r.tags as string[] | undefined) ?? []);
     unique(list(r.encounters, `${p}.encounters`, true), `${p}.encounters`).forEach((e, ei) => {
       const ep = `${p}.encounters[${ei}]`; str(e.name, `${ep}.name`); str(e.subtitle, `${ep}.subtitle`);
       unique(list(e.strategies, `${ep}.strategies`, true), `${ep}.strategies`).forEach((s, si) => {
@@ -37,6 +48,7 @@ export function validateCatalog(input: unknown, assetExists: (src: string) => bo
         const phases = unique(list(s.phases, `${sp}.phases`, true), `${sp}.phases`);
         phases.forEach((ph, pi) => { const pp = `${sp}.phases[${pi}]`; str(ph.title, `${pp}.title`); str(ph.summary, `${pp}.summary`); list(ph.steps, `${pp}.steps`, true).forEach((x, i) => str(x, `${pp}.steps[${i}]`)); diagrams(ph.diagrams, `${pp}.diagrams`); if (ph.roleNotes !== undefined) list(ph.roleNotes, `${pp}.roleNotes`).forEach((x, i) => { const n = obj(x, `${pp}.roleNotes[${i}]`); str(n.role, `${pp}.roleNotes[${i}].role`); str(n.text, `${pp}.roleNotes[${i}].text`); }); });
         diagrams(s.diagrams, `${sp}.diagrams`);
+        tagList(s.tags, `${sp}.tags`, raidTags, 'raid');
         if (s.videos !== undefined) list(s.videos, `${sp}.videos`).forEach((x, i) => { const vp = `${sp}.videos[${i}]`; const video = obj(x, vp); str(video.title, `${vp}.title`); url(video.url, `${vp}.url`); if (video.phaseId !== undefined && !phases.some(ph => ph.id === video.phaseId)) fail(`${vp}.phaseId`, 'unknown phase'); });
         if (s.boards !== undefined) list(s.boards, `${sp}.boards`).forEach((x, i) => { const bp = `${sp}.boards[${i}]`; const b = obj(x, bp); str(b.title, `${bp}.title`); url(b.url, `${bp}.url`); });
       });

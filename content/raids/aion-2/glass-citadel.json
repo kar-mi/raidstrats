@@ -1,7 +1,7 @@
 {
   "id": "glass-citadel", "gameId": "aion-2", "name": "The Glass Citadel",
   "description": "A fractured sanctuary above the clouds. Explore a sample guide built around positioning, clear calls, and coordinated movement.",
-  "image": "/assets/citadel.svg", "difficulty": "Example raid", "sample": true,
+  "image": "/assets/citadel.svg", "difficulty": "Example raid", "sample": true, "tags": ["transcendence","normal"],
   "encounters": [
     {
       "id": "threshold-keeper", "name": "The Threshold Keeper", "subtitle": "Positioning · Group movement",

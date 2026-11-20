@@ -1,0 +1,26 @@
+{
+  "id": "ludra", "gameId": "aion-2", "name": "Sanctuary: Ludra",
+  "description": "The Sanctuary raid Ludra, available on Normal and Hard. This guide is being written; encounter strategies will be added as they are reviewed.",
+  "sample": true, "tags": ["sanctuary", "normal", "hard"],
+  "encounters": [
+    {
+      "id": "encounter-1", "name": "Boss 1 — to be written", "subtitle": "Placeholder · Mechanics coming soon",
+      "strategies": [
+        {
+          "id": "normal", "name": "Standard", "tags": ["normal"],
+          "overview": "Placeholder for the Normal difficulty strategy. Replace with the reviewed plan for this encounter.",
+          "updated": "2026-11-20", "reminders": [],
+          "phases": [{ "id": "opening", "title": "Opening", "summary": "Describe the pull and opening positions.", "steps": ["Add the opening steps for Normal."] }],
+          "videos": [], "boards": []
+        },
+        {
+          "id": "hard", "name": "Standard", "tags": ["hard"],
+          "overview": "Placeholder for the Hard difficulty strategy. Note where mechanics differ from Normal.",
+          "updated": "2026-11-20", "reminders": [],
+          "phases": [{ "id": "opening", "title": "Opening", "summary": "Describe the pull and opening positions.", "steps": ["Add the opening steps for Hard."] }],
+          "videos": [], "boards": []
+        }
+      ]
+    }
+  ]
+}

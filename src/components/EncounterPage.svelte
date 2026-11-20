@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Catalog, Diagram, Encounter, Raid, Strategy } from '../types';
   import { encounterPath, pad, raidPath } from '../lib/routes';
+  import { resolveTags, tagNames } from '../lib/tags';
   import Glyph from './Glyph.svelte';
   import SampleNotice from './SampleNotice.svelte';
   import VideoCard from './VideoCard.svelte';
@@ -37,6 +38,10 @@
     history.pushState(null, '', `${encounterPath(raid, encounter)}?strategy=${id}`);
   }
 
+  const game = $derived(catalog.games.find(g => g.id === raid.gameId)!);
+  // The first tag group (e.g. Type) labels the raid in the eyebrow.
+  const raidType = $derived(resolveTags(game, raid.tags)[0]?.tag.name);
+  const label = (s: Strategy) => [s.name, ...tagNames(game, s.tags)].join(' · ');
   const updated = $derived(new Date(`${strategy.updated}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
 </script>
 
@@ -71,16 +76,16 @@
     </aside>
 
     <article class="guide-content">
-      <div class="eyebrow">ENCOUNTER GUIDE <span class="eyebrow-divider">/</span> {raid.difficulty ?? 'Raid'}</div>
+      <div class="eyebrow">ENCOUNTER GUIDE <span class="eyebrow-divider">/</span> {raidType ?? raid.difficulty ?? 'Raid'}</div>
       <h1>{encounter.name}</h1>
       <p class="encounter-subtitle">{encounter.subtitle}</p>
       <div class="strategy-bar">
         {#if encounter.strategies.length > 1}
           <label>Strategy<select value={strategy.id} onchange={e => selectStrategy(e.currentTarget.value)}>
-            {#each encounter.strategies as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
+            {#each encounter.strategies as s (s.id)}<option value={s.id}>{label(s)}</option>{/each}
           </select></label>
         {:else}
-          <span class="strategy-name"><Glyph name="book" size={17}/>{strategy.name}</span>
+          <span class="strategy-name"><Glyph name="book" size={17}/>{label(strategy)}</span>
         {/if}
         <span>Updated <time datetime={strategy.updated}>{updated}</time></span>
       </div>

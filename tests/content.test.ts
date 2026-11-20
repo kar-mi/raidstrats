@@ -5,8 +5,8 @@ import type { Catalog } from '../src/types';
 const catalog = await loadCatalog();
 const clone = () => structuredClone(catalog);
 describe('content validation', () => {
-  test('loads sample library with multiple encounters and strategies', () => { expect(catalog.raids.length).toBe(2); expect(catalog.raids[0].encounters[0].strategies.length).toBe(2); });
-  test('supports a new game without component changes', () => { const c = clone(); c.games.push({ id: 'another-game', name: 'Another game', tagline: 'Another guide' }); const raid = structuredClone(c.raids[0]); raid.gameId = 'another-game'; c.raids.push(raid); expect(() => validateCatalog(c)).not.toThrow(); });
+  test('loads sample library with multiple encounters and strategies', () => { expect(catalog.raids.length).toBe(3); expect(catalog.raids[0].encounters[0].strategies.length).toBe(2); });
+  test('supports a new game without component changes', () => { const c = clone(); c.games.push({ id: 'another-game', name: 'Another game', tagline: 'Another guide' }); const raid = structuredClone(c.raids[0]); raid.gameId = 'another-game'; delete raid.tags; c.raids.push(raid); expect(() => validateCatalog(c)).not.toThrow(); });
   test.each([
     ['unknown game', (c: Catalog) => { c.raids[0].gameId = 'missing'; }],
     ['duplicate raid', (c: Catalog) => { c.raids.push(c.raids[0]); }],
@@ -16,6 +16,11 @@ describe('content validation', () => {
     ['unsafe URL', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].videos = [{ title: 'Bad URL', url: 'javascript:alert(1)' }]; }],
     ['unknown phase', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].videos = [{ title: 'Video', url: 'https://example.com/video', phaseId: 'missing' }]; }],
     ['asset traversal', (c: Catalog) => { c.raids[0].image = '/assets/../private.svg'; }],
+    ['unknown raid tag', (c: Catalog) => { c.raids[0].tags = ['legendary']; }],
+    ['duplicate raid tag', (c: Catalog) => { c.raids[0].tags = ['normal', 'normal']; }],
+    ['strategy tag not on its raid', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].tags = ['hard']; }],
+    ['tag id reused across groups', (c: Catalog) => { c.games[0].tagGroups![1].tags.push({ id: 'sanctuary', name: 'Sanctuary' }); }],
+    ['tag group without tags', (c: Catalog) => { c.games[0].tagGroups![0].tags = []; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(c); expect(() => validateCatalog(c)).toThrow(); });
   test('rejects missing asset files', () => { expect(() => validateCatalog(clone(), () => false)).toThrow('missing asset'); });
   test('accepts omitted optional media', () => { const c = clone(); delete c.raids[0].image; const s = c.raids[0].encounters[0].strategies[0]; delete s.videos; delete s.boards; delete s.diagrams; expect(() => validateCatalog(c)).not.toThrow(); });

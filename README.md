@@ -34,6 +34,14 @@ The production build writes frontend assets to `dist/`. The Bun server serves th
 5. Replace sample instructions with reviewed strategies. Set `sample: false` only when the content is real. Update the strategy's `updated` date in `YYYY-MM-DD` format.
 6. Run `bun run validate`, then restart development or rebuild and restart production. Invalid files report their filename and field path.
 
+### Tags and filtering
+
+Each game can define `tagGroups` in `content/games.json`. Each group has an `id`, a `name`, and a non-empty list of `tags` (`id`, `name`). Tag IDs must be unique across all of a game's groups. Aion 2 defines **Type** (`transcendence`, `sanctuary`, `conquest`) and **Difficulty** (`normal`, `hard`).
+
+- A raid lists its tag IDs in `tags`, for example `["sanctuary", "normal", "hard"]`. Tag a raid with every difficulty it supports rather than creating one raid per difficulty.
+- A strategy can list `tags` when it applies to one difficulty only, for example `["hard"]`. Strategy tags must also appear on the raid. Tagged strategies show their tag names in the strategy picker.
+- The raid library shows one row of filter chips per group. Chips in the same group are combined with OR, and different groups with AND. Filters are kept in the URL, for example `/games/aion-2?type=sanctuary&difficulty=hard`. Once a filter is active, untagged raids are hidden.
+
 Strategies have `id`, `name`, `overview`, `reminders`, `updated`, and ordered `phases`. Each phase has `id`, `title`, `summary`, and `steps`; optional `roleNotes` contain `role` and `text`. `diagrams` can belong to a phase or to the strategy overview. See `src/types.ts` for all interfaces.
 
 Optional references on a strategy:
