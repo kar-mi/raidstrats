@@ -18,10 +18,16 @@ test('production pages load scripts and styles from every route depth', async ()
     }
     const origin = output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
     expect(origin).toBeDefined();
-    for (const path of ['/', '/games/aion-2', '/games/aion-2/', '/games/aion-2/raids/glass-citadel', '/games/aion-2/raids/glass-citadel/encounters/threshold-keeper?strategy=compact']) {
+    const pages: [string, number][] = [
+      ['/', 200], ['/games/aion-2', 200], ['/games/aion-2/', 200], ['/games/aion-2/raids/glass-citadel', 200], ['/games/aion-2/raids/glass-citadel/encounters/threshold-keeper?strategy=compact', 200],
+      // Unknown pages still serve the app (which renders its 404 page) but with a real 404 status.
+      ['/nope', 404], ['/games/nope', 404], ['/games/aion-2/raids/nope', 404], ['/games/aion-2/raids/glass-citadel/encounters/nope', 404], ['/games/aion-2/extra/deep/path', 404],
+    ];
+    for (const [path, status] of pages) {
       const pageUrl = `${origin}${path}`;
       const page = await fetch(pageUrl);
-      expect(page.status).toBe(200);
+      expect({ path, status: page.status }).toEqual({ path, status });
+      expect(page.headers.get('Content-Type')).toContain('text/html');
       const html = await page.text();
       const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(m => m[1]);
       expect(assets.length).toBeGreaterThanOrEqual(2);
@@ -31,6 +37,14 @@ test('production pages load scripts and styles from every route depth', async ()
         expect(response.headers.get('Content-Type')).toContain(asset.endsWith('.css') ? 'text/css' : 'javascript');
       }
     }
+    for (const path of ['/favicon.ico', '/assets/missing.svg']) {
+      const response = await fetch(`${origin}${path}`);
+      expect({ path, status: response.status }).toEqual({ path, status: 404 });
+      expect(response.headers.get('Content-Type') ?? '').not.toContain('text/html');
+    }
+    const api = await fetch(`${origin}/api/nope`);
+    expect(api.status).toBe(404);
+    expect((await api.json()).error.code).toBe('NOT_FOUND');
   } finally {
     clearTimeout(timeout);
     server.kill();

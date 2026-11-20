@@ -6,6 +6,7 @@
   import Library from './Library.svelte';
   import RaidPage from './RaidPage.svelte';
   import EncounterPage from './EncounterPage.svelte';
+  import NotFound from './NotFound.svelte';
 
   let catalog = $state.raw<Catalog>();
   let error = $state('');
@@ -49,12 +50,7 @@
     {/if}
   </main>
 {:else if !route.valid}
-  <main id="main" class="status-page">
-    <span class="eyebrow">404 / OFF THE MAP</span>
-    <h1>Page not found.</h1>
-    <p>This guide may have moved, or the link is incomplete.</p>
-    <a class="button" href="/">Return to games</a>
-  </main>
+  <NotFound {catalog} game={route.game} raid={route.raid}/>
 {:else if route.encounter && route.raid}
   {#key route.encounter.id}
     <EncounterPage raid={route.raid} encounter={route.encounter} {catalog}/>
