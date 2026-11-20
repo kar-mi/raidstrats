@@ -1,0 +1,20 @@
+<script lang="ts" module>
+  export type GlyphName = 'logo' | 'search' | 'grid' | 'book' | 'play' | 'close' | 'expand' | 'check' | 'link';
+</script>
+
+<script lang="ts">
+  let { name, size = 20 }: { name: GlyphName; size?: number } = $props();
+</script>
+
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {#if name === 'logo'}<path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m7 16 5-9 5 9M9 13h6"/>
+  {:else if name === 'search'}<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+  {:else if name === 'grid'}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+  {:else if name === 'book'}<path d="M12 5v16M12 5C8 2 4 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-2-1-6-2-10 1Z"/>
+  {:else if name === 'play'}<path d="m9 5 11 7-11 7Z"/>
+  {:else if name === 'close'}<path d="m6 6 12 12M6 18 18 6"/>
+  {:else if name === 'expand'}<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>
+  {:else if name === 'check'}<path d="m5 12 4 4L19 6"/>
+  {:else if name === 'link'}<path d="M14 3h7v7m0-7L10 14"/><path d="M10 4H4v16h16v-6"/>
+  {/if}
+</svg>

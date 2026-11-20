@@ -1,6 +1,6 @@
 # RaidStrats
 
-A local-first raid strategy library built with React, TypeScript, and a Bun backend. Aion 2 is the initial game; the content model supports more games without changing the UI.
+A local-first raid strategy library built with Svelte 5, TypeScript, and a Bun backend. Aion 2 is the initial game; the content model supports more games without changing the UI.
 
 **All included raids, encounters, mechanics, and diagrams are fictional sample content.** The artwork is original SVG placeholder artwork. No actual Aion 2 strategy claims are made.
 
@@ -13,7 +13,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open http://localhost:3000. The server binds to localhost by default. Set `PORT` or `HOST` to change the listener. Restart after editing JSON content. Frontend edits use Bun's hot reload.
+Open http://localhost:3000. The server binds to localhost by default. Set `PORT` or `HOST` to change the listener. Restart after editing JSON content. Frontend edits use Bun's hot reload. Svelte components live in `src/components/` and are compiled by `bun-plugin-svelte`, registered in `bunfig.toml` for the dev server and in `scripts/build.ts` for production builds.
 
 ```sh
 bun run validate
