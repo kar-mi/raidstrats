@@ -1,0 +1,56 @@
+import { resolve, relative, isAbsolute } from 'node:path';
+import { existsSync } from 'node:fs';
+import type { Catalog, Game, Raid } from './types';
+
+export const root = resolve(import.meta.dir, '..');
+type Obj = Record<string, unknown>;
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export function validateCatalog(input: unknown, assetExists: (src: string) => boolean = () => true): asserts input is Catalog {
+  const fail = (path: string, message: string): never => { throw new Error(`${path}: ${message}`); };
+  const obj = (value: unknown, path: string): Obj => value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Obj : fail(path, 'expected an object');
+  const str = (value: unknown, path: string): string => typeof value === 'string' && value.trim() ? value : fail(path, 'expected non-empty text');
+  const list = (value: unknown, path: string, nonempty = false): unknown[] => Array.isArray(value) && (!nonempty || value.length > 0) ? value : fail(path, nonempty ? 'expected a non-empty array' : 'expected an array');
+  const id = (value: unknown, path: string) => { const s = str(value, path); if (!slug.test(s)) fail(path, 'expected a lowercase URL slug'); return s; };
+  const unique = (values: unknown[], path: string) => { const ids = new Set<string>(); return values.map((v, i) => { const o = obj(v, `${path}[${i}]`); const key = id(o.id, `${path}[${i}].id`); if (ids.has(key)) fail(path, `duplicate id "${key}"`); ids.add(key); return o; }); };
+  const url = (value: unknown, path: string) => { const s = str(value, path); let parsed: URL; try { parsed = new URL(s); } catch { return fail(path, 'expected an absolute HTTPS URL'); } if (parsed.protocol !== 'https:' || parsed.username || parsed.password) fail(path, 'expected an absolute HTTPS URL without credentials'); };
+  const asset = (value: unknown, path: string) => { const s = str(value, path); if (!/^\/assets\/[a-zA-Z0-9_./-]+$/.test(s) || s.split('/').some(p => p === '..' || p === '.')) fail(path, 'expected a local /assets/ path'); if (!assetExists(s)) fail(path, `missing asset ${s}`); };
+  const diagrams = (value: unknown, path: string) => { if (value === undefined) return; list(value, path).forEach((v, i) => { const p = `${path}[${i}]`; const d = obj(v, p); asset(d.src, `${p}.src`); str(d.alt, `${p}.alt`); str(d.caption, `${p}.caption`); }); };
+  const c = obj(input, 'catalog');
+  const games = unique(list(c.games, 'games', true), 'games');
+  games.forEach((g, i) => { str(g.name, `games[${i}].name`); str(g.tagline, `games[${i}].tagline`); });
+  const gameIds = new Set(games.map(g => g.id));
+  const raidIds = new Set<string>();
+  list(c.raids, 'raids').forEach((v, ri) => {
+    const p = `raids[${ri}]`; const r = obj(v, p); id(r.id, `${p}.id`);
+    if (!gameIds.has(r.gameId)) fail(`${p}.gameId`, 'unknown game');
+    const key = `${r.gameId}/${r.id}`; if (raidIds.has(key)) fail(p, `duplicate raid ${key}`); raidIds.add(key);
+    str(r.name, `${p}.name`); str(r.description, `${p}.description`);
+    if (typeof r.sample !== 'boolean') fail(`${p}.sample`, 'expected true or false');
+    if (r.image !== undefined) asset(r.image, `${p}.image`);
+    if (r.difficulty !== undefined) str(r.difficulty, `${p}.difficulty`);
+    unique(list(r.encounters, `${p}.encounters`, true), `${p}.encounters`).forEach((e, ei) => {
+      const ep = `${p}.encounters[${ei}]`; str(e.name, `${ep}.name`); str(e.subtitle, `${ep}.subtitle`);
+      unique(list(e.strategies, `${ep}.strategies`, true), `${ep}.strategies`).forEach((s, si) => {
+        const sp = `${ep}.strategies[${si}]`; str(s.name, `${sp}.name`); str(s.overview, `${sp}.overview`);
+        const date = str(s.updated, `${sp}.updated`); if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) fail(`${sp}.updated`, 'expected a valid YYYY-MM-DD date');
+        list(s.reminders, `${sp}.reminders`).forEach((x, i) => str(x, `${sp}.reminders[${i}]`));
+        const phases = unique(list(s.phases, `${sp}.phases`, true), `${sp}.phases`);
+        phases.forEach((ph, pi) => { const pp = `${sp}.phases[${pi}]`; str(ph.title, `${pp}.title`); str(ph.summary, `${pp}.summary`); list(ph.steps, `${pp}.steps`, true).forEach((x, i) => str(x, `${pp}.steps[${i}]`)); diagrams(ph.diagrams, `${pp}.diagrams`); if (ph.roleNotes !== undefined) list(ph.roleNotes, `${pp}.roleNotes`).forEach((x, i) => { const n = obj(x, `${pp}.roleNotes[${i}]`); str(n.role, `${pp}.roleNotes[${i}].role`); str(n.text, `${pp}.roleNotes[${i}].text`); }); });
+        diagrams(s.diagrams, `${sp}.diagrams`);
+        if (s.videos !== undefined) list(s.videos, `${sp}.videos`).forEach((x, i) => { const vp = `${sp}.videos[${i}]`; const video = obj(x, vp); str(video.title, `${vp}.title`); url(video.url, `${vp}.url`); if (video.phaseId !== undefined && !phases.some(ph => ph.id === video.phaseId)) fail(`${vp}.phaseId`, 'unknown phase'); });
+        if (s.boards !== undefined) list(s.boards, `${sp}.boards`).forEach((x, i) => { const bp = `${sp}.boards[${i}]`; const b = obj(x, bp); str(b.title, `${bp}.title`); url(b.url, `${bp}.url`); });
+      });
+    });
+  });
+}
+
+export async function loadCatalog(contentDir = resolve(root, 'content'), publicDir = resolve(root, 'public')): Promise<Catalog> {
+  const read = async (file: string) => { try { return await Bun.file(resolve(contentDir, file)).json(); } catch (e) { throw new Error(`${file}: ${e instanceof Error ? e.message : e}`); } };
+  const games = await read('games.json') as Game[];
+  const files = [...new Bun.Glob('raids/**/*.json').scanSync({ cwd: contentDir })].sort();
+  const raids: Raid[] = [];
+  const assetExists = (src: string) => { const full = resolve(publicDir, `.${src}`); const rel = relative(publicDir, full); return !rel.startsWith('..') && !isAbsolute(rel) && existsSync(full); };
+  try { validateCatalog({ games, raids: [] }, assetExists); } catch (e) { throw new Error(`games.json: ${(e as Error).message}`); }
+  for (const file of files) { const raid = await read(file); try { validateCatalog({ games, raids: [...raids, raid] }, assetExists); } catch (e) { throw new Error(`${file}: ${(e as Error).message}`); } raids.push(raid); }
+  return { games, raids };
+}

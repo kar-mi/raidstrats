@@ -1,0 +1,30 @@
+{
+  "id": "glass-citadel", "gameId": "aion-2", "name": "The Glass Citadel",
+  "description": "A fractured sanctuary above the clouds. Explore a sample guide built around positioning, clear calls, and coordinated movement.",
+  "image": "/assets/citadel.svg", "difficulty": "Example raid", "sample": true,
+  "encounters": [
+    {
+      "id": "threshold-keeper", "name": "The Threshold Keeper", "subtitle": "Positioning · Group movement",
+      "strategies": [
+        {
+          "id": "standard", "name": "Standard formation", "overview": "An illustrative strategy showing how a real encounter guide will be organized. Establish a shared starting position, move on a clear call, then reset together. These are fictional mechanics, not Aion 2 guidance.",
+          "updated": "2026-11-20", "reminders": ["Agree on positions before the pull.", "Use one consistent movement call.", "Reset together before the next phase."],
+          "phases": [
+            { "id": "opening", "title": "Establish your positions", "summary": "Start with a readable formation and a shared reference point.", "steps": ["Use the north marker as the group's orientation reference.", "Set the lead position at the arena edge and keep the center clear.", "Confirm everyone can identify their assigned position before moving."], "roleNotes": [{ "role": "Group lead", "text": "Confirm the orientation and call the opening position." }, { "role": "Everyone", "text": "Use the arena markers, not the camera angle, to orient yourself." }], "diagrams": [{ "src": "/assets/formation.svg", "alt": "Example circular arena with a north marker, a lead position at the top, and two groups at the lower sides.", "caption": "Sample opening formation · positions are illustrative only." }] },
+            { "id": "movement", "title": "Move as a group", "summary": "A sample movement phase with one clear call and a safe destination.", "steps": ["Wait for the designated caller before rotating.", "Move toward your next agreed position without crossing the center.", "Check that both groups have arrived before resetting."] },
+            { "id": "reset", "title": "Reset and repeat", "summary": "Return to the starting formation with a brief readiness check.", "steps": ["Return to the original markers.", "Call out any positioning issues and adjust before continuing."] }
+          ],
+          "videos": [], "boards": []
+        },
+        {
+          "id": "compact", "name": "Compact formation", "overview": "An alternative sample strategy using a single regroup point. This demonstrates multiple plans for the same encounter; it is not an actual Aion 2 strategy.", "updated": "2026-11-20", "reminders": ["Choose one shared regroup point.", "Leave space for the movement path."],
+          "phases": [{ "id": "regroup", "title": "Choose a regroup point", "summary": "Use a simple common reference before spreading out.", "steps": ["Identify the south marker as the regroup point.", "Spread to your assigned positions on the caller's signal.", "Return to the shared marker when the movement is complete."] }]
+        }
+      ]
+    },
+    {
+      "id": "prism-heart", "name": "The Prism Heart", "subtitle": "Awareness · Phase transitions",
+      "strategies": [{ "id": "standard", "name": "Standard formation", "overview": "A second fictional encounter demonstrating a concise guide without diagrams or video references. Replace this with a strategy designed for your group.", "updated": "2026-11-20", "reminders": ["Confirm the next phase before moving.", "Keep communication short and specific."], "phases": [{ "id": "prepare", "title": "Prepare for the transition", "summary": "Use this section to explain the mechanic and the group's response.", "steps": ["Identify the visual cue that starts the next phase.", "Call the transition and move to the agreed positions."] }, { "id": "finish", "title": "Complete the sequence", "summary": "Document the final sequence and recovery approach here.", "steps": ["Confirm the group is ready before continuing.", "Regroup after the sequence and review any missed calls."] }] }]
+    }
+  ]
+}

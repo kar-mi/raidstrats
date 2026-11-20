@@ -1,0 +1,67 @@
+# RaidStrats
+
+A local-first raid strategy library built with React, TypeScript, and a Bun backend. Aion 2 is the initial game; the content model supports more games without changing the UI.
+
+**All included raids, encounters, mechanics, and diagrams are fictional sample content.** The artwork is original SVG placeholder artwork. No actual Aion 2 strategy claims are made.
+
+## Run locally
+
+Requires Bun 1.4 or newer.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Open http://localhost:3000. The server binds to localhost by default. Set `PORT` or `HOST` to change the listener. Restart after editing JSON content. Frontend edits use Bun's hot reload.
+
+```sh
+bun run validate
+bun run typecheck
+bun test
+bun run build
+bun start
+```
+
+The production build writes frontend assets to `dist/`. The Bun server serves them alongside the API and local images. Keep `content/`, `public/`, `src/`, dependencies, and `dist/` together; this is not a standalone static deployment.
+
+## Author a guide
+
+1. Add a game to `content/games.json` with a unique lowercase `id`, a display `name`, and a `tagline`.
+2. Copy `content/raids/aion-2/glass-citadel.json` to `content/raids/<game>/<raid>.json`. It is the reusable example for phases, role notes, diagrams, and alternative strategies.
+3. Change the raid `id`, `gameId`, name, description, and encounters. IDs use lowercase letters, numbers, and hyphens. Raid IDs are unique within a game; encounter IDs within a raid; strategy IDs within an encounter; phase IDs within a strategy.
+4. Store images in `public/assets/` and reference them as `/assets/filename.svg` (PNG, JPEG, and WebP also work). Add descriptive alternative text and a caption to every diagram.
+5. Replace sample instructions with reviewed strategies. Set `sample: false` only when the content is real. Update the strategy's `updated` date in `YYYY-MM-DD` format.
+6. Run `bun run validate`, then restart development or rebuild and restart production. Invalid files report their filename and field path.
+
+Strategies have `id`, `name`, `overview`, `reminders`, `updated`, and ordered `phases`. Each phase has `id`, `title`, `summary`, and `steps`; optional `roleNotes` contain `role` and `text`. `diagrams` can belong to a phase or to the strategy overview. See `src/types.ts` for all interfaces.
+
+Optional references on a strategy:
+
+```json
+{
+  "videos": [
+    { "title": "Your reviewed walkthrough", "url": "https://www.youtube.com/watch?v=VIDEO_ID", "phaseId": "opening" }
+  ],
+  "boards": [
+    { "title": "Your external strategy board", "url": "https://your-planner.example/board" }
+  ]
+}
+```
+
+Replace these placeholder URLs before publishing. `phaseId` is optional and must refer to an existing phase. References must use HTTPS. YouTube supports click-to-load playback and always retains an external link. Other videos and boards open externally. Arbitrary HTML and iframe snippets are not supported. There is no admin editor, upload endpoint, account system, or database.
+
+## Routes and API
+
+- `/` — game selection landing page. Return here to switch games.
+- `/games/:game` — searchable raid library for one game, with no game dropdown.
+- `/games/:game/raids/:raid` — raid overview.
+- `/games/:game/raids/:raid/encounters/:encounter` — encounter; `?strategy=<id>` selects a strategy; `#phase-<id>` links to a phase.
+- `GET /api/library` — full catalog (`games`, `raids`).
+- `GET /api/games/:game/raids/:raid` — one raid.
+- `GET /api/games/:game/raids/:raid/encounters/:encounter` — one encounter.
+- `GET /api/health` — local health check.
+
+Unknown API paths return `404` with `{ "error": { "code": "NOT_FOUND", "message": "..." } }`. Writes return `405`. Unknown strategy query values fall back to the first strategy. Missing optional media produces a text-only layout. Sample reference lists are intentionally empty until real links are supplied.
+
+Production hosting, inline third-party board embeds, authentication, editing, and collaboration are deferred.
