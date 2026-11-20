@@ -20,6 +20,11 @@ describe('content validation', () => {
     ['duplicate raid tag', (c: Catalog) => { c.raids[0].tags = ['normal', 'normal']; }],
     ['strategy tag not on its raid', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].tags = ['hard']; }],
     ['tag id reused across groups', (c: Catalog) => { c.games[0].tagGroups![1].tags.push({ id: 'sanctuary', name: 'Sanctuary' }); }],
+    ['HP above 100%', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].phases[0].hp = [{ from: 120 }]; }],
+    ['HP window ending above its start', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].phases[0].hp = [{ from: 40, to: 60 }]; }],
+    ['empty HP windows', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].phases[0].hp = []; }],
+    ['duplicate attack', (c: Catalog) => { const a = { id: 'slash', name: 'Slash', description: 'Hits the tank.' }; c.raids[0].encounters[0].strategies[0].attacks = [a, a]; }],
+    ['attack unlocking above 100%', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].attacks = [{ id: 'slash', name: 'Slash', description: 'Hits the tank.', unlocksAt: 101 }]; }],
     ['tag group without tags', (c: Catalog) => { c.games[0].tagGroups![0].tags = []; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(c); expect(() => validateCatalog(c)).toThrow(); });
   test('rejects missing asset files', () => { expect(() => validateCatalog(clone(), () => false)).toThrow('missing asset'); });

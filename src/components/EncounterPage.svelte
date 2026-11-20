@@ -1,9 +1,11 @@
 <script lang="ts">
-  import type { Catalog, Diagram, Encounter, Raid, Strategy } from '../types';
+  import type { Catalog, Diagram, Encounter, Phase, Raid, Strategy } from '../types';
   import { encounterPath, pad, raidPath } from '../lib/routes';
   import { resolveTags, tagNames } from '../lib/tags';
   import Glyph from './Glyph.svelte';
+  import HpBar from './HpBar.svelte';
   import SampleNotice from './SampleNotice.svelte';
+  import Select from './Select.svelte';
   import VideoCard from './VideoCard.svelte';
 
   // App re-mounts this component (via {#key}) whenever the encounter changes.
@@ -41,7 +43,15 @@
   const game = $derived(catalog.games.find(g => g.id === raid.gameId)!);
   // The first tag group (e.g. Type) labels the raid in the eyebrow.
   const raidType = $derived(resolveTags(game, raid.tags)[0]?.tag.name);
-  const label = (s: Strategy) => [s.name, ...tagNames(game, s.tags)].join(' · ');
+  const label = (s: Strategy) => [s.name, ...tagNames(game, s.tags)].join(' Â· ');
+  // Strategies with attacks, HP timings or repeating mechanics use the fight layout:
+  // basic attacks, then repeating mechanics, then the HP timeline. Others keep numbered phases.
+  const attacks = $derived(strategy.attacks ?? []);
+  const fightLayout = $derived(attacks.length > 0 || strategy.phases.some(p => p.hp || p.repeats));
+  const repeating = $derived(strategy.phases.filter(p => p.repeats));
+  const timeline = $derived(strategy.phases.filter(p => !p.repeats));
+  /** Attacks that join the rotation at this timeline entry's trigger point. */
+  const unlockedAt = (p: Phase) => { const w = p.hp?.length === 1 ? p.hp[0] : undefined; return w && w.to === undefined ? attacks.filter(a => a.unlocksAt === w.from) : []; };
   const updated = $derived(new Date(`${strategy.updated}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
 </script>
 
@@ -52,6 +62,15 @@
       <figcaption>{d.caption}<span>Click to enlarge</span></figcaption>
     </figure>
   {/each}
+{/snippet}
+
+{#snippet phaseBody(p: Phase)}
+  <p class="phase-summary">{p.summary}</p>
+  <ol class="steps">{#each p.steps as step}<li>{step}</li>{/each}</ol>
+  {#if p.roleNotes}
+    <div class="role-notes">{#each p.roleNotes as n}<div><span>{n.role}</span><p>{n.text}</p></div>{/each}</div>
+  {/if}
+  {@render images(p.diagrams)}
 {/snippet}
 
 <main id="main" class="encounter-page">
@@ -68,11 +87,16 @@
         <span class="eyebrow">IN THIS STRATEGY</span>
         <nav aria-label="On this page">
           <a href="#overview">Overview</a>
-          {#each strategy.phases as p (p.id)}<a href="#phase-{p.id}">{p.title}</a>{/each}
+          {#if fightLayout}
+            {#if attacks.length}<a href="#attacks">Basic attacks</a>{/if}
+            {#if repeating.length}<a href="#repeating">Repeating mechanics</a>{/if}
+            {#if timeline.length}<a href="#timeline">Fight timeline</a>{/if}
+          {:else}
+            {#each strategy.phases as p (p.id)}<a href="#phase-{p.id}">{p.title}</a>{/each}
+          {/if}
           <a href="#resources">Videos & resources</a>
         </nav>
       </div>
-      <div class="sidebar-note"><Glyph name="book" size={19}/><p>Read together.<br/>Pull with a plan.</p></div>
     </aside>
 
     <article class="guide-content">
@@ -81,9 +105,7 @@
       <p class="encounter-subtitle">{encounter.subtitle}</p>
       <div class="strategy-bar">
         {#if encounter.strategies.length > 1}
-          <label>Strategy<select value={strategy.id} onchange={e => selectStrategy(e.currentTarget.value)}>
-            {#each encounter.strategies as s (s.id)}<option value={s.id}>{label(s)}</option>{/each}
-          </select></label>
+          <div class="strategy-picker"><span aria-hidden="true">Strategy</span><Select label="Strategy" value={strategy.id} options={encounter.strategies.map(s => ({ value: s.id, label: label(s) }))} onchange={selectStrategy}/></div>
         {:else}
           <span class="strategy-name"><Glyph name="book" size={17}/>{label(strategy)}</span>
         {/if}
@@ -92,33 +114,85 @@
       {#if raid.sample}<SampleNotice compact/>{/if}
 
       <section id="overview" class="overview">
-        <span class="eyebrow">THE PLAN</span>
         <h2>At a glance</h2>
         <p>{strategy.overview}</p>
         {#if strategy.reminders.length > 0}
-          <div class="reminders"><h3>Before the pull</h3><ul>
+          <div class="reminders"><h3>Tips</h3><ul>
             {#each strategy.reminders as r}<li><Glyph name="check" size={17}/>{r}</li>{/each}
           </ul></div>
         {/if}
         {@render images(strategy.diagrams)}
       </section>
 
-      <div class="phases">
-        {#each strategy.phases as p, i (p.id)}
-          <section id="phase-{p.id}" class="phase">
-            <div class="phase-heading"><span class="phase-number">{pad(i + 1)}</span><div><span class="eyebrow">PHASE {i + 1}</span><h2>{p.title}</h2></div></div>
-            <p>{p.summary}</p>
-            <ol class="steps">{#each p.steps as step}<li>{step}</li>{/each}</ol>
-            {#if p.roleNotes}
-              <div class="role-notes">{#each p.roleNotes as n}<div><span>{n.role}</span><p>{n.text}</p></div>{/each}</div>
-            {/if}
-            {@render images(p.diagrams)}
+      {#if fightLayout}
+        {#if attacks.length}
+          <section id="attacks" class="fight-group">
+            <h2>Basic attacks</h2>
+            <p class="group-intro">The boss's regular attacks. Attacks marked with an HP percentage join the rotation from that point on.</p>
+            <div class="attack-grid">
+              {#each attacks as a (a.id)}
+                <article id="attack-{a.id}" class="attack-card">
+                  {@render images(a.diagrams)}
+                  <div class="attack-body">
+                    {#if a.target || a.unlocksAt !== undefined}
+                      <div class="attack-meta">
+                        {#if a.target}<span class="pill">Targets {a.target}</span>{/if}
+                        {#if a.unlocksAt !== undefined}<span class="pill unlock">From {a.unlocksAt}% HP</span>{/if}
+                      </div>
+                    {/if}
+                    <h3>{a.name}</h3>
+                    <p>{a.description}</p>
+                  </div>
+                </article>
+              {/each}
+            </div>
           </section>
-        {/each}
-      </div>
+        {/if}
+
+        {#if repeating.length}
+          <section id="repeating" class="fight-group">
+            <h2>Repeating mechanics</h2>
+            <p class="group-intro">These come back during the fight, and can overlap with the timeline below.</p>
+            {#each repeating as p (p.id)}
+              <section id="phase-{p.id}" class="mechanic">
+                <div class="mechanic-heading"><h3>{p.title}</h3>{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox}/>{/if}</div>
+                {@render phaseBody(p)}
+              </section>
+            {/each}
+          </section>
+        {/if}
+
+        {#if timeline.length}
+          <section id="timeline" class="fight-group">
+            <h2>Fight timeline</h2>
+            <ol class="timeline">
+              {#each timeline as p, i (p.id)}
+                <li id="phase-{p.id}" class="timeline-entry">
+                  <div class="timeline-marker">{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox}/>{:else}<span class="phase-number">{pad(i + 1)}</span>{/if}</div>
+                  <div class="timeline-body">
+                    <h3>{p.title}</h3>
+                    {@render phaseBody(p)}
+                    {#if unlockedAt(p).length}
+                      <p class="unlocks"><Glyph name="check" size={16}/><span>New attacks from here: {#each unlockedAt(p) as a, ai (a.id)}{ai ? ', ' : ''}<a href="#attack-{a.id}">{a.name}</a>{/each}</span></p>
+                    {/if}
+                  </div>
+                </li>
+              {/each}
+            </ol>
+          </section>
+        {/if}
+      {:else}
+        <div class="phases">
+          {#each strategy.phases as p, i (p.id)}
+            <section id="phase-{p.id}" class="phase">
+              <div class="phase-heading"><span class="phase-number">{pad(i + 1)}</span><div><span class="eyebrow">PHASE {i + 1}</span><h2>{p.title}</h2></div></div>
+              {@render phaseBody(p)}
+            </section>
+          {/each}
+        </div>
+      {/if}
 
       <section class="resources" id="resources">
-        <span class="eyebrow">SEE IT IN ACTION</span>
         <h2>Videos & resources</h2>
         {#if !strategy.videos?.length && !strategy.boards?.length}
           <div class="resource-empty"><Glyph name="play" size={25}/><div><h3>No references added yet</h3><p>{raid.sample ? 'Real video walkthroughs and planner links will accompany the finished guide.' : 'This strategy currently has no video or external board references.'}</p></div></div>

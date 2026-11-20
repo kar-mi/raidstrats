@@ -44,6 +44,15 @@ Each game can define `tagGroups` in `content/games.json`. Each group has an `id`
 
 Strategies have `id`, `name`, `overview`, `reminders`, `updated`, and ordered `phases`. Each phase has `id`, `title`, `summary`, and `steps`; optional `roleNotes` contain `role` and `text`. `diagrams` can belong to a phase or to the strategy overview. See `src/types.ts` for all interfaces.
 
+### Boss fight layout
+
+A strategy can be laid out as a boss fight instead of numbered phases. This is used when it has `attacks`, or any phase with `hp` or `repeats`. See `content/raids/aion-2/ludra.json` (Rahu) for a full example.
+
+- `attacks` lists the boss's basic attacks as cards. Each has `id`, `name`, `description`, and optionally `target` (e.g. `"Tank"`), `unlocksAt` (the HP % where it joins the rotation) and `diagrams` for visuals.
+- Phases with `"repeats": true` appear under **Repeating mechanics**. The rest appear in order under **Fight timeline**.
+- `hp` is a list of boss HP windows shown as a mini HP bar: `{ "from": 66 }` is a trigger point, `{ "from": 90, "to": 80 }` a range, and `{ "from": 80, "to": 0 }` until the kill. Set `"hpApprox": true` when the timings are estimates; the label then starts with `~`.
+- A timeline entry at a single trigger point lists any attacks whose `unlocksAt` matches it.
+
 Optional references on a strategy:
 
 ```json

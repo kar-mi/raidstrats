@@ -42,7 +42,6 @@
     <span class="brand-mark"><Glyph name="logo" size={29}/></span><span>raid<span class="brand-light">strats</span></span>
     {#if route?.game}<span class="brand-sep" aria-hidden="true">—</span><span class="brand-game">{route.game.name}</span>{/if}
   </a>
-  <span class="top-note">A little preparation. A better pull.</span>
 </header>
 
 {#if !catalog || !route}
@@ -69,4 +68,4 @@
   <GameLanding {catalog}/>
 {/if}
 
-<footer><a class="footer-brand" href={home}>raidstrats</a><span>Built for the next pull.</span><span class="footer-right">Community knowledge. Clear execution.</span></footer>
+<footer><a class="footer-brand" href={home}>raidstrats</a></footer>

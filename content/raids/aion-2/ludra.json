@@ -1,23 +1,128 @@
 {
   "id": "ludra", "gameId": "aion-2", "name": "Sanctuary: Ludra",
-  "description": "The Sanctuary raid Ludra, available on Normal and Hard. This guide is being written; encounter strategies will be added as they are reviewed.",
-  "sample": true, "tags": ["sanctuary", "normal", "hard"],
+  "description": "The Sanctuary raid Ludra, available on Normal and Hard. The raid opens with a split pull: party 1 takes Rahu while party 2 takes Ketu, before the fight with Ludra.",
+  "sample": false, "tags": ["sanctuary", "normal", "hard"],
   "encounters": [
     {
-      "id": "encounter-1", "name": "Boss 1 — to be written", "subtitle": "Placeholder · Mechanics coming soon",
+      "id": "rahu", "name": "Rahu", "subtitle": "Boss 1A · Party 1",
       "strategies": [
         {
-          "id": "normal", "name": "Standard", "tags": ["normal"],
-          "overview": "Placeholder for the Normal difficulty strategy. Replace with the reviewed plan for this encounter.",
-          "updated": "2026-11-20", "reminders": [],
-          "phases": [{ "id": "opening", "title": "Opening", "summary": "Describe the pull and opening positions.", "steps": ["Add the opening steps for Normal."] }],
-          "videos": [], "boards": []
-        },
+          "id": "standard", "name": "Standard",
+          "overview": "Rahu is always fought by party 1, at the same time as party 2 fights Ketu. The tank keeps Rahu close and handles the tank cleaves. On top of his basic attacks, Rahu has repeating mechanics: the eye mechanic, a bomb that is passed around from about 80% until he dies, and donut rings. Fight timeline mechanics happen at 66% (Wheel of Torment), 50% (Arena Split) and 33% (Feeding Time). After Wheel of Torment, Puddles and the Laser attack join his rotation.",
+          "updated": "2026-11-20",
+          "reminders": [
+            "Tank: stay close to Rahu. If the main target is too far away, he cleaves everyone with heavy ranged attacks.",
+            "From around 80%, the bomb is in play until Rahu dies. Share its explosion with at least one other player.",
+            "A ranger can cleanse the bomb with Nature's Blessing, which removes it for the rest of the encounter."
+          ],
+          "attacks": [
+            { "id": "range-cleave", "name": "Range cleave", "target": "Everyone", "description": "If the main target or tank is too far away, Rahu cleaves everyone with high-damage ranged attacks until the tank is close enough. The tank should stay close at all times." },
+            { "id": "double-slash", "name": "Double Slash", "target": "Tank", "description": "Two slashes on the main tank." },
+            { "id": "triple-slash", "name": "Triple Slash", "target": "Tank", "description": "Three slashes while Rahu moves to the tank. The final hit is a long line cleave." },
+            { "id": "cross", "name": "Cardinal → intercardinal cross", "description": "A cardinal cross, then an intercardinal cross, relative to the way Rahu is facing. He doesn't move between the two hits." },
+            { "id": "point-blank-donut", "name": "Point blank → donut", "description": "A point-blank circle, then a bigger donut. Start out, then move in." },
+            { "id": "puddles", "name": "Puddles", "unlocksAt": 66, "description": "Rahu raises his sword and baits 3 puddles. Go out, drop your 3 puddles, then come back in. The tank dashes at the third puddle to avoid the cleave." },
+            { "id": "laser", "name": "Laser attack", "unlocksAt": 66, "description": "Two lasers cleave behind Rahu, starting from his left and right and ending directly behind him. A smaller AoE hits in front of him at the same time." }
+          ],
+          "phases": [
+            {
+              "id": "eye-mechanic", "title": "Eye mechanic", "repeats": true, "hp": [{ "from": 90, "to": 80 }, { "from": 60, "to": 50 }, { "from": 40, "to": 30 }, { "from": 20, "to": 10 }], "hpApprox": true,
+              "summary": "Repeats throughout the fight. The HP ranges are estimates, and timing shifts with damage.",
+              "steps": [
+                "Rahu jumps to the middle and deals medium damage.",
+                "He starts casting an attack that leaves only the area just behind him safe.",
+                "One player gets an eye marker and baits a red, lethal line.",
+                "Everyone else hides behind the boss. The marked player baits the line outside, away from the party.",
+                "After about 2 seconds the red line locks in place, and the marked player can move back behind the boss.",
+                "If baiting is difficult, the marked player can move to the wall."
+              ],
+              "roleNotes": [{ "role": "Eye marker", "text": "Bait the line away from the party, wait for it to lock (about 2 seconds), then return behind the boss." }, { "role": "Everyone else", "text": "Stay tucked behind Rahu, the only safe spot." }]
+            },
+            {
+              "id": "bomb-defusal", "title": "Bomb defusal", "repeats": true, "hp": [{ "from": 80, "to": 0 }], "hpApprox": true,
+              "summary": "Starts at around 80% and continues until Rahu dies. It can overlap with any other mechanic.",
+              "steps": [
+                "Rahu gives a bomb with a 20-second timer to a random player.",
+                "When the timer expires, a small AoE goes off. Share it with at least one other player.",
+                "The bomb then passes to a player who shared the explosion. Keep passing it for the rest of the encounter.",
+                "A ranger can cleanse the bomb with Nature's Blessing, removing it for the rest of the encounter."
+              ],
+              "roleNotes": [{ "role": "Bomb holder", "text": "Watch the timer and move to another player before it expires, even during other mechanics." }, { "role": "Ranger", "text": "Cleanse the bomb with Nature's Blessing to end the mechanic for the rest of the encounter." }]
+            },
+            {
+              "id": "donut-rings", "title": "Donut rings", "repeats": true,
+              "summary": "Throughout the raid.",
+              "steps": [
+                "Every player gets a ring around them with a smaller donut AoE on the floor.",
+                "When it expires, a jumpable ring expands outward from each donut.",
+                "Rahu can cleave the tank afterwards, so tank and melee group together, and ranged group together.",
+                "Ranged players stand some distance from the melee group, so each group can jump over the other group's expanding ring."
+              ]
+            },
+            {
+              "id": "wheel-of-torment", "title": "Wheel of Torment", "hp": [{ "from": 66 }],
+              "summary": "A rotating arena-wide mechanic that ends in a stack on the boss.",
+              "steps": [
+                "Every player is teleported to the edge of the arena.",
+                "Two thin pizza-slice cleaves come out from the boss and rotate clockwise. The two slices are always opposite each other.",
+                "At the same time, a circle AoE expands into a donut AoE, moving from the center to the outer edge. Dodge it.",
+                "One player gets a stack marker. Everyone dodges and works their way to the boss for the stack damage.",
+                "The circle AoE can be tanked with heals before the stack if needed."
+              ],
+              "roleNotes": [{ "role": "Healers", "text": "Be ready to heal through the expanding circle so everyone arrives healthy for the stack." }]
+            },
+            {
+              "id": "arena-split", "title": "Arena Split", "hp": [{ "from": 50 }],
+              "summary": "Rahu splits the arena, leaving each cardinal safe, and uses his attacks in a fixed order.",
+              "steps": [
+                "Rahu jumps to the tank and deals AoE damage on the tank.",
+                "Bait puddles.",
+                "Cross attack.",
+                "Donut rings.",
+                "Three-hit tank cleave (Triple Slash).",
+                "Laser attack. After the Triple Slash, try to point Rahu's back at the edge or outward to leave more room in the safe area.",
+                "Two-hit tank cleave (Double Slash).",
+                "Donut rings. Arena Split then ends."
+              ],
+              "roleNotes": [{ "role": "Tank", "text": "After the Triple Slash, turn Rahu so his back faces the edge, giving the party more room for the lasers." }]
+            },
+            {
+              "id": "feeding-time", "title": "Feeding Time", "hp": [{ "from": 33 }],
+              "summary": "A second eye marker, used to kill the abyss predators.",
+              "steps": [
+                "One player gets an eye marker, as in the eye mechanic.",
+                "The marked player baits the line AoE through the abyss predators to kill them.",
+                "The line can be blocked, or tanked with enough HP.",
+                "It can be hard to aim: moving at the wrong moment can make the line miss the adds."
+              ],
+              "roleNotes": [{ "role": "Eye marker", "text": "Aim the line through the abyss predators. Moving at the wrong moment can make it miss them." }]
+            }
+          ],
+          "videos": [{ "title": "Rahu video guide", "url": "https://www.youtube.com/watch?v=diqoVg_J5eE" }],
+          "boards": []
+        }
+      ]
+    },
+    {
+      "id": "ketu", "name": "Ketu", "subtitle": "Boss 1B · Party 2",
+      "strategies": [
         {
-          "id": "hard", "name": "Standard", "tags": ["hard"],
-          "overview": "Placeholder for the Hard difficulty strategy. Note where mechanics differ from Normal.",
+          "id": "standard", "name": "Standard",
+          "overview": "Ketu is always fought by party 2, at the same time as party 1 fights Rahu. This guide is still being written.",
           "updated": "2026-11-20", "reminders": [],
-          "phases": [{ "id": "opening", "title": "Opening", "summary": "Describe the pull and opening positions.", "steps": ["Add the opening steps for Hard."] }],
+          "phases": [{ "id": "to-be-written", "title": "Mechanics coming soon", "summary": "Ketu's mechanics haven't been written up yet.", "steps": ["Check back soon for Ketu's attacks and mechanics."] }],
+          "videos": [], "boards": []
+        }
+      ]
+    },
+    {
+      "id": "ludra", "name": "Ludra", "subtitle": "Final boss",
+      "strategies": [
+        {
+          "id": "standard", "name": "Standard",
+          "overview": "Ludra is the raid's final boss. This guide is still being written.",
+          "updated": "2026-11-20", "reminders": [],
+          "phases": [{ "id": "to-be-written", "title": "Mechanics coming soon", "summary": "Ludra's mechanics haven't been written up yet.", "steps": ["Check back soon for Ludra's attacks and mechanics."] }],
           "videos": [], "boards": []
         }
       ]
