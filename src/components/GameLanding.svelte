@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Catalog } from '../types';
+  import { gamePath } from '../lib/routes';
   import Glyph from './Glyph.svelte';
   let { catalog }: { catalog: Catalog } = $props();
 </script>
@@ -16,7 +17,7 @@
       {#each catalog.games as game (game.id)}
         {@const raids = catalog.raids.filter(r => r.gameId === game.id)}
         {@const artwork = raids.find(r => r.image)?.image}
-        <a class="raid-card game-card" href="/games/{game.id}">
+        <a class="raid-card game-card" href={gamePath(game.id)}>
           <div class="card-art">
             {#if artwork}<img src={artwork} alt=""/>{:else}<div class="art-placeholder"><Glyph name="logo" size={80}/></div>{/if}
             <span class="card-game">RAID FIELD GUIDE</span>

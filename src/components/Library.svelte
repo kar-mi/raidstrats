@@ -14,7 +14,6 @@
 </script>
 
 <main id="main" class="library">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">All games</a><span>/</span><span aria-current="page">{game.name}</span></nav>
   <section class="library-hero">
     <div class="hero-copy">
       <div class="eyebrow"><span class="small-rule"></span> YOUR RAID FIELD GUIDE</div>

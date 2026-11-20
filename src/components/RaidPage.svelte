@@ -1,14 +1,12 @@
 <script lang="ts">
   import type { Catalog, Raid } from '../types';
   import { encounterPath, pad } from '../lib/routes';
-  import Breadcrumbs from './Breadcrumbs.svelte';
   import SampleNotice from './SampleNotice.svelte';
 
   let { raid, catalog }: { raid: Raid; catalog: Catalog } = $props();
 </script>
 
 <main id="main" class="raid-page">
-  <Breadcrumbs {raid} {catalog}/>
   <section class="raid-banner">
     {#if raid.image}<img src={raid.image} alt=""/>{/if}
     <div>

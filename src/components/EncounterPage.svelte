@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Catalog, Diagram, Encounter, Raid, Strategy } from '../types';
   import { encounterPath, pad, raidPath } from '../lib/routes';
-  import Breadcrumbs from './Breadcrumbs.svelte';
   import Glyph from './Glyph.svelte';
   import SampleNotice from './SampleNotice.svelte';
   import VideoCard from './VideoCard.svelte';
@@ -51,7 +50,6 @@
 {/snippet}
 
 <main id="main" class="encounter-page">
-  <Breadcrumbs {raid} {catalog} {encounter}/>
   <div class="guide-layout">
     <aside class="guide-sidebar">
       <a class="sidebar-raid" href={raidPath(raid)}><Glyph name="logo" size={23}/>{raid.name}</a>

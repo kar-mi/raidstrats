@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { Catalog, Game, Raid } from '../types';
-  import { raidPath } from '../lib/routes';
+  import { gamePath, raidPath } from '../lib/routes';
   import Glyph from './Glyph.svelte';
 
   // `game` / `raid` are the deepest valid parts of the requested URL, if any.
+  // Inside a game the page only links within that game; the game list shows only outside one.
   let { catalog, game, raid }: { catalog: Catalog; game?: Game; raid?: Raid } = $props();
 
   const path = decodeURIComponentSafe(location.pathname);
-  const nearest = $derived(raid ? { href: raidPath(raid), label: raid.name } : game ? { href: `/games/${game.id}`, label: game.name } : undefined);
 
   function decodeURIComponentSafe(value: string) { try { return decodeURIComponent(value); } catch { return value; } }
 </script>
@@ -20,20 +20,22 @@
   <p class="not-found-path">No page at <code>{path}</code></p>
 
   <div class="not-found-actions">
-    {#if nearest}
-      <a class="button" href={nearest.href}>Back to {nearest.label}</a>
-      <a class="button secondary" href="/">All games</a>
+    {#if raid}
+      <a class="button" href={raidPath(raid)}>Back to {raid.name}</a>
+    {/if}
+    {#if game}
+      <a class="button {raid ? 'secondary' : ''}" href={gamePath(game.id)}>{raid ? `All ${game.name} raids` : `Back to ${game.name} raids`}</a>
     {:else}
       <a class="button" href="/">Return to games</a>
     {/if}
   </div>
 
-  {#if catalog.games.length}
+  {#if !game && catalog.games.length}
     <nav class="not-found-games" aria-labelledby="not-found-games-heading">
       <span class="eyebrow" id="not-found-games-heading">OR PICK A FIELD GUIDE</span>
       <ul>
         {#each catalog.games as g (g.id)}
-          <li><a href="/games/{g.id}"><Glyph name="book" size={17}/><span>{g.name}<small>{g.tagline}</small></span></a></li>
+          <li><a href={gamePath(g.id)}><Glyph name="book" size={17}/><span>{g.name}<small>{g.tagline}</small></span></a></li>
         {/each}
       </ul>
     </nav>

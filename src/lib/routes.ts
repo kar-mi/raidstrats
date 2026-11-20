@@ -1,6 +1,10 @@
 import type { Catalog, Encounter, Raid } from '../types';
 
-export const raidPath = (r: Raid) => `/games/${r.gameId}/raids/${r.id}`;
+/** A game's home page. The one place to change when each game moves to its own subdomain. */
+export const gamePath = (gameId: string) => `/games/${gameId}`;
+/** The game a URL belongs to. Available before the catalog has loaded. */
+export const gameIdFromPath = (pathname: string) => pathname.match(/^\/games\/([^/]+)/)?.[1];
+export const raidPath = (r: Raid) => `${gamePath(r.gameId)}/raids/${r.id}`;
 export const encounterPath = (r: Raid, e: Encounter) => `${raidPath(r)}/encounters/${e.id}`;
 export const pad = (n: number) => String(n).padStart(2, '0');
 
