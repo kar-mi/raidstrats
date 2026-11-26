@@ -1,6 +1,6 @@
 export interface Tag { id: string; name: string }
 export interface TagGroup { id: string; name: string; tags: Tag[] }
-export interface Game { id: string; name: string; tagline: string; tagGroups?: TagGroup[] }
+export interface Game { id: string; name: string; tagline?: string; tagGroups?: TagGroup[] }
 export interface Diagram { src: string; alt: string; caption: string }
 export interface Video { title: string; url: string; phaseId?: string }
 /** A boss HP window in percent. `to` omitted means a single trigger point; `to: 0` means until the kill. */

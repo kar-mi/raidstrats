@@ -24,7 +24,7 @@
           </div>
           <div class="card-content">
             <h3>{game.name}</h3>
-            <p>{game.tagline}</p>
+            {#if game.tagline}<p>{game.tagline}</p>{/if}
             <div class="card-bottom"><span><Glyph name="book" size={16}/> Explore {game.name}</span><span>{raids.length} {raids.length === 1 ? 'raid' : 'raids'}</span></div>
           </div>
         </a>

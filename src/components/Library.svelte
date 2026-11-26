@@ -3,7 +3,6 @@
   import { pad, raidPath } from '../lib/routes';
   import { filtersToSearch, hasFilters, matchesFilters, parseFilters, tagNames, type Filters } from '../lib/tags';
   import Glyph from './Glyph.svelte';
-  import SampleNotice from './SampleNotice.svelte';
 
   let { catalog, game }: { catalog: Catalog; game: Game } = $props();
   let search = $state('');
@@ -13,15 +12,13 @@
   const filtering = $derived(hasFilters(filters));
 
   function toggleTag(groupId: string, tagId: string) {
-    const selected = new Set(filters[groupId]);
-    if (!selected.delete(tagId)) selected.add(tagId);
-    setFilters({ ...filters, [groupId]: selected });
+    setFilters({ ...filters, [groupId]: filters[groupId] === tagId ? null : tagId });
   }
   function setFilters(next: Filters) {
     filters = next;
     history.replaceState(history.state, '', `${location.pathname}${filtersToSearch(next, location.search)}${location.hash}`);
   }
-  const clearFilters = () => setFilters(Object.fromEntries(Object.keys(filters).map(k => [k, new Set<string>()])));
+  const clearFilters = () => setFilters(Object.fromEntries(Object.keys(filters).map(k => [k, null])));
 
   const allRaids = $derived(catalog.raids.filter(r => r.gameId === game.id));
   const term = $derived(search.trim().toLowerCase());
@@ -33,8 +30,8 @@
   <section class="library-hero">
     <div class="hero-copy">
       <div class="eyebrow"><span class="small-rule"></span> YOUR RAID FIELD GUIDE</div>
-      <h1>{game.name}<br/><span>Own the next pull.</span></h1>
-      <p>{game.tagline}<br/>Your raid’s knowledge, all in one place.</p>
+      <h1>{game.name}<br/><span>Raid guides</span></h1>
+      <p>{#if game.tagline}{game.tagline}<br/>{/if}Mechanics and strategies for each encounter.</p>
       <div class="hero-stats">
         <span><strong>{pad(allRaids.length)}</strong> Raids</span>
         <span><strong>{pad(encounterCount)}</strong> Encounters</span>
@@ -61,14 +58,14 @@
           <div class="tag-row" role="group" aria-label="Filter by {group.name.toLowerCase()}">
             <span class="field-label">{group.name}</span>
             {#each group.tags as tag (tag.id)}
-              <button class="tag-chip" aria-pressed={filters[group.id]?.has(tag.id) ?? false} onclick={() => toggleTag(group.id, tag.id)}>{tag.name}</button>
+              <button class="tag-chip" aria-pressed={filters[group.id] === tag.id} onclick={() => toggleTag(group.id, tag.id)}>{tag.name}</button>
             {/each}
           </div>
         {/each}
         {#if filtering}<button class="clear-filters" onclick={clearFilters}>Clear filters</button>{/if}
       </div>
     {/if}
-    <div class="results-heading"><span>{game.name} <span class="muted">/ {game.tagline}</span></span><span aria-live="polite">{raids.length} {raids.length === 1 ? 'raid' : 'raids'}</span></div>
+    <div class="results-heading"><span>{game.name}{#if game.tagline} <span class="muted">/ {game.tagline}</span>{/if}</span><span aria-live="polite">{raids.length} {raids.length === 1 ? 'raid' : 'raids'}</span></div>
 
     <div class="raid-grid">
       {#each raids as r, index (r.id)}
@@ -79,7 +76,7 @@
             <span class="card-game">{game.name}</span>
           </div>
           <div class="card-content">
-            <div class="card-meta"><span>{tagNames(game, r.tags).join(' � ') || (r.difficulty ?? 'Raid guide')}</span><span>{r.encounters.length} encounters</span></div>
+            <div class="card-meta"><span>{tagNames(game, r.tags).join(' · ') || (r.difficulty ?? 'Raid guide')}</span><span>{r.encounters.length} encounters</span></div>
             <h3>{r.name}</h3>
             <p>{r.description}</p>
             <div class="card-bottom"><span><Glyph name="book" size={16}/> Explore raid guide</span><span class="card-index">{pad(index + 1)}</span></div>
@@ -101,7 +98,6 @@
         {/if}
       </div>
     {/if}
-    {#if allRaids.some(r => r.sample)}<SampleNotice/>{/if}
   </section>
 
   <section class="library-note">

@@ -35,7 +35,7 @@
       <span class="eyebrow" id="not-found-games-heading">OR PICK A FIELD GUIDE</span>
       <ul>
         {#each catalog.games as g (g.id)}
-          <li><a href={gamePath(g.id)}><Glyph name="book" size={17}/><span>{g.name}<small>{g.tagline}</small></span></a></li>
+          <li><a href={gamePath(g.id)}><Glyph name="book" size={17}/><span>{g.name}{#if g.tagline}<small>{g.tagline}</small>{/if}</span></a></li>
         {/each}
       </ul>
     </nav>

@@ -111,7 +111,7 @@
         {/if}
         <span>Updated <time datetime={strategy.updated}>{updated}</time></span>
       </div>
-      {#if raid.sample}<SampleNotice compact/>{/if}
+      {#if raid.sample}<SampleNotice/>{/if}
 
       <section id="overview" class="overview">
         <h2>At a glance</h2>

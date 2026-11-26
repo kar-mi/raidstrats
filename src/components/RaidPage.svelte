@@ -2,7 +2,6 @@
   import type { Catalog, Raid } from '../types';
   import { encounterPath, pad } from '../lib/routes';
   import { tagNames } from '../lib/tags';
-  import SampleNotice from './SampleNotice.svelte';
 
   let { raid, catalog }: { raid: Raid; catalog: Catalog } = $props();
   const game = $derived(catalog.games.find(g => g.id === raid.gameId)!);
@@ -19,7 +18,6 @@
       <span class="pills">{#each tags.length ? tags : [raid.difficulty ?? 'Raid guide'] as t}<span class="pill">{t}</span>{/each}</span><span class="banner-count">{raid.encounters.length} encounters</span>
     </div>
   </section>
-  {#if raid.sample}<SampleNotice/>{/if}
   <div class="section-heading"><div><span class="eyebrow">ONE PULL AT A TIME</span><h2>Encounters</h2></div><p>Read the plan before you step inside.</p></div>
   <div class="encounter-list">
     {#each raid.encounters as e, i (e.id)}

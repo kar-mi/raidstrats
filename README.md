@@ -27,7 +27,7 @@ The production build writes frontend assets to `dist/`. The Bun server serves th
 
 ## Author a guide
 
-1. Add a game to `content/games.json` with a unique lowercase `id`, a display `name`, and a `tagline`.
+1. Add a game to `content/games.json` with a unique lowercase `id`, a display `name`, and an optional `tagline`.
 2. Copy `content/raids/aion-2/glass-citadel.json` to `content/raids/<game>/<raid>.json`. It is the reusable example for phases, role notes, diagrams, and alternative strategies.
 3. Change the raid `id`, `gameId`, name, description, and encounters. IDs use lowercase letters, numbers, and hyphens. Raid IDs are unique within a game; encounter IDs within a raid; strategy IDs within an encounter; phase IDs within a strategy.
 4. Store images in `public/assets/` and reference them as `/assets/filename.svg` (PNG, JPEG, and WebP also work). Add descriptive alternative text and a caption to every diagram.

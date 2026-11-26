@@ -20,7 +20,7 @@ export function validateCatalog(input: unknown, assetExists: (src: string) => bo
   const games = unique(list(c.games, 'games', true), 'games');
   const gameTags = new Map<unknown, Set<string>>();
   games.forEach((g, i) => {
-    str(g.name, `games[${i}].name`); str(g.tagline, `games[${i}].tagline`);
+    str(g.name, `games[${i}].name`); if (g.tagline !== undefined) str(g.tagline, `games[${i}].tagline`);
     const tags = new Set<string>(); gameTags.set(g.id, tags);
     if (g.tagGroups !== undefined) unique(list(g.tagGroups, `games[${i}].tagGroups`), `games[${i}].tagGroups`).forEach((tg, gi) => {
       const gp = `games[${i}].tagGroups[${gi}]`; str(tg.name, `${gp}.name`);

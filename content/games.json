@@ -1,3 +1,3 @@
 [
-  {"id": "aion-2", "name": "Aion 2", "tagline": "Find your footing. Master the encounter.", "tagGroups": [{"id": "type", "name": "Type", "tags": [{"id": "transcendence", "name": "Transcendence"}, {"id": "sanctuary", "name": "Sanctuary"}, {"id": "conquest", "name": "Conquest"}]}, {"id": "difficulty", "name": "Difficulty", "tags": [{"id": "normal", "name": "Normal"}, {"id": "hard", "name": "Hard"}]}]}
+  {"id": "aion-2", "name": "Aion 2", "tagGroups": [{"id": "type", "name": "Type", "tags": [{"id": "transcendence", "name": "Transcendence"}, {"id": "sanctuary", "name": "Sanctuary"}, {"id": "conquest", "name": "Conquest"}]}, {"id": "difficulty", "name": "Difficulty", "tags": [{"id": "normal", "name": "Normal"}, {"id": "hard", "name": "Hard"}]}]}
 ]

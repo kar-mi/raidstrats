@@ -108,9 +108,73 @@
       "strategies": [
         {
           "id": "standard", "name": "Standard",
-          "overview": "Ketu is always fought by party 2, at the same time as party 1 fights Rahu. This guide is still being written.",
-          "updated": "2026-11-20", "reminders": [],
-          "phases": [{ "id": "to-be-written", "title": "Mechanics coming soon", "summary": "Ketu's mechanics haven't been written up yet.", "steps": ["Check back soon for Ketu's attacks and mechanics."] }],
+          "overview": "Ketu is always fought by party 2, at the same time as party 1 fights Rahu. Alongside his basic attacks, Ketu has recurring mechanics: red and blue orbs, falling orbs, two versions of Abyssal Gaze, and a crystal invulnerability mechanic. Laser waves join his rotation after 50%.",
+          "updated": "2026-11-20",
+          "reminders": [
+            "Avoid the outgoing lines from Double Swipe. They give a debuff that makes the next attacks deal double damage.",
+            "A tank or chanter can block the Dash attack's hit, which removes the jump ring."
+          ],
+          "attacks": [
+            { "id": "double-swipe", "name": "Double Swipe → outgoing lines", "description": "A double swipe, followed by lines going outward. The lines give a debuff that makes the next attacks deal double damage." },
+            { "id": "double-cleave", "name": "Double cleave", "target": "Tank", "description": "A line AoE on the tank, then a cleave to the left or the right. Ketu always does one side and then the other: middle, left, middle, right, or middle, right, middle, left." },
+            { "id": "dash", "name": "Dash attack", "description": "Ketu dashes to the outside, then targets a player and jumps at them, spawning a jump ring at their location. A tank or chanter can stand nearby and block the hit, which removes the jump ring." },
+            { "id": "circle-donut", "name": "Circle → donut", "description": "A point-blank circle AoE, then a donut AoE." },
+            { "id": "laser-waves", "name": "Laser waves", "unlocksAt": 50, "description": "Ketu points his weapon at a cardinal. Laser lines spawn on that side and sweep across to the other side, for example north to south. At the same time, cardinal and intercardinal line AoEs come out from Ketu on the floor. Dodge both the laser and the lines." }
+          ],
+          "phases": [
+            {
+              "id": "red-blue-orbs", "title": "Red and blue orbs", "repeats": true,
+              "summary": "Red and blue orbs can spawn on the ground throughout the fight.",
+              "steps": [
+                "Red orbs have an eye: look at them.",
+                "Blue orbs are solid: look away from them.",
+                "Resolve the orbs in the order they spawned.",
+                "If there are 3 orbs on the ground, get into the donut safe spot after the boss reappears."
+              ]
+            },
+            {
+              "id": "falling-orbs", "title": "Falling orbs", "repeats": true,
+              "summary": "Ketu says \"Sink silently and perish\" and two falling orbs spawn. This can happen at the same time as any basic attack.",
+              "steps": [
+                "Two falling orbs spawn.",
+                "Collect both orbs."
+              ]
+            },
+            {
+              "id": "abyssal-gaze-1", "title": "Abyssal Gaze 1", "repeats": true,
+              "summary": "Rotating pizza slices and a laser wave push the party from south to north.",
+              "steps": [
+                "Glowing white pizza slices rotate around the arena, dealing damage.",
+                "Start south and move north.",
+                "At the same time, a laser wave sweeps from south to north.",
+                "Kill the adds starting from the south, and finish in the north.",
+                "Heavy damage hits at the end. A cleric just needs to heal through it."
+              ],
+              "roleNotes": [{ "role": "Cleric", "text": "Heal the party through the heavy damage at the end." }]
+            },
+            {
+              "id": "abyssal-gaze-2", "title": "Abyssal Gaze 2", "repeats": true,
+              "summary": "The same as Abyssal Gaze 1, with two red or blue orbs added.",
+              "steps": [
+                "Resolve Abyssal Gaze as in the first version.",
+                "Two orbs also spawn. They can be any combination: red and red, blue and blue, or red and blue.",
+                "Resolve the orbs as in the red and blue orbs mechanic."
+              ]
+            },
+            {
+              "id": "crystals", "title": "Crystal invulnerability", "repeats": true,
+              "summary": "Every player gets an unblockable red pizza-slice AoE, and Ketu deals damage over time. The only way to survive is to break the green crystals.",
+              "steps": [
+                "Every player gets a red pizza-slice AoE that can't be blocked.",
+                "Ketu then deals damage over time.",
+                "A green crystal takes 2 hits to break and gives 3 seconds of invulnerability.",
+                "Everyone goes south. Two players hit the crystal there.",
+                "Those two players then split: one rotates clockwise and the other counterclockwise, picking up more crystals.",
+                "It may be possible for everyone to do this, but usually two players run the crystals and the rest use a crystal afterwards."
+              ],
+              "roleNotes": [{ "role": "Crystal runners (2)", "text": "Break the south crystal, then split clockwise and counterclockwise to break more crystals." }, { "role": "Everyone else", "text": "Use a crystal after the runners." }]
+            }
+          ],
           "videos": [], "boards": []
         }
       ]
