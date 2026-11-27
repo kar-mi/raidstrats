@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { MechanicAnimation, Point } from '../types';
   import { resolveFrames, type Frame } from '../lib/animation';
 
@@ -12,9 +13,9 @@
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const colors = { tank: '#8babed', healer: '#6edac0', dps: '#d2b77b' };
 
-  let idx = $state(Math.max(0, resolveFrames(animation).findIndex(f => f.key === startKey)));
+  let idx = $state(untrack(() => Math.max(0, resolveFrames(animation).findIndex(f => f.key === startKey))));
   let playing = $state(false);
-  let t = $state(reduced || startKey ? 1e9 : 0);
+  let t = $state(untrack(() => (reduced || startKey ? 1e9 : 0)));
   let from = $state.raw<Record<string, { x: number; y: number }>>({});
   const frame = $derived(frames[idx]);
   const prevMain = $derived(mainFrames[frame.stopIndex - 1]);
@@ -90,7 +91,7 @@
     </defs>
     <rect x="-120" y="-120" width="240" height="240" fill="#101820"/>
     <rect x="-120" y="-120" width="240" height="240" fill="url(#grid-{uid})"/>
-    <g fill="none" stroke="#455966" stroke-width=".8"><circle r="100" fill="#141f28"/><circle r="85" stroke-dasharray="3 5"/><path d="M0-100V100M-100 0H100" stroke="#2a3b47"/></g>
+    <g fill="none" stroke="#455966" stroke-width=".8"><circle r="100" fill="#141f28"/><path d="M0-100V100M-100 0H100" stroke="#2a3b47"/></g>
     <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#a6b9c2" font-size="8" aria-hidden="true"><text y="-105">N</text><text x="108" y="3">E</text><text y="112">S</text><text x="-108" y="3">W</text></g>
 
     {#each frame.effects as e}

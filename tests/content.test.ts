@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { loadCatalog, validateCatalog } from '../src/content';
 import { apiResponse } from '../src/api';
-import type { Catalog } from '../src/types';
+import type { Catalog, MechanicAnimation } from '../src/types';
 const catalog = await loadCatalog();
 const clone = () => structuredClone(catalog);
 describe('content validation', () => {
@@ -35,4 +35,18 @@ describe('read API', () => {
   test('returns library, raid, and encounter', async () => { expect((await call('/api/library').json()).games[0].id).toBe('aion-2'); expect((await call('/api/games/aion-2/raids/ludra').json()).id).toBe('ludra'); expect((await call('/api/games/aion-2/raids/ludra/encounters/rahu').json()).id).toBe('rahu'); });
   test('returns consistent errors for unknown resources', async () => { for (const path of ['/api/nope', '/api/games/nope/raids/ludra', '/api/games/aion-2/raids/ludra/encounters/nope']) { const r = call(path); expect(r.status).toBe(404); expect((await r.json()).error.code).toBe('NOT_FOUND'); } });
   test('rejects writes', async () => { const r = call('/api/library', 'POST'); expect(r.status).toBe(405); expect(r.headers.get('Allow')).toBe('GET'); expect((await r.json()).error.code).toBe('METHOD_NOT_ALLOWED'); });
+});
+describe('mechanic animations', () => {
+  const find = (c: Catalog) => c.raids.flatMap(r => r.encounters).flatMap(e => e.strategies).flatMap(s => s.phases).find(p => p.animations?.length)!;
+  test('a valid animation passes', () => { const c = clone(); expect(find(c).animations![0].stops.length).toBeGreaterThan(1); expect(() => validateCatalog(c)).not.toThrow(); });
+  test.each([
+    ['unknown actor id', (a: MechanicAnimation) => { a.stops[1].actors!.nobody = { x: 0 }; }],
+    ['unknown actor in a line', (a: MechanicAnimation) => { a.stops[1].variants![0].effects = [{ kind: 'line', from: 'rahu', to: 'nobody' }]; }],
+    ['duplicate stop id', (a: MechanicAnimation) => { a.stops[1].id = a.stops[0].id; }],
+    ['bad actor kind', (a: MechanicAnimation) => { (a.actors[0] as { kind: string }).kind = 'dragon'; }],
+    ['non-finite coordinate', (a: MechanicAnimation) => { a.stops[0].actors!.rahu = { x: Infinity }; }],
+    ['negative duration', (a: MechanicAnimation) => { a.stops[0].holdMs = -1; }],
+    ['a single variant', (a: MechanicAnimation) => { a.stops[1].variants = a.stops[1].variants!.slice(0, 1); }],
+    ['empty stops', (a: MechanicAnimation) => { a.stops = []; }],
+  ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });
 });
