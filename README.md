@@ -2,8 +2,6 @@
 
 A local-first raid strategy library built with Svelte 5, TypeScript, and a Bun backend. Aion 2 is the initial game; the content model supports more games without changing the UI.
 
-**All included raids, encounters, mechanics, and diagrams are fictional sample content.** The artwork is original SVG placeholder artwork. No actual Aion 2 strategy claims are made.
-
 ## Run locally
 
 Requires Bun 1.4 or newer.
@@ -28,10 +26,10 @@ The production build writes frontend assets to `dist/`. The Bun server serves th
 ## Author a guide
 
 1. Add a game to `content/games.json` with a unique lowercase `id`, a display `name`, and an optional `tagline`.
-2. Copy `content/raids/aion-2/glass-citadel.json` to `content/raids/<game>/<raid>.json`. It is the reusable example for phases, role notes, diagrams, and alternative strategies.
+2. Copy `content/raids/aion-2/ludra.json` to `content/raids/<game>/<raid>.json` and use it as the starting point.
 3. Change the raid `id`, `gameId`, name, description, and encounters. IDs use lowercase letters, numbers, and hyphens. Raid IDs are unique within a game; encounter IDs within a raid; strategy IDs within an encounter; phase IDs within a strategy.
 4. Store images in `public/assets/` and reference them as `/assets/filename.svg` (PNG, JPEG, and WebP also work). Add descriptive alternative text and a caption to every diagram.
-5. Replace sample instructions with reviewed strategies. Set `sample: false` only when the content is real. Update the strategy's `updated` date in `YYYY-MM-DD` format.
+5. Write reviewed strategies. Set `sample: true` on placeholder content so it is labelled as such, and `false` only when the content is real. Update the strategy's `updated` date in `YYYY-MM-DD` format.
 6. Run `bun run validate`, then restart development or rebuild and restart production. Invalid files report their filename and field path.
 
 ### Tags and filtering
@@ -79,6 +77,6 @@ Replace these placeholder URLs before publishing. `phaseId` is optional and must
 - `GET /api/games/:game/raids/:raid/encounters/:encounter` — one encounter.
 - `GET /api/health` — local health check.
 
-Unknown API paths return `404` with `{ "error": { "code": "NOT_FOUND", "message": "..." } }`. Writes return `405`. Unknown strategy query values fall back to the first strategy. Missing optional media produces a text-only layout. Sample reference lists are intentionally empty until real links are supplied.
+Unknown API paths return `404` with `{ "error": { "code": "NOT_FOUND", "message": "..." } }`. Writes return `405`. Unknown strategy query values fall back to the first strategy. Missing optional media produces a text-only layout.
 
 Production hosting, inline third-party board embeds, authentication, editing, and collaboration are deferred.

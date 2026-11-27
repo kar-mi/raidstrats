@@ -88,14 +88,423 @@
             },
             {
               "id": "feeding-time", "title": "Feeding Time", "hp": [{ "from": 33 }],
-              "summary": "A second eye marker, used to kill the abyss predators.",
+              "summary": "Four eye markers in a row, used to kill the four abyss predators.",
               "steps": [
-                "One player gets an eye marker, as in the eye mechanic.",
-                "The marked player baits the line AoE through the abyss predators to kill them.",
+                "Four abyss predators spawn around the arena, either on the cardinals or the intercardinals. They stay in place.",
+                "One player gets an eye marker. A line AoE goes from Rahu toward that player and hits 5 seconds later.",
+                "The marked player lines it up so it passes through a predator and kills it.",
+                "This happens 4 times, to random players, with 1 second between lines. The same player can get it more than once.",
+                "If the line misses, the predator survives and leaves a puddle where it stands.",
                 "The line can be blocked, or tanked with enough HP.",
                 "It can be hard to aim: moving at the wrong moment can make the line miss the adds."
               ],
-              "roleNotes": [{ "role": "Eye marker", "text": "Aim the line through the abyss predators. Moving at the wrong moment can make it miss them." }]
+              "roleNotes": [{ "role": "Eye marker", "text": "Aim the line through the abyss predators. Moving at the wrong moment can make it miss them." }],
+              "animations": [
+                {
+                  "id": "feeding-time-flow",
+                  "title": "Feeding Time: step by step",
+                  "caption": "Top-down view of the arena, with the predators on the cardinals. Step through the four markers, and use the Hit and Miss buttons to compare outcomes.",
+                  "actors": [
+                    {
+                      "id": "rahu",
+                      "kind": "boss",
+                      "label": "Rahu"
+                    },
+                    {
+                      "id": "pred-n",
+                      "kind": "add",
+                      "label": "P"
+                    },
+                    {
+                      "id": "pred-e",
+                      "kind": "add",
+                      "label": "P"
+                    },
+                    {
+                      "id": "pred-s",
+                      "kind": "add",
+                      "label": "P"
+                    },
+                    {
+                      "id": "pred-w",
+                      "kind": "add",
+                      "label": "P"
+                    },
+                    {
+                      "id": "tank",
+                      "kind": "player",
+                      "label": "T",
+                      "role": "tank"
+                    },
+                    {
+                      "id": "healer",
+                      "kind": "player",
+                      "label": "H",
+                      "role": "healer"
+                    },
+                    {
+                      "id": "dps1",
+                      "kind": "player",
+                      "label": "D1",
+                      "role": "dps"
+                    },
+                    {
+                      "id": "dps2",
+                      "kind": "player",
+                      "label": "D2",
+                      "role": "dps"
+                    }
+                  ],
+                  "stops": [
+                    {
+                      "id": "1",
+                      "label": "Spawn",
+                      "caption": "Four abyss predators spawn around the arena, either on the cardinals (shown here) or the intercardinals. They do not move. The party waits near Rahu, away from the lines.",
+                      "actors": {
+                        "rahu": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "pred-n": {
+                          "x": 0,
+                          "y": -75
+                        },
+                        "pred-e": {
+                          "x": 75,
+                          "y": 0
+                        },
+                        "pred-s": {
+                          "x": 0,
+                          "y": 75
+                        },
+                        "pred-w": {
+                          "x": -75,
+                          "y": 0
+                        },
+                        "tank": {
+                          "x": -28,
+                          "y": 26
+                        },
+                        "healer": {
+                          "x": -14,
+                          "y": 38
+                        },
+                        "dps1": {
+                          "x": -40,
+                          "y": 40
+                        },
+                        "dps2": {
+                          "x": -26,
+                          "y": 52
+                        }
+                      }
+                    },
+                    {
+                      "id": "2",
+                      "label": "Eye on DPS 1",
+                      "caption": "DPS 1 gets the eye marker and moves north, lined up behind the north predator. The line hits 5 seconds after the marker appears. The next marker follows 1 second later.",
+                      "actors": {
+                        "dps1": {
+                          "x": 0,
+                          "y": -88,
+                          "marker": "eye"
+                        }
+                      },
+                      "effects": [
+                        {
+                          "kind": "arrow",
+                          "from": {
+                            "x": -40,
+                            "y": 40
+                          },
+                          "to": {
+                            "x": -4,
+                            "y": -84
+                          }
+                        }
+                      ],
+                      "variants": [
+                        {
+                          "id": "a",
+                          "label": "Hit",
+                          "caption": "Hit: the line passes through the predator and kills it.",
+                          "actors": {
+                            "pred-n": {
+                              "dead": true
+                            }
+                          },
+                          "effects": [
+                            {
+                              "kind": "line",
+                              "from": "rahu",
+                              "to": "dps1",
+                              "extend": true,
+                              "castMs": 5000,
+                              "result": "hit"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "b",
+                          "label": "Miss",
+                          "caption": "Miss: the player drifted off the line, so it misses and leaves a puddle at the predator.",
+                          "actors": {
+                            "dps1": {
+                              "x": 15,
+                              "y": -86
+                            }
+                          },
+                          "effects": [
+                            {
+                              "kind": "line",
+                              "from": "rahu",
+                              "to": "dps1",
+                              "extend": true,
+                              "castMs": 5000,
+                              "result": "miss"
+                            },
+                            {
+                              "kind": "puddle",
+                              "at": "pred-n"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "3",
+                      "label": "Eye on Healer",
+                      "caption": "Healer gets the eye marker and moves east, lined up behind the east predator. The line hits 5 seconds after the marker appears. The next marker follows 1 second later.",
+                      "actors": {
+                        "dps1": {
+                          "x": -40,
+                          "y": 40,
+                          "marker": null
+                        },
+                        "healer": {
+                          "x": 88,
+                          "y": 0,
+                          "marker": "eye"
+                        }
+                      },
+                      "effects": [
+                        {
+                          "kind": "arrow",
+                          "from": {
+                            "x": -14,
+                            "y": 38
+                          },
+                          "to": {
+                            "x": 84,
+                            "y": 4
+                          }
+                        }
+                      ],
+                      "variants": [
+                        {
+                          "id": "a",
+                          "label": "Hit",
+                          "caption": "Hit: the line passes through the predator and kills it.",
+                          "actors": {
+                            "pred-e": {
+                              "dead": true
+                            }
+                          },
+                          "effects": [
+                            {
+                              "kind": "line",
+                              "from": "rahu",
+                              "to": "healer",
+                              "extend": true,
+                              "castMs": 5000,
+                              "result": "hit"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "b",
+                          "label": "Miss",
+                          "caption": "Miss: the player drifted off the line, so it misses and leaves a puddle at the predator.",
+                          "actors": {
+                            "healer": {
+                              "x": 86,
+                              "y": 15
+                            }
+                          },
+                          "effects": [
+                            {
+                              "kind": "line",
+                              "from": "rahu",
+                              "to": "healer",
+                              "extend": true,
+                              "castMs": 5000,
+                              "result": "miss"
+                            },
+                            {
+                              "kind": "puddle",
+                              "at": "pred-e"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "4",
+                      "label": "Eye on DPS 1 again",
+                      "caption": "DPS 1 gets the eye marker and moves south, lined up behind the south predator. The line hits 5 seconds after the marker appears. The next marker follows 1 second later.",
+                      "actors": {
+                        "healer": {
+                          "x": -14,
+                          "y": 38,
+                          "marker": null
+                        },
+                        "dps1": {
+                          "x": 0,
+                          "y": 88,
+                          "marker": "eye"
+                        }
+                      },
+                      "effects": [
+                        {
+                          "kind": "arrow",
+                          "from": {
+                            "x": -40,
+                            "y": 40
+                          },
+                          "to": {
+                            "x": 4,
+                            "y": 84
+                          }
+                        }
+                      ],
+                      "variants": [
+                        {
+                          "id": "a",
+                          "label": "Hit",
+                          "caption": "Hit: the line passes through the predator and kills it.",
+                          "actors": {
+                            "pred-s": {
+                              "dead": true
+                            }
+                          },
+                          "effects": [
+                            {
+                              "kind": "line",
+                              "from": "rahu",
+                              "to": "dps1",
+                              "extend": true,
+                              "castMs": 5000,
+                              "result": "hit"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "b",
+                          "label": "Miss",
+                          "caption": "Miss: the player drifted off the line, so it misses and leaves a puddle at the predator.",
+                          "actors": {
+                            "dps1": {
+                              "x": -15,
+                              "y": 86
+                            }
+                          },
+                          "effects": [
+                            {
+                              "kind": "line",
+                              "from": "rahu",
+                              "to": "dps1",
+                              "extend": true,
+                              "castMs": 5000,
+                              "result": "miss"
+                            },
+                            {
+                              "kind": "puddle",
+                              "at": "pred-s"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "5",
+                      "label": "Eye on Tank",
+                      "caption": "Tank gets the eye marker and moves west, lined up behind the west predator. The line hits 5 seconds after the marker appears.",
+                      "actors": {
+                        "dps1": {
+                          "x": -40,
+                          "y": 40,
+                          "marker": null
+                        },
+                        "tank": {
+                          "x": -88,
+                          "y": 0,
+                          "marker": "eye"
+                        }
+                      },
+                      "effects": [
+                        {
+                          "kind": "arrow",
+                          "from": {
+                            "x": -28,
+                            "y": 26
+                          },
+                          "to": {
+                            "x": -84,
+                            "y": -4
+                          }
+                        }
+                      ],
+                      "variants": [
+                        {
+                          "id": "a",
+                          "label": "Hit",
+                          "caption": "Hit: the line passes through the predator and kills it. All four predators are down.",
+                          "actors": {
+                            "pred-w": {
+                              "dead": true
+                            }
+                          },
+                          "effects": [
+                            {
+                              "kind": "line",
+                              "from": "rahu",
+                              "to": "tank",
+                              "extend": true,
+                              "castMs": 5000,
+                              "result": "hit"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "b",
+                          "label": "Miss",
+                          "caption": "Miss: the player drifted off the line, so it misses and leaves a puddle at the predator.",
+                          "actors": {
+                            "tank": {
+                              "x": -86,
+                              "y": -15
+                            }
+                          },
+                          "effects": [
+                            {
+                              "kind": "line",
+                              "from": "rahu",
+                              "to": "tank",
+                              "extend": true,
+                              "castMs": 5000,
+                              "result": "miss"
+                            },
+                            {
+                              "kind": "puddle",
+                              "at": "pred-w"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "videos": [{ "title": "Rahu video guide", "url": "https://www.youtube.com/watch?v=diqoVg_J5eE" }],

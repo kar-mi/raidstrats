@@ -1,8 +1,9 @@
 <script lang="ts">
-  import type { Catalog, Diagram, Encounter, Phase, Raid, Strategy } from '../types';
+  import type { Catalog, Diagram, Encounter, MechanicAnimation as Anim, Phase, Raid, Strategy } from '../types';
   import { encounterPath, pad, raidPath } from '../lib/routes';
   import { resolveTags, tagNames } from '../lib/tags';
   import Glyph from './Glyph.svelte';
+  import MechanicAnimation from './MechanicAnimation.svelte';
   import HpBar from './HpBar.svelte';
   import SampleNotice from './SampleNotice.svelte';
   import Select from './Select.svelte';
@@ -14,6 +15,8 @@
   const resolveStrategy = (): Strategy => encounter.strategies.find(s => s.id === new URLSearchParams(location.search).get('strategy')) ?? encounter.strategies[0];
   let strategy = $state.raw(resolveStrategy());
   let dialogImage = $state.raw<Diagram>();
+  let dialogAnim = $state.raw<{ animation: Anim; startKey?: string }>();
+  let animKeys = $state<Record<string, string | undefined>>({});
   let dialog: HTMLDialogElement;
 
   $effect(() => {
@@ -28,7 +31,7 @@
   });
 
   $effect(() => {
-    if (!dialogImage) return;
+    if (!dialogImage && !dialogAnim) return;
     dialog.showModal();
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -70,6 +73,12 @@
   {#if p.roleNotes}
     <div class="role-notes">{#each p.roleNotes as n}<div><span>{n.role}</span><p>{n.text}</p></div>{/each}</div>
   {/if}
+  {#each p.animations ?? [] as a (a.id)}
+    <figure class="diagram anim-figure">
+      <MechanicAnimation animation={a} paused={!!dialogAnim} bind:currentKey={animKeys[a.id]}/>
+      <figcaption>{a.caption}<button class="anim-enlarge" onclick={() => (dialogAnim = { animation: a, startKey: animKeys[a.id] })} aria-label="Enlarge animation: {a.title}"><Glyph name="expand" size={16}/>Enlarge</button></figcaption>
+    </figure>
+  {/each}
   {@render images(p.diagrams)}
 {/snippet}
 
@@ -208,11 +217,15 @@
   </div>
 
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-  <dialog bind:this={dialog} class="image-dialog" aria-label="Enlarged strategy diagram" onclose={() => (dialogImage = undefined)} onclick={e => { if (e.target === e.currentTarget) dialog.close(); }}>
+  <dialog bind:this={dialog} class="image-dialog" aria-label="Enlarged strategy diagram" onclose={() => { dialogImage = undefined; dialogAnim = undefined; }} onclick={e => { if (e.target === e.currentTarget) dialog.close(); }}>
     {#if dialogImage}
       <!-- svelte-ignore a11y_autofocus (focus the close button when the modal opens) -->
       <div class="dialog-toolbar"><span>{dialogImage.caption}</span><button autofocus onclick={() => dialog.close()} aria-label="Close enlarged diagram"><Glyph name="close"/></button></div>
       <img src={dialogImage.src} alt={dialogImage.alt}/>
+    {:else if dialogAnim}
+      <!-- svelte-ignore a11y_autofocus (focus the close button when the modal opens) -->
+      <div class="dialog-toolbar"><span>{dialogAnim.animation.title}</span><button autofocus onclick={() => dialog.close()} aria-label="Close enlarged animation"><Glyph name="close"/></button></div>
+      <div class="anim-dialog-body"><MechanicAnimation animation={dialogAnim.animation} startKey={dialogAnim.startKey} large/></div>
     {/if}
   </dialog>
 </main>

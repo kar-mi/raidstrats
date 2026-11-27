@@ -1,0 +1,163 @@
+<script lang="ts">
+  import type { MechanicAnimation, Point } from '../types';
+  import { resolveFrames, type Frame } from '../lib/animation';
+
+  let { animation, startKey, paused = false, large = false, currentKey = $bindable() }: { animation: MechanicAnimation; startKey?: string; paused?: boolean; large?: boolean; currentKey?: string } = $props();
+
+  const uid = Math.random().toString(36).slice(2, 8);
+  const frames: Frame[] = $derived(resolveFrames(animation));
+  const mainFrames = $derived(frames.filter(f => f.main));
+
+  const FADE = 300, FLASH = 450, CAST_SCALE = 0.3, CAST_MAX = 1500;
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const colors = { tank: '#8babed', healer: '#6edac0', dps: '#d2b77b' };
+
+  let idx = $state(Math.max(0, resolveFrames(animation).findIndex(f => f.key === startKey)));
+  let playing = $state(false);
+  let t = $state(reduced || startKey ? 1e9 : 0);
+  let from = $state.raw<Record<string, { x: number; y: number }>>({});
+  const frame = $derived(frames[idx]);
+  const prevMain = $derived(mainFrames[frame.stopIndex - 1]);
+
+  const cast = $derived(Math.min(CAST_MAX, Math.max(0, ...frame.effects.map(e => (e.kind === 'line' ? (e.castMs ?? 5000) * CAST_SCALE : 0)))));
+  const hasLine = $derived(frame.effects.some(e => e.kind === 'line'));
+  const arrive = $derived(reduced ? 0 : frame.moveMs);
+  const animEnd = $derived(arrive + (hasLine ? FADE + cast + FLASH : FADE));
+  const holdEnd = $derived(animEnd + frame.holdMs);
+  const lineDone = $derived(!hasLine || t >= arrive + FADE + cast);
+  const sinceDone = $derived(t - (arrive + FADE + cast));
+  const effectAlpha = $derived(Math.max(0, Math.min(1, (t - arrive) / FADE)));
+  const puddleAlpha = $derived(hasLine ? Math.max(0, Math.min(1, sinceDone / FADE)) : effectAlpha);
+
+  const ease = (u: number) => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
+  const pos = $derived.by(() => {
+    const u = arrive <= 0 ? 1 : ease(Math.min(1, t / arrive));
+    const out: Record<string, Point> = {};
+    for (const id in frame.actors) { const a = frame.actors[id], f = from[id] ?? a; out[id] = { x: f.x + (a.x - f.x) * u, y: f.y + (a.y - f.y) * u }; }
+    return out;
+  });
+
+  function goto(i: number, keepPlaying = false) {
+    if (i < 0 || i >= frames.length) return;
+    const snapshot: Record<string, Point> = {};
+    for (const id in pos) snapshot[id] = { ...pos[id] };
+    from = snapshot; idx = i; t = reduced ? 1e9 : 0; if (!keepPlaying) playing = false;
+  }
+  const mainIndex = (stop: number) => { const f = mainFrames[stop]; return f ? frames.indexOf(f) : -1; };
+  const step = (d: number) => { const i = mainIndex(frame.stopIndex + d); if (i >= 0) goto(i); };
+  function restart(play = false) { from = {}; idx = 0; t = reduced ? 1e9 : 0; playing = play; }
+  function toggle() {
+    if (playing) { playing = false; return; }
+    if (frame.stopIndex === mainFrames.length - 1 && t >= animEnd) restart(true); else playing = true;
+  }
+
+  $effect(() => { currentKey = frame.key; });
+  $effect(() => { if (paused) playing = false; });
+  $effect(() => {
+    let raf = 0, last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(100, now - last); last = now;
+      if (t < animEnd || (playing && t < holdEnd)) t += dt;
+      else if (playing) { const i = mainIndex(frame.stopIndex + 1); if (i >= 0) goto(i, true); else playing = false; }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  });
+
+  function keydown(e: KeyboardEvent) {
+    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else return;
+    e.preventDefault();
+  }
+
+  const at = (p: Point | string): Point => (typeof p === 'string' ? pos[p] ?? { x: 0, y: 0 } : p);
+  /** End of a line: the target point, or the arena edge when extended. */
+  function lineEnd(a: Point, b: Point, extend?: boolean): Point {
+    if (!extend) return b;
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+    const k = a.x * ux + a.y * uy, s = -k + Math.sqrt(Math.max(0, k * k + 100 * 100 - (a.x * a.x + a.y * a.y)));
+    return { x: a.x + ux * s, y: a.y + uy * s };
+  }
+  /** A predator shows as dead once the line that kills it has landed. */
+  const shownDead = (id: string) => frame.actors[id].dead && (!!prevMain?.actors[id]?.dead || lineDone);
+</script>
+
+<div class="anim" class:anim-large={large}>
+  <svg viewBox="-120 -120 240 240" role="img" aria-label="{animation.title}: top-down view of the arena. {frame.caption}">
+    <defs>
+      <pattern id="grid-{uid}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0v16" fill="none" stroke="#283440" stroke-width=".3"/></pattern>
+      <marker id="head-{uid}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#e8eef2"/></marker>
+    </defs>
+    <rect x="-120" y="-120" width="240" height="240" fill="#101820"/>
+    <rect x="-120" y="-120" width="240" height="240" fill="url(#grid-{uid})"/>
+    <g fill="none" stroke="#455966" stroke-width=".8"><circle r="100" fill="#141f28"/><circle r="85" stroke-dasharray="3 5"/><path d="M0-100V100M-100 0H100" stroke="#2a3b47"/></g>
+    <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#a6b9c2" font-size="8" aria-hidden="true"><text y="-105">N</text><text x="108" y="3">E</text><text y="112">S</text><text x="-108" y="3">W</text></g>
+
+    {#each frame.effects as e}
+      {#if e.kind === 'puddle'}
+        {@const p = at(e.at)}
+        <circle cx={p.x} cy={p.y} r={e.r ?? 12} fill="#e0524d" fill-opacity={0.35 * puddleAlpha} stroke="#ff8a80" stroke-opacity={puddleAlpha} stroke-width=".8"/>
+      {:else if e.kind === 'arrow'}
+        {@const a = at(e.from)}{@const b = at(e.to)}
+        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#e8eef2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#head-{uid})" opacity={effectAlpha * 0.85}/>
+      {/if}
+    {/each}
+    {#each frame.effects as e}
+      {#if e.kind === 'line'}
+        {@const a = at(e.from)}{@const end = lineEnd(a, at(e.to), e.extend)}{@const prog = reduced ? 1 : Math.max(0, Math.min(1, (t - arrive - FADE) / (cast || 1)))}
+        <line x1={a.x} y1={a.y} x2={end.x} y2={end.y} stroke="#e0524d" stroke-width="10" stroke-opacity={0.18 * effectAlpha * (lineDone && sinceDone > FLASH ? 0 : 1)}/>
+        <line x1={a.x} y1={a.y} x2={a.x + (end.x - a.x) * prog} y2={a.y + (end.y - a.y) * prog} stroke="#e0524d" stroke-width="10" stroke-opacity={0.6 * effectAlpha * (lineDone ? 0 : 1)}/>
+        {#if lineDone}<line x1={a.x} y1={a.y} x2={end.x} y2={end.y} stroke={e.result === 'miss' ? '#ffb4ac' : '#fff3e0'} stroke-width="10" stroke-opacity={Math.max(0, 1 - sinceDone / FLASH) * 0.9}/>{/if}
+      {/if}
+    {/each}
+
+    {#each animation.actors as a (a.id)}
+      {@const s = frame.actors[a.id]}
+      {@const p = pos[a.id]}
+      {#if !s.hidden}
+        <g transform="translate({p.x} {p.y})" font-family="system-ui,sans-serif" text-anchor="middle">
+          {#if a.kind === 'boss'}
+            <circle r="14" fill="#26343d" stroke="#5b7078" stroke-width="1"/><text y="2.5" font-size="7" fill="#b7c6cb">{a.label}</text>
+          {:else if a.kind === 'add'}
+            {#if shownDead(a.id)}
+              <circle r="7" fill="#3a444c" stroke="#5b6872" stroke-width=".8"/><path d="m-3.5-3.5 7 7m0-7-7 7" stroke="#9aa8b2" stroke-width="1.4" stroke-linecap="round"/>
+            {:else}
+              <circle r="7" fill="#b5413d" stroke="#ff8a80" stroke-width=".8"/><text y="2" font-size="5.5" fill="#fff3f0" font-weight="700">{a.label}</text>
+            {/if}
+          {:else}
+            <circle r="6.5" fill={colors[a.role ?? 'dps']} stroke="#101820" stroke-width=".8"/><text y="2.2" font-size="5.5" font-weight="700" fill="#10181e">{a.label}</text>
+            {#if s.marker === 'eye'}
+              <g transform="translate(0 -13)"><circle r="5.5" fill="#101820" stroke="#e0524d" stroke-width=".8"/><path d="M-4 0Q0-3.8 4 0Q0 3.8-4 0Z" fill="#fff"/><circle r="1.6" fill="#e0524d"/></g>
+            {/if}
+          {/if}
+        </g>
+      {/if}
+    {/each}
+  </svg>
+
+  <p class="anim-caption" aria-live="polite"><strong>{frame.key}. {animation.stops[frame.stopIndex].label}</strong> {frame.caption}</p>
+
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div class="anim-controls" role="toolbar" tabindex="-1" aria-label="{animation.title} controls" onkeydown={keydown}>
+    <div class="anim-buttons">
+      <button type="button" onclick={toggle} aria-label={playing ? 'Pause' : 'Play'}>{#if playing}<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>{:else}<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>{/if}</button>
+      <button type="button" onclick={() => step(-1)} disabled={frame.stopIndex === 0} aria-label="Previous stop"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" onclick={() => step(1)} disabled={frame.stopIndex === mainFrames.length - 1} aria-label="Next stop"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" onclick={() => restart()} aria-label="Restart"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg></button>
+    </div>
+    <ol class="anim-stops">
+      {#each animation.stops as stop, si (stop.id)}
+        <li>
+          <button type="button" class="anim-chip" class:current={frame.stopIndex === si} aria-current={frame.stopIndex === si ? 'step' : undefined} aria-label="Stop {stop.id}: {stop.label}" onclick={() => goto(mainIndex(si))}>{stop.id}</button>
+          {#if stop.variants}
+            <span class="anim-variants">
+              {#each stop.variants as v (v.id)}
+                <button type="button" class="anim-sub" class:current={frame.key === stop.id + v.id} aria-label="Stop {stop.id}, {v.label}" onclick={() => goto(frames.findIndex(f => f.key === stop.id + v.id))}>{v.id} {v.label}</button>
+              {/each}
+            </span>
+          {/if}
+        </li>
+      {/each}
+    </ol>
+  </div>
+</div>
