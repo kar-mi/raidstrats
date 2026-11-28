@@ -140,3 +140,111 @@ Ketu Guide
             one then rotates cw and other rotates ccw, picking up more crystals
 
             might be possible for all, but usually 2 do the mech and rest use a crystal after
+
+
+ludra guide
+
+    basic attacks
+
+        tail swipe - boss does a tail swipe if the tank isn't in front. only happens if the tank is unable to catchup and stay in front of the boss, the boss will swipe to turn to the tank
+
+        random aoes - everytime when the boss flies. circle aoes show up randomly around the map
+
+        tornado - the boss roars and tornaodes show up. the range can try to bait these away from melee, or low dps melee/non tank can bait them away. a tank can try to bait these a little, but the boss will follow the tank erratically if the tank gets too far
+
+        cross aoes - cross aoes show up in the cardinal positions. intercards will be safe
+
+        uruguru tornado - the boss flies straight up, and then tornadoes spawn from the boss going out. only really happens with party low dps
+
+        laser breath - the boss shoots a laser sweeping from left to right or right to left. it can also rarely shoot directly center and not sweep
+
+        baited aoes - the boss can roar and circle aoes will follow each player. player must dodge away near the end to get away
+
+        jump rings - the boss slams one hand into another and creates expanding rings. the player must jump over these rings
+
+        phase 2
+            double lines - the boss twists his head and a line aoe is baited on the player. this happens twice
+
+            pizza cones - the boss cleaves 2 pizza cone aoes. this happens twice, with a safe spot in between the pizza cones
+
+
+    repeating + timeline mechanics
+        orbs phase 1
+            the boss roars and breathes into the sky. at this time, 5 orbs spawn. one red relative north to the boss, and blue orbs at ne,nw, se, sw. these blue orbs are slighlty more towards north/south then east/west. a player must soak these orbs or high damage will occur. for the red orb, this must be taken with a block (preferabbly the main tank)
+
+        orbs phase 2
+            same as phase 1, but just different spots. one middle north, one middle left and another right. and then one south right and one south left. the middle north will be red, rest are blue.
+
+            at the same time, will be the expanding rings attack, which players must jump over
+
+        uruguru
+            the boss seals the arena with a red conut surrounding the arena, and then does the following attacks in the same order
+            0. one player gets marked with an eye (for later)
+            1. torando aoes come out from the center going out. these can root players if hit
+            2. 3 or 2 blue orbs will show up  that must be soaked by a player
+            3. the player with an eye gets a cone breath attack baited at them. try to bait this in the same spot if possible
+            4. the boss raises his hand, for the fast circle aoe baited on each player
+            5. tornado again like step 1.
+            6. orb again like stop 2.
+            7. breath again like step 3.
+            8. the boss then flies up and is about to breath a red circle onto the arena. everyone must get out to be safe. players can try to group up, as the surrounding areas will still take damage over time. 
+
+        bingo 1
+
+            guide for movement = https://raidplan.io/plan/5yc2jyu49p48daf3
+            there is a 6 by 6 grid
+            each player gets a baited aoe, that they can use to activate the square
+            on "miss", the square turns red
+            on "hit", the square turns blue
+            only one square can become blue
+            each player gets 4 baited aoes, to try to clear the grid
+            at the same time, 2 blue orbs are falling on two of the cardinals. one person must collect the orb
+
+            as the third aoe is baited, ludar has a line aoe going from ne to sw or se to nw (corner to corner)
+
+            players must avoid that line while baiting
+
+            raid plan for reference
+
+        bingo 2
+
+            same as bingo one . but there are 4 orbs in each inter cardinal (the corner of the grid)
+
+            there is no laser for bingo 2
+
+            in between baited aoe 2 and 3, there are expanding rings that expand from the north, that the player must jump over. it comes from the ludra at the north, from his left and the right hand(so the rings are offset)
+
+
+        zikel lines
+            based on the zikel fight, these are lines that first do damage on the line, and then damage to everything outside the line. the line aoe starts horiztonal, and then rotates clocwise 45 degrees 4 times. so it is 8 hits (line aoe, outside line damage, and then rotate into next set)
+
+            at the same time, there are laser lines that stand vertical, and move from south to north, east to west, west to east, and then north to south. these align with each line to outside line swap. the laser lines are sweeping lines with gaps, to allow for the player to dodge it
+
+        colors + variations
+            at some point, ludra will raise his hands with a red orb and blue orb in his hand. everyone will then get a color circling around their body. if they are near the opposite color, they will tether to them and deal damage. by default red is right and blue left, with some changes to attacks below
+
+
+            colors + boss jump
+                when the boss jumps, it is hard to keep red right/ blue left. so we do relative to where the boss jumps and the closest color
+
+                lets say boss jumps from north to east, it will then be red left and blue right, and blue goes around the back of arena to new spot
+
+                north to west would be blue right red left, but red moves around the map
+
+                from north to south, the colors just move across and "swap" when facing the boss
+
+            colors + zikel
+                red right and blue left to start (or whatever combination if jump happened)
+                players must stay on their side for the zikel lines, and at the end it will be opposite the start (like blue right, red left), since turn the lines will naturally flip the side
+
+            colors + laser breath
+                when there is a laser breath with colors, the safe side needs to go to the corner and the unsafe is close to boss
+
+                so red right/blue left and laser going from left to right, red is in corner and blue close to boss
+
+            colors + safe spot
+                the boss will spawn safe spots, for each color. when the cast bar goes close to end, go into your safe spot. don't go too early
+
+            colors + orbs
+                orbs stays the same, but make sure not to cross over to the other side
+                ensure you don't go near the red orb since its in the middle, so may have slight damage
