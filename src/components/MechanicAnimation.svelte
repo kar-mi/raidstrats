@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import { fade } from 'svelte/transition';
   import type { MechanicAnimation, Point } from '../types';
   import { resolveFrames, resolveChoices, cellCenter, GRID_HALF, type Frame } from '../lib/animation';
 
@@ -20,6 +21,18 @@
   let from = $state.raw<Record<string, { x: number; y: number }>>({});
   const frame = $derived(frames[idx]);
   const prevMain = $derived(mainFrames[frame.stopIndex - 1]);
+
+  const titleOf = (f: Frame) => `${f.key}. ${animation.stops[f.stopIndex].label}`;
+  const captionTitle = $derived(titleOf(frame));
+  const captionKey = $derived(`${frame.key}|${frame.caption}`);
+  /** Every caption across all frames and option combinations, used to size the caption box. */
+  const allCaptions = $derived.by(() => {
+    let combos: Record<string, string>[] = [{}];
+    for (const o of animation.options ?? []) combos = combos.flatMap(c => o.choices.map(ch => ({ ...c, [o.id]: ch.id })));
+    const seen = new Map<string, { title: string; text: string }>();
+    for (const c of combos) for (const f of resolveFrames(animation, c)) seen.set(`${f.key}|${f.caption}`, { title: titleOf(f), text: f.caption });
+    return [...seen.values()];
+  });
 
   const cast = $derived(Math.min(CAST_MAX, Math.max(0, ...frame.effects.map(e => (e.kind === 'line' ? (e.castMs ?? 5000) * CAST_SCALE : 0)))));
   const hasLine = $derived(frame.effects.some(e => e.kind === 'line'));
@@ -95,7 +108,6 @@
   }
   const grid = $derived(animation.grid);
   const cell = $derived(grid ? (GRID_HALF * 2) / grid : 0);
-  const cells = $derived(grid ? Array.from({ length: grid * grid }, (_, i) => `${String.fromCharCode(65 + (i % grid))}${Math.floor(i / grid) + 1}`) : []);
   /** Corners of a band of the given width running from a to b. */
   function bandPoints(a: Point, b: Point, w = 40): string {
     const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, nx = (-dy / len) * (w / 2), ny = (dx / len) * (w / 2);
@@ -119,16 +131,14 @@
         {#if e.kind === 'tiles'}
           {#each e.cells as c}
             {@const p = cellCenter(c, grid)}
-            {#if p && e.tone === 'miss'}<rect x={p.x - cell / 2 + 1} y={p.y - cell / 2 + 1} width={cell - 2} height={cell - 2} fill="#b5413d" fill-opacity=".55"/>{/if}
+            {#if p && e.tone === 'miss'}<rect x={p.x - cell / 2 + 1} y={p.y - cell / 2 + 1} width={cell - 2} height={cell - 2} fill="#b5413d" fill-opacity=".55"/>
+            {:else if p && e.tone === 'safe'}<rect x={p.x - cell / 2 + 1} y={p.y - cell / 2 + 1} width={cell - 2} height={cell - 2} fill="#3f6bd6" fill-opacity={0.75 * effectAlpha} stroke="#9db8ff" stroke-opacity={effectAlpha} stroke-width="1"/>{/if}
           {/each}
         {/if}
       {/each}
       <g fill="none" stroke="#455966" stroke-width=".5">
         {#each Array.from({ length: grid - 1 }, (_, i) => -GRID_HALF + cell * (i + 1)) as v}<path d="M{v} {-GRID_HALF}V{GRID_HALF}M{-GRID_HALF} {v}H{GRID_HALF}"/>{/each}
         <rect x={-GRID_HALF} y={-GRID_HALF} width={GRID_HALF * 2} height={GRID_HALF * 2} stroke="#c0453f" stroke-width="1.2"/>
-      </g>
-      <g font-family="system-ui,sans-serif" font-size="3.6" fill="#9fb3bf" fill-opacity=".7" aria-hidden="true">
-        {#each cells as c}{@const p = cellCenter(c, grid)}{#if p}<text x={p.x - cell / 2 + 1.5} y={p.y - cell / 2 + 4.5}>{c}</text>{/if}{/each}
       </g>
       <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#a6b9c2" font-size="8" aria-hidden="true"><text y="-111">N</text><text x="113" y="3">E</text><text y="118">S</text><text x="-113" y="3">W</text></g>
     {:else}
@@ -193,7 +203,14 @@
     {/each}
   </svg>
 
-  <p class="anim-caption" aria-live="polite"><strong>{frame.key}. {animation.stops[frame.stopIndex].label}</strong> {frame.caption}</p>
+  <div class="anim-caption">
+    <!-- Every caption the animation can show sits invisibly in the same grid cell, so the box keeps the tallest one's height and nothing below it jumps. -->
+    {#each allCaptions as c}<p class="anim-caption-sizer" aria-hidden="true"><strong>{c.title}</strong> {c.text}</p>{/each}
+    {#key captionKey}
+      <p class="anim-caption-text" aria-hidden="true" in:fade={{ duration: reduced ? 0 : 260, delay: reduced ? 0 : 90 }} out:fade={{ duration: reduced ? 0 : 160 }}><strong>{captionTitle}</strong> {frame.caption}</p>
+    {/key}
+    <p class="sr-only" aria-live="polite">{captionTitle} {frame.caption}</p>
+  </div>
 
   {#if animation.options?.length}
     <div class="anim-options" role="group" aria-label="{animation.title} options">

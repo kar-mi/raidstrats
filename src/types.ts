@@ -12,7 +12,7 @@ export type AnimEffect =
   | { kind: 'line'; from: string; to: string; extend?: boolean; castMs?: number; result?: 'hit' | 'miss' } // from/to = actor ids; extend = run to arena edge
   | { kind: 'puddle'; at: Point | string; r?: number } // string = actor id
   | { kind: 'arrow'; from: Point | string; to: Point | string } // movement hint
-  | { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' } // grid arenas only; cells like "A1" (column letter west→east, row number north→south)
+  | { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' } // grid arenas only; miss = red, bait = yellow circle, safe = blue; cells like "A1" (column letter west→east, row number north→south)
   | { kind: 'orb'; at: Point | string } // a blue orb to collect or soak
   | { kind: 'band'; from: Point; to: Point; width?: number }; // a wide line AoE, e.g. a breath
 export interface AnimVariant { id: string; label: string; caption: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }
