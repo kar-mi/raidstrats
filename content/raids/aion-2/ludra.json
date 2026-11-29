@@ -389,20 +389,12 @@
             },
             {
               "id": "bingo-1", "title": "Bingo 1", "hp": [{ "from": 50 }], "hpApprox": true,
-              "summary": "The arena becomes a 6 by 6 grid. Players use baited AoEs to activate squares while dodging a corner-to-corner line.",
+              "summary": "The arena becomes a 6 by 6 grid. Each player drops 4 baited AoEs, one square at a time, until every square is used. Most squares turn red, but one turns blue: the safe spot. Everyone follows a fixed path so no square is baited twice; the animation below shows each player's path.",
               "steps": [
-                "The arena becomes a 6 by 6 grid.",
-                "Each player gets a baited AoE that activates the square it lands on.",
-                "On a \"miss\", the square turns red. On a \"hit\", the square turns blue. Only one square can turn blue: it is the safe spot.",
-                "The safe spot can be found early, on any bait. Inside the blue square you are safe from all damage except the orbs, so the orbs must still be collected.",
-                "Each player gets 4 baited AoEs to try to clear the grid.",
-                "At the same time, 2 blue orbs fall on two of the cardinals. One player must collect each orb.",
-                "As the third AoE is baited, Ludra fires a line AoE from corner to corner: north-east to south-west, or south-east to north-west. Avoid it while baiting.",
-                "Movement: every player has a fixed path, so the 10 players' baits cover all 36 squares (10 + 10 + 10 + 6). Players 1–5 are party 1 and players 6–10 are party 2. The animation below shows each player's path.",
-                "Bait 1: everyone starts on the edge of the grid. Bait 2: everyone steps one square inward along their path.",
-                "Bait 3: the breath line decides where the inner players stand. Look at the diagonal and take your square for that diagonal.",
-                "Bait 4: the four DPS are already out at the cardinal orbs, so their last bait lands outside the grid. The six inner players fill the last 6 squares. The inner healers take the opposite square from the one they used for bait 3.",
-                "Movement reference: https://raidplan.io/plan/5yc2jyu49p48daf3"
+                "Bait your 4 AoEs along your path. Squares you bait turn red, except the one safe spot, which turns blue.",
+                "On the third bait, Ludra breathes a line from corner to corner. Check the diagonal and use the matching square.",
+                "Two blue orbs fall on the cardinals. The DPS collect them, so their last bait lands outside the grid.",
+                "Inside the blue safe spot you take no damage except from the orbs, so the orbs must still be collected."
               ],
               "roleNotes": [
                 { "role": "Orb collectors", "text": "The four DPS each cover one cardinal (1 north, 3 west, 7 east, 8 south) and collect the falling blue orb if one lands there." }
