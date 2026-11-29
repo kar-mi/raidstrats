@@ -31,13 +31,15 @@ const RED_HOME = pt(40, -55);
 const BLUE_HOME = mirror(RED_HOME);
 const home = { ...group(red, RED_HOME), ...group(blue, BLUE_HOME) };
 
-// Laser left to right (west to east, seen facing Ludra in the north): it starts at LASER_START, angled a little north so it
-// covers the strip between Ludra and the north wall, sweeps through south and stops at 125,
-// short of the east wall. Everyone below that line from Ludra is safe: red deep in the north-east corner, blue tucked in beside Ludra.
-const LASER_START = 280;
+// Laser left to right (west to east, seen facing Ludra in the north): it turns about a point at the north wall, starting parallel
+// to the wall so no strip behind it stays safe, sweeps through south and stops at 125,
+// short of the east wall. Everyone below where it stops is safe: red deep in the north-east corner, blue tucked in beside Ludra.
+const LASER_START = 270;
+/** Where the laser turns: just behind Ludra, right against the north wall. */
+const LASER_FROM = pt(0, -139);
 const LASER_END = 125;
 const RED_CORNER = [pt(126, -126), pt(126, -112), pt(126, -98), pt(113, -119), pt(113, -105)];
-const BLUE_NEAR = [pt(28, -128), pt(40, -128), pt(52, -128), pt(34, -117), pt(46, -117)];
+const BLUE_NEAR = [pt(32, -130), pt(44, -130), pt(56, -130), pt(50, -119), pt(62, -119)];
 
 const c = (variant: string, caption: string, actors?: Record<string, ActorState>, effects?: AnimEffect[]): AnimCase =>
   ({ when: { variant }, caption, ...(actors && { actors }), ...(effects && { effects }) });
@@ -77,7 +79,7 @@ function laser(dir: 1 | -1) {
     c(v, `Ludra breathes a laser that will sweep ${start} to ${end}. ${cornerName} goes deep into the north-${end} corner. ${nearName} crosses to the ${end} side too, but stays close to Ludra, apart from ${cornerName.toLowerCase()}.`,
       { ...spots(corner, cornerSpots), ...spots(near, nearSpots) }, [arrow(from, centre(cornerSpots)), arrow(to, centre(nearSpots))]),
     c(v, `The laser sweeps all of the ${start} side and stops short of the ${end} wall, so both colors are safe.`, undefined,
-      [{ kind: 'beam', from: 'ludra', fromDeg: startDeg, toDeg: endDeg }]),
+      [{ kind: 'beam', from: LASER_FROM, fromDeg: startDeg, toDeg: endDeg }]),
     c(v, 'Go back to your usual sides.', home),
   ];
 }
