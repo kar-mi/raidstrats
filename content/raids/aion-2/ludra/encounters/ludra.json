@@ -177,9 +177,9 @@
           "summary": "Bingo again, with corner orbs and jump rings. Follow your path in the animation below.",
           "steps": [
             "Bait 4 AoEs along your path.",
-            "After baits 2 and 3, orbs fall on the corners. DPS collect them, placing their last bait outside the grid.",
+            "After bait 1, one set of four orbs falls on the corners. DPS take their second bait on their corner orb, then continue their path for baits 3 and 4.",
             "Between baits 2 and 3, jump over two offset rings from the north.",
-            "Move into the blue safe spot. Keep collecting orbs."
+            "Move into the blue safe spot."
           ],
           "roleNotes": [
             {
