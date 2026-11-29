@@ -14,7 +14,8 @@ export type AnimEffect =
   | { kind: 'arrow'; from: Point | string; to: Point | string } // movement hint
   | { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' } // grid arenas only; miss = red, bait = yellow circle, safe = blue; cells like "A1" (column letter west→east, row number north→south)
   | { kind: 'orb'; at: Point | string } // a blue orb to collect or soak
-  | { kind: 'band'; from: Point; to: Point; width?: number }; // a wide line AoE, e.g. a breath
+  | { kind: 'band'; from: Point; to: Point; width?: number } // a wide line AoE, e.g. a breath
+  | { kind: 'ring'; at: Point; r: number; durMs?: number }; // a jump ring expanding from `at` to radius `r` (default 2200 ms)
 export interface AnimVariant { id: string; label: string; caption: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }
 /** A viewer-facing toggle, e.g. which way a breath goes. The first choice is the default. */
 export interface AnimOption { id: string; label: string; choices: { id: string; label: string }[] }

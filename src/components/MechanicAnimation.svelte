@@ -11,7 +11,7 @@
   const frames: Frame[] = $derived(resolveFrames(animation, selected));
   const mainFrames = $derived(frames.filter(f => f.main));
 
-  const FADE = 300, FLASH = 450, CAST_SCALE = 0.3, CAST_MAX = 1500, ARROW_LEAD = 900, ARROW_REST = 0.4;
+  const FADE = 300, FLASH = 450, CAST_SCALE = 0.3, CAST_MAX = 1500, ARROW_LEAD = 900, ARROW_REST = 0.4, RING_MS = 2200;
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const colors = { tank: '#8babed', healer: '#6edac0', dps: '#d2b77b' };
 
@@ -42,7 +42,15 @@
   const arrive = $derived(reduced ? 0 : lead + frame.moveMs);
   /** Arrows fade in during the lead, stay while actors move, then dim once they arrive. */
   const arrowAlpha = $derived(reduced ? 1 : t < arrive ? Math.min(1, t / FADE) : Math.max(ARROW_REST, 1 - ((1 - ARROW_REST) * (t - arrive)) / FADE));
-  const animEnd = $derived(arrive + (hasLine ? FADE + cast + FLASH : FADE));
+  const ringMs = $derived(reduced ? 0 : Math.max(0, ...frame.effects.map(e => (e.kind === 'ring' ? e.durMs ?? RING_MS : 0))));
+  const animEnd = $derived(arrive + Math.max(hasLine ? FADE + cast + FLASH : FADE, ringMs ? ringMs + FADE : 0));
+  /** Ring radius and opacity: it expands once after actors arrive, then rests as a dimmed snapshot half-way out so a paused step still shows it. */
+  function ringState(r: number, durMs = RING_MS): { radius: number; alpha: number } {
+    const u = reduced ? 1 : (t - arrive) / durMs;
+    if (u < 0) return { radius: 0, alpha: 0 };
+    if (u < 1) return { radius: r * ease(u), alpha: u < 0.8 ? 1 : 1 - (u - 0.8) / 0.2 };
+    return { radius: r * 0.5, alpha: Math.min(0.85, ((t - arrive - durMs) / FADE) * 0.85) };
+  }
   const holdEnd = $derived(animEnd + frame.holdMs);
   const lineDone = $derived(!hasLine || t >= arrive + FADE + cast);
   const sinceDone = $derived(t - (arrive + FADE + cast));
@@ -157,7 +165,10 @@
       {/each}
     {/if}
     {#each frame.effects as e}
-      {#if e.kind === 'band'}
+      {#if e.kind === 'ring'}
+        {@const rs = ringState(e.r, e.durMs)}
+        {#if rs.alpha > 0}<circle cx={e.at.x} cy={e.at.y} r={rs.radius} fill="none" stroke="#e0524d" stroke-width="4" stroke-opacity={0.75 * rs.alpha}/><circle cx={e.at.x} cy={e.at.y} r={rs.radius} fill="none" stroke="#ffb4ac" stroke-width="1" stroke-opacity={rs.alpha}/>{/if}
+      {:else if e.kind === 'band'}
         <polygon points={bandPoints(e.from, e.to, e.width)} fill="#f2c94c" fill-opacity={0.32 * effectAlpha} stroke="#f2c94c" stroke-opacity={0.6 * effectAlpha} stroke-width=".6"/>
       {:else if e.kind === 'orb'}
         {@const p = at(e.at)}

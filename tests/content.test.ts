@@ -55,6 +55,7 @@ describe('mechanic animations', () => {
     ['an option with one choice', (a: MechanicAnimation) => { a.options = [{ id: 'dir', label: 'Direction', choices: [{ id: 'l', label: 'L' }] }]; }],
     ['a case for an unknown option', (a: MechanicAnimation) => { a.stops[0].cases = [{ when: { nope: 'x' } }]; }],
     ['a case for an unknown choice', (a: MechanicAnimation) => { a.options = [{ id: 'dir', label: 'Direction', choices: [{ id: 'l', label: 'L' }, { id: 'r', label: 'R' }] }]; a.stops[0].cases = [{ when: { dir: 'up' } }]; }],
+    ['a ring with no radius', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'ring', at: { x: 0, y: 0 }, r: 0 }]; }],
     ['a band with no width', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'band', from: { x: 0, y: 0 }, to: { x: 10, y: 10 }, width: 0 }]; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });
 });
