@@ -1,0 +1,77 @@
+import type { EffectKind } from '../../types';
+import { cellCenter } from '../../lib/animation';
+import type { Obj, Validator } from '../Validator';
+
+export interface ArenaContext { actorIds: Set<string>; grid?: number }
+
+type Check = (effect: Obj, path: string) => void;
+
+export class EffectValidator {
+  private readonly checks: Record<EffectKind, Check> = {
+    line: (e, p) => {
+      this.actor(e.from, `${p}.from`);
+      this.actor(e.to, `${p}.to`);
+      this.v.optionalDuration(e.castMs, `${p}.castMs`);
+      this.v.optionalBoolean(e.extend, `${p}.extend`);
+      if (e.result !== undefined) this.v.oneOf(e.result, ['hit', 'miss'], `${p}.result`, 'expected hit or miss');
+    },
+    puddle: (e, p) => {
+      this.target(e.at, `${p}.at`);
+      if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
+    },
+    arrow: (e, p) => {
+      this.target(e.from, `${p}.from`);
+      this.target(e.to, `${p}.to`);
+    },
+    tiles: (e, p) => {
+      const grid = this.arena.grid;
+      if (grid === undefined) return this.v.fail(`${p}.kind`, 'tiles need a grid arena');
+      this.v.oneOf(e.tone, ['miss', 'bait', 'safe'], `${p}.tone`, 'expected miss, bait or safe');
+      this.v.list(e.cells, `${p}.cells`, true).forEach((cell, i) => {
+        if (typeof cell !== 'string' || !cellCenter(cell, grid)) this.v.fail(`${p}.cells[${i}]`, 'expected a cell on the grid, like A1');
+      });
+    },
+    orb: (e, p) => this.target(e.at, `${p}.at`),
+    band: (e, p) => {
+      this.point(e.from, `${p}.from`);
+      this.point(e.to, `${p}.to`);
+      if (e.width !== undefined) this.v.positive(e.width, `${p}.width`);
+    },
+    ring: (e, p) => {
+      this.point(e.at, `${p}.at`);
+      this.v.positive(e.r, `${p}.r`);
+      this.v.optionalDuration(e.durMs, `${p}.durMs`);
+    },
+  };
+
+  constructor(private readonly v: Validator, private readonly arena: ArenaContext) {}
+
+  validate(value: unknown, path: string): void {
+    this.v.optionalList(value, path).forEach((item, i) => {
+      const p = `${path}[${i}]`;
+      const effect = this.v.object(item, p);
+      if (!Object.hasOwn(this.checks, effect.kind as string)) this.v.fail(`${p}.kind`, `expected ${this.kindList()}`);
+      this.checks[effect.kind as EffectKind](effect, p);
+    });
+  }
+
+  actor(value: unknown, path: string): void {
+    if (typeof value !== 'string' || !this.arena.actorIds.has(value)) this.v.fail(path, 'unknown actor');
+  }
+
+  private point(value: unknown, path: string): void {
+    const o = this.v.object(value, path);
+    this.v.number(o.x, `${path}.x`);
+    this.v.number(o.y, `${path}.y`);
+  }
+
+  private target(value: unknown, path: string): void {
+    if (typeof value === 'string') this.actor(value, path);
+    else this.point(value, path);
+  }
+
+  private kindList(): string {
+    const kinds = Object.keys(this.checks);
+    return `${kinds.slice(0, -1).join(', ')} or ${kinds.at(-1)}`;
+  }
+}

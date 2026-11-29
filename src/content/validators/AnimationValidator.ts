@@ -1,0 +1,102 @@
+import type { Obj, Validator } from '../Validator';
+import { EffectValidator } from './EffectValidator';
+
+const ACTOR_KINDS = ['boss', 'player', 'add'] as const;
+const ROLES = ['tank', 'healer', 'dps'] as const;
+
+export class AnimationValidator {
+  constructor(private readonly v: Validator) {}
+
+  validateAll(value: unknown, path: string): void {
+    this.v.optionalEntries(value, path).forEach((animation, i) => this.validate(animation, `${path}[${i}]`));
+  }
+
+  validate(a: Obj, path: string): void {
+    this.v.text(a.title, `${path}.title`);
+    this.v.text(a.caption, `${path}.caption`);
+    if (a.grid !== undefined) this.v.integer(a.grid, `${path}.grid`, 2, 10);
+    const choices = this.options(a.options, `${path}.options`);
+    const actorIds = this.actors(a.actors, `${path}.actors`);
+    const stop = new StopValidator(this.v, new EffectValidator(this.v, { actorIds, grid: a.grid as number | undefined }), choices);
+    this.v.entries(a.stops, `${path}.stops`, true).forEach((s, i) => stop.validate(s, `${path}.stops[${i}]`));
+  }
+
+  private options(value: unknown, path: string): Map<string, Set<string>> {
+    const choices = new Map<string, Set<string>>();
+    this.v.optionalEntries(value, path).forEach((option, i) => {
+      const p = `${path}[${i}]`;
+      this.v.text(option.label, `${p}.label`);
+      const list = this.v.entries(option.choices, `${p}.choices`, true);
+      if (list.length < 2) this.v.fail(`${p}.choices`, 'expected at least 2 choices');
+      list.forEach((c, ci) => this.v.text(c.label, `${p}.choices[${ci}].label`));
+      choices.set(option.id as string, new Set(list.map(c => c.id as string)));
+    });
+    return choices;
+  }
+
+  private actors(value: unknown, path: string): Set<string> {
+    const actors = this.v.entries(value, path, true);
+    actors.forEach((actor, i) => {
+      const p = `${path}[${i}]`;
+      this.v.text(actor.label, `${p}.label`);
+      this.v.oneOf(actor.kind, ACTOR_KINDS, `${p}.kind`, 'expected boss, player or add');
+      if (actor.role !== undefined) this.v.oneOf(actor.role, ROLES, `${p}.role`, 'expected tank, healer or dps');
+    });
+    return new Set(actors.map(a => a.id as string));
+  }
+}
+
+class StopValidator {
+  constructor(private readonly v: Validator, private readonly effects: EffectValidator, private readonly choices: Map<string, Set<string>>) {}
+
+  validate(stop: Obj, path: string): void {
+    this.v.shortId(stop.id, `${path}.id`);
+    this.v.text(stop.label, `${path}.label`);
+    this.v.text(stop.caption, `${path}.caption`);
+    this.v.optionalDuration(stop.moveMs, `${path}.moveMs`);
+    this.v.optionalDuration(stop.holdMs, `${path}.holdMs`);
+    this.layer(stop, path);
+    this.v.optionalList(stop.cases, `${path}.cases`).forEach((c, i) => this.case(c, `${path}.cases[${i}]`));
+    if (stop.variants !== undefined) this.variants(stop.variants, `${path}.variants`);
+  }
+
+  private layer(o: Obj, path: string): void {
+    this.states(o.actors, `${path}.actors`);
+    this.effects.validate(o.effects, `${path}.effects`);
+  }
+
+  private case(value: unknown, path: string): void {
+    const c = this.v.object(value, path);
+    const when = this.v.object(c.when, `${path}.when`);
+    if (!Object.keys(when).length) this.v.fail(`${path}.when`, 'expected at least one option');
+    for (const [option, choice] of Object.entries(when)) {
+      if (!this.choices.get(option)?.has(choice as string)) this.v.fail(`${path}.when.${option}`, 'unknown option or choice');
+    }
+    this.v.optionalText(c.caption, `${path}.caption`);
+    this.layer(c, path);
+  }
+
+  private variants(value: unknown, path: string): void {
+    const variants = this.v.entries(value, path);
+    if (variants.length < 2) this.v.fail(path, 'expected at least 2 variants');
+    variants.forEach((variant, i) => {
+      const p = `${path}[${i}]`;
+      this.v.shortId(variant.id, `${p}.id`);
+      this.v.text(variant.label, `${p}.label`);
+      this.v.text(variant.caption, `${p}.caption`);
+      this.layer(variant, p);
+    });
+  }
+
+  private states(value: unknown, path: string): void {
+    if (value === undefined) return;
+    for (const [id, state] of Object.entries(this.v.object(value, path))) {
+      const p = `${path}.${id}`;
+      this.effects.actor(id, p);
+      const s = this.v.object(state, p);
+      for (const axis of ['x', 'y']) if (s[axis] !== undefined) this.v.number(s[axis], `${p}.${axis}`);
+      for (const flag of ['hidden', 'dead']) this.v.optionalBoolean(s[flag], `${p}.${flag}`);
+      if (s.marker !== undefined && s.marker !== null && s.marker !== 'eye') this.v.fail(`${p}.marker`, 'expected eye or null');
+    }
+  }
+}
