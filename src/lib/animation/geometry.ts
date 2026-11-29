@@ -43,11 +43,12 @@ export function bandStrip(a: Point, b: Point, o1: number, o2: number): string {
   return stripCorners(a, b, o1, o2).map(p => `${r2(p.x)},${r2(p.y)}`).join(' ');
 }
 
-/** SVG path of the round arena with the band cut out; draw it with fill-rule="evenodd". */
-export function outsideBandPath(a: Point, b: Point, w = 40): string {
-  const R = ARENA_RADIUS;
+/** SVG path of the arena with the band cut out; draw it with fill-rule="evenodd". The arena is round, or a square of half-width `square`. */
+export function outsideBandPath(a: Point, b: Point, w = 40, square?: number): string {
+  const R = ARENA_RADIUS, s = square;
   const [first, ...rest] = bandCorners(a, b, w);
-  return `M${-R} 0A${R} ${R} 0 1 0 ${R} 0A${R} ${R} 0 1 0 ${-R} 0ZM${first.x} ${first.y}${rest.map(p => `L${p.x} ${p.y}`).join('')}Z`;
+  const arena = s === undefined ? `M${-R} 0A${R} ${R} 0 1 0 ${R} 0A${R} ${R} 0 1 0 ${-R} 0Z` : `M${-s} ${-s}H${s}V${s}H${-s}Z`;
+  return `${arena}M${first.x} ${first.y}${rest.map(p => `L${p.x} ${p.y}`).join('')}Z`;
 }
 
 /**
@@ -83,14 +84,17 @@ export function boltPoints(a: Point, b: Point, amp: number, seed: number, step =
   return pts.join(' ');
 }
 
-/** Lightning bolts for a band: along its middle, or, for an outside band, parallel lines filling the arena either side. */
-export function bandBolts(a: Point, b: Point, w = 40, outside = false): string[] {
+/**
+ * Lightning bolts for a band: along its middle, or, for an outside band, parallel lines filling the arena either side.
+ * On a square arena of half-width `square`, bolts run long and the arena clip stops them at the edge.
+ */
+export function bandBolts(a: Point, b: Point, w = 40, outside = false, square?: number): string[] {
   const { len, ux, uy, nx, ny } = axis(a, b);
-  const R = ARENA_RADIUS;
-  const offsets = outside ? [1, 2, 3, 4].flatMap(k => [w / 2 + 18 * k - 6, -(w / 2 + 18 * k - 6)]).filter(o => Math.abs(o) < R - 4) : [0];
+  const R = square === undefined ? ARENA_RADIUS : square * Math.SQRT2;
+  const offsets = outside ? [1, 2, 3, 4, 5, 6].flatMap(k => [w / 2 + 18 * k - 6, -(w / 2 + 18 * k - 6)]).filter(o => Math.abs(o) < R - 4) : [0];
   return offsets.map((o, i) => {
     // Run each bolt across the arena chord at this offset, so outside bolts don't spill past the edge.
-    const half = Math.sqrt(Math.max(0, R * R - o * o)) - 2;
+    const half = square === undefined ? Math.sqrt(Math.max(0, R * R - o * o)) - 2 : R;
     const mid = { x: (a.x + b.x) / 2 + nx * o, y: (a.y + b.y) / 2 + ny * o };
     const reach = outside ? half : Math.min(half, len / 2);
     return boltPoints({ x: mid.x - ux * reach, y: mid.y - uy * reach }, { x: mid.x + ux * reach, y: mid.y + uy * reach }, outside ? 4 : Math.min(5, w / 5), i + 1);

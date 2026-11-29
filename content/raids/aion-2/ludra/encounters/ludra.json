@@ -90,17 +90,17 @@
           "title": "Orbs (phase 1)",
           "hp": [{ "from": 90 }, { "from": 70 }],
           "hpApprox": true,
-          "summary": "Ludra roars and breathes into the sky, and five orbs spawn around him.",
+          "summary": "Ludra roars and breathes into the sky, and five orbs spawn around him. Follow the animation below.",
           "steps": [
-            "Ludra roars and breathes into the sky.",
-            "Five orbs spawn: one red orb north of Ludra (relative to his facing), and blue orbs on the north-east, north-west, south-east and south-west. The blue orbs sit slightly more toward north and south than east and west.",
-            "A player must soak each blue orb, or the party takes high damage.",
-            "The red orb must be taken with a block."
+            "One red orb in front of Ludra, four blue orbs on the diagonals, nearer north and south.",
+            "Red: the main tank takes it with a block.",
+            "Blue: one player soaks each, or the party takes high damage."
           ],
           "roleNotes": [
             { "role": "Main tank", "text": "Take the red orb with a block." },
             { "role": "Everyone else", "text": "Each blue orb needs a player to soak it." }
-          ]
+          ],
+          "animations": ["orbs-1-flow"]
         },
         {
           "id": "uruguru",
@@ -109,15 +109,11 @@
           "hpApprox": true,
           "summary": "Ludra seals the arena with a red donut around the edge, then uses a fixed sequence of attacks. Follow the animation below.",
           "steps": [
-            "Ludra seals the arena with a red donut around the edge. One player is marked with an eye, for later.",
-            "Tornado AoEs come out from the center and travel outward in 8 directions, set by where Ludra is facing. The tank should face him toward a cardinal, so the tornadoes go out on the cardinals and intercardinals. Stand in the gaps. They can root players they hit.",
-            "Two or three blue orbs appear. Each must be soaked by a player. One set has 2 orbs and the other 3, in either order, on random cardinals.",
-            "The player with the eye gets a cone breath attack baited on them. They stand close to Ludra, away from the party, and step out to the side as soon as the yellow cone shows. Try to bait it in the same spot each time.",
-            "Ludra raises his hand, and fast circle AoEs are baited on each player.",
-            "Tornadoes again, as in step 2.",
-            "Orbs again, as in step 3.",
-            "Breath again, as in step 4.",
-            "Ludra flies up and breathes a red circle onto the arena. Everyone must get out of it. The surrounding area still deals damage over time, so the party groups south to make healing easier. The two tanks go north and can use block after the circle lands."
+            "Seal: a red donut closes the arena edge, and one player gets an eye.",
+            "Tornadoes: the tank faces Ludra toward a cardinal. Stand in the gaps between the 8 paths.",
+            "Orbs: soak each blue orb (2 then 3, or 3 then 2).",
+            "Breath: the eye player baits the cone close to Ludra, away from the party, and steps out once it shows. Same spot both times.",
+            "Baited AoEs: spread out. Then tornadoes, orbs and breath repeat, and the red circle ends it: get out, the party groups south and the tanks go north."
           ],
           "roleNotes": [
             { "role": "Tank", "text": "Face Ludra toward a cardinal before the tornadoes, so they go out on the cardinals and intercardinals." },
@@ -151,14 +147,11 @@
           "title": "Zikel lines",
           "hp": [{ "from": 45 }],
           "hpApprox": true,
-          "summary": "Based on the Zikel fight. Rotating line AoEs combine with sweeping laser lines. Below 50%, this can repeat if damage is low, at unknown HP.",
+          "summary": "Based on the Zikel fight. Rotating line AoEs combine with sweeping laser lines. Below 50%, this can repeat if damage is low, at unknown HP. Follow the animation below.",
           "steps": [
-            "A yellow line appears and fills in, then strikes purple. Stay out of it.",
-            "The purple line stays on the ground for 2 seconds. Step into it before it inverts and everything outside the line is hit.",
-            "The line starts horizontal, then rotates 45 degrees counter-clockwise for the next set, for 4 sets and 8 hits in total.",
-            "At the same time, vertical laser lines sweep across the arena: south to north, east to west, west to east, then north to south.",
-            "Each laser sweep lines up with a swap from line to outside-line damage.",
-            "The laser lines have gaps. Move through a gap to dodge them."
+            "Stay out of the yellow line. Once it strikes purple, step into it before everything outside it is hit.",
+            "The line rotates 45 degrees counter-clockwise each set: 4 sets, 8 hits.",
+            "A laser wall sweeps with each outside hit. Line up with a gap."
           ],
           "animations": ["zikel-lines-movement"]
         },
@@ -167,14 +160,14 @@
           "title": "Orbs (phase 2)",
           "hp": [{ "from": 40 }],
           "hpApprox": true,
-          "summary": "The same as the first orb pattern, with different spots and expanding rings at the same time. Below 50%, this can repeat if damage is low, at unknown HP.",
+          "summary": "The same as the first orb pattern, with different spots and expanding rings at the same time. Below 50%, this can repeat if damage is low, at unknown HP. Follow the animation below.",
           "steps": [
-            "Five orbs spawn: middle north, middle left, middle right, south left and south right.",
-            "The middle north orb is red. The rest are blue.",
-            "Soak each blue orb with a player, and take the red orb with a block.",
-            "At the same time, expanding rings go out. Jump over them."
+            "Red orb middle north, with blue orbs in line on its left and right, plus blue orbs south left and south right.",
+            "The main tank blocks the red orb, and one player soaks each blue orb.",
+            "Jump over the two expanding rings from Ludra, left then right, without leaving your orb."
           ],
-          "roleNotes": [{ "role": "Main tank", "text": "Take the red orb in the middle north with a block." }]
+          "roleNotes": [{ "role": "Main tank", "text": "Take the red orb in the middle north with a block." }],
+          "animations": ["orbs-2-flow"]
         },
         {
           "id": "bingo-2",

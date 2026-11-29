@@ -6,7 +6,7 @@
   import { palette } from '../../../lib/animation/palette';
 
   let { effect, moment }: { effect: RingEffect; moment: Moment } = $props();
-  const ring = $derived(moment.ring(effect.r, effect.durMs));
+  const ring = $derived(moment.ring(effect.r, effect.durMs, effect.delayMs));
 </script>
 
 {#if ring.alpha > 0}

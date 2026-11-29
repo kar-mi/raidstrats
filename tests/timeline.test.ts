@@ -64,6 +64,21 @@ describe('FrameTimeline', () => {
     expect(tl.at(tl.arrive + SWEEP_MS / 4).sweep()).toEqual({ progress: 0.25, alpha: 1 });
     expect(tl.at(tl.arrive + SWEEP_MS + FADE_MS).sweep()).toEqual({ progress: 0.5, alpha: 0.85 });
   });
+  test('a delayed ring starts later and pushes back the end', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'ring', at: { x: 0, y: 0 }, r: 50 }, { kind: 'ring', at: { x: 0, y: 0 }, r: 50, delayMs: 800 }]), false);
+    expect(tl.end).toBe(tl.arrive + 800 + RING_MS + FADE_MS);
+    expect(tl.at(tl.arrive + 400).ring(50, RING_MS, 800)).toEqual({ radius: 0, alpha: 0 });
+    expect(tl.at(tl.arrive + 800 + RING_MS / 2).ring(50, RING_MS, 800).radius).toBe(25);
+  });
+  test('staggered rings rest at one shared moment, so the later ring stays behind', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'ring', at: { x: 0, y: 0 }, r: 50, durMs: 4000 }, { kind: 'ring', at: { x: 0, y: 0 }, r: 50, durMs: 4000, delayMs: 1000 }]), false);
+    const first = tl.at(tl.holdEnd).ring(50, 4000);
+    const second = tl.at(tl.holdEnd).ring(50, 4000, 1000);
+    expect(first.radius).toBe(25);
+    expect(second.radius).toBeGreaterThan(0);
+    expect(second.radius).toBeLessThan(first.radius);
+    expect(new FrameTimeline(tl.frame, true).at(0).ring(50, 4000, 1000).radius).toBe(second.radius);
+  });
   test('the longest ring or sweep sets the end', () => {
     const tl = new FrameTimeline(frame([{ kind: 'ring', at: { x: 0, y: 0 }, r: 50 }, { kind: 'sweep', from: { x: 0, y: 0 }, to: { x: 1, y: 0 }, durMs: 4000 }]), false);
     expect(tl.end).toBe(tl.arrive + 4000 + FADE_MS);
@@ -116,6 +131,9 @@ describe('geometry', () => {
   });
   test('outside bands are the arena circle with the band cut out', () => {
     expect(outsideBandPath({ x: 0, y: 0 }, { x: 10, y: 0 }, 4)).toBe('M-100 0A100 100 0 1 0 100 0A100 100 0 1 0 -100 0ZM0 2L10 2L10 -2L0 -2Z');
+  });
+  test('outside bands on a square arena cut the band out of the square', () => {
+    expect(outsideBandPath({ x: 0, y: 0 }, { x: 10, y: 0 }, 4, 84)).toBe('M-84 -84H84V84H-84ZM0 2L10 2L10 -2L0 -2Z');
   });
   test('band strips sit between two offsets from the centre line', () => {
     expect(bandStrip({ x: 0, y: 0 }, { x: 10, y: 0 }, 1, 3)).toBe('0,1 10,1 10,3 0,3');

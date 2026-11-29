@@ -1,0 +1,84 @@
+{
+  "id": "orbs-2-flow",
+  "title": "Orbs (phase 2): step by step",
+  "grid": 6,
+  "caption": "Top-down view of the square phase 2 arena with Ludra north. Red: the orb the tank blocks. Blue: orbs a player must soak. Red rings: jump rings from Ludra's hands. Soakers here are examples.",
+  "actors": [
+    { "id": "ludra", "kind": "boss", "label": "Ludra" },
+    { "id": "p1", "kind": "player", "label": "1", "role": "dps" },
+    { "id": "p2", "kind": "player", "label": "2", "role": "healer" },
+    { "id": "p3", "kind": "player", "label": "3", "role": "dps" },
+    { "id": "p4", "kind": "player", "label": "4", "role": "healer" },
+    { "id": "p5", "kind": "player", "label": "5", "role": "tank" },
+    { "id": "p6", "kind": "player", "label": "6", "role": "healer" },
+    { "id": "p7", "kind": "player", "label": "7", "role": "dps" },
+    { "id": "p8", "kind": "player", "label": "8", "role": "dps" },
+    { "id": "p9", "kind": "player", "label": "9", "role": "healer" },
+    { "id": "p10", "kind": "player", "label": "10", "role": "tank" }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Orbs spawn",
+      "caption": "Five orbs spawn: red in the middle north, blue on its left and right in line with it, and blue south left and south right. Each soaker heads to their orb.",
+      "actors": {
+        "ludra": { "x": 0, "y": -104 },
+        "p5": { "x": 0, "y": -42 },
+        "p10": { "x": -12, "y": -44 },
+        "p1": { "x": 22, "y": -32 },
+        "p8": { "x": -22, "y": -32 },
+        "p3": { "x": 18, "y": -6 },
+        "p7": { "x": -18, "y": -6 },
+        "p2": { "x": -8, "y": 4 },
+        "p4": { "x": 8, "y": 4 },
+        "p6": { "x": 0, "y": 14 },
+        "p9": { "x": 14, "y": 12 }
+      },
+      "effects": [
+        { "kind": "orb", "at": { "x": 0, "y": -62 }, "color": "red" },
+        { "kind": "orb", "at": { "x": -50, "y": -62 } },
+        { "kind": "orb", "at": { "x": 50, "y": -62 } },
+        { "kind": "orb", "at": { "x": -40, "y": 30 } },
+        { "kind": "orb", "at": { "x": 40, "y": 30 } },
+        { "kind": "arrow", "from": { "x": 0, "y": -42 }, "to": { "x": 0, "y": -54 } },
+        { "kind": "arrow", "from": { "x": 22, "y": -32 }, "to": { "x": 44.5, "y": -56.1 } },
+        { "kind": "arrow", "from": { "x": -22, "y": -32 }, "to": { "x": -44.5, "y": -56.1 } },
+        { "kind": "arrow", "from": { "x": 18, "y": -6 }, "to": { "x": 35.8, "y": 23.2 } },
+        { "kind": "arrow", "from": { "x": -18, "y": -6 }, "to": { "x": -35.8, "y": 23.2 } }
+      ]
+    },
+    {
+      "id": "2",
+      "label": "Soak and jump",
+      "caption": "The main tank blocks the red orb and one player stands in each blue orb. At the same time, Ludra sends out two rings from his hands, the left one first and the right one close behind. Jump over both without leaving your orb.",
+      "actors": {
+        "p5": { "x": 0, "y": -62 },
+        "p1": { "x": 50, "y": -62 },
+        "p8": { "x": -50, "y": -62 },
+        "p3": { "x": 40, "y": 30 },
+        "p7": { "x": -40, "y": 30 }
+      },
+      "effects": [
+        { "kind": "orb", "at": { "x": 0, "y": -62 }, "color": "red" },
+        { "kind": "orb", "at": { "x": -50, "y": -62 } },
+        { "kind": "orb", "at": { "x": 50, "y": -62 } },
+        { "kind": "orb", "at": { "x": -40, "y": 30 } },
+        { "kind": "orb", "at": { "x": 40, "y": 30 } },
+        { "kind": "ring", "at": { "x": -30, "y": -104 }, "r": 250, "durMs": 5000 },
+        { "kind": "ring", "at": { "x": 30, "y": -104 }, "r": 250, "durMs": 5000, "delayMs": 400 }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Done",
+      "caption": "The orbs are gone. Go back to your spots and carry on the fight.",
+      "actors": {
+        "p5": { "x": 0, "y": -42 },
+        "p1": { "x": 22, "y": -32 },
+        "p8": { "x": -22, "y": -32 },
+        "p3": { "x": 18, "y": -6 },
+        "p7": { "x": -18, "y": -6 }
+      }
+    }
+  ]
+}

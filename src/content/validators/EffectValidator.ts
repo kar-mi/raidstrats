@@ -31,10 +31,12 @@ export class EffectValidator {
         if (typeof cell !== 'string' || !new Grid(grid).cellCenter(cell)) this.v.fail(`${p}.cells[${i}]`, 'expected a cell on the grid, like A1');
       });
     },
-    orb: (e, p) => this.target(e.at, `${p}.at`),
+    orb: (e, p) => {
+      this.target(e.at, `${p}.at`);
+      if (e.color !== undefined) this.v.oneOf(e.color, ['red', 'blue'], `${p}.color`, 'expected red or blue');
+    },
     band: (e, p) => this.band(e, p),
     lightning: (e, p) => {
-      if (this.arena.grid !== undefined) this.v.fail(`${p}.kind`, 'lightning needs a round arena');
       this.band(e, p);
       this.v.oneOf(e.hit, ['line', 'outside'], `${p}.hit`, 'expected line or outside');
       this.v.optionalDuration(e.chargeMs, `${p}.chargeMs`);
@@ -43,6 +45,7 @@ export class EffectValidator {
       this.point(e.at, `${p}.at`);
       this.v.positive(e.r, `${p}.r`);
       this.v.optionalDuration(e.durMs, `${p}.durMs`);
+      this.v.optionalDuration(e.delayMs, `${p}.delayMs`);
     },
     sweep: (e, p) => {
       this.point(e.from, `${p}.from`);

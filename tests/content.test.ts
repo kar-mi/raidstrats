@@ -61,9 +61,9 @@ describe('mechanic animations', () => {
     ['a case for an unknown option', (a: MechanicAnimation) => { a.stops[0].cases = [{ when: { nope: 'x' } }]; }],
     ['a case for an unknown choice', (a: MechanicAnimation) => { a.options = [{ id: 'dir', label: 'Direction', choices: [{ id: 'l', label: 'L' }, { id: 'r', label: 'R' }] }]; a.stops[0].cases = [{ when: { dir: 'up' } }]; }],
     ['a ring with no radius', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'ring', at: { x: 0, y: 0 }, r: 0 }]; }],
+    ['a ring with a negative delay', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'ring', at: { x: 0, y: 0 }, r: 10, delayMs: -1 }]; }],
     ['a band with no width', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'band', from: { x: 0, y: 0 }, to: { x: 10, y: 10 }, width: 0 }]; }],
     ['a lightning line with an unknown hit', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'lightning', from: { x: -100, y: 0 }, to: { x: 100, y: 0 }, hit: 'both' as 'line' }]; }],
-    ['lightning on a grid arena', (a: MechanicAnimation) => { a.grid = 6; a.stops[0].effects = [{ kind: 'lightning', from: { x: -100, y: 0 }, to: { x: 100, y: 0 }, hit: 'line' }]; }],
     ['a sweep with no gap width', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'sweep', from: { x: 0, y: 100 }, to: { x: 0, y: -100 }, gaps: [0], gapWidth: 0 }]; }],
     ['a sweep gap that is not a number', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'sweep', from: { x: 0, y: 100 }, to: { x: 0, y: -100 }, gaps: ['p1' as unknown as number] }]; }],
     ['a donut whose outer edge is inside its inner edge', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'donut', inner: 88, outer: 50 }]; }],
@@ -72,6 +72,7 @@ describe('mechanic animations', () => {
     ['a cone at an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'nobody', stage: 'telegraph' }]; }],
     ['a cone wider than a circle', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank', stage: 'telegraph', angle: 400 }]; }],
     ['a cone with no stage', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank' } as AnimEffect]; }],
-    ['an unknown player color', (a: MechanicAnimation) => { a.stops[0].actors = { rahu: { color: 'green' as 'red' } }; }],
+    ['an orb with an unknown color', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'orb', at: { x: 0, y: 0 }, color: 'green' as 'red' }]; }],
+    ['an unknown player color',(a: MechanicAnimation) => { a.stops[0].actors = { rahu: { color: 'green' as 'red' } }; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });
 });

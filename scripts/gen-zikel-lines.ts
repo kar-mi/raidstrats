@@ -20,14 +20,17 @@ const TOKEN = 6.5;
 const CLEAR = HALF + TOKEN + 1.5; // centre distance from the line axis to be safely outside it
 const ROWS = [-7, 0, 7];
 const SPACING = 9.8; // players may overlap slightly (tokens are 13 across)
-const GAPS = [-80, -48, -16, 16, 48, 80]; // evenly spaced, 32 apart
+const GAPS = [-70, -42, -14, 14, 42, 70]; // one per grid column, 28 apart
 const GAP_W = 14;
-const LUDRA = pt(0, -107);
+// Phase 2 arena: the square bingo grid, half-width 84 (Grid.HALF). Ludra stands just off its north edge.
+const SQUARE = 84;
+const inSquare = (p: P) => Math.max(Math.abs(p.x), Math.abs(p.y)) <= SQUARE - TOKEN;
+const LUDRA = pt(0, -104);
 const SWEEPS: [P, P][] = [
-  [pt(0, 100), pt(0, -100)], // south to north
-  [pt(100, 0), pt(-100, 0)], // east to west
-  [pt(-100, 0), pt(100, 0)], // west to east
-  [pt(0, -100), pt(0, 100)], // north to south
+  [pt(0, SQUARE), pt(0, -SQUARE)], // south to north
+  [pt(SQUARE, 0), pt(-SQUARE, 0)], // east to west
+  [pt(-SQUARE, 0), pt(SQUARE, 0)], // west to east
+  [pt(0, -SQUARE), pt(0, SQUARE)], // north to south
 ];
 const SWEEP_NAME = ['south to north', 'east to west', 'west to east', 'north to south'];
 
@@ -45,9 +48,9 @@ function slots(k: number, side: number): P[] {
   const out: P[] = [];
   for (const g of GAPS) for (const c of ROWS) {
     const t = (g - c * dot(m, n)) / dot(d, n);
-    if (Math.sign(t) !== side || Math.abs(t) < 14 || Math.abs(t) > 93) continue;
+    if (Math.sign(t) !== side || Math.abs(t) < 14) continue;
     const p = add({ x: d.x * t, y: d.y * t }, m, c);
-    if (dist(p, LUDRA) < 14 + TOKEN + 1) continue;
+    if (!inSquare(p) || dist(p, LUDRA) < 14 + TOKEN + 1) continue;
     out.push(p);
   }
   return out.sort((a, b) => Math.abs(Math.hypot(a.x, a.y) - 58) - Math.abs(Math.hypot(b.x, b.y) - 58));
@@ -96,7 +99,7 @@ function check(label: string, pos: Record<string, P>, k: number, inside: boolean
     const p = pos[id], c = Math.abs(dot(p, m));
     if (inside && c > HALF - TOKEN + 0.01) warn.push(`${label} ${id} sticks out of the line (${c.toFixed(1)})`);
     if (!inside && c < CLEAR - 0.01) warn.push(`${label} ${id} is in the line (${c.toFixed(1)})`);
-    if (Math.hypot(p.x, p.y) > 100 - TOKEN) warn.push(`${label} ${id} is off the arena`);
+    if (!inSquare(p)) warn.push(`${label} ${id} is off the arena`);
     if (dist(p, LUDRA) < 14 + TOKEN) warn.push(`${label} ${id} overlaps Ludra`);
     if (inside) {
       const s = dot(p, wallAxis(k));
@@ -123,7 +126,9 @@ function arrows(from: Record<string, P>, to: Record<string, P>) {
 
 const lightning = (k: number, hit: 'line' | 'outside') => {
   const d = dir(ANGLES[k]);
-  return { kind: 'lightning', from: pt(-d.x * 100, -d.y * 100), to: pt(d.x * 100, d.y * 100), width: BAND_W, hit };
+  // Run edge to edge across the square, corner to corner on the diagonals.
+  const s = SQUARE / Math.max(Math.abs(d.x), Math.abs(d.y));
+  return { kind: 'lightning', from: pt(-d.x * s, -d.y * s), to: pt(d.x * s, d.y * s), width: BAND_W, hit };
 };
 
 // Start: stacked north under Ludra, red on the east half (right, facing Ludra) and blue on the west.
@@ -175,7 +180,8 @@ ANGLES.forEach((_deg, k) => {
 const animation = {
   id: 'zikel-lines-movement',
   title: 'Zikel lines: movement',
-  caption: 'Ludra is north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand in line with a gap. In the fight, the laser walls are thinner than drawn here.',
+  grid: 6,
+  caption: 'The square phase 2 arena, with Ludra north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand in line with a gap. In the fight, the laser walls are thinner than drawn here.',
   options: [{ id: 'colors', label: 'Colors', choices: [{ id: 'off', label: 'No colors' }, { id: 'on', label: 'Red and blue' }] }],
   actors: [
     { id: 'ludra', kind: 'boss', label: 'Ludra' },

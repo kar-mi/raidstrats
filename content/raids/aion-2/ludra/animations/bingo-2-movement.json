@@ -239,8 +239,8 @@
     {
       "id": "4",
       "label": "Rings",
-      "caption": "Jump over both rings.",
-      "effects": [{ "kind": "ring", "at": { "x": -30, "y": -112 }, "r": 250 }, { "kind": "ring", "at": { "x": 30, "y": -112 }, "r": 250 }],
+      "caption": "Jump over both rings: the left one goes out first and the right one follows close behind.",
+      "effects": [{ "kind": "ring", "at": { "x": -30, "y": -112 }, "r": 250, "durMs": 5000 }, { "kind": "ring", "at": { "x": 30, "y": -112 }, "r": 250, "durMs": 5000, "delayMs": 400 }],
       "cases": [
         {
           "when": { "tanks": "v1" },

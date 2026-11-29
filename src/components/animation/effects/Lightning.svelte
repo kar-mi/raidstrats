@@ -6,17 +6,18 @@
   import { bandBolts, bandPoints, bandStrip, outsideBandPath } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 
-  let { effect, moment, clip }: { effect: LightningEffect; moment: Moment; clip: string } = $props();
+  let { effect, moment, clip, square }: { effect: LightningEffect; moment: Moment; clip: string; square?: number } = $props();
   const w = $derived(effect.width ?? 30);
   const s = $derived(moment.lightning(effect.hit, effect.chargeMs));
   const band = $derived(bandPoints(effect.from, effect.to, w));
-  const outside = $derived(outsideBandPath(effect.from, effect.to, w));
-  const lineBolts = $derived(bandBolts(effect.from, effect.to, w));
-  const outsideBolts = $derived(effect.hit === 'outside' ? bandBolts(effect.from, effect.to, w, true) : []);
+  const outside = $derived(outsideBandPath(effect.from, effect.to, w, square));
+  const lineBolts = $derived(bandBolts(effect.from, effect.to, w, false, square));
+  const outsideBolts = $derived(effect.hit === 'outside' ? bandBolts(effect.from, effect.to, w, true, square) : []);
   const reach = $derived((w / 2) * s.fill);
   const { lightning: L } = palette;
 </script>
 
+<g clip-path="url(#{clip})">
 {#if s.telegraph > 0}
   <polygon points={band} fill={palette.bait} fill-opacity={0.22 * s.telegraph} stroke={palette.bait} stroke-opacity={0.7 * s.telegraph} stroke-width=".6"/>
   <!-- Two strips close in from the long edges, darkening the line as it charges. -->
@@ -35,6 +36,7 @@
   {@render bolts(outsideBolts, s.outside)}
   {#if s.flash > 0}<path d={outside} fill-rule="evenodd" fill={L.bolt} fill-opacity={0.6 * s.flash}/>{/if}
 {/if}
+</g>
 
 {#snippet bolts(list: string[], alpha: number)}
   <g clip-path="url(#{clip})" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity={alpha}>

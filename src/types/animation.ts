@@ -15,14 +15,16 @@ export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number }
 export interface ArrowEffect { kind: 'arrow'; from: Point | string; to: Point | string }
 /** Cells like "A1": column letter west→east, row number north→south. Grid arenas only. */
 export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' }
-export interface OrbEffect { kind: 'orb'; at: Point | string }
+/** Blue by default. */
+export interface OrbEffect { kind: 'orb'; at: Point | string; color?: PlayerColor }
 export interface BandEffect { kind: 'band'; from: Point; to: Point; width?: number }
 /**
  * A lightning line across the round arena. `hit: 'line'`: a yellow telegraph charges, flashes purple and leaves a purple line on the ground.
- * `hit: 'outside'`: that purple line is still down while actors move in, then the arena outside it flashes purple.
+ * `hit: 'outside'`: that purple line is still down while actors move in, then the arena outside it flashes purple. Works on round and square (grid) arenas.
  */
 export interface LightningEffect { kind: 'lightning'; from: Point; to: Point; width?: number; hit: 'line' | 'outside'; chargeMs?: number }
-export interface RingEffect { kind: 'ring'; at: Point; r: number; durMs?: number }
+/** An expanding ring. `delayMs` holds it back after actors arrive, so several rings can go out one after another. */
+export interface RingEffect { kind: 'ring'; at: Point; r: number; durMs?: number; delayMs?: number }
 
 /**
  * A wall at right angles to its travel, spanning the arena, whose centre moves from `from` to `to`.

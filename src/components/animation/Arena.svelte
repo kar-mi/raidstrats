@@ -11,7 +11,7 @@
 
 <defs>
   <pattern id="grid-{uid}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0v16" fill="none" stroke={palette.gridLine} stroke-width=".3"/></pattern>
-  <clipPath id="arena-{uid}"><circle r="100"/></clipPath>
+  <clipPath id="arena-{uid}">{#if grid}<rect x={-H} y={-H} width={H * 2} height={H * 2}/>{:else}<circle r="100"/>{/if}</clipPath>
   <marker id="head-{uid}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill={palette.arrow}/></marker>
 </defs>
 <rect x="-120" y="-120" width="240" height="240" fill={palette.background}/>

@@ -37,10 +37,13 @@ export class FrameTimeline {
   readonly arrive: number;
   readonly end: number;
   readonly holdEnd: number;
+  /** When, after actors arrive, finished rings are frozen for the resting snapshot: the first ring half-way out, the later ones behind it. */
+  readonly ringRest: number;
 
   constructor(readonly frame: Frame, readonly reduced: boolean) {
     const lines = frame.effects.flatMap(e => (e.kind === 'line' ? [e] : []));
-    const plays = frame.effects.flatMap(e => (e.kind === 'ring' ? [e.durMs ?? RING_MS] : e.kind === 'sweep' ? [e.durMs ?? SWEEP_MS]
+    this.ringRest = Math.min(Infinity, ...frame.effects.flatMap(e => (e.kind === 'ring' ? [(e.delayMs ?? 0) + (e.durMs ?? RING_MS) / 2] : [])));
+    const plays = frame.effects.flatMap(e => (e.kind === 'ring' ? [(e.delayMs ?? 0) + (e.durMs ?? RING_MS)] : e.kind === 'sweep' ? [e.durMs ?? SWEEP_MS]
       : e.kind === 'tornado' ? [TORNADO_WARN_MS + (e.durMs ?? TORNADO_MS)]
       : e.kind === 'cone' ? [e.stage === 'telegraph' ? FADE_MS + (e.chargeMs ?? CHARGE_MS) : FLASH_MS]
       : e.kind === 'lightning' ? [FADE_MS + (e.hit === 'line' ? e.chargeMs ?? CHARGE_MS : 0) + FLASH_MS] : []));
@@ -110,10 +113,16 @@ export class Moment {
     };
   }
 
-  /** A ring expands once after actors arrive, then rests as a dimmed snapshot half-way out so a paused step still shows it. */
-  ring(r: number, durMs = RING_MS): RingState {
-    const { u, alpha } = this.playOnce(durMs, ease);
-    return { radius: r * u, alpha };
+  /**
+   * A ring expands once, `delayMs` after actors arrive, then rests as a dimmed snapshot so a paused step still shows it.
+   * Every ring in the frame rests at the same moment (see `ringRest`), so staggered rings stay staggered in the snapshot.
+   */
+  ring(r: number, durMs = RING_MS, delayMs = 0): RingState {
+    const { u, alpha } = this.playOnce(durMs, ease, delayMs);
+    const { reduced, arrive, ringRest } = this.timeline;
+    if (!reduced && this.t < arrive + delayMs + durMs) return { radius: r * u, alpha };
+    const rest = clamp01((ringRest - delayMs) / durMs);
+    return { radius: r * ease(rest), alpha: rest > 0 ? alpha : 0 };
   }
 
   /** A wall sweeps across once after actors arrive, then rests as a dimmed snapshot half-way across. */

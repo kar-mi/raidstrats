@@ -1,0 +1,86 @@
+{
+  "id": "orbs-1-flow",
+  "title": "Orbs (phase 1): step by step",
+  "caption": "Top-down view with Ludra in the middle, facing north toward the tank. Red: the orb the tank blocks. Blue: orbs a player must soak. Soakers here are examples.",
+  "actors": [
+    { "id": "ludra", "kind": "boss", "label": "Ludra" },
+    { "id": "p1", "kind": "player", "label": "1", "role": "dps" },
+    { "id": "p2", "kind": "player", "label": "2", "role": "healer" },
+    { "id": "p3", "kind": "player", "label": "3", "role": "dps" },
+    { "id": "p4", "kind": "player", "label": "4", "role": "healer" },
+    { "id": "p5", "kind": "player", "label": "5", "role": "tank" },
+    { "id": "p6", "kind": "player", "label": "6", "role": "healer" },
+    { "id": "p7", "kind": "player", "label": "7", "role": "dps" },
+    { "id": "p8", "kind": "player", "label": "8", "role": "dps" },
+    { "id": "p9", "kind": "player", "label": "9", "role": "healer" },
+    { "id": "p10", "kind": "player", "label": "10", "role": "tank" }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Roar",
+      "caption": "Ludra roars and breathes into the sky. The tank keeps him facing north.",
+      "actors": {
+        "ludra": { "x": 0, "y": 0 },
+        "p5": { "x": 0, "y": -22 },
+        "p10": { "x": -12, "y": -26 },
+        "p1": { "x": 20, "y": -18 },
+        "p8": { "x": -22, "y": -16 },
+        "p3": { "x": 24, "y": 10 },
+        "p7": { "x": -24, "y": 10 },
+        "p2": { "x": -10, "y": 30 },
+        "p4": { "x": 10, "y": 30 },
+        "p6": { "x": 0, "y": 40 },
+        "p9": { "x": -20, "y": 34 }
+      }
+    },
+    {
+      "id": "2",
+      "label": "Orbs spawn",
+      "caption": "Five orbs spawn. Red is north of Ludra, in front of him. The four blue orbs sit north-east, north-west, south-east and south-west, closer to north and south than to east and west. Each soaker heads to their orb.",
+      "effects": [
+        { "kind": "orb", "at": { "x": 0, "y": -45 }, "color": "red" },
+        { "kind": "orb", "at": { "x": 42, "y": -50 } },
+        { "kind": "orb", "at": { "x": -42, "y": -50 } },
+        { "kind": "orb", "at": { "x": 42, "y": 50 } },
+        { "kind": "orb", "at": { "x": -42, "y": 50 } },
+        { "kind": "arrow", "from": { "x": 0, "y": -22 }, "to": { "x": 0, "y": -36 } },
+        { "kind": "arrow", "from": { "x": 20, "y": -18 }, "to": { "x": 37.5, "y": -43.4 } },
+        { "kind": "arrow", "from": { "x": -22, "y": -16 }, "to": { "x": -37.9, "y": -43.1 } },
+        { "kind": "arrow", "from": { "x": 24, "y": 10 }, "to": { "x": 38.7, "y": 42.7 } },
+        { "kind": "arrow", "from": { "x": -24, "y": 10 }, "to": { "x": -38.7, "y": 42.7 } }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Soak",
+      "caption": "The main tank takes the red orb with a block. One player stands in each blue orb; if a blue orb isn't soaked, the whole party takes high damage. Everyone else stays clear.",
+      "actors": {
+        "p5": { "x": 0, "y": -45 },
+        "p1": { "x": 42, "y": -50 },
+        "p8": { "x": -42, "y": -50 },
+        "p3": { "x": 42, "y": 50 },
+        "p7": { "x": -42, "y": 50 }
+      },
+      "effects": [
+        { "kind": "orb", "at": { "x": 0, "y": -45 }, "color": "red" },
+        { "kind": "orb", "at": { "x": 42, "y": -50 } },
+        { "kind": "orb", "at": { "x": -42, "y": -50 } },
+        { "kind": "orb", "at": { "x": 42, "y": 50 } },
+        { "kind": "orb", "at": { "x": -42, "y": 50 } }
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Done",
+      "caption": "The orbs are gone. Go back to your spots and carry on the fight.",
+      "actors": {
+        "p5": { "x": 0, "y": -22 },
+        "p1": { "x": 20, "y": -18 },
+        "p8": { "x": -22, "y": -16 },
+        "p3": { "x": 24, "y": 10 },
+        "p7": { "x": -24, "y": 10 }
+      }
+    }
+  ]
+}
