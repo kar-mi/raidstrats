@@ -107,11 +107,11 @@
           "title": "Uruguru",
           "hp": [{ "from": 80 }, { "from": 60 }],
           "hpApprox": true,
-          "summary": "Ludra seals the arena with a red donut around the edge, then uses a fixed sequence of attacks.",
+          "summary": "Ludra seals the arena with a red donut around the edge, then uses a fixed sequence of attacks. Follow the animation below.",
           "steps": [
             "Ludra seals the arena with a red donut around the edge. One player is marked with an eye, for later.",
-            "Tornado AoEs come out from the center and travel outward. They can root players they hit.",
-            "Two or three blue orbs appear. Each must be soaked by a player.",
+            "Tornado AoEs come out from the center and travel outward on the cardinals and intercardinals. Stand in the gaps. They can root players they hit.",
+            "Two or three blue orbs appear. Each must be soaked by a player. One set has 2 orbs and the other 3, in either order, on random cardinals.",
             "The player with the eye gets a cone breath attack baited on them. Try to bait it in the same spot each time.",
             "Ludra raises his hand, and fast circle AoEs are baited on each player.",
             "Tornadoes again, as in step 2.",
@@ -122,7 +122,8 @@
           "roleNotes": [
             { "role": "Eye marker", "text": "Bait both cone breaths in the same spot, away from the party." },
             { "role": "Healers", "text": "Heal the grouped party through the damage over time at the end." }
-          ]
+          ],
+          "animations": ["uruguru-flow"]
         },
         {
           "id": "bingo-1",

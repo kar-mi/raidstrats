@@ -1,0 +1,226 @@
+{
+  "id": "uruguru-flow",
+  "title": "Uruguru: step by step",
+  "caption": "Top-down view of the arena with Ludra in the middle. Red ring: the seal around the edge. Pale swirls: tornadoes. Orb and bait spots are examples from one pull.",
+  "actors": [
+    { "id": "ludra", "kind": "boss", "label": "Ludra" },
+    { "id": "p1", "kind": "player", "label": "1", "role": "dps" },
+    { "id": "p2", "kind": "player", "label": "2", "role": "healer" },
+    { "id": "p3", "kind": "player", "label": "3", "role": "dps" },
+    { "id": "p4", "kind": "player", "label": "4", "role": "healer" },
+    { "id": "p5", "kind": "player", "label": "5", "role": "tank" },
+    { "id": "p6", "kind": "player", "label": "6", "role": "healer" },
+    { "id": "p7", "kind": "player", "label": "7", "role": "dps" },
+    { "id": "p8", "kind": "player", "label": "8", "role": "dps" },
+    { "id": "p9", "kind": "player", "label": "9", "role": "healer" },
+    { "id": "p10", "kind": "player", "label": "10", "role": "tank" }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Seal",
+      "caption": "Ludra seals the arena with a red donut around the edge. One player is marked with an eye for the breath later; here it is player 7.",
+      "actors": {
+        "ludra": { "x": 0, "y": 0 },
+        "p1": { "x": 12, "y": 26 },
+        "p2": { "x": -12, "y": 26 },
+        "p3": { "x": 24, "y": 36 },
+        "p4": { "x": 0, "y": 36 },
+        "p5": { "x": -24, "y": 36 },
+        "p6": { "x": 12, "y": 46 },
+        "p7": { "x": -12, "y": 46, "marker": "eye" },
+        "p8": { "x": 30, "y": 50 },
+        "p9": { "x": -30, "y": 50 },
+        "p10": { "x": 0, "y": 56 }
+      },
+      "effects": [{ "kind": "donut", "inner": 88 }]
+    },
+    {
+      "id": "2",
+      "label": "Tornadoes",
+      "caption": "Spread into the gaps between the cardinals and intercardinals. Tornadoes come out from the centre on all 8 directions and root anyone they hit.",
+      "actors": {
+        "p1": { "x": 46.2, "y": -19.1 },
+        "p2": { "x": 46.2, "y": 19.1 },
+        "p3": { "x": 19.1, "y": -46.2 },
+        "p4": { "x": 19.1, "y": 46.2 },
+        "p5": { "x": -19.1, "y": 46.2 },
+        "p6": { "x": -46.2, "y": 19.1 },
+        "p7": { "x": -46.2, "y": -19.1 },
+        "p8": { "x": -19.1, "y": -46.2 },
+        "p9": { "x": -26.8, "y": 64.7 },
+        "p10": { "x": 26.8, "y": 64.7 }
+      },
+      "effects": [
+        { "kind": "donut", "inner": 88 },
+        { "kind": "tornado", "from": { "x": 0, "y": -14 }, "to": { "x": 0, "y": -86 } },
+        { "kind": "tornado", "from": { "x": 9.9, "y": -9.9 }, "to": { "x": 60.8, "y": -60.8 } },
+        { "kind": "tornado", "from": { "x": 14, "y": 0 }, "to": { "x": 86, "y": 0 } },
+        { "kind": "tornado", "from": { "x": 9.9, "y": 9.9 }, "to": { "x": 60.8, "y": 60.8 } },
+        { "kind": "tornado", "from": { "x": 0, "y": 14 }, "to": { "x": 0, "y": 86 } },
+        { "kind": "tornado", "from": { "x": -9.9, "y": 9.9 }, "to": { "x": -60.8, "y": 60.8 } },
+        { "kind": "tornado", "from": { "x": -14, "y": 0 }, "to": { "x": -86, "y": 0 } },
+        { "kind": "tornado", "from": { "x": -9.9, "y": -9.9 }, "to": { "x": -60.8, "y": -60.8 } }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Orbs (2)",
+      "caption": "Blue orbs appear, here north and east. One player soaks each. One set has 2 orbs and the other has 3, in either order, and they land on random cardinals.",
+      "actors": {
+        "p3": { "x": 0, "y": -65 },
+        "p1": { "x": 65, "y": 0 }
+      },
+      "effects": [
+        { "kind": "donut", "inner": 88 },
+        { "kind": "arrow", "from": { "x": 19.1, "y": -46.2 }, "to": { "x": 3, "y": -61 } },
+        { "kind": "arrow", "from": { "x": 46.2, "y": -19.1 }, "to": { "x": 61, "y": -3 } },
+        { "kind": "orb", "at": { "x": 0, "y": -65 } },
+        { "kind": "orb", "at": { "x": 65, "y": 0 } }
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Breath",
+      "caption": "The eye player baits Ludra's cone breath away from the party while everyone else groups on the other side. South is only an example: bait it in the same spot both times.",
+      "actors": {
+        "p7": { "x": 0, "y": 78 },
+        "p1": { "x": 12, "y": -32 },
+        "p2": { "x": -12, "y": -32 },
+        "p3": { "x": 0, "y": -44 },
+        "p4": { "x": 24, "y": -44 },
+        "p5": { "x": -24, "y": -44 },
+        "p6": { "x": 12, "y": -56 },
+        "p8": { "x": -12, "y": -56 },
+        "p9": { "x": 30, "y": -30 },
+        "p10": { "x": -30, "y": -30 }
+      },
+      "effects": [
+        { "kind": "donut", "inner": 88 },
+        { "kind": "arrow", "from": { "x": -46.2, "y": -19.1 }, "to": { "x": -3, "y": 74 } },
+        { "kind": "cone", "from": "ludra", "to": "p7" }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Baited AoEs",
+      "caption": "Ludra raises his hand and fast circle AoEs are baited on every player. Spread out so they don't overlap, then step out as soon as they appear.",
+      "actors": {
+        "p1": { "x": 29.6, "y": -12.2 },
+        "p2": { "x": 29.6, "y": 12.2 },
+        "p3": { "x": 12.2, "y": -29.6 },
+        "p4": { "x": 12.2, "y": 29.6 },
+        "p5": { "x": -12.2, "y": 29.6 },
+        "p6": { "x": -29.6, "y": 12.2 },
+        "p7": { "x": -29.6, "y": -12.2 },
+        "p8": { "x": -12.2, "y": -29.6 },
+        "p9": { "x": -21, "y": 50.8 },
+        "p10": { "x": 21, "y": 50.8 }
+      },
+      "effects": [
+        { "kind": "donut", "inner": 88 },
+        { "kind": "puddle", "at": "p1", "r": 9 },
+        { "kind": "puddle", "at": "p2", "r": 9 },
+        { "kind": "puddle", "at": "p3", "r": 9 },
+        { "kind": "puddle", "at": "p4", "r": 9 },
+        { "kind": "puddle", "at": "p5", "r": 9 },
+        { "kind": "puddle", "at": "p6", "r": 9 },
+        { "kind": "puddle", "at": "p7", "r": 9 },
+        { "kind": "puddle", "at": "p8", "r": 9 },
+        { "kind": "puddle", "at": "p9", "r": 9 },
+        { "kind": "puddle", "at": "p10", "r": 9 }
+      ]
+    },
+    {
+      "id": "6",
+      "label": "Tornadoes again",
+      "caption": "Step out of your AoE and into a gap. The tornadoes come out on the same 8 directions as before.",
+      "actors": {
+        "p1": { "x": 46.2, "y": -19.1 },
+        "p2": { "x": 46.2, "y": 19.1 },
+        "p3": { "x": 19.1, "y": -46.2 },
+        "p4": { "x": 19.1, "y": 46.2 },
+        "p5": { "x": -19.1, "y": 46.2 },
+        "p6": { "x": -46.2, "y": 19.1 },
+        "p7": { "x": -46.2, "y": -19.1 },
+        "p8": { "x": -19.1, "y": -46.2 },
+        "p9": { "x": -28.7, "y": 69.3 },
+        "p10": { "x": 28.7, "y": 69.3 }
+      },
+      "effects": [
+        { "kind": "donut", "inner": 88 },
+        { "kind": "tornado", "from": { "x": 0, "y": -14 }, "to": { "x": 0, "y": -86 } },
+        { "kind": "tornado", "from": { "x": 9.9, "y": -9.9 }, "to": { "x": 60.8, "y": -60.8 } },
+        { "kind": "tornado", "from": { "x": 14, "y": 0 }, "to": { "x": 86, "y": 0 } },
+        { "kind": "tornado", "from": { "x": 9.9, "y": 9.9 }, "to": { "x": 60.8, "y": 60.8 } },
+        { "kind": "tornado", "from": { "x": 0, "y": 14 }, "to": { "x": 0, "y": 86 } },
+        { "kind": "tornado", "from": { "x": -9.9, "y": 9.9 }, "to": { "x": -60.8, "y": 60.8 } },
+        { "kind": "tornado", "from": { "x": -14, "y": 0 }, "to": { "x": -86, "y": 0 } },
+        { "kind": "tornado", "from": { "x": -9.9, "y": -9.9 }, "to": { "x": -60.8, "y": -60.8 } }
+      ]
+    },
+    {
+      "id": "7",
+      "label": "Orbs (3)",
+      "caption": "The second set of orbs, here 3 of them: south, east and west. One player soaks each.",
+      "actors": {
+        "p4": { "x": 0, "y": 65 },
+        "p1": { "x": 65, "y": 0 },
+        "p6": { "x": -65, "y": 0 }
+      },
+      "effects": [
+        { "kind": "donut", "inner": 88 },
+        { "kind": "arrow", "from": { "x": 19.1, "y": 46.2 }, "to": { "x": 3, "y": 61 } },
+        { "kind": "arrow", "from": { "x": 46.2, "y": -19.1 }, "to": { "x": 61, "y": -3 } },
+        { "kind": "arrow", "from": { "x": -46.2, "y": 19.1 }, "to": { "x": -61, "y": 3 } },
+        { "kind": "orb", "at": { "x": 0, "y": 65 } },
+        { "kind": "orb", "at": { "x": 65, "y": 0 } },
+        { "kind": "orb", "at": { "x": -65, "y": 0 } }
+      ]
+    },
+    {
+      "id": "8",
+      "label": "Breath again",
+      "caption": "The eye player baits the second breath in the same spot as the first, and the party groups on the other side again.",
+      "actors": {
+        "p7": { "x": 0, "y": 78 },
+        "p1": { "x": 12, "y": -32 },
+        "p2": { "x": -12, "y": -32 },
+        "p3": { "x": 0, "y": -44 },
+        "p4": { "x": 24, "y": -44 },
+        "p5": { "x": -24, "y": -44 },
+        "p6": { "x": 12, "y": -56 },
+        "p8": { "x": -12, "y": -56 },
+        "p9": { "x": 30, "y": -30 },
+        "p10": { "x": -30, "y": -30 }
+      },
+      "effects": [
+        { "kind": "donut", "inner": 88 },
+        { "kind": "arrow", "from": { "x": -46.2, "y": -19.1 }, "to": { "x": -3, "y": 74 } },
+        { "kind": "cone", "from": "ludra", "to": "p7" }
+      ]
+    },
+    {
+      "id": "9",
+      "label": "Red circle",
+      "caption": "Ludra flies up and breathes a big red circle onto the middle. Get out of it. The area around it still deals damage over time, so group up between the circle and the seal to make healing easier.",
+      "actors": {
+        "ludra": { "hidden": true },
+        "p7": { "x": 26, "y": -62, "marker": null },
+        "p1": { "x": -10, "y": -64 },
+        "p2": { "x": 10, "y": -64 },
+        "p3": { "x": 0, "y": -76 },
+        "p4": { "x": -20, "y": -74 },
+        "p5": { "x": 20, "y": -74 },
+        "p6": { "x": -26, "y": -62 },
+        "p8": { "x": -10, "y": -78 },
+        "p9": { "x": 10, "y": -78 },
+        "p10": { "x": -32, "y": -70 }
+      },
+      "effects": [
+        { "kind": "donut", "inner": 88 },
+        { "kind": "puddle", "at": { "x": 0, "y": 0 }, "r": 55 }
+      ]
+    }
+  ]
+}

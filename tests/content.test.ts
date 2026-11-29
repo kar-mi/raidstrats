@@ -4,7 +4,7 @@ import { CatalogValidator } from '../src/content/CatalogValidator';
 import type { AssetCheck } from '../src/content/Validator';
 import { ApiRouter } from '../src/server/ApiRouter';
 import { CatalogIndex } from '../src/lib/CatalogIndex';
-import type { Catalog, MechanicAnimation } from '../src/types';
+import type { AnimEffect, Catalog, MechanicAnimation } from '../src/types';
 
 const validateCatalog = (c: unknown, assetExists?: AssetCheck) => new CatalogValidator(assetExists).validate(c);
 const catalog = await loadCatalog();
@@ -66,6 +66,11 @@ describe('mechanic animations', () => {
     ['lightning on a grid arena', (a: MechanicAnimation) => { a.grid = 6; a.stops[0].effects = [{ kind: 'lightning', from: { x: -100, y: 0 }, to: { x: 100, y: 0 }, hit: 'line' }]; }],
     ['a sweep with no gap width', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'sweep', from: { x: 0, y: 100 }, to: { x: 0, y: -100 }, gaps: [0], gapWidth: 0 }]; }],
     ['a sweep gap that is not a number', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'sweep', from: { x: 0, y: 100 }, to: { x: 0, y: -100 }, gaps: ['p1' as unknown as number] }]; }],
+    ['a donut whose outer edge is inside its inner edge', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'donut', inner: 88, outer: 50 }]; }],
+    ['a donut on a grid arena', (a: MechanicAnimation) => { a.grid = 6; a.stops[0].effects = [{ kind: 'donut', inner: 88 }]; }],
+    ['a tornado with no end point', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'tornado', from: { x: 0, y: 0 } } as AnimEffect]; }],
+    ['a cone at an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'nobody' }]; }],
+    ['a cone wider than a circle', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank', angle: 400 }]; }],
     ['an unknown player color', (a: MechanicAnimation) => { a.stops[0].actors = { rahu: { color: 'green' as 'red' } }; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });
 });

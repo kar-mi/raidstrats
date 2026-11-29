@@ -11,6 +11,8 @@
   import AnimationOptions from './AnimationOptions.svelte';
   import Arrow from './effects/Arrow.svelte';
   import Band from './effects/Band.svelte';
+  import Cone from './effects/Cone.svelte';
+  import Donut from './effects/Donut.svelte';
   import Lightning from './effects/Lightning.svelte';
   import Line from './effects/Line.svelte';
   import Orb from './effects/Orb.svelte';
@@ -18,6 +20,7 @@
   import Ring from './effects/Ring.svelte';
   import Sweep from './effects/Sweep.svelte';
   import Tiles from './effects/Tiles.svelte';
+  import Tornado from './effects/Tornado.svelte';
 
   let { animation, startKey, paused = false, large = false, currentKey = $bindable(), choices = $bindable() }:
     { animation: MechanicAnimation; startKey?: string; paused?: boolean; large?: boolean; currentKey?: string; choices?: Choices } = $props();
@@ -43,7 +46,8 @@
     <Arena {grid} {uid}>
       {#snippet floor()}
         {#each frame.effects as e}
-          {#if e.kind === 'tiles' && e.tone !== 'bait' && grid}<Tiles effect={e} {grid} alpha={moment.effectAlpha}/>{/if}
+          {#if e.kind === 'tiles' && e.tone !== 'bait' && grid}<Tiles effect={e} {grid} alpha={moment.effectAlpha}/>
+          {:else if e.kind === 'donut'}<Donut effect={e}/>{/if}
         {/each}
       {/snippet}
     </Arena>
@@ -56,13 +60,15 @@
       {:else if e.kind === 'band'}<Band effect={e} alpha={moment.effectAlpha}/>
       {:else if e.kind === 'lightning'}<Lightning effect={e} {moment} clip="arena-{uid}"/>
       {:else if e.kind === 'sweep'}<Sweep effect={e} {moment} clip="arena-{uid}"/>
+      {:else if e.kind === 'tornado'}<Tornado effect={e} {moment}/>
       {:else if e.kind === 'orb'}<Orb at={player.at(e.at)}/>
       {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} alpha={moment.puddleAlpha}/>
       {:else if e.kind === 'arrow'}<Arrow from={player.at(e.from)} to={player.at(e.to)} alpha={moment.arrowAlpha} marker="head-{uid}"/>
       {/if}
     {/each}
     {#each frame.effects as e}
-      {#if e.kind === 'line'}<Line effect={e} from={player.at(e.from)} to={player.at(e.to)} state={moment.line}/>{/if}
+      {#if e.kind === 'line'}<Line effect={e} from={player.at(e.from)} to={player.at(e.to)} state={moment.line}/>
+      {:else if e.kind === 'cone'}<Cone effect={e} from={player.at(e.from)} to={player.at(e.to)} state={moment.line} clip="arena-{uid}"/>{/if}
     {/each}
 
     {#each animation.actors as a (a.id)}

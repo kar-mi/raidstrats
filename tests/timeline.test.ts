@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import type { AnimEffect } from '../src/types';
 import type { Frame } from '../src/lib/animation/FrameResolver';
-import { CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS } from '../src/lib/animation/Timeline';
+import { CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS, TORNADO_MS } from '../src/lib/animation/Timeline';
 import { Grid } from '../src/lib/animation/Grid';
-import { bandPoints, bandStrip, lineEnd, outsideBandPath, sweepSegments } from '../src/lib/animation/geometry';
+import { bandPoints, bandStrip, conePath, donutPath, lineEnd, outsideBandPath, sweepSegments } from '../src/lib/animation/geometry';
 
 const frame = (effects: AnimEffect[], moveMs = 1000, holdMs = 2000): Frame => ({ key: '1', stopIndex: 0, main: true, actors: {}, effects, caption: '', moveMs, holdMs });
 const line: AnimEffect = { kind: 'line', from: 'a', to: 'b', castMs: 2000 };
@@ -68,6 +68,21 @@ describe('FrameTimeline', () => {
     const tl = new FrameTimeline(frame([{ kind: 'ring', at: { x: 0, y: 0 }, r: 50 }, { kind: 'sweep', from: { x: 0, y: 0 }, to: { x: 1, y: 0 }, durMs: 4000 }]), false);
     expect(tl.end).toBe(tl.arrive + 4000 + FADE_MS);
   });
+  test('tornadoes travel once, then rest half-way; the longest sets the end', () => {
+    const t = (durMs?: number): AnimEffect => ({ kind: 'tornado', from: { x: 0, y: 0 }, to: { x: 0, y: -86 }, durMs });
+    const tl = new FrameTimeline(frame([t(), t(3000)]), false);
+    expect(tl.end).toBe(tl.arrive + 3000 + FADE_MS);
+    expect(tl.at(tl.arrive - 1).travel()).toEqual({ progress: 0, alpha: 0 });
+    expect(tl.at(tl.arrive + TORNADO_MS / 4).travel()).toEqual({ progress: 0.25, alpha: 1 });
+    expect(tl.at(tl.arrive + TORNADO_MS + FADE_MS).travel()).toEqual({ progress: 0.5, alpha: 0.85 });
+  });
+  test('cones cast and land like lines', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'cone', from: 'a', to: 'b', castMs: 2000 }]), false);
+    expect(tl.hasLine).toBe(true);
+    expect(tl.cast).toBe(600);
+    expect(tl.at(tl.impact).line.flash).toBeCloseTo(0.9);
+    expect(tl.end).toBe(tl.impact + FLASH_MS);
+  });
   test('reduced motion shows every frame settled', () => {
     const tl = new FrameTimeline(frame([arrow, line]), true);
     expect([tl.lead, tl.arrive]).toEqual([0, 0]);
@@ -95,6 +110,14 @@ describe('geometry', () => {
     const segs = sweepSegments({ x: 0, y: 100 }, { x: 0, y: -100 }, 0.5, [50], 20);
     expect(segs).toEqual([[{ x: -100, y: 0 }, { x: 40, y: 0 }], [{ x: 60, y: 0 }, { x: 100, y: 0 }]]);
     expect(sweepSegments({ x: 0, y: 100 }, { x: 0, y: -100 }, 0)).toHaveLength(1);
+  });
+  test('cones are sectors aimed at their target', () => {
+    expect(conePath({ x: 0, y: 0 }, { x: 10, y: 0 }, 90, 10)).toBe('M0 0L7.07 -7.07A10 10 0 0 1 7.07 7.07Z');
+    // Without a length the cone reaches the arena edge.
+    expect(conePath({ x: 0, y: 0 }, { x: 0, y: 10 }, 60)).toContain('A100 100');
+  });
+  test('donuts are two circles drawn even-odd', () => {
+    expect(donutPath(88)).toBe('M-100 0A100 100 0 1 0 100 0A100 100 0 1 0 -100 0ZM-88 0A88 88 0 1 0 88 0A88 88 0 1 0 -88 0Z');
   });
   test('grids list their inner lines', () => {
     expect(new Grid(4).innerLines()).toEqual([-42, 0, 42]);

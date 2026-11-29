@@ -51,6 +51,23 @@ export class EffectValidator {
       if (e.gapWidth !== undefined) this.v.positive(e.gapWidth, `${p}.gapWidth`);
       this.v.optionalDuration(e.durMs, `${p}.durMs`);
     },
+    donut: (e, p) => {
+      if (this.arena.grid !== undefined) this.v.fail(`${p}.kind`, 'a donut needs a round arena');
+      const inner = this.v.positive(e.inner, `${p}.inner`);
+      if (e.outer !== undefined && this.v.number(e.outer, `${p}.outer`) <= inner) this.v.fail(`${p}.outer`, 'expected more than inner');
+    },
+    tornado: (e, p) => {
+      this.point(e.from, `${p}.from`);
+      this.point(e.to, `${p}.to`);
+      this.v.optionalDuration(e.durMs, `${p}.durMs`);
+    },
+    cone: (e, p) => {
+      this.actor(e.from, `${p}.from`);
+      this.actor(e.to, `${p}.to`);
+      if (e.angle !== undefined && this.v.positive(e.angle, `${p}.angle`) > 360) this.v.fail(`${p}.angle`, 'expected at most 360');
+      if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
+      this.v.optionalDuration(e.castMs, `${p}.castMs`);
+    },
   };
 
   constructor(private readonly v: Validator, private readonly arena: ArenaContext) {}

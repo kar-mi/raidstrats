@@ -5,6 +5,7 @@ export const FADE_MS = 300;
 export const FLASH_MS = 450;
 export const RING_MS = 2200;
 export const SWEEP_MS = 1800;
+export const TORNADO_MS = 1800;
 export const CHARGE_MS = 1600;
 const CAST_SCALE = 0.3;
 const CAST_MAX_MS = 1500;
@@ -20,7 +21,7 @@ export interface LightningState { telegraph: number; fill: number; line: number;
 
 /**
  * When each part of a frame plays, in ms from the frame's start.
- * Arrows lead, then actors move, then effects fade in, line casts run and flash, rings expand, walls sweep and lightning strikes.
+ * Arrows lead, then actors move, then effects fade in, line and cone casts run and flash, rings expand, walls sweep, tornadoes travel and lightning strikes.
  */
 export class FrameTimeline {
   readonly hasLine: boolean;
@@ -32,8 +33,9 @@ export class FrameTimeline {
   readonly holdEnd: number;
 
   constructor(readonly frame: Frame, readonly reduced: boolean) {
-    const lines = frame.effects.flatMap(e => (e.kind === 'line' ? [e] : []));
+    const lines = frame.effects.flatMap(e => (e.kind === 'line' || e.kind === 'cone' ? [e] : []));
     const plays = frame.effects.flatMap(e => (e.kind === 'ring' ? [e.durMs ?? RING_MS] : e.kind === 'sweep' ? [e.durMs ?? SWEEP_MS]
+      : e.kind === 'tornado' ? [e.durMs ?? TORNADO_MS]
       : e.kind === 'lightning' ? [FADE_MS + (e.hit === 'line' ? e.chargeMs ?? CHARGE_MS : 0) + FLASH_MS] : []));
     this.hasLine = lines.length > 0;
     this.cast = Math.min(CAST_MAX_MS, Math.max(0, ...lines.map(e => (e.castMs ?? DEFAULT_CAST_MS) * CAST_SCALE)));
@@ -109,6 +111,12 @@ export class Moment {
 
   /** A wall sweeps across once after actors arrive, then rests as a dimmed snapshot half-way across. */
   sweep(durMs = SWEEP_MS): SweepState {
+    const { u, alpha } = this.playOnce(durMs, u => u);
+    return { progress: u, alpha };
+  }
+
+  /** A tornado travels once after actors arrive, then rests as a dimmed snapshot half-way along. */
+  travel(durMs = TORNADO_MS): SweepState {
     const { u, alpha } = this.playOnce(durMs, u => u);
     return { progress: u, alpha };
   }

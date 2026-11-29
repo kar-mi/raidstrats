@@ -30,7 +30,15 @@ export interface RingEffect { kind: 'ring'; at: Point; r: number; durMs?: number
  */
 export interface SweepEffect { kind: 'sweep'; from: Point; to: Point; gaps?: number[]; gapWidth?: number; durMs?: number }
 
-export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | RingEffect | SweepEffect | LightningEffect;
+/** A danger ring around the arena centre, between radius `inner` and `outer` (default the arena edge). Round arenas only. */
+export interface DonutEffect { kind: 'donut'; inner: number; outer?: number }
+/** A tornado travelling from `from` to `to`. */
+export interface TornadoEffect { kind: 'tornado'; from: Point; to: Point; durMs?: number }
+/** A cone breath from one actor aimed at another. `angle` is its width in degrees (default 60); without `r` it reaches the arena edge. Cast like a line. */
+export interface ConeEffect { kind: 'cone'; from: string; to: string; angle?: number; r?: number; castMs?: number }
+
+export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | RingEffect | SweepEffect | LightningEffect
+  | DonutEffect | TornadoEffect | ConeEffect;
 export type EffectKind = AnimEffect['kind'];
 
 export interface AnimVariant { id: string; label: string; caption: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }

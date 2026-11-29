@@ -96,3 +96,19 @@ export function bandBolts(a: Point, b: Point, w = 40, outside = false): string[]
     return boltPoints({ x: mid.x - ux * reach, y: mid.y - uy * reach }, { x: mid.x + ux * reach, y: mid.y + uy * reach }, outside ? 4 : Math.min(5, w / 5), i + 1);
   });
 }
+
+/** SVG path of a cone from a aimed at b, angleDeg wide and r long; without r it reaches the arena edge. */
+export function conePath(a: Point, b: Point, angleDeg = 60, r?: number): string {
+  const edge = lineEnd(a, b, true);
+  const len = r ?? Math.hypot(edge.x - a.x, edge.y - a.y);
+  const mid = Math.atan2(b.y - a.y, b.x - a.x);
+  const half = (Math.min(angleDeg, 359.9) * Math.PI) / 360;
+  const at = (t: number) => `${r2(a.x + Math.cos(t) * len)} ${r2(a.y + Math.sin(t) * len)}`;
+  return `M${r2(a.x)} ${r2(a.y)}L${at(mid - half)}A${r2(len)} ${r2(len)} 0 ${angleDeg > 180 ? 1 : 0} 1 ${at(mid + half)}Z`;
+}
+
+/** SVG path of a ring around the arena centre between two radii; draw it with fill-rule="evenodd". */
+export function donutPath(inner: number, outer = ARENA_RADIUS): string {
+  const circle = (r: number) => `M${-r} 0A${r} ${r} 0 1 0 ${r} 0A${r} ${r} 0 1 0 ${-r} 0Z`;
+  return circle(outer) + circle(inner);
+}
