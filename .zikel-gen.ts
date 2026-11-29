@@ -172,7 +172,7 @@ ANGLES.forEach((_deg, k) => {
 const animation = {
   id: 'zikel-lines-movement',
   title: 'Zikel lines: movement',
-  caption: 'Ludra is north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand in line with a gap.',
+  caption: 'Ludra is north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand in line with a gap. In the fight, the laser walls are thinner than drawn here.',
   options: [{ id: 'colors', label: 'Colors', choices: [{ id: 'off', label: 'No colors' }, { id: 'on', label: 'Red and blue' }] }],
   actors: [
     { id: 'ludra', kind: 'boss', label: 'Ludra' },
