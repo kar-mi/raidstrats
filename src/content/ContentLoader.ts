@@ -1,7 +1,6 @@
 import { dirname, resolve } from 'node:path';
 import type { Catalog, Game, Raid } from '../types';
-import { SafeDirectory } from '../fs/SafeDirectory';
-import { toPosix } from '../fs/toPosix';
+import { SafeDirectory, listFiles, readJson } from '../fs';
 import { contentDir, publicDir } from '../paths';
 import { CatalogValidator } from './CatalogValidator';
 import { RaidFolder } from './RaidFolder';
@@ -14,7 +13,7 @@ export class ContentLoader {
 
   async load(): Promise<Catalog> {
     const validator = new CatalogValidator(src => this.assets.exists(src));
-    const games = await this.readGames();
+    const games = await readJson(resolve(this.contentDir, 'games.json'), 'games.json') as Game[];
     const raidValidator = this.within('games.json', () => validator.raids(validator.games(games)));
     const raids: Raid[] = [];
     for (const folder of this.raidFolders()) {
@@ -25,16 +24,8 @@ export class ContentLoader {
     return { games, raids };
   }
 
-  private async readGames(): Promise<Game[]> {
-    try { return await Bun.file(resolve(this.contentDir, 'games.json')).json(); }
-    catch (e) { throw new Error(`games.json: ${e instanceof Error ? e.message : e}`); }
-  }
-
   private raidFolders(): RaidFolder[] {
-    return [...new Bun.Glob('raids/*/*/raid.json').scanSync({ cwd: this.contentDir })]
-      .map(f => dirname(toPosix(f)))
-      .sort()
-      .map(dir => new RaidFolder(this.contentDir, dir));
+    return listFiles(this.contentDir, 'raids/*/*/raid.json').map(f => new RaidFolder(this.contentDir, dirname(f)));
   }
 
   private within<T>(file: string, run: () => T): T {

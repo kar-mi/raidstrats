@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { Encounter, Raid } from '../../types';
   import type { StrategyView } from '../../lib/StrategyView';
-  import { encounterPath, pad, raidPath } from '../../lib/routes';
+  import { pad } from '../../lib/format';
+  import { encounterPath, raidPath } from '../../lib/routes';
   import Glyph from '../ui/Glyph.svelte';
 
   let { raid, encounter, view, activeId }: { raid: Raid; encounter: Encounter; view: StrategyView; activeId?: string } = $props();

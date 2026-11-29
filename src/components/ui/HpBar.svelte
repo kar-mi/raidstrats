@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { HpWindow } from '../../types';
-  import { describeHp, formatHp } from '../../lib/hp';
+  import { describeHp, formatHp } from '../../lib/format';
 
   // A boss HP bar drawn like the in-game one: remaining HP fills from the left.
   // Highlighted segments mark when the mechanic happens; a tick marks a single trigger point.

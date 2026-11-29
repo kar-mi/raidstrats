@@ -1,9 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 import { loadCatalog } from '../src/content/ContentLoader';
-import { validateCatalog } from '../src/content/CatalogValidator';
+import { CatalogValidator } from '../src/content/CatalogValidator';
+import type { AssetCheck } from '../src/content/Validator';
 import { ApiRouter } from '../src/server/ApiRouter';
 import { CatalogIndex } from '../src/lib/CatalogIndex';
 import type { Catalog, MechanicAnimation } from '../src/types';
+
+const validateCatalog = (c: unknown, assetExists?: AssetCheck) => new CatalogValidator(assetExists).validate(c);
 const catalog = await loadCatalog();
 const clone = () => structuredClone(catalog);
 describe('content validation', () => {

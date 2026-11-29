@@ -1,26 +1,27 @@
 import { resolve } from 'node:path';
 import type { CatalogIndex } from '../lib/CatalogIndex';
 import { parseRoute } from '../lib/routes';
-import { SafeDirectory } from '../fs/SafeDirectory';
+import { SafeDirectory } from '../fs';
 import { ApiRouter } from './ApiRouter';
-import { AppShell } from './AppShell';
-import { StaticFiles } from './StaticFiles';
-import { body, text } from './http';
 
 export interface SiteOptions { index: CatalogIndex; publicDir: string; distDir: string; production: boolean }
 
+const text = (status: number, message: string, headers?: HeadersInit) => new Response(message, { status, headers });
+
+/** HEAD responses keep their headers but drop the body. */
+const body = <T extends BodyInit>(req: Request, content: T): T | null => (req.method === 'HEAD' ? null : content);
+
+/** Sends each request to the API, a static file (`public/assets/` or the production build), or the app's HTML. */
 export class Site {
   private readonly api: ApiRouter;
-  private readonly assets: StaticFiles;
-  private readonly build: StaticFiles;
-  private readonly shell: AppShell;
+  private readonly assets: SafeDirectory;
+  private readonly build: SafeDirectory;
   private readonly favicon: string;
 
   constructor(private readonly options: SiteOptions) {
     this.api = new ApiRouter(options.index);
-    this.assets = new StaticFiles(new SafeDirectory(options.publicDir));
-    this.build = new StaticFiles(new SafeDirectory(options.distDir));
-    this.shell = new AppShell(options.production ? options.distDir : null);
+    this.assets = new SafeDirectory(options.publicDir);
+    this.build = new SafeDirectory(options.distDir);
     this.favicon = resolve(options.publicDir, 'assets/favicon.svg');
   }
 
@@ -35,12 +36,28 @@ export class Site {
     try { decoded = decodeURIComponent(path); } catch { return text(400, 'Invalid path'); }
 
     const isAsset = path.startsWith('/assets/');
-    const files = isAsset ? this.assets : this.build;
-    if (!files.contains(decoded)) return text(404, 'Not found');
-    const file = isAsset || this.options.production ? await files.serve(req, decoded) : null;
+    const target = (isAsset ? this.assets : this.build).resolve(decoded);
+    if (!target) return text(404, 'Not found');
+    // In development the build directory is empty; Bun serves the bundled app itself.
+    const file = isAsset || this.options.production ? await this.file(req, target) : null;
     if (file) return file;
-    if (!isAsset && Site.isPage(path)) return this.shell.render(req, parseRoute(path, this.options.index).valid ? 200 : 404, origin);
+    if (!isAsset && Site.isPage(path)) return this.page(req, parseRoute(path, this.options.index).valid ? 200 : 404, origin);
     return text(404, 'Not found');
+  }
+
+  private async file(req: Request, target: string): Promise<Response | null> {
+    const file = Bun.file(target);
+    if (!await file.exists()) return null;
+    return new Response(body(req, file), { headers: { 'Content-Type': file.type, 'X-Content-Type-Options': 'nosniff' } });
+  }
+
+  /** The single-page app's HTML. Unknown pages get it too, with a 404 status, so the app renders its not-found view. */
+  private async page(req: Request, status: number, origin: URL): Promise<Response> {
+    const html = this.options.production
+      ? Bun.file(resolve(this.options.distDir, 'index.html'))
+      // In development Bun bundles the HTML import on the fly, so fetch it from our own `/` route.
+      : await (await fetch(new URL('/', origin))).text();
+    return new Response(body(req, html), { status, headers: { 'Content-Type': 'text/html;charset=utf-8' } });
   }
 
   /** Extension-less paths are pages; missing files like /robots.txt keep a plain-text 404. */

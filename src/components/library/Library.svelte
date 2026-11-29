@@ -3,7 +3,7 @@
   import type { Game } from '../../types';
   import type { CatalogIndex } from '../../lib/CatalogIndex';
   import { RaidSearch } from '../../lib/RaidSearch.svelte';
-  import { pad } from '../../lib/routes';
+  import { pad, plural } from '../../lib/format';
   import { filtersToSearch } from '../../lib/tags';
   import Glyph from '../ui/Glyph.svelte';
   import RaidCard from './RaidCard.svelte';
@@ -50,7 +50,7 @@
     {#if game.tagGroups?.length}
       <TagFilters groups={game.tagGroups} filters={search.filters} ontoggle={(g, t) => search.toggle(g, t)} onclear={() => search.clearFilters()}/>
     {/if}
-    <div class="results-heading"><span>{game.name}{#if game.tagline} <span class="muted">/ {game.tagline}</span>{/if}</span><span aria-live="polite">{raids.length} {raids.length === 1 ? 'raid' : 'raids'}</span></div>
+    <div class="results-heading"><span>{game.name}{#if game.tagline} <span class="muted">/ {game.tagline}</span>{/if}</span><span aria-live="polite">{plural(raids.length, 'raid')}</span></div>
 
     <div class="raid-grid">
       {#each raids as r, i (r.id)}<RaidCard raid={r} {game} position={i + 1}/>{/each}

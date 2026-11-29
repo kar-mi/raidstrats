@@ -100,6 +100,3 @@ export class FrameResolver {
     return [...seen.values()];
   }
 }
-
-export const resolveChoices = (animation: MechanicAnimation, given?: Choices) => new FrameResolver(animation).choices(given);
-export const resolveFrames = (animation: MechanicAnimation, given?: Choices) => new FrameResolver(animation).frames(given);

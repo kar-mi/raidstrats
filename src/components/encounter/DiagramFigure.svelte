@@ -1,13 +1,14 @@
 <script lang="ts">
   import type { Diagram } from '../../types';
-  import type { Media } from '../../lib/AnimationStates.svelte';
+  import { encounterMedia } from '../../lib/EncounterMedia.svelte';
   import Glyph from '../ui/Glyph.svelte';
 
-  let { diagram, onenlarge }: { diagram: Diagram; onenlarge: (media: Media) => void } = $props();
+  let { diagram }: { diagram: Diagram } = $props();
+  const media = encounterMedia();
 </script>
 
 <figure class="diagram">
-  <button class="diagram-image" onclick={() => onenlarge({ kind: 'image', ...diagram })} aria-label="Enlarge diagram: {diagram.caption}">
+  <button class="diagram-image" onclick={() => media.enlarge({ kind: 'image', ...diagram })} aria-label="Enlarge diagram: {diagram.caption}">
     <img src={diagram.src} alt={diagram.alt} loading="lazy"/>
     <span class="expand-icon"><Glyph name="expand" size={18}/></span>
   </button>

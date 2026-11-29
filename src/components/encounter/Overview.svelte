@@ -1,10 +1,9 @@
 <script lang="ts">
   import type { Strategy } from '../../types';
-  import type { Media } from '../../lib/AnimationStates.svelte';
   import Glyph from '../ui/Glyph.svelte';
   import DiagramFigure from './DiagramFigure.svelte';
 
-  let { strategy, onenlarge }: { strategy: Strategy; onenlarge: (media: Media) => void } = $props();
+  let { strategy }: { strategy: Strategy } = $props();
 </script>
 
 <section id="overview" class="overview">
@@ -16,7 +15,7 @@
       <ul>{#each strategy.reminders as r}<li><Glyph name="check" size={17}/>{r}</li>{/each}</ul>
     </div>
   {/if}
-  {#each strategy.diagrams ?? [] as d}<DiagramFigure diagram={d} {onenlarge}/>{/each}
+  {#each strategy.diagrams ?? [] as d}<DiagramFigure diagram={d}/>{/each}
 </section>
 
 <style>

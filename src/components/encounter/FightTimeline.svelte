@@ -1,13 +1,12 @@
 <script lang="ts">
-  import type { StrategyView } from '../../lib/StrategyView';
-  import type { AnimationStates, Media } from '../../lib/AnimationStates.svelte';
-  import { pad } from '../../lib/routes';
+  import { attackAnchor, phaseAnchor, type StrategyView } from '../../lib/StrategyView';
+  import { pad } from '../../lib/format';
   import AnchorLink from '../ui/AnchorLink.svelte';
   import Glyph from '../ui/Glyph.svelte';
   import HpBar from '../ui/HpBar.svelte';
   import PhaseBody from './PhaseBody.svelte';
 
-  let { view, states, paused, onenlarge }: { view: StrategyView; states: AnimationStates; paused: boolean; onenlarge: (media: Media) => void } = $props();
+  let { view }: { view: StrategyView } = $props();
 </script>
 
 <section id="timeline" class="fight-group">
@@ -15,13 +14,13 @@
   <ol class="timeline">
     {#each view.timeline as p, i (p.id)}
       {@const unlocked = view.unlockedAt(p)}
-      <li id="phase-{p.id}" class="timeline-entry">
+      <li id={phaseAnchor(p.id)} class="timeline-entry">
         <div class="timeline-marker">{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox}/>{:else}<span class="phase-number">{pad(i + 1)}</span>{/if}</div>
         <div class="timeline-body">
-          <h3>{p.title}<AnchorLink id="phase-{p.id}" label={p.title}/></h3>
-          <PhaseBody phase={p} {states} {paused} {onenlarge}/>
+          <h3>{p.title}<AnchorLink id={phaseAnchor(p.id)} label={p.title}/></h3>
+          <PhaseBody phase={p}/>
           {#if unlocked.length}
-            <p class="unlocks"><Glyph name="check" size={16}/><span>New attacks from here: {#each unlocked as a, ai (a.id)}{ai ? ', ' : ''}<a href="#attack-{a.id}">{a.name}</a>{/each}</span></p>
+            <p class="unlocks"><Glyph name="check" size={16}/><span>New attacks from here: {#each unlocked as a, ai (a.id)}{ai ? ', ' : ''}<a href="#{attackAnchor(a.id)}">{a.name}</a>{/each}</span></p>
           {/if}
         </div>
       </li>

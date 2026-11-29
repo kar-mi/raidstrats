@@ -22,7 +22,7 @@
 <button class="anchor-link" class:copied type="button" onclick={copy} aria-label="Copy link to {label}" title="Copy link">
   <Glyph name={copied ? 'check' : 'anchor'} size={15}/>{#if copied}<span>Copied</span>{/if}
 </button>
-<span class="visually-hidden" aria-live="polite">{copied ? `Link to ${label} copied` : ''}</span>
+<span class="sr-only" aria-live="polite">{copied ? `Link to ${label} copied` : ''}</span>
 
 <style>
   .anchor-link {
@@ -56,13 +56,5 @@
     .anchor-link {
       opacity: 1;
     }
-  }
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 </style>

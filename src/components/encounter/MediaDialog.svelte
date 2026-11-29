@@ -1,9 +1,11 @@
 <script lang="ts">
-  import type { AnimationStates, Media } from '../../lib/AnimationStates.svelte';
+  import { encounterMedia } from '../../lib/EncounterMedia.svelte';
   import MechanicAnimation from '../animation/MechanicAnimation.svelte';
   import Glyph from '../ui/Glyph.svelte';
 
-  let { media = $bindable(), states }: { media?: Media; states: AnimationStates } = $props();
+  const shared = encounterMedia();
+  const media = $derived(shared.media);
+  const title = $derived(media?.kind === 'image' ? media.caption : media?.animation.title);
   let dialog: HTMLDialogElement;
 
   $effect(() => {
@@ -16,15 +18,15 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-<dialog bind:this={dialog} class="image-dialog" aria-label="Enlarged strategy diagram" onclose={() => (media = undefined)} onclick={e => { if (e.target === e.currentTarget) dialog.close(); }}>
-  {#if media?.kind === 'image'}
+<dialog bind:this={dialog} class="image-dialog" aria-label="Enlarged strategy diagram" onclose={() => shared.close()} onclick={e => { if (e.target === e.currentTarget) dialog.close(); }}>
+  {#if media}
     <!-- svelte-ignore a11y_autofocus (focus the close button when the modal opens) -->
-    <div class="dialog-toolbar"><span>{media.caption}</span><button autofocus onclick={() => dialog.close()} aria-label="Close enlarged diagram"><Glyph name="close"/></button></div>
-    <img src={media.src} alt={media.alt}/>
-  {:else if media?.kind === 'animation'}
-    <!-- svelte-ignore a11y_autofocus (focus the close button when the modal opens) -->
-    <div class="dialog-toolbar"><span>{media.animation.title}</span><button autofocus onclick={() => dialog.close()} aria-label="Close enlarged animation"><Glyph name="close"/></button></div>
-    <div class="anim-dialog-body"><MechanicAnimation animation={media.animation} startKey={media.startKey} bind:choices={states.choices[media.animation.id]} large/></div>
+    <div class="dialog-toolbar"><span>{title}</span><button autofocus onclick={() => dialog.close()} aria-label="Close enlarged {media.kind === 'image' ? 'diagram' : 'animation'}"><Glyph name="close"/></button></div>
+    {#if media.kind === 'image'}
+      <img src={media.src} alt={media.alt}/>
+    {:else}
+      <div class="anim-dialog-body"><MechanicAnimation animation={media.animation} startKey={media.startKey} bind:choices={shared.choices[media.animation.id]} large/></div>
+    {/if}
   {/if}
 </dialog>
 

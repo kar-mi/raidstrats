@@ -1,6 +1,10 @@
 import type { Attack, Game, Phase, Strategy } from '../types';
 import { tagNames } from './tags';
 
+/** DOM ids of a phase's and an attack's sections, shared by the page, its TOC and in-page links. */
+export const phaseAnchor = (id: string) => `phase-${id}`;
+export const attackAnchor = (id: string) => `attack-${id}`;
+
 /** One entry in the encounter's table of contents. `id` is the DOM id the entry links to. */
 export interface TocEntry { id: string; label: string; children?: TocEntry[] }
 
@@ -31,10 +35,10 @@ export class StrategyView {
 
   /** The page outline, in the order the encounter page renders its sections. */
   get toc(): TocEntry[] {
-    const phase = (p: Phase): TocEntry => ({ id: `phase-${p.id}`, label: p.title });
+    const phase = (p: Phase): TocEntry => ({ id: phaseAnchor(p.id), label: p.title });
     const groups: TocEntry[] = [];
     if (this.fightLayout) {
-      if (this.attacks.length) groups.push({ id: 'attacks', label: 'Basic attacks', children: this.attacks.map(a => ({ id: `attack-${a.id}`, label: a.name })) });
+      if (this.attacks.length) groups.push({ id: 'attacks', label: 'Basic attacks', children: this.attacks.map(a => ({ id: attackAnchor(a.id), label: a.name })) });
       if (this.repeating.length) groups.push({ id: 'repeating', label: 'Repeating mechanics', children: this.repeating.map(phase) });
       if (this.timeline.length) groups.push({ id: 'timeline', label: 'Fight timeline', children: this.timeline.map(phase) });
     } else {

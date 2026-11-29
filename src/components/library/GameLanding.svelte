@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { CatalogIndex } from '../../lib/CatalogIndex';
+  import { plural } from '../../lib/format';
   import { gamePath } from '../../lib/routes';
   import Glyph from '../ui/Glyph.svelte';
 
@@ -26,7 +27,7 @@
           <div class="card-content">
             <h3>{game.name}</h3>
             {#if game.tagline}<p>{game.tagline}</p>{/if}
-            <div class="card-bottom"><span><Glyph name="book" size={16}/> Explore {game.name}</span><span>{raids.length} {raids.length === 1 ? 'raid' : 'raids'}</span></div>
+            <div class="card-bottom"><span><Glyph name="book" size={16}/> Explore {game.name}</span><span>{plural(raids.length, 'raid')}</span></div>
           </div>
         </a>
       {/each}

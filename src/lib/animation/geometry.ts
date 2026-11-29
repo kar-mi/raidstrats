@@ -8,38 +8,46 @@ export const ease = (u: number) => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 
 
 export const lerp = (a: Point, b: Point, u: number): Point => ({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
 
+const r2 = (v: number) => Math.round(v * 100) / 100;
+
+/** The segment from a to b: its length, unit direction (ux, uy) and unit normal (nx, ny), which points to the right of travel. */
+function axis(a: Point, b: Point) {
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+  return { dx, dy, len, ux: dx / len, uy: dy / len, nx: -dy / len, ny: dx / len };
+}
+
 /** End of a line from a towards b: b itself, or where the ray leaves the round arena when extended. */
 export function lineEnd(a: Point, b: Point, extend?: boolean): Point {
   if (!extend) return b;
-  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+  const { ux, uy } = axis(a, b);
   const k = a.x * ux + a.y * uy;
   const s = -k + Math.sqrt(Math.max(0, k * k + ARENA_RADIUS ** 2 - (a.x * a.x + a.y * a.y)));
   return { x: a.x + ux * s, y: a.y + uy * s };
 }
 
-function bandCorners(a: Point, b: Point, w: number): number[][] {
-  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-  const nx = (-dy / len) * (w / 2), ny = (dx / len) * (w / 2);
-  return [[a.x + nx, a.y + ny], [b.x + nx, b.y + ny], [b.x - nx, b.y - ny], [a.x - nx, a.y - ny]];
+/** Corners of the strip of the band from a to b lying between offsets o1 and o2 from its centre line. */
+function stripCorners(a: Point, b: Point, o1: number, o2: number): Point[] {
+  const { nx, ny } = axis(a, b);
+  return ([[a, o1], [b, o1], [b, o2], [a, o2]] as const).map(([p, o]) => ({ x: p.x + nx * o, y: p.y + ny * o }));
 }
+
+const bandCorners = (a: Point, b: Point, w: number) => stripCorners(a, b, w / 2, -w / 2);
 
 /** SVG polygon points for a band of width w running from a to b. */
 export function bandPoints(a: Point, b: Point, w = 40): string {
-  return bandCorners(a, b, w).map(p => p.join(',')).join(' ');
+  return bandCorners(a, b, w).map(p => `${p.x},${p.y}`).join(' ');
 }
 
 /** SVG polygon points for the strip of the band from a to b lying between offsets o1 and o2 from its centre line. */
 export function bandStrip(a: Point, b: Point, o1: number, o2: number): string {
-  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-  const nx = -dy / len, ny = dx / len;
-  return [[a, o1], [b, o1], [b, o2], [a, o2]].map(([p, o]) => `${r2((p as Point).x + nx * (o as number))},${r2((p as Point).y + ny * (o as number))}`).join(' ');
+  return stripCorners(a, b, o1, o2).map(p => `${r2(p.x)},${r2(p.y)}`).join(' ');
 }
 
 /** SVG path of the round arena with the band cut out; draw it with fill-rule="evenodd". */
 export function outsideBandPath(a: Point, b: Point, w = 40): string {
   const R = ARENA_RADIUS;
   const [first, ...rest] = bandCorners(a, b, w);
-  return `M${-R} 0A${R} ${R} 0 1 0 ${R} 0A${R} ${R} 0 1 0 ${-R} 0ZM${first.join(' ')}${rest.map(p => `L${p.join(' ')}`).join('')}Z`;
+  return `M${-R} 0A${R} ${R} 0 1 0 ${R} 0A${R} ${R} 0 1 0 ${-R} 0ZM${first.x} ${first.y}${rest.map(p => `L${p.x} ${p.y}`).join('')}Z`;
 }
 
 /**
@@ -47,10 +55,9 @@ export function outsideBandPath(a: Point, b: Point, w = 40): string {
  * Gaps are offsets along the wall from its travel path; positive is to the right of the direction of travel.
  */
 export function sweepSegments(from: Point, to: Point, u: number, gaps: number[] = [], gapWidth = 16): [Point, Point][] {
-  const dx = to.x - from.x, dy = to.y - from.y, len = Math.hypot(dx, dy) || 1;
-  const n = { x: -dy / len, y: dx / len };
+  const { nx, ny } = axis(from, to);
   const c = lerp(from, to, u);
-  const at = (s: number): Point => ({ x: c.x + n.x * s, y: c.y + n.y * s });
+  const at = (s: number): Point => ({ x: c.x + nx * s, y: c.y + ny * s });
   const holes = [...gaps].sort((p, q) => p - q);
   const out: [Point, Point][] = [];
   let start = -ARENA_RADIUS;
@@ -65,8 +72,7 @@ export function sweepSegments(from: Point, to: Point, u: number, gaps: number[] 
 
 /** A jagged lightning polyline from a to b that jitters up to amp either side, the same every time for a given seed. */
 export function boltPoints(a: Point, b: Point, amp: number, seed: number, step = 9): string {
-  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-  const nx = -dy / len, ny = dx / len;
+  const { dx, dy, len, nx, ny } = axis(a, b);
   const count = Math.max(1, Math.round(len / step));
   const pts: string[] = [];
   for (let i = 0; i <= count; i++) {
@@ -77,12 +83,9 @@ export function boltPoints(a: Point, b: Point, amp: number, seed: number, step =
   return pts.join(' ');
 }
 
-const r2 = (v: number) => Math.round(v * 100) / 100;
-
 /** Lightning bolts for a band: along its middle, or, for an outside band, parallel lines filling the arena either side. */
 export function bandBolts(a: Point, b: Point, w = 40, outside = false): string[] {
-  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-  const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+  const { len, ux, uy, nx, ny } = axis(a, b);
   const R = ARENA_RADIUS;
   const offsets = outside ? [1, 2, 3, 4].flatMap(k => [w / 2 + 18 * k - 6, -(w / 2 + 18 * k - 6)]).filter(o => Math.abs(o) < R - 4) : [0];
   return offsets.map((o, i) => {

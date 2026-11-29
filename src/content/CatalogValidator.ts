@@ -24,8 +24,3 @@ export class CatalogValidator {
     this.v.list(c.raids, 'raids').forEach((raid, i) => raids.validate(raid, `raids[${i}]`));
   }
 }
-
-export function validateCatalog(input: unknown, assetExists?: AssetCheck): asserts input is Catalog {
-  const validator: CatalogValidator = new CatalogValidator(assetExists);
-  validator.validate(input);
-}

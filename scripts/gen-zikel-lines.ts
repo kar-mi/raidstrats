@@ -1,4 +1,7 @@
-import { writeFileSync } from 'fs';
+/** Generates content/raids/aion-2/ludra/animations/zikel-lines-movement.json. Run: bun scripts/gen-zikel-lines.ts */
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { contentDir } from '../src/paths';
 
 type P = { x: number; y: number };
 const r1 = (v: number) => Math.round(v * 10) / 10 + 0;
@@ -202,5 +205,5 @@ function print(v: unknown, indent: string, prefix: string): string {
   if (Array.isArray(v)) return `[\n${v.map(x => inner + print(x, inner, '')).join(',\n')}\n${indent}]`;
   return `{\n${Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${print(x, inner, JSON.stringify(k) + ': ')}`).join(',\n')}\n${indent}}`;
 }
-writeFileSync('content/raids/aion-2/ludra/animations/zikel-lines-movement.json', print(animation, '', '') + '\n');
+writeFileSync(resolve(contentDir, 'raids/aion-2/ludra/animations/zikel-lines-movement.json'), print(animation, '', '') + '\n');
 console.log(warn.length ? warn.join('\n') : 'all positions clear');

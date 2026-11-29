@@ -24,5 +24,3 @@ export class Grid {
     return Array.from({ length: this.size - 1 }, (_, i) => -Grid.HALF + this.cellSize * (i + 1));
   }
 }
-
-export const cellCenter = (cell: string, n: number) => new Grid(n).cellCenter(cell);

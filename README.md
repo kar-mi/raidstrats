@@ -73,8 +73,11 @@ Replace these placeholder URLs before publishing. `phaseId` is optional and must
 
 - `src/types/`: content and API types.
 - `src/content/`: `ContentLoader` reads raid folders, and `CatalogValidator`, using the classes in `validators/`, checks them.
-- `src/server/`: `main.ts` starts Bun. `Site` sends each request to `ApiRouter`, `StaticFiles`, or `AppShell`.
-- `src/lib/`: logic shared by the server and the app, such as routes, tags, `CatalogIndex`, and `StrategyView`. In `lib/animation/`, `FrameResolver` turns an animation into frames, `FrameTimeline` times each frame, and `AnimationPlayer` plays them.
+- `src/server/`: `main.ts` starts Bun. `Site` sends each request to `ApiRouter`, a static file, or the app's HTML.
+- `src/fs.ts`: `SafeDirectory` (paths that can't escape a folder) and the JSON/glob helpers the loader uses.
+- `src/lib/`: logic shared by the server and the app, such as routes, tags, formatting, `CatalogIndex`, and `StrategyView`. `EncounterMedia` is the encounter page's shared state (enlarged media, animation positions and choices), provided to its components through Svelte context. In `lib/animation/`, `FrameResolver` turns an animation into frames, `FrameTimeline` times each frame, and `AnimationPlayer` plays them.
+- `scripts/`: `build`, `validate`, and `gen-zikel-lines.ts`, which generates the Zikel lines animation JSON.
+- `docs/`: raw strategy notes.
 - `src/components/`: `app/`, `library/`, `encounter/`, `animation/`, and shared `ui/` components. Each component has its own scoped styles. `src/styles.css` holds the theme, the reset, and classes shared across components.
 
 ## Routes and API

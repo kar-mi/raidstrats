@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Encounter, Game, Raid, Strategy } from '../../types';
-  import { AnimationStates, type Media } from '../../lib/AnimationStates.svelte';
+  import { EncounterMedia } from '../../lib/EncounterMedia.svelte';
   import { ScrollSpy } from '../../lib/ScrollSpy.svelte';
   import { StrategyView } from '../../lib/StrategyView';
   import { encounterPath, raidPath } from '../../lib/routes';
@@ -21,13 +21,10 @@
 
   const fromUrl = (): Strategy => encounter.strategies.find(s => s.id === new URLSearchParams(location.search).get('strategy')) ?? encounter.strategies[0];
   let strategy = $state.raw(fromUrl());
-  let media = $state.raw<Media>();
-  const states = new AnimationStates();
   const view = $derived(new StrategyView(strategy));
   const spy = new ScrollSpy();
   $effect(() => spy.observe(view.tocIds));
-  const paused = $derived(media?.kind === 'animation');
-  const enlarge = (m: Media) => (media = m);
+  new EncounterMedia().provide();
   // The first tag group (e.g. Type) labels the raid in the eyebrow.
   const raidType = $derived(resolveTags(game, raid.tags)[0]?.tag.name);
 
@@ -59,14 +56,14 @@
       <StrategyBar {encounter} {game} {view} onselect={selectStrategy}/>
       {#if raid.sample}<SampleNotice/>{/if}
 
-      <Overview {strategy} onenlarge={enlarge}/>
+      <Overview {strategy}/>
 
       {#if view.fightLayout}
-        {#if view.attacks.length}<AttackGrid attacks={view.attacks} onenlarge={enlarge}/>{/if}
-        {#if view.repeating.length}<RepeatingMechanics phases={view.repeating} {states} {paused} onenlarge={enlarge}/>{/if}
-        {#if view.timeline.length}<FightTimeline {view} {states} {paused} onenlarge={enlarge}/>{/if}
+        {#if view.attacks.length}<AttackGrid attacks={view.attacks}/>{/if}
+        {#if view.repeating.length}<RepeatingMechanics phases={view.repeating}/>{/if}
+        {#if view.timeline.length}<FightTimeline {view}/>{/if}
       {:else}
-        <PhaseList phases={strategy.phases} {states} {paused} onenlarge={enlarge}/>
+        <PhaseList phases={strategy.phases}/>
       {/if}
 
       <Resources {strategy} sample={raid.sample}/>
@@ -74,7 +71,7 @@
     </article>
   </div>
 
-  <MediaDialog bind:media {states}/>
+  <MediaDialog/>
 </main>
 
 <style>

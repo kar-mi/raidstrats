@@ -11,10 +11,6 @@ export class CatalogIndex {
     return this.catalog.games.find(g => g.id === id);
   }
 
-  gameOf(raid: Raid): Game {
-    return this.game(raid.gameId)!;
-  }
-
   raidsFor(gameId: string): Raid[] {
     return this.catalog.raids.filter(r => r.gameId === gameId);
   }

@@ -1,6 +1,6 @@
 import { basename, resolve } from 'node:path';
 import type { Encounter, MechanicAnimation, Raid } from '../types';
-import { toPosix } from '../fs/toPosix';
+import { listFiles, readJson } from '../fs';
 import { Validator, type Obj } from './Validator';
 
 /**
@@ -59,7 +59,7 @@ export class RaidFolder {
   }
 
   private files(dir: string): string[] {
-    return [...new Bun.Glob(`${dir}/*.json`).scanSync({ cwd: resolve(this.contentDir, this.path) })].map(toPosix).sort();
+    return listFiles(resolve(this.contentDir, this.path), `${dir}/*.json`);
   }
 
   private expectFiles(dir: string, ids: string[], reason: string): void {
@@ -67,9 +67,8 @@ export class RaidFolder {
     if (extra) this.v.fail(this.label(extra), `not ${reason}`);
   }
 
-  private async json(file: string): Promise<unknown> {
-    try { return await Bun.file(resolve(this.contentDir, this.path, file)).json(); }
-    catch (e) { throw new Error(`${this.label(file)}: ${e instanceof Error ? e.message : e}`); }
+  private json(file: string): Promise<unknown> {
+    return readJson(resolve(this.contentDir, this.path, file), this.label(file));
   }
 
   private label(file: string): string {

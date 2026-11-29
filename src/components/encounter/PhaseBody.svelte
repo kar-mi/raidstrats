@@ -1,11 +1,12 @@
 <script lang="ts">
   import type { Phase } from '../../types';
-  import type { AnimationStates, Media } from '../../lib/AnimationStates.svelte';
+  import { encounterMedia } from '../../lib/EncounterMedia.svelte';
   import MechanicAnimation from '../animation/MechanicAnimation.svelte';
   import Glyph from '../ui/Glyph.svelte';
   import DiagramFigure from './DiagramFigure.svelte';
 
-  let { phase, states, paused, onenlarge }: { phase: Phase; states: AnimationStates; paused: boolean; onenlarge: (media: Media) => void } = $props();
+  let { phase }: { phase: Phase } = $props();
+  const media = encounterMedia();
 </script>
 
 <p class="phase-summary">{phase.summary}</p>
@@ -15,11 +16,11 @@
 {/if}
 {#each phase.animations ?? [] as a (a.id)}
   <figure class="diagram anim-figure">
-    <MechanicAnimation animation={a} {paused} bind:currentKey={states.keys[a.id]} bind:choices={states.choices[a.id]}/>
-    <figcaption>{a.caption}<button class="anim-enlarge" onclick={() => onenlarge({ kind: 'animation', animation: a, startKey: states.keys[a.id] })} aria-label="Enlarge animation: {a.title}"><Glyph name="expand" size={16}/>Enlarge</button></figcaption>
+    <MechanicAnimation animation={a} paused={media.paused} bind:currentKey={media.keys[a.id]} bind:choices={media.choices[a.id]}/>
+    <figcaption>{a.caption}<button class="anim-enlarge" onclick={() => media.enlarge({ kind: 'animation', animation: a, startKey: media.keys[a.id] })} aria-label="Enlarge animation: {a.title}"><Glyph name="expand" size={16}/>Enlarge</button></figcaption>
   </figure>
 {/each}
-{#each phase.diagrams ?? [] as d}<DiagramFigure diagram={d} {onenlarge}/>{/each}
+{#each phase.diagrams ?? [] as d}<DiagramFigure diagram={d}/>{/each}
 
 <style>
   .steps {

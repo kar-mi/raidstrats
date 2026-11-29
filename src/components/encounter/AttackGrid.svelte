@@ -1,10 +1,10 @@
 <script lang="ts">
   import type { Attack } from '../../types';
-  import type { Media } from '../../lib/AnimationStates.svelte';
+  import { attackAnchor } from '../../lib/StrategyView';
   import AnchorLink from '../ui/AnchorLink.svelte';
   import DiagramFigure from './DiagramFigure.svelte';
 
-  let { attacks, onenlarge }: { attacks: Attack[]; onenlarge: (media: Media) => void } = $props();
+  let { attacks }: { attacks: Attack[] } = $props();
 </script>
 
 <section id="attacks" class="fight-group">
@@ -12,8 +12,8 @@
   <p class="group-intro">The boss's regular attacks. Attacks marked with an HP percentage join the rotation from that point on.</p>
   <div class="attack-grid">
     {#each attacks as a (a.id)}
-      <article id="attack-{a.id}" class="attack-card">
-        {#each a.diagrams ?? [] as d}<DiagramFigure diagram={d} {onenlarge}/>{/each}
+      <article id={attackAnchor(a.id)} class="attack-card">
+        {#each a.diagrams ?? [] as d}<DiagramFigure diagram={d}/>{/each}
         <div class="attack-body">
           {#if a.target || a.unlocksAt !== undefined}
             <div class="attack-meta">
@@ -21,7 +21,7 @@
               {#if a.unlocksAt !== undefined}<span class="pill unlock">From {a.unlocksAt}% HP</span>{/if}
             </div>
           {/if}
-          <h3>{a.name}<AnchorLink id="attack-{a.id}" label={a.name}/></h3>
+          <h3>{a.name}<AnchorLink id={attackAnchor(a.id)} label={a.name}/></h3>
           <p>{a.description}</p>
         </div>
       </article>

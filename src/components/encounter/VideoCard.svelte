@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Strategy, Video } from '../../types';
+  import { phaseAnchor } from '../../lib/StrategyView';
   import { youtubeId } from '../../lib/youtube';
   import Glyph from '../ui/Glyph.svelte';
 
@@ -20,7 +21,7 @@
   {/if}
   <div class="video-details">
     <a href={video.url} target="_blank" rel="noopener noreferrer">{video.title}<Glyph name="link" size={16}/></a>
-    {#if phase}<a class="phase-reference" href="#phase-{phase.id}">{phase.title}</a>{/if}
+    {#if phase}<a class="phase-reference" href="#{phaseAnchor(phase.id)}">{phase.title}</a>{/if}
   </div>
 </div>
 

@@ -1,4 +1,9 @@
-import { ValidationError } from './ValidationError';
+export class ValidationError extends Error {
+  constructor(readonly path: string, readonly reason: string) {
+    super(`${path}: ${reason}`);
+    this.name = 'ValidationError';
+  }
+}
 
 export type Obj = Record<string, unknown>;
 export type AssetCheck = (src: string) => boolean;
@@ -102,12 +107,13 @@ export class Validator {
   }
 
   optionalDuration(value: unknown, path: string): void {
-    if (value !== undefined && (typeof value !== 'number' || !Number.isFinite(value) || value < 0)) this.fail(path, 'expected a non-negative number');
+    if (value !== undefined && this.number(value, path) < 0) this.fail(path, 'expected a non-negative number');
   }
 
   percent(value: unknown, path: string): number {
-    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100) this.fail(path, 'expected a percentage from 0 to 100');
-    return value as number;
+    const n = this.number(value, path);
+    if (n < 0 || n > 100) this.fail(path, 'expected a percentage from 0 to 100');
+    return n;
   }
 
   integer(value: unknown, path: string, min: number, max: number): number {

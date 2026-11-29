@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { resolveFrames, resolveChoices } from '../src/lib/animation/FrameResolver';
-import { cellCenter } from '../src/lib/animation/Grid';
+import { FrameResolver, type Choices } from '../src/lib/animation/FrameResolver';
+import { Grid } from '../src/lib/animation/Grid';
 import type { MechanicAnimation } from '../src/types';
 
 const anim: MechanicAnimation = {
@@ -15,6 +15,8 @@ const anim: MechanicAnimation = {
     { id: '3', label: 'End', caption: 'Three.', actors: { p: { marker: null, x: 0 } } },
   ],
 };
+const resolveFrames = (a: MechanicAnimation, given?: Choices) => new FrameResolver(a).frames(given);
+const cellCenter = (cell: string, n: number) => new Grid(n).cellCenter(cell);
 const frames = resolveFrames(anim);
 const get = (key: string) => frames.find(f => f.key === key)!;
 describe('resolveFrames', () => {
@@ -52,6 +54,6 @@ describe('options', () => {
   };
   test('defaults to the first choice', () => { const f = resolveFrames(opt); expect(f[1].actors.p.x).toBe(-10); expect(f[1].caption).toBe('Two. Left.'); });
   test('the selected choice applies and carries over', () => { const f = resolveFrames(opt, { dir: 'right' }); expect(f[1].actors.p.x).toBe(10); expect(f[1].effects.map(e => e.kind)).toEqual(['orb']); expect(f[2].actors.p).toMatchObject({ x: 10, y: 5 }); });
-  test('unknown choices fall back to the default', () => { expect(resolveChoices(opt, { dir: 'up' })).toEqual({ dir: 'left' }); });
+  test('unknown choices fall back to the default', () => { expect(new FrameResolver(opt).choices({ dir: 'up' })).toEqual({ dir: 'left' }); });
   test('frame count does not change with the choice', () => { expect(resolveFrames(opt, { dir: 'right' }).map(f => f.key)).toEqual(resolveFrames(opt).map(f => f.key)); });
 });

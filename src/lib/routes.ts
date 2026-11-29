@@ -1,5 +1,5 @@
-import type { Catalog, Encounter, Game, Raid } from '../types';
-import { CatalogIndex } from './CatalogIndex';
+import type { Encounter, Game, Raid } from '../types';
+import type { CatalogIndex } from './CatalogIndex';
 
 /** A game's home page. The one place to change when each game moves to its own subdomain. */
 export const gamePath = (gameId: string) => `/games/${gameId}`;
@@ -7,13 +7,11 @@ export const gamePath = (gameId: string) => `/games/${gameId}`;
 export const gameIdFromPath = (pathname: string) => pathname.match(/^\/games\/([^/]+)/)?.[1];
 export const raidPath = (r: Raid) => `${gamePath(r.gameId)}/raids/${r.id}`;
 export const encounterPath = (r: Raid, e: Encounter) => `${raidPath(r)}/encounters/${e.id}`;
-export const pad = (n: number) => String(n).padStart(2, '0');
 
 export interface Route { game?: Game; raid?: Raid; encounter?: Encounter; valid: boolean }
 
 /** Resolves `/games/:game[/raids/:raid[/encounters/:encounter]]` against the catalog. */
-export function parseRoute(pathname: string, catalog: Catalog | CatalogIndex): Route {
-  const index = catalog instanceof CatalogIndex ? catalog : new CatalogIndex(catalog);
+export function parseRoute(pathname: string, index: CatalogIndex): Route {
   const parts = pathname.replace(/\/$/, '').split('/').filter(Boolean);
   const [section, gameId, raids, raidId, encounters, encounterId] = parts;
   const game = section === 'games' ? index.game(gameId) : undefined;

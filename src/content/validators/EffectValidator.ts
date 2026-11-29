@@ -32,16 +32,10 @@ export class EffectValidator {
       });
     },
     orb: (e, p) => this.target(e.at, `${p}.at`),
-    band: (e, p) => {
-      this.point(e.from, `${p}.from`);
-      this.point(e.to, `${p}.to`);
-      if (e.width !== undefined) this.v.positive(e.width, `${p}.width`);
-    },
+    band: (e, p) => this.band(e, p),
     lightning: (e, p) => {
       if (this.arena.grid !== undefined) this.v.fail(`${p}.kind`, 'lightning needs a round arena');
-      this.point(e.from, `${p}.from`);
-      this.point(e.to, `${p}.to`);
-      if (e.width !== undefined) this.v.positive(e.width, `${p}.width`);
+      this.band(e, p);
       this.v.oneOf(e.hit, ['line', 'outside'], `${p}.hit`, 'expected line or outside');
       this.v.optionalDuration(e.chargeMs, `${p}.chargeMs`);
     },
@@ -78,6 +72,13 @@ export class EffectValidator {
     const o = this.v.object(value, path);
     this.v.number(o.x, `${path}.x`);
     this.v.number(o.y, `${path}.y`);
+  }
+
+  /** A strip from `from` to `to` with an optional width. */
+  private band(e: Obj, path: string): void {
+    this.point(e.from, `${path}.from`);
+    this.point(e.to, `${path}.to`);
+    if (e.width !== undefined) this.v.positive(e.width, `${path}.width`);
   }
 
   private target(value: unknown, path: string): void {

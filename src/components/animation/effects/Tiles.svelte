@@ -11,11 +11,12 @@
 </script>
 
 {#each centers as p}
-  {#if effect.tone === 'miss'}
-    <rect x={p.x - s / 2 + 1} y={p.y - s / 2 + 1} width={s - 2} height={s - 2} fill={palette.miss} fill-opacity=".55"/>
-  {:else if effect.tone === 'safe'}
-    <rect x={p.x - s / 2 + 1} y={p.y - s / 2 + 1} width={s - 2} height={s - 2} fill={palette.safe} fill-opacity={0.75 * alpha} stroke={palette.safeLight} stroke-opacity={alpha} stroke-width="1"/>
-  {:else}
+  {#if effect.tone === 'bait'}
     <circle cx={p.x} cy={p.y} r={s * 0.42} fill={palette.bait} fill-opacity={0.28 * alpha} stroke={palette.bait} stroke-opacity={0.9 * alpha} stroke-width=".9"/>
+  {:else}
+    {@const safe = effect.tone === 'safe'}
+    <rect x={p.x - s / 2 + 1} y={p.y - s / 2 + 1} width={s - 2} height={s - 2}
+      fill={safe ? palette.safe : palette.miss} fill-opacity={safe ? 0.75 * alpha : 0.55}
+      stroke={safe ? palette.safeLight : undefined} stroke-opacity={alpha} stroke-width="1"/>
   {/if}
 {/each}
