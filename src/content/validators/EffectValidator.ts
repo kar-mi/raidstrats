@@ -62,11 +62,16 @@ export class EffectValidator {
       this.v.optionalDuration(e.durMs, `${p}.durMs`);
     },
     cone: (e, p) => {
-      this.actor(e.from, `${p}.from`);
-      this.actor(e.to, `${p}.to`);
+      this.target(e.from, `${p}.from`);
+      this.target(e.to, `${p}.to`);
+      this.v.oneOf(e.stage, ['telegraph', 'strike'], `${p}.stage`, 'expected telegraph or strike');
       if (e.angle !== undefined && this.v.positive(e.angle, `${p}.angle`) > 360) this.v.fail(`${p}.angle`, 'expected at most 360');
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
-      this.v.optionalDuration(e.castMs, `${p}.castMs`);
+      if (e.fill !== undefined) {
+        const fill = this.v.number(e.fill, `${p}.fill`);
+        if (fill < 0 || fill > 1) this.v.fail(`${p}.fill`, 'expected a fraction from 0 to 1');
+      }
+      this.v.optionalDuration(e.chargeMs, `${p}.chargeMs`);
     },
   };
 

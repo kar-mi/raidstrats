@@ -34,8 +34,13 @@ export interface SweepEffect { kind: 'sweep'; from: Point; to: Point; gaps?: num
 export interface DonutEffect { kind: 'donut'; inner: number; outer?: number }
 /** A tornado travelling from `from` to `to`. */
 export interface TornadoEffect { kind: 'tornado'; from: Point; to: Point; durMs?: number }
-/** A cone breath from one actor aimed at another. `angle` is its width in degrees (default 60); without `r` it reaches the arena edge. Cast like a line. */
-export interface ConeEffect { kind: 'cone'; from: string; to: string; angle?: number; r?: number; castMs?: number }
+/**
+ * A cone breath from `from` aimed at `to` (actors or points). `angle` is its width in degrees (default 60); without `r` it reaches the arena edge.
+ * `stage: 'telegraph'`: a yellow cone fills outward from its source, up to `fill` of its length (default 1).
+ * `stage: 'strike'`: the yellow cone starts `fill` full (default 1) and finishes filling while actors move out, then it strikes.
+ * Aim a strike at a point so it doesn't follow the baiter as they leave.
+ */
+export interface ConeEffect { kind: 'cone'; from: Point | string; to: Point | string; stage: 'telegraph' | 'strike'; angle?: number; r?: number; fill?: number; chargeMs?: number }
 
 export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | RingEffect | SweepEffect | LightningEffect
   | DonutEffect | TornadoEffect | ConeEffect;

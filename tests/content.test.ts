@@ -69,8 +69,9 @@ describe('mechanic animations', () => {
     ['a donut whose outer edge is inside its inner edge', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'donut', inner: 88, outer: 50 }]; }],
     ['a donut on a grid arena', (a: MechanicAnimation) => { a.grid = 6; a.stops[0].effects = [{ kind: 'donut', inner: 88 }]; }],
     ['a tornado with no end point', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'tornado', from: { x: 0, y: 0 } } as AnimEffect]; }],
-    ['a cone at an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'nobody' }]; }],
-    ['a cone wider than a circle', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank', angle: 400 }]; }],
+    ['a cone at an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'nobody', stage: 'telegraph' }]; }],
+    ['a cone wider than a circle', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank', stage: 'telegraph', angle: 400 }]; }],
+    ['a cone with no stage', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank' } as AnimEffect]; }],
     ['an unknown player color', (a: MechanicAnimation) => { a.stops[0].actors = { rahu: { color: 'green' as 'red' } }; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });
 });

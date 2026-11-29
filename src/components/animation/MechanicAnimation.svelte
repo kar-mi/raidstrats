@@ -68,7 +68,7 @@
     {/each}
     {#each frame.effects as e}
       {#if e.kind === 'line'}<Line effect={e} from={player.at(e.from)} to={player.at(e.to)} state={moment.line}/>
-      {:else if e.kind === 'cone'}<Cone effect={e} from={player.at(e.from)} to={player.at(e.to)} state={moment.line} clip="arena-{uid}"/>{/if}
+      {:else if e.kind === 'cone'}<Cone effect={e} from={player.at(e.from)} to={player.at(e.to)} {moment} clip="arena-{uid}"/>{/if}
     {/each}
 
     {#each animation.actors as a (a.id)}

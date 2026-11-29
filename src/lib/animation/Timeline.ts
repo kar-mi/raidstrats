@@ -6,6 +6,8 @@ export const FLASH_MS = 450;
 export const RING_MS = 2200;
 export const SWEEP_MS = 1800;
 export const TORNADO_MS = 1800;
+/** How long a tornado's yellow path shows before the tornado sets off. */
+export const TORNADO_WARN_MS = 1000;
 export const CHARGE_MS = 1600;
 const CAST_SCALE = 0.3;
 const CAST_MAX_MS = 1500;
@@ -16,12 +18,16 @@ const ARROW_REST = 0.4;
 export interface LineState { progress: number; glow: number; casting: number; flash: number }
 export interface RingState { radius: number; alpha: number }
 export interface SweepState { progress: number; alpha: number }
+/** telegraph: the yellow path; progress / alpha: the tornado itself. */
+export interface TornadoState { telegraph: number; progress: number; alpha: number }
+/** telegraph: the yellow cone; fill: how far its darker front has spread out; hit: the struck cone; flash: the strike. */
+export interface ConeState { telegraph: number; fill: number; hit: number; flash: number }
 /** telegraph: the yellow line; fill: how far its two strips have closed in; line / outside: the purple areas; flash: the strike on whichever just hit. */
 export interface LightningState { telegraph: number; fill: number; line: number; outside: number; flash: number }
 
 /**
  * When each part of a frame plays, in ms from the frame's start.
- * Arrows lead, then actors move, then effects fade in, line and cone casts run and flash, rings expand, walls sweep, tornadoes travel and lightning strikes.
+ * Arrows lead, then actors move, then effects fade in, line casts run and flash, rings expand, walls sweep, tornadoes travel, and cones and lightning charge and strike.
  */
 export class FrameTimeline {
   readonly hasLine: boolean;
@@ -33,9 +39,10 @@ export class FrameTimeline {
   readonly holdEnd: number;
 
   constructor(readonly frame: Frame, readonly reduced: boolean) {
-    const lines = frame.effects.flatMap(e => (e.kind === 'line' || e.kind === 'cone' ? [e] : []));
+    const lines = frame.effects.flatMap(e => (e.kind === 'line' ? [e] : []));
     const plays = frame.effects.flatMap(e => (e.kind === 'ring' ? [e.durMs ?? RING_MS] : e.kind === 'sweep' ? [e.durMs ?? SWEEP_MS]
-      : e.kind === 'tornado' ? [e.durMs ?? TORNADO_MS]
+      : e.kind === 'tornado' ? [TORNADO_WARN_MS + (e.durMs ?? TORNADO_MS)]
+      : e.kind === 'cone' ? [e.stage === 'telegraph' ? FADE_MS + (e.chargeMs ?? CHARGE_MS) : FLASH_MS]
       : e.kind === 'lightning' ? [FADE_MS + (e.hit === 'line' ? e.chargeMs ?? CHARGE_MS : 0) + FLASH_MS] : []));
     this.hasLine = lines.length > 0;
     this.cast = Math.min(CAST_MAX_MS, Math.max(0, ...lines.map(e => (e.castMs ?? DEFAULT_CAST_MS) * CAST_SCALE)));
@@ -115,10 +122,30 @@ export class Moment {
     return { progress: u, alpha };
   }
 
-  /** A tornado travels once after actors arrive, then rests as a dimmed snapshot half-way along. */
-  travel(durMs = TORNADO_MS): SweepState {
-    const { u, alpha } = this.playOnce(durMs, u => u);
-    return { progress: u, alpha };
+  /**
+   * A tornado's yellow path fades in once actors arrive. After TORNADO_WARN_MS the tornado travels along it once,
+   * then both rest as a dimmed snapshot half-way along.
+   */
+  travel(durMs = TORNADO_MS): TornadoState {
+    const { u, alpha } = this.playOnce(durMs, u => u, TORNADO_WARN_MS);
+    const warning = this.timeline.reduced || this.t >= this.timeline.arrive + TORNADO_WARN_MS ? 0 : this.effectAlpha;
+    return { telegraph: Math.max(warning, alpha), progress: u, alpha };
+  }
+
+  /**
+   * A cone telegraph: once actors arrive, a yellow cone fades in and fills outward from its source up to `fill`, then stays.
+   * A cone strike: the yellow cone, already `fill` full, finishes filling while actors move; once they arrive it strikes, flashes and stays down dimmed.
+   */
+  cone(stage: 'telegraph' | 'strike', fill = 1, chargeMs = CHARGE_MS): ConeState {
+    const { reduced, arrive } = this.timeline;
+    if (stage === 'telegraph') {
+      const since = reduced ? Infinity : this.t - arrive - FADE_MS;
+      return { telegraph: this.effectAlpha, fill: fill * clamp01(since / (chargeMs || 1)), hit: 0, flash: 0 };
+    }
+    const since = reduced ? Infinity : this.t - arrive;
+    const struck = since >= 0;
+    const filled = fill + (1 - fill) * (arrive > 0 ? clamp01(this.t / arrive) : 1);
+    return { telegraph: struck ? 0 : 1, fill: struck ? 1 : filled, hit: struck ? 1 : 0, flash: struck ? Math.max(0, 1 - since / FLASH_MS) : 0 };
   }
 
   /**
@@ -149,11 +176,12 @@ export class Moment {
   }
 
   /** Shaped 0..1 progress of an effect that plays once and fades near its end, then rests at 0.5. */
-  private playOnce(durMs: number, shape: (u: number) => number): { u: number; alpha: number } {
-    const { reduced, arrive } = this.timeline;
-    const u = reduced ? 1 : (this.t - arrive) / durMs;
+  private playOnce(durMs: number, shape: (u: number) => number, delayMs = 0): { u: number; alpha: number } {
+    const { reduced } = this.timeline;
+    const start = this.timeline.arrive + delayMs;
+    const u = reduced ? 1 : (this.t - start) / durMs;
     if (u < 0) return { u: 0, alpha: 0 };
     if (u < 1) return { u: shape(u), alpha: u < 0.8 ? 1 : 1 - (u - 0.8) / 0.2 };
-    return { u: 0.5, alpha: Math.min(0.85, ((this.t - arrive - durMs) / FADE_MS) * 0.85) };
+    return { u: 0.5, alpha: Math.min(0.85, ((this.t - start - durMs) / FADE_MS) * 0.85) };
   }
 }

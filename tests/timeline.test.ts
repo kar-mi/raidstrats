@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import type { AnimEffect } from '../src/types';
 import type { Frame } from '../src/lib/animation/FrameResolver';
-import { CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS, TORNADO_MS } from '../src/lib/animation/Timeline';
+import { CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS, TORNADO_MS, TORNADO_WARN_MS } from '../src/lib/animation/Timeline';
 import { Grid } from '../src/lib/animation/Grid';
 import { bandPoints, bandStrip, conePath, donutPath, lineEnd, outsideBandPath, sweepSegments } from '../src/lib/animation/geometry';
 
@@ -68,20 +68,35 @@ describe('FrameTimeline', () => {
     const tl = new FrameTimeline(frame([{ kind: 'ring', at: { x: 0, y: 0 }, r: 50 }, { kind: 'sweep', from: { x: 0, y: 0 }, to: { x: 1, y: 0 }, durMs: 4000 }]), false);
     expect(tl.end).toBe(tl.arrive + 4000 + FADE_MS);
   });
-  test('tornadoes travel once, then rest half-way; the longest sets the end', () => {
+  test('tornadoes show their yellow path, travel once, then rest half-way; the longest sets the end', () => {
     const t = (durMs?: number): AnimEffect => ({ kind: 'tornado', from: { x: 0, y: 0 }, to: { x: 0, y: -86 }, durMs });
     const tl = new FrameTimeline(frame([t(), t(3000)]), false);
-    expect(tl.end).toBe(tl.arrive + 3000 + FADE_MS);
-    expect(tl.at(tl.arrive - 1).travel()).toEqual({ progress: 0, alpha: 0 });
-    expect(tl.at(tl.arrive + TORNADO_MS / 4).travel()).toEqual({ progress: 0.25, alpha: 1 });
-    expect(tl.at(tl.arrive + TORNADO_MS + FADE_MS).travel()).toEqual({ progress: 0.5, alpha: 0.85 });
+    const start = tl.arrive + TORNADO_WARN_MS;
+    expect(tl.end).toBe(start + 3000 + FADE_MS);
+    expect(tl.at(tl.arrive - 1).travel()).toEqual({ telegraph: 0, progress: 0, alpha: 0 });
+    expect(tl.at(tl.arrive + FADE_MS).travel()).toEqual({ telegraph: 1, progress: 0, alpha: 0 });
+    expect(tl.at(start + TORNADO_MS / 4).travel()).toEqual({ telegraph: 1, progress: 0.25, alpha: 1 });
+    expect(tl.at(start + TORNADO_MS + FADE_MS).travel()).toEqual({ telegraph: 0.85, progress: 0.5, alpha: 0.85 });
   });
-  test('cones cast and land like lines', () => {
-    const tl = new FrameTimeline(frame([{ kind: 'cone', from: 'a', to: 'b', castMs: 2000 }]), false);
-    expect(tl.hasLine).toBe(true);
-    expect(tl.cast).toBe(600);
-    expect(tl.at(tl.impact).line.flash).toBeCloseTo(0.9);
-    expect(tl.end).toBe(tl.impact + FLASH_MS);
+  test('a cone telegraph fills outward in yellow and stays', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'cone', from: 'a', to: 'b', stage: 'telegraph', chargeMs: 2000 }]), false);
+    expect(tl.end).toBe(tl.arrive + FADE_MS + 2000 + FADE_MS);
+    expect(tl.at(tl.arrive + FADE_MS + 1000).cone('telegraph', 1, 2000)).toEqual({ telegraph: 1, fill: 0.5, hit: 0, flash: 0 });
+    expect(tl.at(tl.holdEnd).cone('telegraph', 1, 2000)).toMatchObject({ telegraph: 1, fill: 1 });
+    expect(tl.at(tl.holdEnd).cone('telegraph', 0.4, 2000).fill).toBeCloseTo(0.4);
+  });
+  test('a part-filled cone strike finishes filling while actors move out', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'cone', from: 'a', to: { x: 0, y: 30 }, stage: 'strike', fill: 0.4 }]), false);
+    expect(tl.at(0).cone('strike', 0.4).fill).toBeCloseTo(0.4);
+    expect(tl.at(tl.arrive / 2).cone('strike', 0.4).fill).toBeCloseTo(0.7);
+    expect(tl.at(tl.arrive).cone('strike', 0.4)).toMatchObject({ fill: 1, hit: 1 });
+  });
+  test('a cone strike stays yellow while actors move out, then strikes', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'cone', from: 'a', to: { x: 0, y: 30 }, stage: 'strike' }]), false);
+    expect(tl.at(0).cone('strike')).toEqual({ telegraph: 1, fill: 1, hit: 0, flash: 0 });
+    expect(tl.at(tl.arrive).cone('strike')).toEqual({ telegraph: 0, fill: 1, hit: 1, flash: 1 });
+    expect(tl.at(tl.holdEnd).cone('strike')).toMatchObject({ hit: 1, flash: 0 });
+    expect(new FrameTimeline(tl.frame, true).at(0).cone('strike')).toMatchObject({ telegraph: 0, hit: 1 });
   });
   test('reduced motion shows every frame settled', () => {
     const tl = new FrameTimeline(frame([arrow, line]), true);

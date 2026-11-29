@@ -110,18 +110,19 @@
           "summary": "Ludra seals the arena with a red donut around the edge, then uses a fixed sequence of attacks. Follow the animation below.",
           "steps": [
             "Ludra seals the arena with a red donut around the edge. One player is marked with an eye, for later.",
-            "Tornado AoEs come out from the center and travel outward on the cardinals and intercardinals. Stand in the gaps. They can root players they hit.",
+            "Tornado AoEs come out from the center and travel outward in 8 directions, set by where Ludra is facing. The tank should face him toward a cardinal, so the tornadoes go out on the cardinals and intercardinals. Stand in the gaps. They can root players they hit.",
             "Two or three blue orbs appear. Each must be soaked by a player. One set has 2 orbs and the other 3, in either order, on random cardinals.",
-            "The player with the eye gets a cone breath attack baited on them. Try to bait it in the same spot each time.",
+            "The player with the eye gets a cone breath attack baited on them. They stand close to Ludra, away from the party, and step out to the side as soon as the yellow cone shows. Try to bait it in the same spot each time.",
             "Ludra raises his hand, and fast circle AoEs are baited on each player.",
             "Tornadoes again, as in step 2.",
             "Orbs again, as in step 3.",
             "Breath again, as in step 4.",
-            "Ludra flies up and breathes a red circle onto the arena. Everyone must get out of it. The surrounding area still deals damage over time, so the party can group up to make healing easier."
+            "Ludra flies up and breathes a red circle onto the arena. Everyone must get out of it. The surrounding area still deals damage over time, so the party groups south to make healing easier. The two tanks go north and can use block after the circle lands."
           ],
           "roleNotes": [
+            { "role": "Tank", "text": "Face Ludra toward a cardinal before the tornadoes, so they go out on the cardinals and intercardinals." },
             { "role": "Eye marker", "text": "Bait both cone breaths in the same spot, away from the party." },
-            { "role": "Healers", "text": "Heal the grouped party through the damage over time at the end." }
+            { "role": "Healers", "text": "Heal the party grouped south through the damage over time at the end." }
           ],
           "animations": ["uruguru-flow"]
         },
