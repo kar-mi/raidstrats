@@ -68,22 +68,19 @@
           "id": "colors",
           "title": "Colors and variations",
           "repeats": true,
-          "summary": "Ludra raises his hands holding a red orb and a blue orb, and every player gets a color circling their body. The colors change how several other mechanics are resolved.",
+          "summary": "Ludra raises a red and a blue orb, and every player gets a color. Pick a variant in the animation below.",
           "steps": [
-            "Every player gets a red or blue color circling around them.",
-            "If you are near a player of the opposite color, you tether to them and take damage.",
-            "By default, facing Ludra, red goes right and blue goes left.",
-            "Boss jump: it's hard to keep red right and blue left when Ludra jumps, so each color goes to the side closest to where he lands.",
-            "Boss jump, north to east: red is now on his left and blue on his right. Blue goes around the back of the arena to its new spot.",
-            "Boss jump, north to west: blue is now on his right and red on his left. Red goes around the arena to its new spot.",
-            "Boss jump, north to south: the colors simply move across and swap sides relative to Ludra's facing.",
-            "Zikel lines: start with red right and blue left (or the current sides after a jump). Stay on your own side. The rotating lines naturally flip the sides, so you end opposite where you started.",
-            "Laser breath: the safe color goes to the corner, and the unsafe color stays close to Ludra. For example, with red right, blue left and the laser sweeping left to right, red goes to the corner and blue stays close to the boss.",
-            "Orbs: resolve them as usual, but don't cross over to the other side. Keep away from the red orb in the middle, which can deal slight damage."
+            "Never stand near the other color: you tether and take damage.",
+            "Default: facing Ludra, red goes right and blue goes left.",
+            "Jump east: red goes north of Ludra, and blue walks around the back to his south side. Jump west is the mirror.",
+            "Jump south: each color walks straight down its own side.",
+            "Laser breath: the color on the side where the sweep ends goes to that corner. The other color crosses too, but stays close to Ludra.",
+            "Zikel lines and orbs: stay on your own side. The rotating Zikel lines flip the sides, so you end opposite where you started."
           ],
           "roleNotes": [
             { "role": "Everyone", "text": "Know your color's side before every mechanic, and re-check it after every boss jump." }
-          ]
+          ],
+          "animations": ["colors-variations"]
         },
         {
           "id": "orbs-1",

@@ -32,6 +32,12 @@ export interface RingEffect { kind: 'ring'; at: Point; r: number; durMs?: number
  */
 export interface SweepEffect { kind: 'sweep'; from: Point; to: Point; gaps?: number[]; gapWidth?: number; durMs?: number }
 
+/**
+ * A laser line from `from` that turns from compass bearing `fromDeg` to `toDeg` (0 north, 90 east, clockwise), reaching past the arena edge.
+ * It turns the way the numbers go, so 270 → 125 sweeps west through south. The area it has swept stays shaded.
+ */
+export interface BeamEffect { kind: 'beam'; from: Point | string; fromDeg: number; toDeg: number; durMs?: number }
+
 /** A danger ring around the arena centre, between radius `inner` and `outer` (default the arena edge). Round arenas only. */
 export interface DonutEffect { kind: 'donut'; inner: number; outer?: number }
 /** A tornado travelling from `from` to `to`. */
@@ -44,7 +50,7 @@ export interface TornadoEffect { kind: 'tornado'; from: Point; to: Point; durMs?
  */
 export interface ConeEffect { kind: 'cone'; from: Point | string; to: Point | string; stage: 'telegraph' | 'strike'; angle?: number; r?: number; fill?: number; chargeMs?: number }
 
-export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | RingEffect | SweepEffect | LightningEffect
+export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | RingEffect | SweepEffect | BeamEffect | LightningEffect
   | DonutEffect | TornadoEffect | ConeEffect;
 export type EffectKind = AnimEffect['kind'];
 

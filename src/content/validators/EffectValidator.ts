@@ -54,6 +54,12 @@ export class EffectValidator {
       if (e.gapWidth !== undefined) this.v.positive(e.gapWidth, `${p}.gapWidth`);
       this.v.optionalDuration(e.durMs, `${p}.durMs`);
     },
+    beam: (e, p) => {
+      this.target(e.from, `${p}.from`);
+      this.v.number(e.fromDeg, `${p}.fromDeg`);
+      if (this.v.number(e.toDeg, `${p}.toDeg`) === e.fromDeg) this.v.fail(`${p}.toDeg`, 'expected a different bearing from fromDeg');
+      this.v.optionalDuration(e.durMs, `${p}.durMs`);
+    },
     donut: (e, p) => {
       if (this.arena.grid !== undefined) this.v.fail(`${p}.kind`, 'a donut needs a round arena');
       const inner = this.v.positive(e.inner, `${p}.inner`);

@@ -11,6 +11,7 @@
   import AnimationOptions from './AnimationOptions.svelte';
   import Arrow from './effects/Arrow.svelte';
   import Band from './effects/Band.svelte';
+  import Beam from './effects/Beam.svelte';
   import Cone from './effects/Cone.svelte';
   import Donut from './effects/Donut.svelte';
   import Lightning from './effects/Lightning.svelte';
@@ -60,6 +61,7 @@
       {:else if e.kind === 'band'}<Band effect={e} alpha={moment.effectAlpha}/>
       {:else if e.kind === 'lightning'}<Lightning effect={e} {moment} clip="arena-{uid}" square={grid ? Grid.HALF : undefined}/>
       {:else if e.kind === 'sweep'}<Sweep effect={e} {moment} clip="arena-{uid}"/>
+      {:else if e.kind === 'beam'}<Beam effect={e} from={player.at(e.from)} {moment} clip="arena-{uid}"/>
       {:else if e.kind === 'tornado'}<Tornado effect={e} {moment}/>
       {:else if e.kind === 'orb'}<Orb at={player.at(e.at)} color={e.color}/>
       {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} alpha={moment.puddleAlpha}/>

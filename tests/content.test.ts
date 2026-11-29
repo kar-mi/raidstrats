@@ -66,6 +66,8 @@ describe('mechanic animations', () => {
     ['a lightning line with an unknown hit', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'lightning', from: { x: -100, y: 0 }, to: { x: 100, y: 0 }, hit: 'both' as 'line' }]; }],
     ['a sweep with no gap width', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'sweep', from: { x: 0, y: 100 }, to: { x: 0, y: -100 }, gaps: [0], gapWidth: 0 }]; }],
     ['a sweep gap that is not a number', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'sweep', from: { x: 0, y: 100 }, to: { x: 0, y: -100 }, gaps: ['p1' as unknown as number] }]; }],
+    ['a beam at an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'beam', from: 'nobody', fromDeg: 270, toDeg: 140 }]; }],
+    ['a beam that does not turn', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'beam', from: 'rahu', fromDeg: 90, toDeg: 90 }]; }],
     ['a donut whose outer edge is inside its inner edge', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'donut', inner: 88, outer: 50 }]; }],
     ['a donut on a grid arena', (a: MechanicAnimation) => { a.grid = 6; a.stops[0].effects = [{ kind: 'donut', inner: 88 }]; }],
     ['a tornado with no end point', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'tornado', from: { x: 0, y: 0 } } as AnimEffect]; }],

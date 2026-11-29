@@ -5,6 +5,9 @@ export const FADE_MS = 300;
 export const FLASH_MS = 450;
 export const RING_MS = 2200;
 export const SWEEP_MS = 1800;
+export const BEAM_MS = 2400;
+/** How bright a finished beam stays, so a paused step still shows what it swept. */
+const BEAM_REST = 0.6;
 export const TORNADO_MS = 1800;
 /** How long a tornado's yellow path shows before the tornado sets off. */
 export const TORNADO_WARN_MS = 1000;
@@ -44,6 +47,7 @@ export class FrameTimeline {
     const lines = frame.effects.flatMap(e => (e.kind === 'line' ? [e] : []));
     this.ringRest = Math.min(Infinity, ...frame.effects.flatMap(e => (e.kind === 'ring' ? [(e.delayMs ?? 0) + (e.durMs ?? RING_MS) / 2] : [])));
     const plays = frame.effects.flatMap(e => (e.kind === 'ring' ? [(e.delayMs ?? 0) + (e.durMs ?? RING_MS)] : e.kind === 'sweep' ? [e.durMs ?? SWEEP_MS]
+      : e.kind === 'beam' ? [e.durMs ?? BEAM_MS]
       : e.kind === 'tornado' ? [TORNADO_WARN_MS + (e.durMs ?? TORNADO_MS)]
       : e.kind === 'cone' ? [e.stage === 'telegraph' ? FADE_MS + (e.chargeMs ?? CHARGE_MS) : FLASH_MS]
       : e.kind === 'lightning' ? [FADE_MS + (e.hit === 'line' ? e.chargeMs ?? CHARGE_MS : 0) + FLASH_MS] : []));
@@ -129,6 +133,15 @@ export class Moment {
   sweep(durMs = SWEEP_MS): SweepState {
     const { u, alpha } = this.playOnce(durMs, u => u);
     return { progress: u, alpha };
+  }
+
+  /** A beam turns once after actors arrive, then rests dimmed at its end so the swept area stays visible. */
+  beam(durMs = BEAM_MS): SweepState {
+    const { reduced, arrive } = this.timeline;
+    const u = reduced ? 1 : (this.t - arrive) / durMs;
+    if (u < 0) return { progress: 0, alpha: 0 };
+    if (u < 1) return { progress: u, alpha: 1 };
+    return { progress: 1, alpha: reduced ? BEAM_REST : Math.max(BEAM_REST, 1 - ((1 - BEAM_REST) * (this.t - arrive - durMs)) / FADE_MS) };
   }
 
   /**

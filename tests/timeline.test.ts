@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import type { AnimEffect } from '../src/types';
 import type { Frame } from '../src/lib/animation/FrameResolver';
-import { CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS, TORNADO_MS, TORNADO_WARN_MS } from '../src/lib/animation/Timeline';
+import { BEAM_MS, CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS, TORNADO_MS, TORNADO_WARN_MS } from '../src/lib/animation/Timeline';
 import { Grid } from '../src/lib/animation/Grid';
-import { bandPoints, bandStrip, conePath, donutPath, lineEnd, outsideBandPath, sweepSegments } from '../src/lib/animation/geometry';
+import { bandPoints, bandStrip, bearing, conePath, donutPath, lineEnd, outsideBandPath, sweepSegments } from '../src/lib/animation/geometry';
 
 const frame = (effects: AnimEffect[], moveMs = 1000, holdMs = 2000): Frame => ({ key: '1', stopIndex: 0, main: true, actors: {}, effects, caption: '', moveMs, holdMs });
 const line: AnimEffect = { kind: 'line', from: 'a', to: 'b', castMs: 2000 };
@@ -63,6 +63,20 @@ describe('FrameTimeline', () => {
     expect(tl.at(tl.arrive - 1).sweep()).toEqual({ progress: 0, alpha: 0 });
     expect(tl.at(tl.arrive + SWEEP_MS / 4).sweep()).toEqual({ progress: 0.25, alpha: 1 });
     expect(tl.at(tl.arrive + SWEEP_MS + FADE_MS).sweep()).toEqual({ progress: 0.5, alpha: 0.85 });
+  });
+  test('beams turn once, then rest dimmed at their end', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'beam', from: 'a', fromDeg: 270, toDeg: 140 }]), false);
+    expect(tl.end).toBe(tl.arrive + BEAM_MS + FADE_MS);
+    expect(tl.at(tl.arrive - 1).beam()).toEqual({ progress: 0, alpha: 0 });
+    expect(tl.at(tl.arrive + BEAM_MS / 2).beam()).toEqual({ progress: 0.5, alpha: 1 });
+    expect(tl.at(tl.holdEnd).beam()).toEqual({ progress: 1, alpha: 0.6 });
+    expect(new FrameTimeline(tl.frame, true).at(0).beam()).toEqual({ progress: 1, alpha: 0.6 });
+  });
+  test('compass bearings point north, east, south and west', () => {
+    expect(bearing({ x: 0, y: 0 }, 0, 10)).toEqual({ x: 0, y: -10 });
+    expect(bearing({ x: 0, y: 0 }, 90, 10)).toEqual({ x: 10, y: 0 });
+    expect(bearing({ x: 0, y: 0 }, 180, 10)).toEqual({ x: 0, y: 10 });
+    expect(bearing({ x: 0, y: 0 }, 270, 10)).toEqual({ x: -10, y: 0 });
   });
   test('a delayed ring starts later and pushes back the end', () => {
     const tl = new FrameTimeline(frame([{ kind: 'ring', at: { x: 0, y: 0 }, r: 50 }, { kind: 'ring', at: { x: 0, y: 0 }, r: 50, delayMs: 800 }]), false);

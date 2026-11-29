@@ -111,6 +111,20 @@ export function conePath(a: Point, b: Point, angleDeg = 60, r?: number): string 
   return `M${r2(a.x)} ${r2(a.y)}L${at(mid - half)}A${r2(len)} ${r2(len)} 0 ${angleDeg > 180 ? 1 : 0} 1 ${at(mid + half)}Z`;
 }
 
+/** The point len away from a along compass bearing deg (0 north, 90 east, clockwise). */
+export function bearing(a: Point, deg: number, len: number): Point {
+  const t = (deg * Math.PI) / 180;
+  return { x: r2(a.x + Math.sin(t) * len) + 0, y: r2(a.y - Math.cos(t) * len) + 0 };
+}
+
+/** SVG path of the sector from a between compass bearings fromDeg and toDeg, len long. */
+export function sectorPath(a: Point, fromDeg: number, toDeg: number, len: number): string {
+  const p = bearing(a, fromDeg, len), q = bearing(a, toDeg, len);
+  const large = Math.abs(toDeg - fromDeg) > 180 ? 1 : 0;
+  const sweep = toDeg > fromDeg ? 1 : 0;
+  return `M${r2(a.x)} ${r2(a.y)}L${p.x} ${p.y}A${len} ${len} 0 ${large} ${sweep} ${q.x} ${q.y}Z`;
+}
+
 /** SVG path of a ring around the arena centre between two radii; draw it with fill-rule="evenodd". */
 export function donutPath(inner: number, outer = ARENA_RADIUS): string {
   const circle = (r: number) => `M${-r} 0A${r} ${r} 0 1 0 ${r} 0A${r} ${r} 0 1 0 ${-r} 0Z`;

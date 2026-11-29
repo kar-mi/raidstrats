@@ -1,0 +1,875 @@
+{
+  "id": "colors-variations",
+  "title": "Colors: variations",
+  "grid": 6,
+  "caption": "The square phase 2 arena. Red and blue rings: player colors. Purple line: laser breath. Pick a variant to see where each color goes.",
+  "options": [
+    {
+      "id": "variant",
+      "label": "Variant",
+      "choices": [
+        {
+          "id": "default",
+          "label": "Default"
+        },
+        {
+          "id": "jump-e",
+          "label": "Jump east"
+        },
+        {
+          "id": "jump-w",
+          "label": "Jump west"
+        },
+        {
+          "id": "jump-s",
+          "label": "Jump south"
+        },
+        {
+          "id": "laser-lr",
+          "label": "Laser left to right"
+        },
+        {
+          "id": "laser-rl",
+          "label": "Laser right to left"
+        }
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "id": "ludra",
+      "kind": "boss",
+      "label": "Ludra"
+    },
+    {
+      "id": "p1",
+      "kind": "player",
+      "label": "1",
+      "role": "dps"
+    },
+    {
+      "id": "p2",
+      "kind": "player",
+      "label": "2",
+      "role": "healer"
+    },
+    {
+      "id": "p3",
+      "kind": "player",
+      "label": "3",
+      "role": "dps"
+    },
+    {
+      "id": "p4",
+      "kind": "player",
+      "label": "4",
+      "role": "healer"
+    },
+    {
+      "id": "p5",
+      "kind": "player",
+      "label": "5",
+      "role": "tank"
+    },
+    {
+      "id": "p6",
+      "kind": "player",
+      "label": "6",
+      "role": "healer"
+    },
+    {
+      "id": "p7",
+      "kind": "player",
+      "label": "7",
+      "role": "dps"
+    },
+    {
+      "id": "p8",
+      "kind": "player",
+      "label": "8",
+      "role": "dps"
+    },
+    {
+      "id": "p9",
+      "kind": "player",
+      "label": "9",
+      "role": "healer"
+    },
+    {
+      "id": "p10",
+      "kind": "player",
+      "label": "10",
+      "role": "tank"
+    }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Colors",
+      "caption": "Every player gets a red or blue color. Facing Ludra, red goes right and blue goes left.",
+      "actors": {
+        "ludra": {
+          "x": 0,
+          "y": -104
+        },
+        "p1": {
+          "x": 40,
+          "y": -40,
+          "color": "red"
+        },
+        "p2": {
+          "x": 30,
+          "y": -48,
+          "color": "red"
+        },
+        "p3": {
+          "x": 50,
+          "y": -48,
+          "color": "red"
+        },
+        "p4": {
+          "x": 30,
+          "y": -32,
+          "color": "red"
+        },
+        "p5": {
+          "x": 50,
+          "y": -32,
+          "color": "red"
+        },
+        "p6": {
+          "x": -40,
+          "y": -40,
+          "color": "blue"
+        },
+        "p7": {
+          "x": -50,
+          "y": -48,
+          "color": "blue"
+        },
+        "p8": {
+          "x": -30,
+          "y": -48,
+          "color": "blue"
+        },
+        "p9": {
+          "x": -50,
+          "y": -32,
+          "color": "blue"
+        },
+        "p10": {
+          "x": -30,
+          "y": -32,
+          "color": "blue"
+        }
+      }
+    },
+    {
+      "id": "2",
+      "label": "Cue",
+      "caption": "Never stand near the other color.",
+      "cases": [
+        {
+          "when": {
+            "variant": "default"
+          },
+          "caption": "Here player 8 drifts toward red: they tether and both take damage.",
+          "actors": {
+            "p8": {
+              "x": 14,
+              "y": -40
+            }
+          },
+          "effects": [
+            {
+              "kind": "line",
+              "from": "p8",
+              "to": "p4",
+              "castMs": 2000,
+              "result": "hit"
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "jump-e"
+          },
+          "caption": "Ludra jumps east. Red is already on the near side.",
+          "actors": {
+            "ludra": {
+              "x": 104,
+              "y": 0
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": 12.7,
+                "y": -91.3
+              },
+              "to": {
+                "x": 91.3,
+                "y": -12.7
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "jump-w"
+          },
+          "caption": "Ludra jumps west. Blue is already on the near side.",
+          "actors": {
+            "ludra": {
+              "x": -104,
+              "y": 0
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": -12.7,
+                "y": -91.3
+              },
+              "to": {
+                "x": -91.3,
+                "y": -12.7
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "jump-s"
+          },
+          "caption": "Ludra jumps south.",
+          "actors": {
+            "ludra": {
+              "x": 0,
+              "y": 104
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": 0,
+                "y": -86
+              },
+              "to": {
+                "x": 0,
+                "y": 86
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "laser-lr"
+          },
+          "caption": "Ludra breathes a laser that will sweep west to east. Red goes deep into the north-east corner. Blue crosses to the east side too, but stays close to Ludra, apart from red.",
+          "actors": {
+            "p1": {
+              "x": 77,
+              "y": -72
+            },
+            "p2": {
+              "x": 77,
+              "y": -60
+            },
+            "p3": {
+              "x": 77,
+              "y": -48
+            },
+            "p4": {
+              "x": 67,
+              "y": -54
+            },
+            "p5": {
+              "x": 67,
+              "y": -42
+            },
+            "p6": {
+              "x": 32,
+              "y": -78
+            },
+            "p7": {
+              "x": 43,
+              "y": -78
+            },
+            "p8": {
+              "x": 54,
+              "y": -78
+            },
+            "p9": {
+              "x": 38,
+              "y": -69
+            },
+            "p10": {
+              "x": 49,
+              "y": -69
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": 52.7,
+                "y": -45.9
+              },
+              "to": {
+                "x": 60.3,
+                "y": -49.3
+              }
+            },
+            {
+              "kind": "arrow",
+              "from": {
+                "x": -27.1,
+                "y": -45.3
+              },
+              "to": {
+                "x": 30.3,
+                "y": -69.1
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "laser-rl"
+          },
+          "caption": "Ludra breathes a laser that will sweep east to west. Blue goes deep into the north-west corner. Red crosses to the west side too, but stays close to Ludra, apart from blue.",
+          "actors": {
+            "p6": {
+              "x": -77,
+              "y": -72
+            },
+            "p7": {
+              "x": -77,
+              "y": -60
+            },
+            "p8": {
+              "x": -77,
+              "y": -48
+            },
+            "p9": {
+              "x": -67,
+              "y": -54
+            },
+            "p10": {
+              "x": -67,
+              "y": -42
+            },
+            "p1": {
+              "x": -32,
+              "y": -78
+            },
+            "p2": {
+              "x": -43,
+              "y": -78
+            },
+            "p3": {
+              "x": -54,
+              "y": -78
+            },
+            "p4": {
+              "x": -38,
+              "y": -69
+            },
+            "p5": {
+              "x": -49,
+              "y": -69
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": -52.7,
+                "y": -45.9
+              },
+              "to": {
+                "x": -60.3,
+                "y": -49.3
+              }
+            },
+            {
+              "kind": "arrow",
+              "from": {
+                "x": 27.1,
+                "y": -45.3
+              },
+              "to": {
+                "x": -30.3,
+                "y": -69.1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Resolve",
+      "caption": "Keep your color together.",
+      "cases": [
+        {
+          "when": {
+            "variant": "default"
+          },
+          "caption": "Step back to your own side.",
+          "actors": {
+            "p8": {
+              "x": -30,
+              "y": -48
+            }
+          }
+        },
+        {
+          "when": {
+            "variant": "jump-e"
+          },
+          "caption": "Red slides along the wall to just north of Ludra. Blue walks around the back, through the south-west, away from red.",
+          "actors": {
+            "p1": {
+              "x": 55,
+              "y": -35
+            },
+            "p2": {
+              "x": 45,
+              "y": -43
+            },
+            "p3": {
+              "x": 65,
+              "y": -43
+            },
+            "p4": {
+              "x": 45,
+              "y": -27
+            },
+            "p5": {
+              "x": 65,
+              "y": -27
+            },
+            "p6": {
+              "x": -45,
+              "y": 35
+            },
+            "p7": {
+              "x": -55,
+              "y": 27
+            },
+            "p8": {
+              "x": -35,
+              "y": 27
+            },
+            "p9": {
+              "x": -55,
+              "y": 43
+            },
+            "p10": {
+              "x": -35,
+              "y": 43
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": 53.3,
+                "y": -35.6
+              },
+              "to": {
+                "x": 41.7,
+                "y": -39.4
+              }
+            },
+            {
+              "kind": "arrow",
+              "from": {
+                "x": -40.9,
+                "y": -26
+              },
+              "to": {
+                "x": -44.1,
+                "y": 21
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "jump-w"
+          },
+          "caption": "Blue slides along the wall to just north of Ludra. Red walks around the back, through the south-east, away from blue.",
+          "actors": {
+            "p6": {
+              "x": -55,
+              "y": -35
+            },
+            "p7": {
+              "x": -65,
+              "y": -43
+            },
+            "p8": {
+              "x": -45,
+              "y": -43
+            },
+            "p9": {
+              "x": -65,
+              "y": -27
+            },
+            "p10": {
+              "x": -45,
+              "y": -27
+            },
+            "p1": {
+              "x": 45,
+              "y": 35
+            },
+            "p2": {
+              "x": 35,
+              "y": 27
+            },
+            "p3": {
+              "x": 55,
+              "y": 27
+            },
+            "p4": {
+              "x": 35,
+              "y": 43
+            },
+            "p5": {
+              "x": 55,
+              "y": 43
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": -53.3,
+                "y": -35.6
+              },
+              "to": {
+                "x": -41.7,
+                "y": -39.4
+              }
+            },
+            {
+              "kind": "arrow",
+              "from": {
+                "x": 40.9,
+                "y": -26
+              },
+              "to": {
+                "x": 44.1,
+                "y": 21
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "jump-s"
+          },
+          "caption": "Each color walks straight down its own side: red stays east, blue stays west.",
+          "actors": {
+            "p1": {
+              "x": 40,
+              "y": 40
+            },
+            "p2": {
+              "x": 30,
+              "y": 32
+            },
+            "p3": {
+              "x": 50,
+              "y": 32
+            },
+            "p4": {
+              "x": 30,
+              "y": 48
+            },
+            "p5": {
+              "x": 50,
+              "y": 48
+            },
+            "p6": {
+              "x": -40,
+              "y": 40
+            },
+            "p7": {
+              "x": -50,
+              "y": 32
+            },
+            "p8": {
+              "x": -30,
+              "y": 32
+            },
+            "p9": {
+              "x": -50,
+              "y": 48
+            },
+            "p10": {
+              "x": -30,
+              "y": 48
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": 40,
+                "y": -26
+              },
+              "to": {
+                "x": 40,
+                "y": 26
+              }
+            },
+            {
+              "kind": "arrow",
+              "from": {
+                "x": -40,
+                "y": -26
+              },
+              "to": {
+                "x": -40,
+                "y": 26
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "laser-lr"
+          },
+          "caption": "The laser sweeps all of the west side and stops short of the east wall, so both colors are safe.",
+          "effects": [
+            {
+              "kind": "beam",
+              "from": "ludra",
+              "fromDeg": 270,
+              "toDeg": 145
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "laser-rl"
+          },
+          "caption": "The laser sweeps all of the east side and stops short of the west wall, so both colors are safe.",
+          "effects": [
+            {
+              "kind": "beam",
+              "from": "ludra",
+              "fromDeg": 90,
+              "toDeg": 215
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Settle",
+      "caption": "Colors never cross.",
+      "cases": [
+        {
+          "when": {
+            "variant": "default"
+          },
+          "caption": "Hold this split until Ludra jumps or breathes."
+        },
+        {
+          "when": {
+            "variant": "jump-e"
+          },
+          "caption": "Blue settles just south of Ludra.",
+          "actors": {
+            "p6": {
+              "x": 55,
+              "y": 35
+            },
+            "p7": {
+              "x": 45,
+              "y": 27
+            },
+            "p8": {
+              "x": 65,
+              "y": 27
+            },
+            "p9": {
+              "x": 45,
+              "y": 43
+            },
+            "p10": {
+              "x": 65,
+              "y": 43
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": -31,
+                "y": 35
+              },
+              "to": {
+                "x": 41,
+                "y": 35
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "jump-w"
+          },
+          "caption": "Red settles just south of Ludra.",
+          "actors": {
+            "p1": {
+              "x": -55,
+              "y": 35
+            },
+            "p2": {
+              "x": -65,
+              "y": 27
+            },
+            "p3": {
+              "x": -45,
+              "y": 27
+            },
+            "p4": {
+              "x": -65,
+              "y": 43
+            },
+            "p5": {
+              "x": -45,
+              "y": 43
+            }
+          },
+          "effects": [
+            {
+              "kind": "arrow",
+              "from": {
+                "x": 31,
+                "y": 35
+              },
+              "to": {
+                "x": -41,
+                "y": 35
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "variant": "jump-s"
+          },
+          "caption": "Facing Ludra, red is now on your left and blue on your right. That is fine."
+        },
+        {
+          "when": {
+            "variant": "laser-lr"
+          },
+          "caption": "Go back to your usual sides.",
+          "actors": {
+            "p1": {
+              "x": 40,
+              "y": -40
+            },
+            "p2": {
+              "x": 30,
+              "y": -48
+            },
+            "p3": {
+              "x": 50,
+              "y": -48
+            },
+            "p4": {
+              "x": 30,
+              "y": -32
+            },
+            "p5": {
+              "x": 50,
+              "y": -32
+            },
+            "p6": {
+              "x": -40,
+              "y": -40
+            },
+            "p7": {
+              "x": -50,
+              "y": -48
+            },
+            "p8": {
+              "x": -30,
+              "y": -48
+            },
+            "p9": {
+              "x": -50,
+              "y": -32
+            },
+            "p10": {
+              "x": -30,
+              "y": -32
+            }
+          }
+        },
+        {
+          "when": {
+            "variant": "laser-rl"
+          },
+          "caption": "Go back to your usual sides.",
+          "actors": {
+            "p1": {
+              "x": 40,
+              "y": -40
+            },
+            "p2": {
+              "x": 30,
+              "y": -48
+            },
+            "p3": {
+              "x": 50,
+              "y": -48
+            },
+            "p4": {
+              "x": 30,
+              "y": -32
+            },
+            "p5": {
+              "x": 50,
+              "y": -32
+            },
+            "p6": {
+              "x": -40,
+              "y": -40
+            },
+            "p7": {
+              "x": -50,
+              "y": -48
+            },
+            "p8": {
+              "x": -30,
+              "y": -48
+            },
+            "p9": {
+              "x": -50,
+              "y": -32
+            },
+            "p10": {
+              "x": -30,
+              "y": -32
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
