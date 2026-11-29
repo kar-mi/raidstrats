@@ -129,18 +129,17 @@
           "title": "Bingo 1",
           "hp": [{ "from": 50 }],
           "hpApprox": true,
-          "summary": "The arena becomes a 6 by 6 grid. Each player drops 4 baited AoEs, one square at a time, until every square is used. Most squares turn red, but one turns blue: the safe spot. Everyone follows a fixed path so no square is baited twice; the animation below shows each player's path.",
+          "summary": "Fill the 6 by 6 grid with baited AoEs to find the blue safe spot. Follow your path in the animation below.",
           "steps": [
-            "Bait your 4 AoEs along your path. Squares you bait turn red, except the one safe spot, which turns blue.",
-            "On the third bait, Ludra breathes a line from corner to corner. Check the diagonal and use the matching square.",
-            "The tanks have two routes over the same squares. Variation 1 takes the two middle squares first, then the two outer ones; Variation 2 works from the outside in.",
-            "Two blue orbs fall on the cardinals. The DPS collect them, so their last bait lands outside the grid.",
-            "Inside the blue safe spot you take no damage except from the orbs, so the orbs must still be collected."
+            "Bait 4 AoEs along your path.",
+            "Bait 3: Ludra breathes corner to corner. Use the square off that diagonal.",
+            "Orbs fall on the cardinals. DPS collect them, placing their last bait outside the grid.",
+            "Move into the blue safe spot. Keep collecting orbs."
           ],
           "roleNotes": [
             {
               "role": "Orb collectors",
-              "text": "The four DPS each cover one cardinal (1 north, 3 west, 7 east, 8 south) and collect the falling blue orb if one lands there."
+              "text": "DPS orbs: 1 north, 3 west, 7 east, 8 south."
             }
           ],
           "animations": ["bingo-1-movement"]
@@ -178,19 +177,17 @@
           "title": "Bingo 2",
           "hp": [{ "from": 33 }],
           "hpApprox": true,
-          "summary": "The same as Bingo 1, with orbs on the corners instead of the cardinals, no breath, and expanding rings between the second and third baits. The animation below shows each player's path.",
+          "summary": "Bingo again, with corner orbs and jump rings. Follow your path in the animation below.",
           "steps": [
-            "Bait your 4 AoEs along your path. Squares you bait turn red, except the one safe spot, which turns blue.",
-            "With no breath, each inner healer takes the closer of their two remaining squares on bait 3, and the other on bait 4.",
-            "The tanks have the same two routes as in Bingo 1: Variation 1 with the two middle squares first, or Variation 2 from the outside in.",
-            "Orbs fall on the four corners twice. The DPS collect them after the second bait and again after the third, so their last bait lands outside the grid.",
-            "Between the second and third baits, two offset rings expand from Ludra's hands in the north. Jump over both.",
-            "Inside the blue safe spot you take no damage except from the orbs, so the orbs must still be collected."
+            "Bait 4 AoEs along your path.",
+            "After baits 2 and 3, orbs fall on the corners. DPS collect them, placing their last bait outside the grid.",
+            "Between baits 2 and 3, jump over two offset rings from the north.",
+            "Move into the blue safe spot. Keep collecting orbs."
           ],
           "roleNotes": [
             {
               "role": "Orb collectors",
-              "text": "DPS 1 takes the north-west corner, 7 the north-east, 8 the south-east and 3 the south-west, both times."
+              "text": "DPS orbs: 1 north-west, 7 north-east, 8 south-east, 3 south-west."
             }
           ],
           "animations": ["bingo-2-movement"]

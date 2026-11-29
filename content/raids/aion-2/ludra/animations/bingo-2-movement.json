@@ -2,7 +2,7 @@
   "id": "bingo-2-movement",
   "title": "Bingo 2: movement",
   "grid": 6,
-  "caption": "Top-down view of the 6 by 6 grid, with Ludra to the north. Yellow circles are the baited AoEs landing on this step, red squares are already used, and the blue square is the safe spot. Blue circles are the corner orbs, and red circles are jump rings. Use the toggle to switch the tanks' route.",
+  "caption": "Ludra is north. Yellow: baiting now. Red: used. Blue square: safe spot. Blue circles: orbs. Red circles: jump rings.",
   "options": [
     { "id": "tanks", "label": "Tank route", "choices": [{ "id": "v1", "label": "Variation 1" }, { "id": "v2", "label": "Variation 2" }] }
   ],
@@ -22,7 +22,7 @@
     {
       "id": "1",
       "label": "Bait 1",
-      "caption": "Everyone starts on their first square, and bait 1 lands under them.",
+      "caption": "Start on your first square.",
       "cases": [
         {
           "when": { "tanks": "v1" },
@@ -61,7 +61,7 @@
     {
       "id": "2",
       "label": "Bait 2",
-      "caption": "Everyone moves to their second square and drops bait 2. Orbs fall on the four corners of the grid.",
+      "caption": "Move to your second square. Orbs fall on the corners.",
       "effects": [
         { "kind": "orb", "at": { "x": -97, "y": -97 } },
         { "kind": "orb", "at": { "x": 97, "y": -97 } },
@@ -132,7 +132,7 @@
     {
       "id": "3",
       "label": "Corner orbs",
-      "caption": "After bait 2, each DPS steps out to their nearest corner and collects the orb: 1 north-west, 7 north-east, 8 south-east and 3 south-west.",
+      "caption": "DPS collect their corner orb.",
       "effects": [
         { "kind": "orb", "at": { "x": -97, "y": -97 } },
         { "kind": "orb", "at": { "x": 97, "y": -97 } },
@@ -239,7 +239,7 @@
     {
       "id": "4",
       "label": "Rings",
-      "caption": "Ludra slams his hands together in the north. Two rings expand from his left and right hands, offset from each other. Jump over both as they pass.",
+      "caption": "Jump over both rings.",
       "effects": [{ "kind": "ring", "at": { "x": -30, "y": -112 }, "r": 250 }, { "kind": "ring", "at": { "x": 30, "y": -112 }, "r": 250 }],
       "cases": [
         {
@@ -309,7 +309,7 @@
     {
       "id": "5",
       "label": "Bait 3",
-      "caption": "Everyone moves to their bait 3 square. The DPS come back in from the corners, and each inner healer takes the closer of their two remaining squares. Orbs fall on the corners again.",
+      "caption": "Move to your third square. Orbs fall on the corners again.",
       "effects": [
         { "kind": "orb", "at": { "x": -97, "y": -97 } },
         { "kind": "orb", "at": { "x": 97, "y": -97 } },
@@ -430,7 +430,7 @@
     {
       "id": "6",
       "label": "Bait 4",
-      "caption": "The DPS go back out to their corner orb, so their last bait lands outside the grid. The tanks and inner healers fill the last six squares.",
+      "caption": "DPS bait at their corner orb. Tanks and inner healers fill the last six squares.",
       "effects": [
         { "kind": "orb", "at": { "x": -97, "y": -97 } },
         { "kind": "orb", "at": { "x": 97, "y": -97 } },
@@ -571,7 +571,7 @@
     {
       "id": "7",
       "label": "Safe spot",
-      "caption": "All 36 squares have been baited. One square was the safe spot and turned blue instead of red: here healer 2 found it with their last bait. It can also be found earlier, on any bait. Inside the blue square you are safe from all damage except the orbs, so the orbs must still be collected.",
+      "caption": "The blue square is safe from everything except orbs. It can appear on any bait; here healer 2 found it last.",
       "cases": [
         {
           "when": { "tanks": "v1" },

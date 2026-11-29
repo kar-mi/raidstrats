@@ -2,7 +2,7 @@
   "id": "bingo-1-movement",
   "title": "Bingo 1: movement",
   "grid": 6,
-  "caption": "Top-down view of the 6 by 6 grid, with Ludra to the north. Yellow circles are the baited AoEs landing on this step, red squares are already used, and the blue square is the safe spot. Blue circles mark the cardinals where orbs can fall. Use the toggles to switch the breath direction and the tanks' route.",
+  "caption": "Ludra is north. Yellow: baiting now. Red: used. Blue square: safe spot. Blue circles: orb spots.",
   "options": [
     {
       "id": "breath",
@@ -27,7 +27,7 @@
     {
       "id": "1",
       "label": "Bait 1",
-      "caption": "Everyone starts on their first square, and bait 1 lands under them.",
+      "caption": "Start on your first square.",
       "effects": [
         { "kind": "orb", "at": { "x": 0, "y": -98 } },
         { "kind": "orb", "at": { "x": 98, "y": 0 } },
@@ -104,7 +104,7 @@
     {
       "id": "2",
       "label": "Bait 2",
-      "caption": "Everyone moves to their second square and drops bait 2. The tanks and DPS already know their bait 3 square; the four inner healers wait to see the breath.",
+      "caption": "Move to your second square.",
       "effects": [
         { "kind": "orb", "at": { "x": 0, "y": -98 } },
         { "kind": "orb", "at": { "x": 98, "y": 0 } },
@@ -233,7 +233,7 @@
     {
       "id": "3",
       "label": "Bait 3 + breath",
-      "caption": "As bait 3 is placed, Ludra breathes a line from corner to corner. The tanks and DPS use the same squares either way; the inner healers take the squares off the breath. Afterwards the DPS head out to their cardinal orb.",
+      "caption": "Ludra breathes corner to corner. Inner healers take the squares off the breath.",
       "effects": [
         { "kind": "orb", "at": { "x": 0, "y": -98 } },
         { "kind": "orb", "at": { "x": 98, "y": 0 } },
@@ -243,7 +243,6 @@
       "cases": [
         {
           "when": { "breath": "ne-sw", "tanks": "v1" },
-          "caption": "Here the breath runs from north-east to south-west.",
           "actors": {
             "p1": { "x": -14, "y": -70 },
             "p2": { "x": -14, "y": -42 },
@@ -299,7 +298,6 @@
         },
         {
           "when": { "breath": "ne-sw", "tanks": "v2" },
-          "caption": "Here the breath runs from north-east to south-west.",
           "actors": {
             "p1": { "x": -14, "y": -70 },
             "p2": { "x": -14, "y": -42 },
@@ -355,7 +353,6 @@
         },
         {
           "when": { "breath": "nw-se", "tanks": "v1" },
-          "caption": "Here the breath runs from north-west to south-east.",
           "actors": {
             "p1": { "x": -14, "y": -70 },
             "p2": { "x": 14, "y": -42 },
@@ -411,7 +408,6 @@
         },
         {
           "when": { "breath": "nw-se", "tanks": "v2" },
-          "caption": "Here the breath runs from north-west to south-east.",
           "actors": {
             "p1": { "x": -14, "y": -70 },
             "p2": { "x": 14, "y": -42 },
@@ -470,7 +466,7 @@
     {
       "id": "4",
       "label": "Bait 4",
-      "caption": "The four DPS are out at the cardinal orbs, so their last bait lands outside the grid. The tanks and inner healers fill the last six squares, and each inner healer takes the square they skipped on bait 3.",
+      "caption": "DPS bait at their cardinal orb. Tanks and inner healers fill the last six squares.",
       "effects": [
         { "kind": "orb", "at": { "x": 0, "y": -98 } },
         { "kind": "orb", "at": { "x": 98, "y": 0 } },
@@ -739,7 +735,7 @@
     {
       "id": "5",
       "label": "Safe spot",
-      "caption": "All 36 squares have been baited. One square was the safe spot and turned blue instead of red: here healer 2 found it with their last bait. It can also be found earlier, on any bait. Inside the blue square you are safe from all damage except the orbs, so the orbs must still be collected.",
+      "caption": "The blue square is safe from everything except orbs. It can appear on any bait; here healer 2 found it last.",
       "effects": [
         { "kind": "orb", "at": { "x": 0, "y": -98 } },
         { "kind": "orb", "at": { "x": 98, "y": 0 } },
