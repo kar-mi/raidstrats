@@ -24,3 +24,39 @@
     {/each}
   {/if}
 </section>
+
+<style>
+  .resources {
+    border-top: 1px solid var(--line);
+    margin-top: 35px;
+    padding-top: 30px;
+  }
+  .resource-empty {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    border: 1px dashed #34434e;
+    padding: 25px;
+    border-radius: 6px;
+    color: #748d9e;
+  }
+  .videos {
+    display: grid;
+    gap: 18px;
+  }
+  .board-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid var(--line);
+    padding: 20px;
+    border-radius: 6px;
+    margin-top: 16px;
+  }
+  @media (max-width: 760px) {
+    .resource-empty {
+      padding: 20px;
+      align-items: start;
+    }
+  }
+</style>

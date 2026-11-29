@@ -33,3 +33,54 @@
     </div>
   </section>
 </main>
+
+<style>
+  .game-landing {
+    min-height: calc(100vh - 166px);
+    padding-bottom: 64px;
+  }
+  .landing-intro {
+    padding: 70px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .landing-intro h1 {
+    margin: 24px 0;
+    max-width: 950px;
+  }
+  .landing-intro h1 span {
+    color: #8e9eac;
+  }
+  .landing-intro p {
+    max-width: 650px;
+  }
+  .game-grid {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr));
+  }
+  .game-card {
+    max-width: 620px;
+  }
+  .game-card .card-content p {
+    min-height: 0;
+  }
+  .game-card .card-content h3 {
+    font-size: 1.8rem;
+  }
+  .game-card .card-bottom {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 760px) {
+    .landing-intro {
+      padding: 42px 0 32px;
+    }
+    .landing-intro h1 {
+      font-size: clamp(2rem,7vw,3rem);
+    }
+    .game-landing {
+      padding-bottom: 40px;
+    }
+    .game-card {
+      max-width: none;
+    }
+  }
+</style>

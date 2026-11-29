@@ -23,3 +23,55 @@
     {#if phase}<a class="phase-reference" href="#phase-{phase.id}">{phase.title}</a>{/if}
   </div>
 </div>
+
+<style>
+  .video-card {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .video-load {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    min-height: 180px;
+    background: #17232e;
+  }
+  .video-load > span {
+    font-size: 1rem;
+  }
+  .video-load small {
+    display: block;
+    font-size: .75rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .video-card iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 0;
+  }
+  .video-details {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .video-details > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .video-details .phase-reference {
+    color: var(--accent);
+    font-size: .8125rem;
+  }
+  .embed-help {
+    font-size: .8125rem;
+    padding: 12px 18px;
+  }
+</style>

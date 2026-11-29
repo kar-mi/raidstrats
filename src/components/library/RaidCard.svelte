@@ -20,3 +20,33 @@
     <div class="card-bottom"><span><Glyph name="book" size={16}/> Explore raid guide</span><span class="card-index">{pad(position)}</span></div>
   </div>
 </a>
+
+<style>
+  .sample-badge {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    background: #101a23b8;
+    border: 1px solid #a2c0cb33;
+    border-radius: 4px;
+    padding: 5px 8px;
+    letter-spacing: .09em;
+    font-size: .625rem;
+    color: #ccdbdf;
+    z-index: 1;
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: .75rem;
+    color: #8da3b2;
+    margin-bottom: 13px;
+  }
+  .card-meta > span:first-child {
+    color: #8ed7c2;
+  }
+  .card-index {
+    color: #657e8b;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

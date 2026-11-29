@@ -108,3 +108,73 @@
     </ul>
   {/if}
 </div>
+
+<style>
+  .select {
+    position: relative;
+    display: inline-block;
+    min-width: 160px;
+    max-width: 100%;
+  }
+  .select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    background: #17212a;
+    border: 1px solid #31414c;
+    border-radius: 6px;
+    padding: 11px 12px 11px 14px;
+    font-size: .875rem;
+    color: #e9eef2;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+  .select-trigger:hover,
+  .select.open .select-trigger {
+    border-color: #4a6a66;
+  }
+  .select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .select-list {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    max-width: min(480px,calc(100vw - 32px));
+    max-height: min(320px,60vh);
+    overflow: auto;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    background: var(--panel);
+    border: 1px solid #31414c;
+    border-radius: 8px;
+    box-shadow: 0 12px 32px #0009;
+  }
+  .select-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 10px;
+    border-radius: 5px;
+    font-size: .875rem;
+    color: #c5d0d9;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .select-list li.active {
+    background: #1b302c;
+    color: #a3e3d0;
+  }
+  .select-list li[aria-selected=true] {
+    color: #a3e3d0;
+  }
+</style>

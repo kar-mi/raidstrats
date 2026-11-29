@@ -15,3 +15,20 @@
     </section>
   {/each}
 </div>
+
+<style>
+  .phase {
+    border-top: 1px solid var(--line);
+    margin-top: 35px;
+    padding-top: 30px;
+  }
+  .phase-heading {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .phase-heading .eyebrow {
+    font-size: .625rem;
+    color: #7d95a5;
+  }
+</style>

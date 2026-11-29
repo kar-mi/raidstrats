@@ -13,14 +13,14 @@ export interface RoleNote { role: string; text: string }
 export interface HpWindow { from: number; to?: number }
 
 /** `repeats` marks a recurring mechanic; otherwise the phase belongs to the fight timeline. */
-export interface Phase<A = MechanicAnimation> {
+export interface Phase {
   id: string;
   title: string;
   summary: string;
   steps: string[];
   roleNotes?: RoleNote[];
   diagrams?: Diagram[];
-  animations?: A[];
+  animations?: MechanicAnimation[];
   hp?: HpWindow[];
   hpApprox?: boolean;
   repeats?: boolean;
@@ -29,13 +29,13 @@ export interface Phase<A = MechanicAnimation> {
 /** A boss's basic attack. `unlocksAt` is the HP percent where it joins the rotation. */
 export interface Attack { id: string; name: string; description: string; target?: string; unlocksAt?: number; diagrams?: Diagram[] }
 
-export interface Strategy<A = MechanicAnimation> {
+export interface Strategy {
   id: string;
   name: string;
   overview: string;
   reminders: string[];
   updated: string;
-  phases: Phase<A>[];
+  phases: Phase[];
   attacks?: Attack[];
   diagrams?: Diagram[];
   videos?: Video[];
@@ -43,7 +43,7 @@ export interface Strategy<A = MechanicAnimation> {
   tags?: string[];
 }
 
-export interface Encounter<A = MechanicAnimation> { id: string; name: string; subtitle: string; strategies: Strategy<A>[] }
+export interface Encounter { id: string; name: string; subtitle: string; strategies: Strategy[] }
 
 export interface Raid {
   id: string;

@@ -72,3 +72,22 @@
   {#if animation.options?.length}<AnimationOptions {animation} {player}/>{/if}
   <AnimationControls {animation} {player}/>
 </div>
+
+<style>
+  .anim {
+    background: #101820;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 16px 0;
+    color: #dce8ed;
+  }
+  .anim-large {
+    padding-top: 0;
+  }
+  @media (max-width: 560px) {
+    .anim {
+      padding: 12px 12px 0;
+    }
+  }
+</style>

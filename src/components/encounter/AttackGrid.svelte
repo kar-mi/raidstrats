@@ -27,3 +27,40 @@
     {/each}
   </div>
 </section>
+
+<style>
+  .attack-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+  }
+  .attack-card {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--panel);
+    overflow: hidden;
+    scroll-margin-top: 25px;
+  }
+  .attack-body {
+    padding: 18px 20px 20px;
+  }
+  .attack-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .attack-meta .pill {
+    font-size: .6875rem;
+    padding: 3px 8px;
+  }
+  .pill.unlock {
+    border-color: #7a4a46;
+    color: #e9a49c;
+  }
+  @media (max-width: 760px) {
+    .attack-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

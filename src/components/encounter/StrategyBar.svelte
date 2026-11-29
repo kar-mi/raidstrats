@@ -16,3 +16,39 @@
   {/if}
   <span>Updated <time datetime={view.strategy.updated}>{view.updated}</time></span>
 </div>
+
+<style>
+  .strategy-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-block: 1px solid var(--line);
+    padding: 17px 0;
+    margin-top: 27px;
+  }
+  .strategy-picker {
+    font-size: .8125rem;
+    color: #91a6b5;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+  }
+  .strategy-name {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  @media (max-width: 1050px) {
+    .strategy-bar {
+      align-items: start;
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+  @media (max-width: 760px) {
+    .strategy-picker {
+      flex-wrap: wrap;
+    }
+  }
+</style>

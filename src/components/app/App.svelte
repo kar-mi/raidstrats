@@ -58,3 +58,24 @@
 {/if}
 
 <footer><a class="footer-brand" href={home}>raidstrats</a></footer>
+
+<style>
+  .skip-link {
+    position: fixed;
+    left: 20px;
+    top: -100px;
+    z-index: 20;
+    background: var(--accent);
+    color: #10251f;
+    padding: 12px;
+  }
+  .skip-link:focus {
+    top: 10px;
+  }
+  .footer-brand {
+    font-size: 1.1rem;
+    letter-spacing: -.06em;
+    color: #b4c2cd;
+    font-weight: 600;
+  }
+</style>

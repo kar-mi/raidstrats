@@ -16,3 +16,34 @@
     </div>
   {/each}
 </div>
+
+<style>
+  .anim-options {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 2px 0 12px;
+    border-bottom: 1px solid #24333e;
+    margin-bottom: 12px;
+  }
+  .anim-option {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .anim-option-label {
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #8ea3ae;
+    margin-right: 2px;
+  }
+  .anim-option .anim-sub {
+    padding: 5px 10px;
+    font-size: .75rem;
+  }
+</style>

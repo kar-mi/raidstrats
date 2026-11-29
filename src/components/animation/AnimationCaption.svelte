@@ -15,3 +15,30 @@
   {/key}
   <p class="sr-only" aria-live="polite">{player.title} {player.frame.caption}</p>
 </div>
+
+<style>
+  .anim-caption {
+    width: 100%;
+    max-width: 520px;
+    margin: 14px 0 12px;
+    display: grid;
+    padding: 12px 14px;
+    background: #16222b;
+    border: 1px solid #24333e;
+    border-radius: 6px;
+  }
+  .anim-caption > p:not(.sr-only) {
+    grid-area: 1/1;
+    margin: 0;
+    color: #b8c9d2;
+    font-size: .8125rem;
+    line-height: 1.6;
+  }
+  .anim-caption-sizer {
+    visibility: hidden;
+  }
+  .anim-caption strong {
+    color: #e9eef2;
+    font-weight: 600;
+  }
+</style>

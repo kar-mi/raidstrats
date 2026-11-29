@@ -27,3 +27,64 @@
     {/each}
   </ol>
 </section>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .timeline-entry {
+    display: grid;
+    grid-template-columns: 150px minmax(0,1fr);
+    gap: 26px;
+    scroll-margin-top: 25px;
+  }
+  .timeline-marker {
+    padding-top: 4px;
+  }
+  .timeline-body {
+    position: relative;
+    padding: 0 0 38px 28px;
+    border-left: 1px solid #2c3a46;
+  }
+  .timeline-body:before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid #e0605c;
+  }
+  .timeline-entry:last-child .timeline-body {
+    padding-bottom: 0;
+  }
+  .unlocks {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 20px;
+    padding: 12px 14px;
+    border: 1px solid #4a3634;
+    border-radius: 5px;
+    background: #2a1a1830;
+    font-size: .875rem;
+    color: #d9b8b2;
+  }
+  @media (max-width: 760px) {
+    .timeline-entry {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .timeline-marker {
+      padding-left: 28px;
+      max-width: 220px;
+    }
+    .timeline-body {
+      padding-bottom: 30px;
+    }
+  }
+</style>

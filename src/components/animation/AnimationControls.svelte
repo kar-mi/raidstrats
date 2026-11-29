@@ -53,4 +53,64 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  .anim-controls {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 4px 0 16px;
+  }
+  .anim-buttons {
+    display: flex;
+    gap: 6px;
+  }
+  .anim-buttons button {
+    background: #24333e;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+  .anim-buttons button:hover:not(:disabled) {
+    background: #2e414f;
+  }
+  .anim-stops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .anim-stops li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .anim-chip {
+    background: #1c2a34;
+    border: 1px solid #455a67;
+    border-radius: 999px;
+    min-width: 38px;
+    height: 38px;
+    font-weight: 600;
+    color: #c8d7df;
+  }
+  .anim-chip.current {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d1a16;
+  }
+  .anim-variants {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
 </style>

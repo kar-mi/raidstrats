@@ -73,3 +73,48 @@
 
   <MediaDialog bind:media {states}/>
 </main>
+
+<style>
+  .guide-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0,1fr);
+    gap: 52px;
+    align-items: start;
+  }
+  .guide-content {
+    max-width: 900px;
+    padding: 8px 0 60px;
+  }
+  .encounter-subtitle {
+    font-size: .9375rem;
+  }
+  .eyebrow-divider {
+    color: #526779;
+  }
+  .back-library {
+    display: inline-block;
+    font-size: .875rem;
+    color: var(--accent);
+    margin-top: 35px;
+  }
+  @media (max-width: 1050px) {
+    .guide-layout {
+      grid-template-columns: 205px minmax(0,1fr);
+      gap: 30px;
+    }
+  }
+  @media (max-width: 760px) {
+    .guide-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .guide-content {
+      width: 100%;
+      padding-top: 0;
+    }
+    .guide-content > .eyebrow {
+      font-size: .625rem;
+    }
+  }
+</style>

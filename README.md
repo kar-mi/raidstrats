@@ -26,7 +26,10 @@ The production build writes frontend assets to `dist/`. The Bun server serves th
 ## Author a guide
 
 1. Add a game to `content/games.json` with a unique lowercase `id`, a display `name`, and an optional `tagline`.
-2. Copy `content/raids/aion-2/ludra.json` to `content/raids/<game>/<raid>.json` and use it as the starting point.
+2. Copy the `content/raids/aion-2/ludra/` folder to `content/raids/<game>/<raid>/` and use it as the starting point. A raid folder holds:
+   - `raid.json`: the raid's fields, with `encounters` listing encounter ids in order.
+   - `encounters/<id>.json`: one file per encounter, with its strategies and phases.
+   - `animations/<id>.json`: one file per mechanic animation. A phase lists the animations it shows by id, for example `"animations": ["bingo-1-movement"]`. Each animation's `id` must match its file name, and every file must be used.
 3. Change the raid `id`, `gameId`, name, description, and encounters. IDs use lowercase letters, numbers, and hyphens. Raid IDs are unique within a game; encounter IDs within a raid; strategy IDs within an encounter; phase IDs within a strategy.
 4. Store images in `public/assets/` and reference them as `/assets/filename.svg` (PNG, JPEG, and WebP also work). Add descriptive alternative text and a caption to every diagram.
 5. Write reviewed strategies. Set `sample: true` on placeholder content so it is labelled as such, and `false` only when the content is real. Update the strategy's `updated` date in `YYYY-MM-DD` format.
@@ -40,11 +43,11 @@ Each game can define `tagGroups` in `content/games.json`. Each group has an `id`
 - A strategy can list `tags` when it applies to one difficulty only, for example `["hard"]`. Strategy tags must also appear on the raid. Tagged strategies show their tag names in the strategy picker.
 - The raid library shows one row of filter chips per group. Chips in the same group are combined with OR, and different groups with AND. Filters are kept in the URL, for example `/games/aion-2?type=sanctuary&difficulty=hard`. Once a filter is active, untagged raids are hidden.
 
-Strategies have `id`, `name`, `overview`, `reminders`, `updated`, and ordered `phases`. Each phase has `id`, `title`, `summary`, and `steps`; optional `roleNotes` contain `role` and `text`. `diagrams` can belong to a phase or to the strategy overview. See `src/types.ts` for all interfaces.
+Strategies have `id`, `name`, `overview`, `reminders`, `updated`, and ordered `phases`. Each phase has `id`, `title`, `summary`, and `steps`; optional `roleNotes` contain `role` and `text`. `diagrams` can belong to a phase or to the strategy overview. See `src/types/` for all interfaces.
 
 ### Boss fight layout
 
-A strategy can be laid out as a boss fight instead of numbered phases. This is used when it has `attacks`, or any phase with `hp` or `repeats`. See `content/raids/aion-2/ludra.json` (Rahu) for a full example.
+A strategy can be laid out as a boss fight instead of numbered phases. This is used when it has `attacks`, or any phase with `hp` or `repeats`. See `content/raids/aion-2/ludra/encounters/rahu.json` for a full example.
 
 - `attacks` lists the boss's basic attacks as cards. Each has `id`, `name`, `description`, and optionally `target` (e.g. `"Tank"`), `unlocksAt` (the HP % where it joins the rotation) and `diagrams` for visuals.
 - Phases with `"repeats": true` appear under **Repeating mechanics**. The rest appear in order under **Fight timeline**.
@@ -65,6 +68,14 @@ Optional references on a strategy:
 ```
 
 Replace these placeholder URLs before publishing. `phaseId` is optional and must refer to an existing phase. References must use HTTPS. YouTube supports click-to-load playback and always retains an external link. Other videos and boards open externally. Arbitrary HTML and iframe snippets are not supported. There is no admin editor, upload endpoint, account system, or database.
+
+## Code layout
+
+- `src/types/`: content and API types.
+- `src/content/`: `ContentLoader` reads raid folders, and `CatalogValidator`, using the classes in `validators/`, checks them.
+- `src/server/`: `main.ts` starts Bun. `Site` sends each request to `ApiRouter`, `StaticFiles`, or `AppShell`.
+- `src/lib/`: logic shared by the server and the app, such as routes, tags, `CatalogIndex`, and `StrategyView`. In `lib/animation/`, `FrameResolver` turns an animation into frames, `FrameTimeline` times each frame, and `AnimationPlayer` plays them.
+- `src/components/`: `app/`, `library/`, `encounter/`, `animation/`, and shared `ui/` components. Each component has its own scoped styles. `src/styles.css` holds the theme, the reset, and classes shared across components.
 
 ## Routes and API
 

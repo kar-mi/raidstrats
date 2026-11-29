@@ -27,3 +27,38 @@
     <div class="anim-dialog-body"><MechanicAnimation animation={media.animation} startKey={media.startKey} bind:choices={states.choices[media.animation.id]} large/></div>
   {/if}
 </dialog>
+
+<style>
+  .image-dialog {
+    padding: 0;
+    border: 1px solid #526470;
+    border-radius: 9px;
+    background: #101820;
+    color: #dce8ed;
+    max-width: min(1050px,94vw);
+    max-height: 92vh;
+  }
+  .image-dialog::backdrop {
+    background: #04090de8;
+    backdrop-filter: blur(5px);
+  }
+  .dialog-toolbar {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: .875rem;
+  }
+  @media (max-width: 760px) {
+    .dialog-toolbar {
+      font-size: .8125rem;
+    }
+    .image-dialog {
+      width: 94vw;
+    }
+  }
+  .anim-dialog-body {
+    overflow: visible;
+  }
+</style>
