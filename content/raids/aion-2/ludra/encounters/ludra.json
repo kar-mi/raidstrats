@@ -72,7 +72,7 @@
           "steps": [
             "Every player gets a red or blue color circling around them.",
             "If you are near a player of the opposite color, you tether to them and take damage.",
-            "By default, red goes to Ludra's right and blue to his left.",
+            "By default, facing Ludra, red goes right and blue goes left.",
             "Boss jump: it's hard to keep red right and blue left when Ludra jumps, so each color goes to the side closest to where he lands.",
             "Boss jump, north to east: red is now on his left and blue on his right. Blue goes around the back of the arena to its new spot.",
             "Boss jump, north to west: blue is now on his right and red on his left. Red goes around the arena to its new spot.",
@@ -151,12 +151,14 @@
           "hpApprox": true,
           "summary": "Based on the Zikel fight. Rotating line AoEs combine with sweeping laser lines. Below 50%, this can repeat if damage is low, at unknown HP.",
           "steps": [
-            "A line AoE hits first, then everything outside the line takes damage.",
-            "The line starts horizontal, then rotates 45 degrees clockwise 4 times, for 8 hits in total (line, then outside the line, then rotate to the next set).",
+            "A yellow line appears and fills in, then strikes purple. Stay out of it.",
+            "The purple line stays on the ground for 2 seconds. Step into it before it inverts and everything outside the line is hit.",
+            "The line starts horizontal, then rotates 45 degrees counter-clockwise for the next set, for 4 sets and 8 hits in total.",
             "At the same time, vertical laser lines sweep across the arena: south to north, east to west, west to east, then north to south.",
             "Each laser sweep lines up with a swap from line to outside-line damage.",
             "The laser lines have gaps. Move through a gap to dodge them."
-          ]
+          ],
+          "animations": ["zikel-lines-movement"]
         },
         {
           "id": "orbs-2",

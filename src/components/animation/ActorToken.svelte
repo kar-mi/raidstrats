@@ -19,6 +19,7 @@
     <circle r="7" fill={palette.add.fill} stroke={palette.add.stroke} stroke-width=".8"/>
     <text y="2" font-size="5.5" fill={palette.add.text} font-weight="700">{actor.label}</text>
   {:else}
+    {#if state.color}<circle r="9" fill="none" stroke={palette.colors[state.color]} stroke-width="2.2"/>{/if}
     <circle r="6.5" fill={palette.roles[actor.role ?? 'dps']} stroke={palette.outline} stroke-width=".8"/>
     <text y="2.2" font-size="5.5" font-weight="700" fill={palette.ink}>{actor.label}</text>
     {#if state.marker === 'eye'}

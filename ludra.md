@@ -216,7 +216,7 @@ ludra guide
 
 
         zikel lines
-            based on the zikel fight, these are lines that first do damage on the line, and then damage to everything outside the line. the line aoe starts horiztonal, and then rotates clocwise 45 degrees 4 times. so it is 8 hits (line aoe, outside line damage, and then rotate into next set)
+            based on the zikel fight, these are lines that first do damage on the line, and then damage to everything outside the line. the line aoe starts horiztonal, and then rotates counter clockwise 45 degrees 4 times. so it is 8 hits (line aoe, outside line damage, and then rotate into next set)
 
             at the same time, there are laser lines that stand vertical, and move from south to north, east to west, west to east, and then north to south. these align with each line to outside line swap. the laser lines are sweeping lines with gaps, to allow for the player to dodge it
 

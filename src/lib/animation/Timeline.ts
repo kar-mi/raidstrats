@@ -4,6 +4,8 @@ import { clamp01, ease } from './geometry';
 export const FADE_MS = 300;
 export const FLASH_MS = 450;
 export const RING_MS = 2200;
+export const SWEEP_MS = 1800;
+export const CHARGE_MS = 1600;
 const CAST_SCALE = 0.3;
 const CAST_MAX_MS = 1500;
 const DEFAULT_CAST_MS = 5000;
@@ -12,10 +14,13 @@ const ARROW_REST = 0.4;
 
 export interface LineState { progress: number; glow: number; casting: number; flash: number }
 export interface RingState { radius: number; alpha: number }
+export interface SweepState { progress: number; alpha: number }
+/** telegraph: the yellow line; fill: how far its two strips have closed in; line / outside: the purple areas; flash: the strike on whichever just hit. */
+export interface LightningState { telegraph: number; fill: number; line: number; outside: number; flash: number }
 
 /**
  * When each part of a frame plays, in ms from the frame's start.
- * Arrows lead, then actors move, then effects fade in, line casts run and flash, and rings expand.
+ * Arrows lead, then actors move, then effects fade in, line casts run and flash, rings expand, walls sweep and lightning strikes.
  */
 export class FrameTimeline {
   readonly hasLine: boolean;
@@ -28,13 +33,14 @@ export class FrameTimeline {
 
   constructor(readonly frame: Frame, readonly reduced: boolean) {
     const lines = frame.effects.flatMap(e => (e.kind === 'line' ? [e] : []));
-    const rings = frame.effects.flatMap(e => (e.kind === 'ring' ? [e] : []));
+    const plays = frame.effects.flatMap(e => (e.kind === 'ring' ? [e.durMs ?? RING_MS] : e.kind === 'sweep' ? [e.durMs ?? SWEEP_MS]
+      : e.kind === 'lightning' ? [FADE_MS + (e.hit === 'line' ? e.chargeMs ?? CHARGE_MS : 0) + FLASH_MS] : []));
     this.hasLine = lines.length > 0;
     this.cast = Math.min(CAST_MAX_MS, Math.max(0, ...lines.map(e => (e.castMs ?? DEFAULT_CAST_MS) * CAST_SCALE)));
     this.lead = reduced || !frame.effects.some(e => e.kind === 'arrow') ? 0 : ARROW_LEAD_MS;
     this.arrive = reduced ? 0 : this.lead + frame.moveMs;
-    const ringMs = reduced ? 0 : Math.max(0, ...rings.map(e => e.durMs ?? RING_MS));
-    this.end = this.arrive + Math.max(this.hasLine ? FADE_MS + this.cast + FLASH_MS : FADE_MS, ringMs ? ringMs + FADE_MS : 0);
+    const playMs = reduced ? 0 : Math.max(0, ...plays);
+    this.end = this.arrive + Math.max(this.hasLine ? FADE_MS + this.cast + FLASH_MS : FADE_MS, playMs ? playMs + FADE_MS : 0);
     this.holdEnd = this.end + frame.holdMs;
   }
 
@@ -97,10 +103,49 @@ export class Moment {
 
   /** A ring expands once after actors arrive, then rests as a dimmed snapshot half-way out so a paused step still shows it. */
   ring(r: number, durMs = RING_MS): RingState {
+    const { u, alpha } = this.playOnce(durMs, ease);
+    return { radius: r * u, alpha };
+  }
+
+  /** A wall sweeps across once after actors arrive, then rests as a dimmed snapshot half-way across. */
+  sweep(durMs = SWEEP_MS): SweepState {
+    const { u, alpha } = this.playOnce(durMs, u => u);
+    return { progress: u, alpha };
+  }
+
+  /**
+   * A lightning line hit: the yellow telegraph fades in once actors arrive, its strips close in, then it strikes purple and stays on the ground.
+   * An outside hit: the purple line is already down while actors move in; once they arrive, the outside strikes and stays.
+   */
+  lightning(hit: 'line' | 'outside', chargeMs = CHARGE_MS): LightningState {
+    const { reduced, arrive } = this.timeline;
+    const since = reduced ? Infinity : this.t - arrive - FADE_MS;
+    if (hit === 'line') {
+      const struck = since >= chargeMs;
+      return {
+        telegraph: struck ? 0 : this.effectAlpha,
+        fill: clamp01(since / (chargeMs || 1)),
+        line: struck ? 1 : 0,
+        outside: 0,
+        flash: struck ? Math.max(0, 1 - (since - chargeMs) / FLASH_MS) : 0,
+      };
+    }
+    const struck = since >= 0;
+    return {
+      telegraph: 0,
+      fill: 1,
+      line: struck ? Math.max(0, 1 - since / FADE_MS) : 1,
+      outside: struck ? 1 : 0,
+      flash: struck ? Math.max(0, 1 - since / FLASH_MS) : 0,
+    };
+  }
+
+  /** Shaped 0..1 progress of an effect that plays once and fades near its end, then rests at 0.5. */
+  private playOnce(durMs: number, shape: (u: number) => number): { u: number; alpha: number } {
     const { reduced, arrive } = this.timeline;
     const u = reduced ? 1 : (this.t - arrive) / durMs;
-    if (u < 0) return { radius: 0, alpha: 0 };
-    if (u < 1) return { radius: r * ease(u), alpha: u < 0.8 ? 1 : 1 - (u - 0.8) / 0.2 };
-    return { radius: r * 0.5, alpha: Math.min(0.85, ((this.t - arrive - durMs) / FADE_MS) * 0.85) };
+    if (u < 0) return { u: 0, alpha: 0 };
+    if (u < 1) return { u: shape(u), alpha: u < 0.8 ? 1 : 1 - (u - 0.8) / 0.2 };
+    return { u: 0.5, alpha: Math.min(0.85, ((this.t - arrive - durMs) / FADE_MS) * 0.85) };
   }
 }

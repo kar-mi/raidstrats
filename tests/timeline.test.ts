@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import type { AnimEffect } from '../src/types';
 import type { Frame } from '../src/lib/animation/FrameResolver';
-import { FADE_MS, FLASH_MS, FrameTimeline, RING_MS } from '../src/lib/animation/Timeline';
+import { CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS } from '../src/lib/animation/Timeline';
 import { Grid } from '../src/lib/animation/Grid';
-import { bandPoints, lineEnd } from '../src/lib/animation/geometry';
+import { bandPoints, bandStrip, lineEnd, outsideBandPath, sweepSegments } from '../src/lib/animation/geometry';
 
 const frame = (effects: AnimEffect[], moveMs = 1000, holdMs = 2000): Frame => ({ key: '1', stopIndex: 0, main: true, actors: {}, effects, caption: '', moveMs, holdMs });
 const line: AnimEffect = { kind: 'line', from: 'a', to: 'b', castMs: 2000 };
@@ -42,6 +42,32 @@ describe('FrameTimeline', () => {
     expect(tl.at(tl.arrive + RING_MS / 2).ring(50).radius).toBe(25);
     expect(tl.at(tl.arrive + RING_MS + FADE_MS).ring(50)).toEqual({ radius: 25, alpha: 0.85 });
   });
+  test('a lightning line charges in yellow, strikes purple and stays down', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'lightning', from: { x: -100, y: 0 }, to: { x: 100, y: 0 }, hit: 'line' }]), false);
+    const strike = tl.arrive + FADE_MS + CHARGE_MS;
+    expect(tl.end).toBe(strike + FLASH_MS + FADE_MS);
+    expect(tl.at(tl.arrive + FADE_MS + CHARGE_MS / 2).lightning('line')).toEqual({ telegraph: 1, fill: 0.5, line: 0, outside: 0, flash: 0 });
+    expect(tl.at(strike).lightning('line')).toMatchObject({ telegraph: 0, line: 1, flash: 1 });
+    expect(tl.at(tl.holdEnd).lightning('line')).toMatchObject({ line: 1, flash: 0 });
+  });
+  test('an outside hit keeps the line down while actors move in, then strikes outside', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'lightning', from: { x: -100, y: 0 }, to: { x: 100, y: 0 }, hit: 'outside' }]), false);
+    expect(tl.at(0).lightning('outside')).toMatchObject({ line: 1, outside: 0 });
+    expect(tl.at(tl.arrive + FADE_MS).lightning('outside')).toMatchObject({ line: 1, outside: 1, flash: 1 });
+    expect(tl.at(tl.holdEnd).lightning('outside')).toMatchObject({ line: 0, outside: 1, flash: 0 });
+    expect(new FrameTimeline(tl.frame, true).at(0).lightning('outside')).toMatchObject({ line: 0, outside: 1 });
+  });
+  test('walls sweep across once, then rest half-way', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'sweep', from: { x: 0, y: 100 }, to: { x: 0, y: -100 } }]), false);
+    expect(tl.end).toBe(tl.arrive + SWEEP_MS + FADE_MS);
+    expect(tl.at(tl.arrive - 1).sweep()).toEqual({ progress: 0, alpha: 0 });
+    expect(tl.at(tl.arrive + SWEEP_MS / 4).sweep()).toEqual({ progress: 0.25, alpha: 1 });
+    expect(tl.at(tl.arrive + SWEEP_MS + FADE_MS).sweep()).toEqual({ progress: 0.5, alpha: 0.85 });
+  });
+  test('the longest ring or sweep sets the end', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'ring', at: { x: 0, y: 0 }, r: 50 }, { kind: 'sweep', from: { x: 0, y: 0 }, to: { x: 1, y: 0 }, durMs: 4000 }]), false);
+    expect(tl.end).toBe(tl.arrive + 4000 + FADE_MS);
+  });
   test('reduced motion shows every frame settled', () => {
     const tl = new FrameTimeline(frame([arrow, line]), true);
     expect([tl.lead, tl.arrive]).toEqual([0, 0]);
@@ -57,6 +83,18 @@ describe('geometry', () => {
   });
   test('bands are rectangles around their centre line', () => {
     expect(bandPoints({ x: 0, y: 0 }, { x: 10, y: 0 }, 4)).toBe('0,2 10,2 10,-2 0,-2');
+  });
+  test('outside bands are the arena circle with the band cut out', () => {
+    expect(outsideBandPath({ x: 0, y: 0 }, { x: 10, y: 0 }, 4)).toBe('M-100 0A100 100 0 1 0 100 0A100 100 0 1 0 -100 0ZM0 2L10 2L10 -2L0 -2Z');
+  });
+  test('band strips sit between two offsets from the centre line', () => {
+    expect(bandStrip({ x: 0, y: 0 }, { x: 10, y: 0 }, 1, 3)).toBe('0,1 10,1 10,3 0,3');
+  });
+  test('sweeping walls span the arena with gaps cut out', () => {
+    // A south-to-north wall runs east-west, so a gap 50 to the right of its path is at x = 50; half-way across it sits on y = 0.
+    const segs = sweepSegments({ x: 0, y: 100 }, { x: 0, y: -100 }, 0.5, [50], 20);
+    expect(segs).toEqual([[{ x: -100, y: 0 }, { x: 40, y: 0 }], [{ x: 60, y: 0 }, { x: 100, y: 0 }]]);
+    expect(sweepSegments({ x: 0, y: 100 }, { x: 0, y: -100 }, 0)).toHaveLength(1);
   });
   test('grids list their inner lines', () => {
     expect(new Grid(4).innerLines()).toEqual([-42, 0, 42]);

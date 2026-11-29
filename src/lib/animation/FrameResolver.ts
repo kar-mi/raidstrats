@@ -1,6 +1,6 @@
-import type { ActorState, AnimEffect, MechanicAnimation } from '../../types';
+import type { ActorState, AnimEffect, MechanicAnimation, PlayerColor } from '../../types';
 
-export interface FullState { x: number; y: number; hidden: boolean; dead: boolean; marker?: 'eye' }
+export interface FullState { x: number; y: number; hidden: boolean; dead: boolean; marker?: 'eye'; color?: PlayerColor }
 export type ActorStates = Record<string, FullState>;
 export type Choices = Record<string, string>;
 
@@ -35,6 +35,10 @@ function applyStates(state: ActorStates, changes: Record<string, ActorState> = {
     if ('marker' in change) {
       if (change.marker) s.marker = change.marker;
       else delete s.marker;
+    }
+    if ('color' in change) {
+      if (change.color) s.color = change.color;
+      else delete s.color;
     }
     next[id] = s;
   }

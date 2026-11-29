@@ -1,4 +1,4 @@
-import type { Role } from '../../types';
+import type { PlayerColor, Role } from '../../types';
 
 export const palette = {
   background: '#101820',
@@ -22,5 +22,8 @@ export const palette = {
   boss: { fill: '#26343d', stroke: '#5b7078', text: '#b7c6cb' },
   add: { fill: '#b5413d', stroke: '#ff8a80', text: '#fff3f0' },
   deadAdd: { fill: '#3a444c', stroke: '#5b6872', cross: '#9aa8b2' },
+  colors: { red: '#ff6b62', blue: '#5b8cff' } satisfies Record<PlayerColor, string>,
+  telegraph: '#c9971c',
+  lightning: { fill: '#8b5cf6', glow: '#c084fc', bolt: '#f3e8ff' },
   roles: { tank: '#8babed', healer: '#6edac0', dps: '#d2b77b' } satisfies Record<Role, string>,
 };

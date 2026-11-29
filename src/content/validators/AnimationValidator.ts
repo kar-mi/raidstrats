@@ -97,6 +97,7 @@ class StopValidator {
       for (const axis of ['x', 'y']) if (s[axis] !== undefined) this.v.number(s[axis], `${p}.${axis}`);
       for (const flag of ['hidden', 'dead']) this.v.optionalBoolean(s[flag], `${p}.${flag}`);
       if (s.marker !== undefined && s.marker !== null && s.marker !== 'eye') this.v.fail(`${p}.marker`, 'expected eye or null');
+      if (s.color !== undefined && s.color !== null) this.v.oneOf(s.color, ['red', 'blue'], `${p}.color`, 'expected red, blue or null');
     }
   }
 }

@@ -22,6 +22,14 @@ describe('resolveFrames', () => {
   test('state carries over and omitted fields are kept', () => { expect(get('1').actors.p).toMatchObject({ x: 10, y: 20 }); expect(get('2a').actors.p).toMatchObject({ x: 10, y: -40, marker: 'eye' }); expect(get('2a').actors.add).toMatchObject({ x: 0, y: -50 }); });
   test('variants overlay the base stop', () => { expect(get('2a').actors.add.dead).toBe(true); expect(get('2b').actors.add.dead).toBe(false); expect(get('2b').actors.p.x).toBe(15); expect(get('2b').effects.map(e => e.kind)).toEqual(['arrow', 'puddle']); expect(get('2b').caption).toBe('Two. Miss.'); });
   test('main path continues from the first variant', () => { expect(get('3').actors.add.dead).toBe(true); expect(get('3').actors.p.x).toBe(0); expect(get('3').actors.p.marker).toBeUndefined(); });
+  test('colors carry over until cleared', () => {
+    const colored: MechanicAnimation = { ...anim, stops: [
+      { id: '1', label: 'A', caption: 'A.', actors: { p: { color: 'red' } } },
+      { id: '2', label: 'B', caption: 'B.', actors: { p: { x: 5 } } },
+      { id: '3', label: 'C', caption: 'C.', actors: { p: { color: null } } },
+    ] };
+    expect(resolveFrames(colored).map(f => f.actors.p.color)).toEqual(['red', 'red', undefined]);
+  });
   test('applies default timings', () => { expect(get('1')).toMatchObject({ moveMs: 1200, holdMs: 1800 }); });
 });
 describe('cellCenter', () => {

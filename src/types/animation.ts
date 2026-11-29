@@ -3,11 +3,12 @@ export interface Point { x: number; y: number }
 
 export type ActorKind = 'boss' | 'player' | 'add';
 export type Role = 'tank' | 'healer' | 'dps';
+export type PlayerColor = 'red' | 'blue';
 
 export interface AnimActor { id: string; kind: ActorKind; label: string; role?: Role }
 
 /** Per-stop actor state. Anything left out keeps its state from the previous stop. */
-export interface ActorState { x?: number; y?: number; hidden?: boolean; dead?: boolean; marker?: 'eye' | null }
+export interface ActorState { x?: number; y?: number; hidden?: boolean; dead?: boolean; marker?: 'eye' | null; color?: PlayerColor | null }
 
 export interface LineEffect { kind: 'line'; from: string; to: string; extend?: boolean; castMs?: number; result?: 'hit' | 'miss' }
 export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number }
@@ -16,9 +17,20 @@ export interface ArrowEffect { kind: 'arrow'; from: Point | string; to: Point | 
 export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' }
 export interface OrbEffect { kind: 'orb'; at: Point | string }
 export interface BandEffect { kind: 'band'; from: Point; to: Point; width?: number }
+/**
+ * A lightning line across the round arena. `hit: 'line'`: a yellow telegraph charges, flashes purple and leaves a purple line on the ground.
+ * `hit: 'outside'`: that purple line is still down while actors move in, then the arena outside it flashes purple.
+ */
+export interface LightningEffect { kind: 'lightning'; from: Point; to: Point; width?: number; hit: 'line' | 'outside'; chargeMs?: number }
 export interface RingEffect { kind: 'ring'; at: Point; r: number; durMs?: number }
 
-export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | RingEffect;
+/**
+ * A wall at right angles to its travel, spanning the arena, whose centre moves from `from` to `to`.
+ * `gaps` are offsets along the wall from its travel path; positive is to the right of the direction of travel.
+ */
+export interface SweepEffect { kind: 'sweep'; from: Point; to: Point; gaps?: number[]; gapWidth?: number; durMs?: number }
+
+export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | RingEffect | SweepEffect | LightningEffect;
 export type EffectKind = AnimEffect['kind'];
 
 export interface AnimVariant { id: string; label: string; caption: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }

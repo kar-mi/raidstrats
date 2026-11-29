@@ -11,10 +11,12 @@
   import AnimationOptions from './AnimationOptions.svelte';
   import Arrow from './effects/Arrow.svelte';
   import Band from './effects/Band.svelte';
+  import Lightning from './effects/Lightning.svelte';
   import Line from './effects/Line.svelte';
   import Orb from './effects/Orb.svelte';
   import Puddle from './effects/Puddle.svelte';
   import Ring from './effects/Ring.svelte';
+  import Sweep from './effects/Sweep.svelte';
   import Tiles from './effects/Tiles.svelte';
 
   let { animation, startKey, paused = false, large = false, currentKey = $bindable(), choices = $bindable() }:
@@ -52,6 +54,8 @@
     {#each frame.effects as e}
       {#if e.kind === 'ring'}<Ring effect={e} {moment}/>
       {:else if e.kind === 'band'}<Band effect={e} alpha={moment.effectAlpha}/>
+      {:else if e.kind === 'lightning'}<Lightning effect={e} {moment} clip="arena-{uid}"/>
+      {:else if e.kind === 'sweep'}<Sweep effect={e} {moment} clip="arena-{uid}"/>
       {:else if e.kind === 'orb'}<Orb at={player.at(e.at)}/>
       {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} alpha={moment.puddleAlpha}/>
       {:else if e.kind === 'arrow'}<Arrow from={player.at(e.from)} to={player.at(e.to)} alpha={moment.arrowAlpha} marker="head-{uid}"/>

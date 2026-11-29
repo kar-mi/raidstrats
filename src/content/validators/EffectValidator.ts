@@ -37,9 +37,24 @@ export class EffectValidator {
       this.point(e.to, `${p}.to`);
       if (e.width !== undefined) this.v.positive(e.width, `${p}.width`);
     },
+    lightning: (e, p) => {
+      if (this.arena.grid !== undefined) this.v.fail(`${p}.kind`, 'lightning needs a round arena');
+      this.point(e.from, `${p}.from`);
+      this.point(e.to, `${p}.to`);
+      if (e.width !== undefined) this.v.positive(e.width, `${p}.width`);
+      this.v.oneOf(e.hit, ['line', 'outside'], `${p}.hit`, 'expected line or outside');
+      this.v.optionalDuration(e.chargeMs, `${p}.chargeMs`);
+    },
     ring: (e, p) => {
       this.point(e.at, `${p}.at`);
       this.v.positive(e.r, `${p}.r`);
+      this.v.optionalDuration(e.durMs, `${p}.durMs`);
+    },
+    sweep: (e, p) => {
+      this.point(e.from, `${p}.from`);
+      this.point(e.to, `${p}.to`);
+      this.v.optionalList(e.gaps, `${p}.gaps`).forEach((g, i) => this.v.number(g, `${p}.gaps[${i}]`));
+      if (e.gapWidth !== undefined) this.v.positive(e.gapWidth, `${p}.gapWidth`);
       this.v.optionalDuration(e.durMs, `${p}.durMs`);
     },
   };
