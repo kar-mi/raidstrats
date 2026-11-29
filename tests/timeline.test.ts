@@ -169,4 +169,11 @@ describe('geometry', () => {
   test('grids list their inner lines', () => {
     expect(new Grid(4).innerLines()).toEqual([-42, 0, 42]);
   });
+  test('the arena wall sits two cells out from the grid', () => {
+    expect(new Grid(6).wall).toBe(140);
+  });
+  test('sweeping walls can reach past the round arena', () => {
+    const [[a]] = sweepSegments({ x: 0, y: 100 }, { x: 0, y: -100 }, 0.5, [], 16, 200);
+    expect(a.x).toBe(-200);
+  });
 });

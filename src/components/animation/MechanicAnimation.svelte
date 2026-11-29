@@ -34,6 +34,8 @@
     untrack(() => startKey),
   );
   const grid = $derived(animation.grid ? new Grid(animation.grid) : undefined);
+  // Room around the arena for the compass letters.
+  const view = $derived(grid ? grid.wall + 16 : 120);
   const frame = $derived(player.frame);
   const moment = $derived(player.moment);
 
@@ -43,8 +45,8 @@
 </script>
 
 <div class="anim" class:anim-large={large}>
-  <svg viewBox="-120 -120 240 240" role="img" aria-label="{animation.title}: top-down view of the arena. {frame.caption}">
-    <Arena {grid} {uid}>
+  <svg viewBox="{-view} {-view} {view * 2} {view * 2}" role="img" aria-label="{animation.title}: top-down view of the arena. {frame.caption}">
+    <Arena {grid} {uid} {view}>
       {#snippet floor()}
         {#each frame.effects as e}
           {#if e.kind === 'tiles' && e.tone !== 'bait' && grid}<Tiles effect={e} {grid} alpha={moment.effectAlpha}/>
@@ -59,8 +61,8 @@
     {#each frame.effects as e}
       {#if e.kind === 'ring'}<Ring effect={e} {moment}/>
       {:else if e.kind === 'band'}<Band effect={e} alpha={moment.effectAlpha}/>
-      {:else if e.kind === 'lightning'}<Lightning effect={e} {moment} clip="arena-{uid}" square={grid ? Grid.HALF : undefined}/>
-      {:else if e.kind === 'sweep'}<Sweep effect={e} {moment} clip="arena-{uid}"/>
+      {:else if e.kind === 'lightning'}<Lightning effect={e} {moment} clip="arena-{uid}" square={grid?.wall}/>
+      {:else if e.kind === 'sweep'}<Sweep effect={e} {moment} clip="arena-{uid}" reach={grid ? grid.wall * Math.SQRT2 : undefined}/>
       {:else if e.kind === 'beam'}<Beam effect={e} from={player.at(e.from)} {moment} clip="arena-{uid}"/>
       {:else if e.kind === 'tornado'}<Tornado effect={e} {moment}/>
       {:else if e.kind === 'orb'}<Orb at={player.at(e.at)} color={e.color}/>

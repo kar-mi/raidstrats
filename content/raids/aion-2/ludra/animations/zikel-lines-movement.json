@@ -23,7 +23,7 @@
       "label": "Start",
       "caption": "Stack north, under Ludra.",
       "actors": {
-        "ludra": { "x": 0, "y": -104 },
+        "ludra": { "x": 0, "y": -126 },
         "p1": { "x": 33, "y": -77 },
         "p6": { "x": -33, "y": -77 },
         "p2": { "x": 20, "y": -77 },

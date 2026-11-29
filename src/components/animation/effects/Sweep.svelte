@@ -6,9 +6,9 @@
   import { sweepSegments } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 
-  let { effect, moment, clip }: { effect: SweepEffect; moment: Moment; clip: string } = $props();
+  let { effect, moment, clip, reach }: { effect: SweepEffect; moment: Moment; clip: string; reach?: number } = $props();
   const sweep = $derived(moment.sweep(effect.durMs));
-  const segments = $derived(sweepSegments(effect.from, effect.to, sweep.progress, effect.gaps, effect.gapWidth));
+  const segments = $derived(sweepSegments(effect.from, effect.to, sweep.progress, effect.gaps, effect.gapWidth, reach));
 </script>
 
 {#if sweep.alpha > 0}

@@ -82,11 +82,11 @@ export class AnimationPlayer {
     if (this.#mainIndex(this.frame.stopIndex + delta) >= 0) this.gotoStop(this.frame.stopIndex + delta);
   }
 
-  /** Switches an option in place: same stop, and actors glide to where the new choice puts them. */
+  /** Switches an option and starts the animation over from its first stop, still playing if it was. */
   choose(option: string, choice: string): void {
     if (this.selected[option] === choice) return;
-    this.#glideFromHere();
     this.#source.setChoices({ ...this.selected, [option]: choice });
+    this.restart(this.playing);
   }
 
   restart(play = false): void {

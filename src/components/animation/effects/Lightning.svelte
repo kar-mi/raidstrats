@@ -3,16 +3,19 @@
 <script lang="ts">
   import type { LightningEffect } from '../../../types';
   import type { Moment } from '../../../lib/animation/Timeline';
-  import { bandBolts, bandPoints, bandStrip, outsideBandPath } from '../../../lib/animation/geometry';
+  import { bandBolts, bandPoints, bandStrip, outsideBandPath, stretch } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 
   let { effect, moment, clip, square }: { effect: LightningEffect; moment: Moment; clip: string; square?: number } = $props();
   const w = $derived(effect.width ?? 30);
+  // On a square arena, run the line on to the wall; the arena clip trims what overshoots.
+  const ends = $derived(square === undefined ? [effect.from, effect.to] : stretch(effect.from, effect.to, square));
+  const a = $derived(ends[0]), b = $derived(ends[1]);
   const s = $derived(moment.lightning(effect.hit, effect.chargeMs));
-  const band = $derived(bandPoints(effect.from, effect.to, w));
-  const outside = $derived(outsideBandPath(effect.from, effect.to, w, square));
-  const lineBolts = $derived(bandBolts(effect.from, effect.to, w, false, square));
-  const outsideBolts = $derived(effect.hit === 'outside' ? bandBolts(effect.from, effect.to, w, true, square) : []);
+  const band = $derived(bandPoints(a, b, w));
+  const outside = $derived(outsideBandPath(a, b, w, square));
+  const lineBolts = $derived(bandBolts(a, b, w, false, square));
+  const outsideBolts = $derived(effect.hit === 'outside' ? bandBolts(a, b, w, true, square) : []);
   const reach = $derived((w / 2) * s.fill);
   const { lightning: L } = palette;
 </script>
@@ -21,8 +24,8 @@
 {#if s.telegraph > 0}
   <polygon points={band} fill={palette.bait} fill-opacity={0.22 * s.telegraph} stroke={palette.bait} stroke-opacity={0.7 * s.telegraph} stroke-width=".6"/>
   <!-- Two strips close in from the long edges, darkening the line as it charges. -->
-  <polygon points={bandStrip(effect.from, effect.to, w / 2 - reach, w / 2)} fill={palette.telegraph} fill-opacity={0.6 * s.telegraph}/>
-  <polygon points={bandStrip(effect.from, effect.to, -w / 2, -w / 2 + reach)} fill={palette.telegraph} fill-opacity={0.6 * s.telegraph}/>
+  <polygon points={bandStrip(a, b, w / 2 - reach, w / 2)} fill={palette.telegraph} fill-opacity={0.6 * s.telegraph}/>
+  <polygon points={bandStrip(a, b, -w / 2, -w / 2 + reach)} fill={palette.telegraph} fill-opacity={0.6 * s.telegraph}/>
 {/if}
 
 {#if s.line > 0}

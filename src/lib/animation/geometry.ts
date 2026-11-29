@@ -16,6 +16,12 @@ function axis(a: Point, b: Point) {
   return { dx, dy, len, ux: dx / len, uy: dy / len, nx: -dy / len, ny: dx / len };
 }
 
+/** The line through a and b stretched by `by` past both ends. */
+export function stretch(a: Point, b: Point, by: number): [Point, Point] {
+  const { ux, uy } = axis(a, b);
+  return [{ x: a.x - ux * by, y: a.y - uy * by }, { x: b.x + ux * by, y: b.y + uy * by }];
+}
+
 /** End of a line from a towards b: b itself, or where the ray leaves the round arena when extended. */
 export function lineEnd(a: Point, b: Point, extend?: boolean): Point {
   if (!extend) return b;
@@ -52,22 +58,22 @@ export function outsideBandPath(a: Point, b: Point, w = 40, square?: number): st
 }
 
 /**
- * The pieces of a sweeping wall at progress u: it runs ±ARENA_RADIUS around its centre, with each gap cut out.
+ * The pieces of a sweeping wall at progress u: it runs ±reach around its centre, with each gap cut out.
  * Gaps are offsets along the wall from its travel path; positive is to the right of the direction of travel.
  */
-export function sweepSegments(from: Point, to: Point, u: number, gaps: number[] = [], gapWidth = 16): [Point, Point][] {
+export function sweepSegments(from: Point, to: Point, u: number, gaps: number[] = [], gapWidth = 16, reach = ARENA_RADIUS): [Point, Point][] {
   const { nx, ny } = axis(from, to);
   const c = lerp(from, to, u);
   const at = (s: number): Point => ({ x: c.x + nx * s, y: c.y + ny * s });
   const holes = [...gaps].sort((p, q) => p - q);
   const out: [Point, Point][] = [];
-  let start = -ARENA_RADIUS;
+  let start = -reach;
   for (const s of holes) {
-    const lo = Math.min(s - gapWidth / 2, ARENA_RADIUS);
+    const lo = Math.min(s - gapWidth / 2, reach);
     if (lo > start) out.push([at(start), at(lo)]);
     start = Math.max(start, s + gapWidth / 2);
   }
-  if (start < ARENA_RADIUS) out.push([at(start), at(ARENA_RADIUS)]);
+  if (start < reach) out.push([at(start), at(reach)]);
   return out;
 }
 

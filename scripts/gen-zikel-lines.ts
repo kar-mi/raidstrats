@@ -22,10 +22,10 @@ const ROWS = [-7, 0, 7];
 const SPACING = 9.8; // players may overlap slightly (tokens are 13 across)
 const GAPS = [-70, -42, -14, 14, 42, 70]; // one per grid column, 28 apart
 const GAP_W = 14;
-// Phase 2 arena: the square bingo grid, half-width 84 (Grid.HALF). Ludra stands just off its north edge.
+// Phase 2 arena: the square bingo grid, half-width 84 (Grid.HALF). Ludra stands against the arena wall, two cells north of it.
 const SQUARE = 84;
 const inSquare = (p: P) => Math.max(Math.abs(p.x), Math.abs(p.y)) <= SQUARE - TOKEN;
-const LUDRA = pt(0, -104);
+const LUDRA = pt(0, -126);
 const SWEEPS: [P, P][] = [
   [pt(0, SQUARE), pt(0, -SQUARE)], // south to north
   [pt(SQUARE, 0), pt(-SQUARE, 0)], // east to west

@@ -12,8 +12,8 @@ const red = ['p1', 'p2', 'p3', 'p4', 'p5'];
 const blue = ['p6', 'p7', 'p8', 'p9', 'p10'];
 const roles = ['dps', 'healer', 'dps', 'healer', 'tank', 'healer', 'dps', 'dps', 'healer', 'tank'] as const;
 
-// Square phase 2 arena (Grid.HALF 84). Ludra stands just off an edge.
-const LUDRA = { n: pt(0, -104), e: pt(104, 0), w: pt(-104, 0), s: pt(0, 104) };
+// Square phase 2 arena: the 6x6 grid (half-width 84) inside a wall two cells further out (half-width 140). Ludra stands against the wall.
+const LUDRA = { n: pt(0, -126), e: pt(126, 0), w: pt(-126, 0), s: pt(0, 126) };
 // A group of five around a centre.
 const CLUSTER = [pt(0, 0), pt(-10, -8), pt(10, -8), pt(-10, 8), pt(10, 8)];
 const group = (ids: string[], c: Point): Record<string, ActorState> =>
@@ -27,15 +27,17 @@ function arrow(a: Point, b: Point, trim = 14): AnimEffect {
   return { kind: 'arrow', from: pt(a.x + ux * trim, a.y + uy * trim), to: pt(b.x - ux * trim, b.y - uy * trim) };
 }
 
-const RED_HOME = pt(40, -40);
+const RED_HOME = pt(40, -55);
 const BLUE_HOME = mirror(RED_HOME);
 const home = { ...group(red, RED_HOME), ...group(blue, BLUE_HOME) };
 
-// Laser left to right (west to east, seen facing Ludra in the north): it sweeps from bearing 270 through south and stops at 145,
+// Laser left to right (west to east, seen facing Ludra in the north): it starts at LASER_START, angled a little north so it
+// covers the strip between Ludra and the north wall, sweeps through south and stops at 125,
 // short of the east wall. Everyone below that line from Ludra is safe: red deep in the north-east corner, blue tucked in beside Ludra.
-const LASER_END = 145;
-const RED_CORNER = [pt(77, -72), pt(77, -60), pt(77, -48), pt(67, -54), pt(67, -42)];
-const BLUE_NEAR = [pt(32, -78), pt(43, -78), pt(54, -78), pt(38, -69), pt(49, -69)];
+const LASER_START = 280;
+const LASER_END = 125;
+const RED_CORNER = [pt(126, -126), pt(126, -112), pt(126, -98), pt(113, -119), pt(113, -105)];
+const BLUE_NEAR = [pt(28, -128), pt(40, -128), pt(52, -128), pt(34, -117), pt(46, -117)];
 
 const c = (variant: string, caption: string, actors?: Record<string, ActorState>, effects?: AnimEffect[]): AnimCase =>
   ({ when: { variant }, caption, ...(actors && { actors }), ...(effects && { effects }) });
@@ -49,9 +51,9 @@ function jump(dir: 1 | -1) {
   const side = dir === 1 ? 'east' : 'west';
   const nearFrom = dir === 1 ? RED_HOME : BLUE_HOME;
   const farFrom = dir === 1 ? BLUE_HOME : RED_HOME;
-  const nearTo = pt(55 * dir, -35);
-  const farVia = pt(-45 * dir, 35);
-  const farTo = pt(55 * dir, 35);
+  const nearTo = pt(90 * dir, -45);
+  const farVia = pt(-70 * dir, 60);
+  const farTo = pt(90 * dir, 45);
   return [
     c(v, `Ludra jumps ${side}. ${nearName} is already on the near side.`, { ludra: boss }, [arrow(LUDRA.n, boss, 18)]),
     c(v, `${nearName} slides along the wall to just north of Ludra. ${farName} walks around the back, through the south-${dir === 1 ? 'west' : 'east'}, away from ${nearName.toLowerCase()}.`,
@@ -69,7 +71,7 @@ function laser(dir: 1 | -1) {
   const cornerSpots = flip(RED_CORNER), nearSpots = flip(BLUE_NEAR);
   const centre = (ps: Point[]) => pt(ps.reduce((s, p) => s + p.x, 0) / ps.length, ps.reduce((s, p) => s + p.y, 0) / ps.length);
   const [from, to] = dir === 1 ? [RED_HOME, BLUE_HOME] : [BLUE_HOME, RED_HOME];
-  const [startDeg, endDeg] = dir === 1 ? [270, LASER_END] : [90, 360 - LASER_END];
+  const [startDeg, endDeg] = dir === 1 ? [LASER_START, LASER_END] : [360 - LASER_START, 360 - LASER_END];
   const [start, end] = dir === 1 ? ['west', 'east'] : ['east', 'west'];
   return [
     c(v, `Ludra breathes a laser that will sweep ${start} to ${end}. ${cornerName} goes deep into the north-${end} corner. ${nearName} crosses to the ${end} side too, but stays close to Ludra, apart from ${cornerName.toLowerCase()}.`,
@@ -85,12 +87,12 @@ const jumpE = jump(1), jumpW = jump(-1), laserLR = laser(1), laserRL = laser(-1)
 const jumpS = [
   c('jump-s', 'Ludra jumps south.', { ludra: LUDRA.s }, [arrow(LUDRA.n, LUDRA.s, 18)]),
   c('jump-s', 'Each color walks straight down its own side: red stays east, blue stays west.',
-    { ...group(red, pt(40, 40)), ...group(blue, pt(-40, 40)) }, [arrow(RED_HOME, pt(40, 40)), arrow(BLUE_HOME, pt(-40, 40))]),
+    { ...group(red, pt(45, 75)), ...group(blue, pt(-45, 75)) }, [arrow(RED_HOME, pt(45, 75)), arrow(BLUE_HOME, pt(-45, 75))]),
   c('jump-s', 'Facing Ludra, red is now on your left and blue on your right. That is fine.'),
 ];
 
 const def = [
-  c('default', 'Here player 8 drifts toward red: they tether and both take damage.', { p8: pt(14, -40) },
+  c('default', 'Here player 8 drifts toward red: they tether and both take damage.', { p8: pt(14, -55) },
     [{ kind: 'line', from: 'p8', to: 'p4', castMs: 2000, result: 'hit' }]),
   c('default', 'Step back to your own side.', { p8: home.p8 }),
   c('default', 'Hold this split until Ludra jumps or breathes.'),

@@ -1,13 +1,20 @@
 import type { Point } from '../../types';
 
-/** An N×N square arena spanning -HALF..HALF on both axes. Cells are named like "B3": column letter west→east, row number north→south. */
+/**
+ * An N×N square grid spanning -HALF..HALF on both axes, inside a square arena whose wall is WALL_CELLS cells further out.
+ * Cells are named like "B3": column letter west→east, row number north→south.
+ */
 export class Grid {
   static readonly HALF = 84;
+  static readonly WALL_CELLS = 2;
 
   readonly cellSize: number;
+  /** Half-width of the arena wall around the grid. */
+  readonly wall: number;
 
   constructor(readonly size: number) {
     this.cellSize = (Grid.HALF * 2) / size;
+    this.wall = Grid.HALF + this.cellSize * Grid.WALL_CELLS;
   }
 
   cellCenter(cell: string): Point | null {
