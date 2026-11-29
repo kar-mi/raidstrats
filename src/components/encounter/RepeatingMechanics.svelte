@@ -5,7 +5,8 @@
   import HpBar from '../ui/HpBar.svelte';
   import PhaseBody from './PhaseBody.svelte';
 
-  let { phases }: { phases: Phase[] } = $props();
+  /** `all`: every phase in the strategy, for links to related phases. */
+  let { phases, all }: { phases: Phase[]; all: Phase[] } = $props();
 </script>
 
 <section id="repeating" class="fight-group">
@@ -14,7 +15,7 @@
   {#each phases as p (p.id)}
     <section id={phaseAnchor(p.id)} class="mechanic">
       <div class="mechanic-heading"><h3>{p.title}<AnchorLink id={phaseAnchor(p.id)} label={p.title}/></h3>{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox} inline/>{/if}</div>
-      <PhaseBody phase={p}/>
+      <PhaseBody phase={p} {all}/>
     </section>
   {/each}
 </section>

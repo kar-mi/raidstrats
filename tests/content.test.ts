@@ -18,6 +18,8 @@ describe('content validation', () => {
     ['duplicate encounter', (c: Catalog) => { c.raids[0].encounters.push(c.raids[0].encounters[0]); }],
     ['missing strategies', (c: Catalog) => { c.raids[0].encounters[0].strategies = []; }],
     ['invalid date', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].updated = '2026-02-30'; }],
+    ['a related phase that does not exist', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].phases[0].related = ['nowhere']; }],
+    ['a phase related to itself', (c: Catalog) => { const p = c.raids[0].encounters[0].strategies[0].phases[0]; p.related = [p.id]; }],
     ['unsafe URL', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].videos = [{ title: 'Bad URL', url: 'javascript:alert(1)' }]; }],
     ['unknown phase', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].videos = [{ title: 'Video', url: 'https://example.com/video', phaseId: 'missing' }]; }],
     ['asset traversal', (c: Catalog) => { c.raids[0].image = '/assets/../private.svg'; }],

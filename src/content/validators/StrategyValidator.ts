@@ -19,6 +19,9 @@ export class StrategyValidator {
     this.v.diagrams(s.diagrams, `${path}.diagrams`);
     this.v.tags(s.tags, `${path}.tags`, raidTags, 'raid');
     const phaseIds = new Set(phases.map(p => p.id));
+    phases.forEach((phase, i) => this.v.optionalList(phase.related, `${path}.phases[${i}].related`).forEach((id, ri) => {
+      if (typeof id !== 'string' || !phaseIds.has(id) || id === phase.id) this.v.fail(`${path}.phases[${i}].related[${ri}]`, 'expected the id of another phase in this strategy');
+    }));
     this.v.optionalList(s.videos, `${path}.videos`).forEach((video, i) => this.video(video, `${path}.videos[${i}]`, phaseIds));
     this.v.optionalList(s.boards, `${path}.boards`).forEach((board, i) => this.link(board, `${path}.boards[${i}]`));
   }
@@ -26,7 +29,7 @@ export class StrategyValidator {
   private phase(p: Obj, path: string): void {
     this.v.text(p.title, `${path}.title`);
     this.v.text(p.summary, `${path}.summary`);
-    this.v.list(p.steps, `${path}.steps`, true).forEach((step, i) => this.v.text(step, `${path}.steps[${i}]`));
+    if (p.steps !== undefined) this.v.list(p.steps, `${path}.steps`, true).forEach((step, i) => this.v.text(step, `${path}.steps[${i}]`));
     this.v.diagrams(p.diagrams, `${path}.diagrams`);
     this.animations.validateAll(p.animations, `${path}.animations`);
     if (p.hp !== undefined) this.v.list(p.hp, `${path}.hp`, true).forEach((w, i) => this.hpWindow(w, `${path}.hp[${i}]`));

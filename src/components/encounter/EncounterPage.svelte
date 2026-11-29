@@ -60,7 +60,7 @@
 
       {#if view.fightLayout}
         {#if view.attacks.length}<AttackGrid attacks={view.attacks}/>{/if}
-        {#if view.repeating.length}<RepeatingMechanics phases={view.repeating}/>{/if}
+        {#if view.repeating.length}<RepeatingMechanics phases={view.repeating} all={strategy.phases}/>{/if}
         {#if view.timeline.length}<FightTimeline {view}/>{/if}
       {:else}
         <PhaseList phases={strategy.phases}/>

@@ -17,7 +17,10 @@ export interface Phase {
   id: string;
   title: string;
   summary: string;
-  steps: string[];
+  /** Left out when an animation already shows the mechanic. */
+  steps?: string[];
+  /** Ids of other phases in the same strategy, shown as "See also" links. */
+  related?: string[];
   roleNotes?: RoleNote[];
   diagrams?: Diagram[];
   animations?: MechanicAnimation[];

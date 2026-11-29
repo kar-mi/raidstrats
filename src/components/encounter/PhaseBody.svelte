@@ -1,16 +1,20 @@
 <script lang="ts">
   import type { Phase } from '../../types';
   import { encounterMedia } from '../../lib/EncounterMedia.svelte';
+  import { phaseAnchor } from '../../lib/StrategyView';
   import MechanicAnimation from '../animation/MechanicAnimation.svelte';
   import Glyph from '../ui/Glyph.svelte';
   import DiagramFigure from './DiagramFigure.svelte';
 
-  let { phase }: { phase: Phase } = $props();
+  /** `all`: every phase in the strategy, to name related phases. */
+  let { phase, all }: { phase: Phase; all: Phase[] } = $props();
   const media = encounterMedia();
+  const related = $derived((phase.related ?? []).flatMap(id => all.filter(p => p.id === id)));
 </script>
 
 <p class="phase-summary">{phase.summary}</p>
-<ol class="steps">{#each phase.steps as step}<li>{step}</li>{/each}</ol>
+{#if phase.steps}<ol class="steps">{#each phase.steps as step}<li>{step}</li>{/each}</ol>{/if}
+{#if related.length}<p class="phase-related">See also: {#each related as r, i (r.id)}{i ? ', ' : ''}<a href="#{phaseAnchor(r.id)}">{r.title}</a>{/each}</p>{/if}
 {#if phase.roleNotes}
   <div class="role-notes">{#each phase.roleNotes as n}<div><span>{n.role}</span><p>{n.text}</p></div>{/each}</div>
 {/if}
@@ -35,6 +39,10 @@
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 14px;
     margin: 24px 0;
+  }
+  .phase-related {
+    font-size: .875rem;
+    margin: 6px 0 14px;
   }
   .phase-summary {
     font-size: .9375rem;

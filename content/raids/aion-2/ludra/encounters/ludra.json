@@ -10,9 +10,8 @@
       "updated": "2026-11-28",
       "reminders": [
         "Tank: stay in front of Ludra. If he has to turn to you, he does a tail swipe.",
-        "Jump over every expanding ring.",
-        "The red orb must be taken with a block, preferably by the main tank. Blue orbs must be soaked by a player, or the party takes high damage.",
-        "Once colors are out, never stand near a player of the opposite color. You will tether to them and take damage."
+        "The red orb must be taken with a block, preferably by the main tank. However divine aura or a chanter/sin can block this.",
+        "Tornadoes can be baited by spirit master's earth spirit, but timing may not align."
       ],
       "attacks": [
         {
@@ -70,13 +69,9 @@
           "repeats": true,
           "summary": "Ludra raises a red and a blue orb, and every player gets a color. Pick a variant in the animation below.",
           "steps": [
-            "Never stand near the other color: you tether and take damage.",
-            "Default: facing Ludra, red goes right and blue goes left.",
-            "Jump east: red goes north of Ludra, and blue walks around the back to his south side. Jump west is the mirror.",
-            "Jump south: each color walks straight down its own side.",
-            "Laser breath: the color on the side where the sweep ends goes to that corner. The other color crosses too, but stays close to Ludra.",
-            "Zikel lines and orbs: stay on your own side. The rotating Zikel lines flip the sides, so you end opposite where you started."
+            "During Zikel lines and orbs, stay on your own side. The rotating Zikel lines flip the sides, so you end opposite where you started."
           ],
+          "related": ["zikel-lines"],
           "roleNotes": [
             { "role": "Everyone", "text": "Know your color's side before every mechanic, and re-check it after every boss jump." }
           ],

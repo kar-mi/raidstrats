@@ -18,7 +18,7 @@
         <div class="timeline-marker">{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox}/>{:else}<span class="phase-number">{pad(i + 1)}</span>{/if}</div>
         <div class="timeline-body">
           <h3>{p.title}<AnchorLink id={phaseAnchor(p.id)} label={p.title}/></h3>
-          <PhaseBody phase={p}/>
+          <PhaseBody phase={p} all={view.strategy.phases}/>
           {#if unlocked.length}
             <p class="unlocks"><Glyph name="check" size={16}/><span>New attacks from here: {#each unlocked as a, ai (a.id)}{ai ? ', ' : ''}<a href="#{attackAnchor(a.id)}">{a.name}</a>{/each}</span></p>
           {/if}
