@@ -42,6 +42,11 @@
 .anim-chip{background:#1c2a34;border:1px solid #455a67;border-radius:999px;min-width:38px;height:38px;font-weight:600;color:#c8d7df}
 .anim-chip.current,.anim-sub.current{background:var(--accent);border-color:var(--accent);color:#0d1a16}
 .anim-variants{display:flex;flex-direction:column;gap:3px}
+.anim-options{width:100%;max-width:520px;display:flex;flex-wrap:wrap;gap:8px 18px;padding:2px 0 12px;border-bottom:1px solid #24333e;margin-bottom:12px}
+.anim-large .anim-options{max-width:min(84vw,720px)}
+.anim-option{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.anim-option-label{font-size:.6875rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8ea3ae;margin-right:2px}
+.anim-option .anim-sub{padding:5px 10px;font-size:.75rem}
 .anim-sub{background:#1c2a34;border:1px solid #38505e;border-radius:5px;padding:3px 7px;font-size:.6875rem;color:#a9bdc8;white-space:nowrap}
 .anim-figure>figcaption{align-items:center}
 .anim-enlarge{display:flex;align-items:center;gap:6px;background:#1c2a34;border:1px solid #455a67;border-radius:5px;padding:7px 10px;color:#c8d7df;font-size:.75rem;white-space:nowrap}

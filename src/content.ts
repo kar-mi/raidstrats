@@ -1,6 +1,7 @@
 import { resolve, relative, isAbsolute } from 'node:path';
 import { existsSync } from 'node:fs';
 import type { Catalog, Game, Raid } from './types';
+import { cellCenter } from './lib/animation';
 
 export const root = resolve(import.meta.dir, '..');
 type Obj = Record<string, unknown>;
@@ -18,6 +19,9 @@ export function validateCatalog(input: unknown, assetExists: (src: string) => bo
   const diagrams = (value: unknown, path: string) => { if (value === undefined) return; list(value, path).forEach((v, i) => { const p = `${path}[${i}]`; const d = obj(v, p); asset(d.src, `${p}.src`); str(d.alt, `${p}.alt`); str(d.caption, `${p}.caption`); }); };
   const animations = (value: unknown, path: string) => { if (value === undefined) return; unique(list(value, path), path).forEach((a, ai) => {
     const ap = `${path}[${ai}]`; str(a.title, `${ap}.title`); str(a.caption, `${ap}.caption`);
+    if (a.grid !== undefined && (!Number.isInteger(a.grid) || (a.grid as number) < 2 || (a.grid as number) > 10)) fail(`${ap}.grid`, 'expected a whole number from 2 to 10');
+    const optionChoices = new Map<string, Set<string>>();
+    if (a.options !== undefined) unique(list(a.options, `${ap}.options`), `${ap}.options`).forEach((o, oi) => { const op = `${ap}.options[${oi}]`; str(o.label, `${op}.label`); const cs = unique(list(o.choices, `${op}.choices`, true), `${op}.choices`); if (cs.length < 2) fail(`${op}.choices`, 'expected at least 2 choices'); cs.forEach((c, ci) => str(c.label, `${op}.choices[${ci}].label`)); optionChoices.set(o.id as string, new Set(cs.map(c => c.id as string))); });
     const actors = unique(list(a.actors, `${ap}.actors`, true), `${ap}.actors`); const ids = new Set(actors.map(x => x.id as string));
     actors.forEach((x, i) => { const xp = `${ap}.actors[${i}]`; str(x.label, `${xp}.label`); if (!['boss', 'player', 'add'].includes(x.kind as string)) fail(`${xp}.kind`, 'expected boss, player or add'); if (x.role !== undefined && !['tank', 'healer', 'dps'].includes(x.role as string)) fail(`${xp}.role`, 'expected tank, healer or dps'); });
     const num = (v: unknown, p: string) => { if (typeof v !== 'number' || !Number.isFinite(v)) fail(p, 'expected a number'); };
@@ -29,9 +33,13 @@ export function validateCatalog(input: unknown, assetExists: (src: string) => bo
       if (e.kind === 'line') { actor(e.from, `${ep}.from`); actor(e.to, `${ep}.to`); ms(e.castMs, `${ep}.castMs`); if (e.extend !== undefined && typeof e.extend !== 'boolean') fail(`${ep}.extend`, 'expected true or false'); if (e.result !== undefined && e.result !== 'hit' && e.result !== 'miss') fail(`${ep}.result`, 'expected hit or miss'); }
       else if (e.kind === 'puddle') { point(e.at, `${ep}.at`); if (e.r !== undefined) { num(e.r, `${ep}.r`); if ((e.r as number) <= 0) fail(`${ep}.r`, 'expected a positive number'); } }
       else if (e.kind === 'arrow') { point(e.from, `${ep}.from`); point(e.to, `${ep}.to`); }
-      else fail(`${ep}.kind`, 'expected line, puddle or arrow'); }); };
+      else if (e.kind === 'tiles') { if (a.grid === undefined) fail(`${ep}.kind`, 'tiles need a grid arena'); if (e.tone !== 'miss' && e.tone !== 'bait') fail(`${ep}.tone`, 'expected miss or bait'); list(e.cells, `${ep}.cells`, true).forEach((c, ci) => { if (typeof c !== 'string' || !cellCenter(c, a.grid as number)) fail(`${ep}.cells[${ci}]`, 'expected a cell on the grid, like A1'); }); }
+      else if (e.kind === 'orb') point(e.at, `${ep}.at`);
+      else if (e.kind === 'band') { const f = obj(e.from, `${ep}.from`), t = obj(e.to, `${ep}.to`); num(f.x, `${ep}.from.x`); num(f.y, `${ep}.from.y`); num(t.x, `${ep}.to.x`); num(t.y, `${ep}.to.y`); if (e.width !== undefined) { num(e.width, `${ep}.width`); if ((e.width as number) <= 0) fail(`${ep}.width`, 'expected a positive number'); } }
+      else fail(`${ep}.kind`, 'expected line, puddle, arrow, tiles, orb or band'); }); };
     const short = (v: unknown, p: string) => { if (!/^[a-z0-9]+$/.test(str(v, p))) fail(p, 'expected lowercase letters and digits'); };
     unique(list(a.stops, `${ap}.stops`, true), `${ap}.stops`).forEach((st, si) => { const sp = `${ap}.stops[${si}]`; short(st.id, `${sp}.id`); str(st.label, `${sp}.label`); str(st.caption, `${sp}.caption`); ms(st.moveMs, `${sp}.moveMs`); ms(st.holdMs, `${sp}.holdMs`); states(st.actors, `${sp}.actors`); effects(st.effects, `${sp}.effects`);
+      if (st.cases !== undefined) list(st.cases, `${sp}.cases`).forEach((x, ci) => { const cp = `${sp}.cases[${ci}]`; const c = obj(x, cp); const w = obj(c.when, `${cp}.when`); if (!Object.keys(w).length) fail(`${cp}.when`, 'expected at least one option'); for (const [k, v] of Object.entries(w)) if (!optionChoices.get(k)?.has(v as string)) fail(`${cp}.when.${k}`, 'unknown option or choice'); if (c.caption !== undefined) str(c.caption, `${cp}.caption`); states(c.actors, `${cp}.actors`); effects(c.effects, `${cp}.effects`); });
       if (st.variants !== undefined) { const vs = unique(list(st.variants, `${sp}.variants`), `${sp}.variants`); if (vs.length < 2) fail(`${sp}.variants`, 'expected at least 2 variants'); vs.forEach((v, vi) => { const vp = `${sp}.variants[${vi}]`; short(v.id, `${vp}.id`); str(v.label, `${vp}.label`); str(v.caption, `${vp}.caption`); states(v.actors, `${vp}.actors`); effects(v.effects, `${vp}.effects`); }); } });
   }); };
   const c = obj(input, 'catalog');

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { resolveFrames } from '../src/lib/animation';
+import { resolveFrames, resolveChoices, cellCenter } from '../src/lib/animation';
 import type { MechanicAnimation } from '../src/types';
 
 const anim: MechanicAnimation = {
@@ -22,4 +22,27 @@ describe('resolveFrames', () => {
   test('variants overlay the base stop', () => { expect(get('2a').actors.add.dead).toBe(true); expect(get('2b').actors.add.dead).toBe(false); expect(get('2b').actors.p.x).toBe(15); expect(get('2b').effects.map(e => e.kind)).toEqual(['arrow', 'puddle']); expect(get('2b').caption).toBe('Two. Miss.'); });
   test('main path continues from the first variant', () => { expect(get('3').actors.add.dead).toBe(true); expect(get('3').actors.p.x).toBe(0); expect(get('3').actors.p.marker).toBeUndefined(); });
   test('applies default timings', () => { expect(get('1')).toMatchObject({ moveMs: 1200, holdMs: 1800 }); });
+});
+describe('cellCenter', () => {
+  test('maps grid cells to arena coordinates', () => { expect(cellCenter('A1', 6)).toEqual({ x: -70, y: -70 }); expect(cellCenter('F6', 6)).toEqual({ x: 70, y: 70 }); expect(cellCenter('D3', 6)).toEqual({ x: 14, y: -14 }); });
+  test('rejects cells off the grid', () => { expect(cellCenter('G1', 6)).toBeNull(); expect(cellCenter('A7', 6)).toBeNull(); expect(cellCenter('a1', 6)).toBeNull(); });
+});
+describe('options', () => {
+  const opt: MechanicAnimation = {
+    id: 'o', title: 'T', caption: 'C',
+    options: [{ id: 'dir', label: 'Direction', choices: [{ id: 'left', label: 'Left' }, { id: 'right', label: 'Right' }] }],
+    actors: [{ id: 'p', kind: 'player', label: 'P' }],
+    stops: [
+      { id: '1', label: 'Start', caption: 'One.', actors: { p: { x: 0, y: 0 } } },
+      { id: '2', label: 'Move', caption: 'Two.', cases: [
+        { when: { dir: 'left' }, caption: 'Left.', actors: { p: { x: -10 } } },
+        { when: { dir: 'right' }, caption: 'Right.', actors: { p: { x: 10 } }, effects: [{ kind: 'orb', at: 'p' }] },
+      ] },
+      { id: '3', label: 'Then', caption: 'Three.', actors: { p: { y: 5 } } },
+    ],
+  };
+  test('defaults to the first choice', () => { const f = resolveFrames(opt); expect(f[1].actors.p.x).toBe(-10); expect(f[1].caption).toBe('Two. Left.'); });
+  test('the selected choice applies and carries over', () => { const f = resolveFrames(opt, { dir: 'right' }); expect(f[1].actors.p.x).toBe(10); expect(f[1].effects.map(e => e.kind)).toEqual(['orb']); expect(f[2].actors.p).toMatchObject({ x: 10, y: 5 }); });
+  test('unknown choices fall back to the default', () => { expect(resolveChoices(opt, { dir: 'up' })).toEqual({ dir: 'left' }); });
+  test('frame count does not change with the choice', () => { expect(resolveFrames(opt, { dir: 'right' }).map(f => f.key)).toEqual(resolveFrames(opt).map(f => f.key)); });
 });

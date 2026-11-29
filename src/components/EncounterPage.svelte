@@ -17,6 +17,7 @@
   let dialogImage = $state.raw<Diagram>();
   let dialogAnim = $state.raw<{ animation: Anim; startKey?: string }>();
   let animKeys = $state<Record<string, string | undefined>>({});
+  let animChoices = $state<Record<string, Record<string, string> | undefined>>({});
   let dialog: HTMLDialogElement;
 
   $effect(() => {
@@ -75,7 +76,7 @@
   {/if}
   {#each p.animations ?? [] as a (a.id)}
     <figure class="diagram anim-figure">
-      <MechanicAnimation animation={a} paused={!!dialogAnim} bind:currentKey={animKeys[a.id]}/>
+      <MechanicAnimation animation={a} paused={!!dialogAnim} bind:currentKey={animKeys[a.id]} bind:choices={animChoices[a.id]}/>
       <figcaption>{a.caption}<button class="anim-enlarge" onclick={() => (dialogAnim = { animation: a, startKey: animKeys[a.id] })} aria-label="Enlarge animation: {a.title}"><Glyph name="expand" size={16}/>Enlarge</button></figcaption>
     </figure>
   {/each}
@@ -225,7 +226,7 @@
     {:else if dialogAnim}
       <!-- svelte-ignore a11y_autofocus (focus the close button when the modal opens) -->
       <div class="dialog-toolbar"><span>{dialogAnim.animation.title}</span><button autofocus onclick={() => dialog.close()} aria-label="Close enlarged animation"><Glyph name="close"/></button></div>
-      <div class="anim-dialog-body"><MechanicAnimation animation={dialogAnim.animation} startKey={dialogAnim.startKey} large/></div>
+      <div class="anim-dialog-body"><MechanicAnimation animation={dialogAnim.animation} startKey={dialogAnim.startKey} bind:choices={animChoices[dialogAnim.animation.id]} large/></div>
     {/if}
   </dialog>
 </main>

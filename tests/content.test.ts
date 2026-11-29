@@ -48,5 +48,13 @@ describe('mechanic animations', () => {
     ['negative duration', (a: MechanicAnimation) => { a.stops[0].holdMs = -1; }],
     ['a single variant', (a: MechanicAnimation) => { a.stops[1].variants = a.stops[1].variants!.slice(0, 1); }],
     ['empty stops', (a: MechanicAnimation) => { a.stops = []; }],
+    ['tiles without a grid', (a: MechanicAnimation) => { delete a.grid; a.stops[0].effects = [{ kind: 'tiles', tone: 'miss', cells: ['A1'] }]; }],
+    ['a cell off the grid', (a: MechanicAnimation) => { a.grid = 6; a.stops[0].effects = [{ kind: 'tiles', tone: 'miss', cells: ['G1'] }]; }],
+    ['a bad tile tone', (a: MechanicAnimation) => { a.grid = 6; a.stops[0].effects = [{ kind: 'tiles', tone: 'hit' as 'miss', cells: ['A1'] }]; }],
+    ['a grid that is too big', (a: MechanicAnimation) => { a.grid = 11; }],
+    ['an option with one choice', (a: MechanicAnimation) => { a.options = [{ id: 'dir', label: 'Direction', choices: [{ id: 'l', label: 'L' }] }]; }],
+    ['a case for an unknown option', (a: MechanicAnimation) => { a.stops[0].cases = [{ when: { nope: 'x' } }]; }],
+    ['a case for an unknown choice', (a: MechanicAnimation) => { a.options = [{ id: 'dir', label: 'Direction', choices: [{ id: 'l', label: 'L' }, { id: 'r', label: 'R' }] }]; a.stops[0].cases = [{ when: { dir: 'up' } }]; }],
+    ['a band with no width', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'band', from: { x: 0, y: 0 }, to: { x: 10, y: 10 }, width: 0 }]; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });
 });

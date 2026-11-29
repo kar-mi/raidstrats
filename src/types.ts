@@ -11,8 +11,15 @@ export interface ActorState { x?: number; y?: number; hidden?: boolean; dead?: b
 export type AnimEffect =
   | { kind: 'line'; from: string; to: string; extend?: boolean; castMs?: number; result?: 'hit' | 'miss' } // from/to = actor ids; extend = run to arena edge
   | { kind: 'puddle'; at: Point | string; r?: number } // string = actor id
-  | { kind: 'arrow'; from: Point | string; to: Point | string }; // movement hint
+  | { kind: 'arrow'; from: Point | string; to: Point | string } // movement hint
+  | { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' } // grid arenas only; cells like "A1" (column letter west→east, row number north→south)
+  | { kind: 'orb'; at: Point | string } // a blue orb to collect or soak
+  | { kind: 'band'; from: Point; to: Point; width?: number }; // a wide line AoE, e.g. a breath
 export interface AnimVariant { id: string; label: string; caption: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }
+/** A viewer-facing toggle, e.g. which way a breath goes. The first choice is the default. */
+export interface AnimOption { id: string; label: string; choices: { id: string; label: string }[] }
+/** Applied on top of its stop when every option in `when` has the given choice selected. Its caption is appended to the stop's. */
+export interface AnimCase { when: Record<string, string>; caption?: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }
 export interface AnimStop {
   id: string; // "1", "2", ... ; variants render as "2a", "2b"
   label: string; // short chip text
@@ -21,9 +28,11 @@ export interface AnimStop {
   holdMs?: number; // pause at the stop during autoplay (default 1800)
   actors?: Record<string, ActorState>;
   effects?: AnimEffect[];
+  cases?: AnimCase[];
   variants?: AnimVariant[];
 }
-export interface MechanicAnimation { id: string; title: string; caption: string; actors: AnimActor[]; stops: AnimStop[] }
+/** `grid` swaps the round arena for an N×N square grid spanning -84..84 (cells 168/N wide). */
+export interface MechanicAnimation { id: string; title: string; caption: string; grid?: number; options?: AnimOption[]; actors: AnimActor[]; stops: AnimStop[] }
 /** A boss HP window in percent. `to` omitted means a single trigger point; `to: 0` means until the kill. */
 export interface HpWindow { from: number; to?: number }
 /** `repeats` marks a recurring mechanic; otherwise the phase belongs to the fight timeline. `hp` shows a mini HP bar, `hpApprox` marks the windows as estimates. */

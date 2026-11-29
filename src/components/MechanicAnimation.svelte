@@ -1,19 +1,20 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import type { MechanicAnimation, Point } from '../types';
-  import { resolveFrames, type Frame } from '../lib/animation';
+  import { resolveFrames, resolveChoices, cellCenter, GRID_HALF, type Frame } from '../lib/animation';
 
-  let { animation, startKey, paused = false, large = false, currentKey = $bindable() }: { animation: MechanicAnimation; startKey?: string; paused?: boolean; large?: boolean; currentKey?: string } = $props();
+  let { animation, startKey, paused = false, large = false, currentKey = $bindable(), choices = $bindable() }: { animation: MechanicAnimation; startKey?: string; paused?: boolean; large?: boolean; currentKey?: string; choices?: Record<string, string> } = $props();
 
   const uid = Math.random().toString(36).slice(2, 8);
-  const frames: Frame[] = $derived(resolveFrames(animation));
+  const selected = $derived(resolveChoices(animation, choices ?? {}));
+  const frames: Frame[] = $derived(resolveFrames(animation, selected));
   const mainFrames = $derived(frames.filter(f => f.main));
 
-  const FADE = 300, FLASH = 450, CAST_SCALE = 0.3, CAST_MAX = 1500;
+  const FADE = 300, FLASH = 450, CAST_SCALE = 0.3, CAST_MAX = 1500, ARROW_LEAD = 900, ARROW_REST = 0.4;
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const colors = { tank: '#8babed', healer: '#6edac0', dps: '#d2b77b' };
 
-  let idx = $state(untrack(() => Math.max(0, resolveFrames(animation).findIndex(f => f.key === startKey))));
+  let idx = $state(untrack(() => Math.max(0, resolveFrames(animation, choices ?? {}).findIndex(f => f.key === startKey))));
   let playing = $state(false);
   let t = $state(untrack(() => (reduced || startKey ? 1e9 : 0)));
   let from = $state.raw<Record<string, { x: number; y: number }>>({});
@@ -22,7 +23,12 @@
 
   const cast = $derived(Math.min(CAST_MAX, Math.max(0, ...frame.effects.map(e => (e.kind === 'line' ? (e.castMs ?? 5000) * CAST_SCALE : 0)))));
   const hasLine = $derived(frame.effects.some(e => e.kind === 'line'));
-  const arrive = $derived(reduced ? 0 : frame.moveMs);
+  /** Steps with arrows show them first, so the viewer sees where everyone is going before they move. */
+  const hasArrow = $derived(frame.effects.some(e => e.kind === 'arrow'));
+  const lead = $derived(reduced || !hasArrow ? 0 : ARROW_LEAD);
+  const arrive = $derived(reduced ? 0 : lead + frame.moveMs);
+  /** Arrows fade in during the lead, stay while actors move, then dim once they arrive. */
+  const arrowAlpha = $derived(reduced ? 1 : t < arrive ? Math.min(1, t / FADE) : Math.max(ARROW_REST, 1 - ((1 - ARROW_REST) * (t - arrive)) / FADE));
   const animEnd = $derived(arrive + (hasLine ? FADE + cast + FLASH : FADE));
   const holdEnd = $derived(animEnd + frame.holdMs);
   const lineDone = $derived(!hasLine || t >= arrive + FADE + cast);
@@ -32,7 +38,8 @@
 
   const ease = (u: number) => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
   const pos = $derived.by(() => {
-    const u = arrive <= 0 ? 1 : ease(Math.min(1, t / arrive));
+    const move = arrive - lead;
+    const u = move <= 0 ? 1 : ease(Math.max(0, Math.min(1, (t - lead) / move)));
     const out: Record<string, Point> = {};
     for (const id in frame.actors) { const a = frame.actors[id], f = from[id] ?? a; out[id] = { x: f.x + (a.x - f.x) * u, y: f.y + (a.y - f.y) * u }; }
     return out;
@@ -46,6 +53,13 @@
   }
   const mainIndex = (stop: number) => { const f = mainFrames[stop]; return f ? frames.indexOf(f) : -1; };
   const step = (d: number) => { const i = mainIndex(frame.stopIndex + d); if (i >= 0) goto(i); };
+  /** Switches an option in place: same stop, and actors glide to where the new choice puts them. */
+  function choose(option: string, choice: string) {
+    if (selected[option] === choice) return;
+    const snapshot: Record<string, Point> = {};
+    for (const id in pos) snapshot[id] = { ...pos[id] };
+    from = snapshot; choices = { ...selected, [option]: choice }; t = reduced ? 1e9 : 0;
+  }
   function restart(play = false) { from = {}; idx = 0; t = reduced ? 1e9 : 0; playing = play; }
   function toggle() {
     if (playing) { playing = false; return; }
@@ -79,6 +93,14 @@
     const k = a.x * ux + a.y * uy, s = -k + Math.sqrt(Math.max(0, k * k + 100 * 100 - (a.x * a.x + a.y * a.y)));
     return { x: a.x + ux * s, y: a.y + uy * s };
   }
+  const grid = $derived(animation.grid);
+  const cell = $derived(grid ? (GRID_HALF * 2) / grid : 0);
+  const cells = $derived(grid ? Array.from({ length: grid * grid }, (_, i) => `${String.fromCharCode(65 + (i % grid))}${Math.floor(i / grid) + 1}`) : []);
+  /** Corners of a band of the given width running from a to b. */
+  function bandPoints(a: Point, b: Point, w = 40): string {
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, nx = (-dy / len) * (w / 2), ny = (dx / len) * (w / 2);
+    return [[a.x + nx, a.y + ny], [b.x + nx, b.y + ny], [b.x - nx, b.y - ny], [a.x - nx, a.y - ny]].map(p => p.join(',')).join(' ');
+  }
   /** A predator shows as dead once the line that kills it has landed. */
   const shownDead = (id: string) => frame.actors[id].dead && (!!prevMain?.actors[id]?.dead || lineDone);
 </script>
@@ -91,16 +113,51 @@
     </defs>
     <rect x="-120" y="-120" width="240" height="240" fill="#101820"/>
     <rect x="-120" y="-120" width="240" height="240" fill="url(#grid-{uid})"/>
-    <g fill="none" stroke="#455966" stroke-width=".8"><circle r="100" fill="#141f28"/><path d="M0-100V100M-100 0H100" stroke="#2a3b47"/></g>
-    <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#a6b9c2" font-size="8" aria-hidden="true"><text y="-105">N</text><text x="108" y="3">E</text><text y="112">S</text><text x="-108" y="3">W</text></g>
+    {#if grid}
+      <rect x={-GRID_HALF} y={-GRID_HALF} width={GRID_HALF * 2} height={GRID_HALF * 2} fill="#141f28"/>
+      {#each frame.effects as e}
+        {#if e.kind === 'tiles'}
+          {#each e.cells as c}
+            {@const p = cellCenter(c, grid)}
+            {#if p && e.tone === 'miss'}<rect x={p.x - cell / 2 + 1} y={p.y - cell / 2 + 1} width={cell - 2} height={cell - 2} fill="#b5413d" fill-opacity=".55"/>{/if}
+          {/each}
+        {/if}
+      {/each}
+      <g fill="none" stroke="#455966" stroke-width=".5">
+        {#each Array.from({ length: grid - 1 }, (_, i) => -GRID_HALF + cell * (i + 1)) as v}<path d="M{v} {-GRID_HALF}V{GRID_HALF}M{-GRID_HALF} {v}H{GRID_HALF}"/>{/each}
+        <rect x={-GRID_HALF} y={-GRID_HALF} width={GRID_HALF * 2} height={GRID_HALF * 2} stroke="#c0453f" stroke-width="1.2"/>
+      </g>
+      <g font-family="system-ui,sans-serif" font-size="3.6" fill="#9fb3bf" fill-opacity=".7" aria-hidden="true">
+        {#each cells as c}{@const p = cellCenter(c, grid)}{#if p}<text x={p.x - cell / 2 + 1.5} y={p.y - cell / 2 + 4.5}>{c}</text>{/if}{/each}
+      </g>
+      <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#a6b9c2" font-size="8" aria-hidden="true"><text y="-111">N</text><text x="113" y="3">E</text><text y="118">S</text><text x="-113" y="3">W</text></g>
+    {:else}
+      <g fill="none" stroke="#455966" stroke-width=".8"><circle r="100" fill="#141f28"/><path d="M0-100V100M-100 0H100" stroke="#2a3b47"/></g>
+      <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#a6b9c2" font-size="8" aria-hidden="true"><text y="-105">N</text><text x="108" y="3">E</text><text y="112">S</text><text x="-108" y="3">W</text></g>
+    {/if}
 
+    {#if grid}
+      {#each frame.effects as e}
+        {#if e.kind === 'tiles' && e.tone === 'bait'}
+          {#each e.cells as c}
+            {@const p = cellCenter(c, grid)}
+            {#if p}<circle cx={p.x} cy={p.y} r={cell * 0.42} fill="#f2c94c" fill-opacity={0.28 * effectAlpha} stroke="#f2c94c" stroke-opacity={0.9 * effectAlpha} stroke-width=".9"/>{/if}
+          {/each}
+        {/if}
+      {/each}
+    {/if}
     {#each frame.effects as e}
-      {#if e.kind === 'puddle'}
+      {#if e.kind === 'band'}
+        <polygon points={bandPoints(e.from, e.to, e.width)} fill="#f2c94c" fill-opacity={0.32 * effectAlpha} stroke="#f2c94c" stroke-opacity={0.6 * effectAlpha} stroke-width=".6"/>
+      {:else if e.kind === 'orb'}
+        {@const p = at(e.at)}
+        <circle cx={p.x} cy={p.y} r="7.5" fill="#3f6bd6" fill-opacity=".85" stroke="#9db8ff" stroke-width=".8"/>
+      {:else if e.kind === 'puddle'}
         {@const p = at(e.at)}
         <circle cx={p.x} cy={p.y} r={e.r ?? 12} fill="#e0524d" fill-opacity={0.35 * puddleAlpha} stroke="#ff8a80" stroke-opacity={puddleAlpha} stroke-width=".8"/>
       {:else if e.kind === 'arrow'}
         {@const a = at(e.from)}{@const b = at(e.to)}
-        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#e8eef2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#head-{uid})" opacity={effectAlpha * 0.85}/>
+        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#e8eef2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#head-{uid})" opacity={arrowAlpha * 0.9}/>
       {/if}
     {/each}
     {#each frame.effects as e}
@@ -137,6 +194,19 @@
   </svg>
 
   <p class="anim-caption" aria-live="polite"><strong>{frame.key}. {animation.stops[frame.stopIndex].label}</strong> {frame.caption}</p>
+
+  {#if animation.options?.length}
+    <div class="anim-options" role="group" aria-label="{animation.title} options">
+      {#each animation.options as o (o.id)}
+        <div class="anim-option" role="radiogroup" aria-label={o.label}>
+          <span class="anim-option-label">{o.label}</span>
+          {#each o.choices as c (c.id)}
+            <button type="button" role="radio" aria-checked={selected[o.id] === c.id} class="anim-sub" class:current={selected[o.id] === c.id} onclick={() => choose(o.id, c.id)}>{c.label}</button>
+          {/each}
+        </div>
+      {/each}
+    </div>
+  {/if}
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="anim-controls" role="toolbar" tabindex="-1" aria-label="{animation.title} controls" onkeydown={keydown}>
