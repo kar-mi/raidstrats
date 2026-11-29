@@ -393,7 +393,7 @@
               "steps": [
                 "Bait your 4 AoEs along your path. Squares you bait turn red, except the one safe spot, which turns blue.",
                 "On the third bait, Ludra breathes a line from corner to corner. Check the diagonal and use the matching square.",
-                "The tanks have two routes over the same squares. Variation 1 works from the outside in; Variation 2 takes the two middle squares first, then the two outer ones.",
+                "The tanks have two routes over the same squares. Variation 1 takes the two middle squares first, then the two outer ones; Variation 2 works from the outside in.",
                 "Two blue orbs fall on the cardinals. The DPS collect them, so their last bait lands outside the grid.",
                 "Inside the blue safe spot you take no damage except from the orbs, so the orbs must still be collected."
               ],
@@ -433,30 +433,30 @@
                       "cases": [
                         {
                           "when": { "breath": "ne-sw", "tanks": "v1" },
-                          "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 70}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -70} },
+                          "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -14} },
                           "effects": [
-                            { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] }
+                            { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3"] }
                           ]
                         },
                         {
                           "when": { "breath": "ne-sw", "tanks": "v2" },
-                          "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -14} },
-                          "effects": [
-                            { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3"] }
-                          ]
-                        },
-                        {
-                          "when": { "breath": "nw-se", "tanks": "v1" },
                           "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 70}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -70} },
                           "effects": [
                             { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] }
                           ]
                         },
                         {
-                          "when": { "breath": "nw-se", "tanks": "v2" },
+                          "when": { "breath": "nw-se", "tanks": "v1" },
                           "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -14} },
                           "effects": [
                             { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3"] }
+                          ]
+                        },
+                        {
+                          "when": { "breath": "nw-se", "tanks": "v2" },
+                          "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 70}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -70} },
+                          "effects": [
+                            { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] }
                           ]
                         }
                       ]
@@ -473,42 +473,24 @@
                       "cases": [
                         {
                           "when": { "breath": "ne-sw", "tanks": "v1" },
-                          "actors": { "p1": {"x": -42, "y": -70}, "p2": {"x": -42, "y": -42}, "p3": {"x": -70, "y": 42}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 70, "y": -42}, "p8": {"x": 42, "y": 70}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": -14} },
+                          "actors": { "p1": {"x": -42, "y": -70}, "p2": {"x": -42, "y": -42}, "p3": {"x": -70, "y": 42}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 70, "y": -42}, "p8": {"x": 42, "y": 70}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": 14} },
                           "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] },
-                            { "kind": "tiles", "tone": "bait", "cells": ["B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3"] },
+                            { "kind": "tiles", "tone": "bait", "cells": ["B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] },
                             { "kind": "arrow", "from": {"x": -62, "y": -70}, "to": {"x": -50, "y": -70} },
                             { "kind": "arrow", "from": {"x": -62, "y": -42}, "to": {"x": -50, "y": -42} },
                             { "kind": "arrow", "from": {"x": -70, "y": 62}, "to": {"x": -70, "y": 50} },
                             { "kind": "arrow", "from": {"x": -42, "y": 62}, "to": {"x": -42, "y": 50} },
-                            { "kind": "arrow", "from": {"x": -14, "y": 62}, "to": {"x": -14, "y": 22} },
+                            { "kind": "arrow", "from": {"x": -14, "y": 6}, "to": {"x": -14, "y": -6} },
                             { "kind": "arrow", "from": {"x": 42, "y": -62}, "to": {"x": 42, "y": -50} },
                             { "kind": "arrow", "from": {"x": 70, "y": -62}, "to": {"x": 70, "y": -50} },
                             { "kind": "arrow", "from": {"x": 62, "y": 70}, "to": {"x": 50, "y": 70} },
                             { "kind": "arrow", "from": {"x": 62, "y": 42}, "to": {"x": 50, "y": 42} },
-                            { "kind": "arrow", "from": {"x": 14, "y": -62}, "to": {"x": 14, "y": -22} }
+                            { "kind": "arrow", "from": {"x": 14, "y": -6}, "to": {"x": 14, "y": 6} }
                           ]
                         },
                         {
                           "when": { "breath": "ne-sw", "tanks": "v2" },
-                          "actors": { "p1": {"x": -42, "y": -70}, "p2": {"x": -42, "y": -42}, "p3": {"x": -70, "y": 42}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 70, "y": -42}, "p8": {"x": 42, "y": 70}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": 14} },
-                          "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3"] },
-                            { "kind": "tiles", "tone": "bait", "cells": ["B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] },
-                            { "kind": "arrow", "from": {"x": -62, "y": -70}, "to": {"x": -50, "y": -70} },
-                            { "kind": "arrow", "from": {"x": -62, "y": -42}, "to": {"x": -50, "y": -42} },
-                            { "kind": "arrow", "from": {"x": -70, "y": 62}, "to": {"x": -70, "y": 50} },
-                            { "kind": "arrow", "from": {"x": -42, "y": 62}, "to": {"x": -42, "y": 50} },
-                            { "kind": "arrow", "from": {"x": -14, "y": 6}, "to": {"x": -14, "y": -6} },
-                            { "kind": "arrow", "from": {"x": 42, "y": -62}, "to": {"x": 42, "y": -50} },
-                            { "kind": "arrow", "from": {"x": 70, "y": -62}, "to": {"x": 70, "y": -50} },
-                            { "kind": "arrow", "from": {"x": 62, "y": 70}, "to": {"x": 50, "y": 70} },
-                            { "kind": "arrow", "from": {"x": 62, "y": 42}, "to": {"x": 50, "y": 42} },
-                            { "kind": "arrow", "from": {"x": 14, "y": -6}, "to": {"x": 14, "y": 6} }
-                          ]
-                        },
-                        {
-                          "when": { "breath": "nw-se", "tanks": "v1" },
                           "actors": { "p1": {"x": -42, "y": -70}, "p2": {"x": -42, "y": -42}, "p3": {"x": -70, "y": 42}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 70, "y": -42}, "p8": {"x": 42, "y": 70}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": -14} },
                           "effects": [
                             { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] },
@@ -526,7 +508,7 @@
                           ]
                         },
                         {
-                          "when": { "breath": "nw-se", "tanks": "v2" },
+                          "when": { "breath": "nw-se", "tanks": "v1" },
                           "actors": { "p1": {"x": -42, "y": -70}, "p2": {"x": -42, "y": -42}, "p3": {"x": -70, "y": 42}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 70, "y": -42}, "p8": {"x": 42, "y": 70}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": 14} },
                           "effects": [
                             { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3"] },
@@ -541,6 +523,24 @@
                             { "kind": "arrow", "from": {"x": 62, "y": 70}, "to": {"x": 50, "y": 70} },
                             { "kind": "arrow", "from": {"x": 62, "y": 42}, "to": {"x": 50, "y": 42} },
                             { "kind": "arrow", "from": {"x": 14, "y": -6}, "to": {"x": 14, "y": 6} }
+                          ]
+                        },
+                        {
+                          "when": { "breath": "nw-se", "tanks": "v2" },
+                          "actors": { "p1": {"x": -42, "y": -70}, "p2": {"x": -42, "y": -42}, "p3": {"x": -70, "y": 42}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 70, "y": -42}, "p8": {"x": 42, "y": 70}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": -14} },
+                          "effects": [
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] },
+                            { "kind": "tiles", "tone": "bait", "cells": ["B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
+                            { "kind": "arrow", "from": {"x": -62, "y": -70}, "to": {"x": -50, "y": -70} },
+                            { "kind": "arrow", "from": {"x": -62, "y": -42}, "to": {"x": -50, "y": -42} },
+                            { "kind": "arrow", "from": {"x": -70, "y": 62}, "to": {"x": -70, "y": 50} },
+                            { "kind": "arrow", "from": {"x": -42, "y": 62}, "to": {"x": -42, "y": 50} },
+                            { "kind": "arrow", "from": {"x": -14, "y": 62}, "to": {"x": -14, "y": 22} },
+                            { "kind": "arrow", "from": {"x": 42, "y": -62}, "to": {"x": 42, "y": -50} },
+                            { "kind": "arrow", "from": {"x": 70, "y": -62}, "to": {"x": 70, "y": -50} },
+                            { "kind": "arrow", "from": {"x": 62, "y": 70}, "to": {"x": 50, "y": 70} },
+                            { "kind": "arrow", "from": {"x": 62, "y": 42}, "to": {"x": 50, "y": 42} },
+                            { "kind": "arrow", "from": {"x": 14, "y": -62}, "to": {"x": 14, "y": -22} }
                           ]
                         }
                       ]
@@ -559,42 +559,61 @@
                           "when": { "breath": "ne-sw", "tanks": "v1" }, "caption": "Here the breath runs from north-east to south-west.",
                           "actors": { "p1": {"x": -14, "y": -70}, "p2": {"x": -14, "y": -42}, "p3": {"x": -70, "y": 14}, "p4": {"x": -42, "y": -14}, "p5": {"x": -70, "y": -14}, "p6": {"x": 42, "y": 14}, "p7": {"x": 70, "y": -14}, "p8": {"x": 14, "y": 70}, "p9": {"x": 14, "y": 42}, "p10": {"x": 70, "y": 14} },
                           "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] },
                             { "kind": "tiles", "tone": "bait", "cells": ["C1", "C2", "A4", "B3", "A3", "E4", "F3", "D6", "D5", "F4"] },
                             { "kind": "band", "from": {"x": -90, "y": 90}, "to": {"x": 90, "y": -90}, "width": 40 },
                             { "kind": "arrow", "from": {"x": -34, "y": -70}, "to": {"x": -22, "y": -70} },
                             { "kind": "arrow", "from": {"x": -34, "y": -42}, "to": {"x": -22, "y": -42} },
                             { "kind": "arrow", "from": {"x": -70, "y": 34}, "to": {"x": -70, "y": 22} },
                             { "kind": "arrow", "from": {"x": -42, "y": 34}, "to": {"x": -42, "y": -6} },
-                            { "kind": "arrow", "from": {"x": -21.2, "y": 10.4}, "to": {"x": -62.8, "y": -10.4} },
+                            { "kind": "arrow", "from": {"x": -22, "y": -14}, "to": {"x": -62, "y": -14} },
                             { "kind": "arrow", "from": {"x": 42, "y": -34}, "to": {"x": 42, "y": 6} },
                             { "kind": "arrow", "from": {"x": 70, "y": -34}, "to": {"x": 70, "y": -22} },
                             { "kind": "arrow", "from": {"x": 34, "y": 70}, "to": {"x": 22, "y": 70} },
                             { "kind": "arrow", "from": {"x": 34, "y": 42}, "to": {"x": 22, "y": 42} },
-                            { "kind": "arrow", "from": {"x": 21.2, "y": -10.4}, "to": {"x": 62.8, "y": 10.4} }
+                            { "kind": "arrow", "from": {"x": 22, "y": 14}, "to": {"x": 62, "y": 14} }
                           ]
                         },
                         {
                           "when": { "breath": "ne-sw", "tanks": "v2" }, "caption": "Here the breath runs from north-east to south-west.",
                           "actors": { "p1": {"x": -14, "y": -70}, "p2": {"x": -14, "y": -42}, "p3": {"x": -70, "y": 14}, "p4": {"x": -42, "y": -14}, "p5": {"x": -70, "y": -14}, "p6": {"x": 42, "y": 14}, "p7": {"x": 70, "y": -14}, "p8": {"x": 14, "y": 70}, "p9": {"x": 14, "y": 42}, "p10": {"x": 70, "y": 14} },
                           "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] },
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
                             { "kind": "tiles", "tone": "bait", "cells": ["C1", "C2", "A4", "B3", "A3", "E4", "F3", "D6", "D5", "F4"] },
                             { "kind": "band", "from": {"x": -90, "y": 90}, "to": {"x": 90, "y": -90}, "width": 40 },
                             { "kind": "arrow", "from": {"x": -34, "y": -70}, "to": {"x": -22, "y": -70} },
                             { "kind": "arrow", "from": {"x": -34, "y": -42}, "to": {"x": -22, "y": -42} },
                             { "kind": "arrow", "from": {"x": -70, "y": 34}, "to": {"x": -70, "y": 22} },
                             { "kind": "arrow", "from": {"x": -42, "y": 34}, "to": {"x": -42, "y": -6} },
-                            { "kind": "arrow", "from": {"x": -22, "y": -14}, "to": {"x": -62, "y": -14} },
+                            { "kind": "arrow", "from": {"x": -21.2, "y": 10.4}, "to": {"x": -62.8, "y": -10.4} },
                             { "kind": "arrow", "from": {"x": 42, "y": -34}, "to": {"x": 42, "y": 6} },
                             { "kind": "arrow", "from": {"x": 70, "y": -34}, "to": {"x": 70, "y": -22} },
                             { "kind": "arrow", "from": {"x": 34, "y": 70}, "to": {"x": 22, "y": 70} },
                             { "kind": "arrow", "from": {"x": 34, "y": 42}, "to": {"x": 22, "y": 42} },
-                            { "kind": "arrow", "from": {"x": 22, "y": 14}, "to": {"x": 62, "y": 14} }
+                            { "kind": "arrow", "from": {"x": 21.2, "y": -10.4}, "to": {"x": 62.8, "y": 10.4} }
                           ]
                         },
                         {
                           "when": { "breath": "nw-se", "tanks": "v1" }, "caption": "Here the breath runs from north-west to south-east.",
+                          "actors": { "p1": {"x": -14, "y": -70}, "p2": {"x": 14, "y": -42}, "p3": {"x": -70, "y": 14}, "p4": {"x": -42, "y": 14}, "p5": {"x": -70, "y": -14}, "p6": {"x": 42, "y": -14}, "p7": {"x": 70, "y": -14}, "p8": {"x": 14, "y": 70}, "p9": {"x": -14, "y": 42}, "p10": {"x": 70, "y": 14} },
+                          "effects": [
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] },
+                            { "kind": "tiles", "tone": "bait", "cells": ["C1", "D2", "A4", "B4", "A3", "E3", "F3", "D6", "C5", "F4"] },
+                            { "kind": "band", "from": {"x": -90, "y": -90}, "to": {"x": 90, "y": 90}, "width": 40 },
+                            { "kind": "arrow", "from": {"x": -34, "y": -70}, "to": {"x": -22, "y": -70} },
+                            { "kind": "arrow", "from": {"x": -34, "y": -42}, "to": {"x": 6, "y": -42} },
+                            { "kind": "arrow", "from": {"x": -70, "y": 34}, "to": {"x": -70, "y": 22} },
+                            { "kind": "arrow", "from": {"x": -42, "y": 34}, "to": {"x": -42, "y": 22} },
+                            { "kind": "arrow", "from": {"x": -22, "y": -14}, "to": {"x": -62, "y": -14} },
+                            { "kind": "arrow", "from": {"x": 42, "y": -34}, "to": {"x": 42, "y": -22} },
+                            { "kind": "arrow", "from": {"x": 70, "y": -34}, "to": {"x": 70, "y": -22} },
+                            { "kind": "arrow", "from": {"x": 34, "y": 70}, "to": {"x": 22, "y": 70} },
+                            { "kind": "arrow", "from": {"x": 34, "y": 42}, "to": {"x": -6, "y": 42} },
+                            { "kind": "arrow", "from": {"x": 22, "y": 14}, "to": {"x": 62, "y": 14} }
+                          ]
+                        },
+                        {
+                          "when": { "breath": "nw-se", "tanks": "v2" }, "caption": "Here the breath runs from north-west to south-east.",
                           "actors": { "p1": {"x": -14, "y": -70}, "p2": {"x": 14, "y": -42}, "p3": {"x": -70, "y": 14}, "p4": {"x": -42, "y": 14}, "p5": {"x": -70, "y": -14}, "p6": {"x": 42, "y": -14}, "p7": {"x": 70, "y": -14}, "p8": {"x": 14, "y": 70}, "p9": {"x": -14, "y": 42}, "p10": {"x": 70, "y": 14} },
                           "effects": [
                             { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
@@ -610,25 +629,6 @@
                             { "kind": "arrow", "from": {"x": 34, "y": 70}, "to": {"x": 22, "y": 70} },
                             { "kind": "arrow", "from": {"x": 34, "y": 42}, "to": {"x": -6, "y": 42} },
                             { "kind": "arrow", "from": {"x": 21.2, "y": -10.4}, "to": {"x": 62.8, "y": 10.4} }
-                          ]
-                        },
-                        {
-                          "when": { "breath": "nw-se", "tanks": "v2" }, "caption": "Here the breath runs from north-west to south-east.",
-                          "actors": { "p1": {"x": -14, "y": -70}, "p2": {"x": 14, "y": -42}, "p3": {"x": -70, "y": 14}, "p4": {"x": -42, "y": 14}, "p5": {"x": -70, "y": -14}, "p6": {"x": 42, "y": -14}, "p7": {"x": 70, "y": -14}, "p8": {"x": 14, "y": 70}, "p9": {"x": -14, "y": 42}, "p10": {"x": 70, "y": 14} },
-                          "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] },
-                            { "kind": "tiles", "tone": "bait", "cells": ["C1", "D2", "A4", "B4", "A3", "E3", "F3", "D6", "C5", "F4"] },
-                            { "kind": "band", "from": {"x": -90, "y": -90}, "to": {"x": 90, "y": 90}, "width": 40 },
-                            { "kind": "arrow", "from": {"x": -34, "y": -70}, "to": {"x": -22, "y": -70} },
-                            { "kind": "arrow", "from": {"x": -34, "y": -42}, "to": {"x": 6, "y": -42} },
-                            { "kind": "arrow", "from": {"x": -70, "y": 34}, "to": {"x": -70, "y": 22} },
-                            { "kind": "arrow", "from": {"x": -42, "y": 34}, "to": {"x": -42, "y": 22} },
-                            { "kind": "arrow", "from": {"x": -22, "y": -14}, "to": {"x": -62, "y": -14} },
-                            { "kind": "arrow", "from": {"x": 42, "y": -34}, "to": {"x": 42, "y": -22} },
-                            { "kind": "arrow", "from": {"x": 70, "y": -34}, "to": {"x": 70, "y": -22} },
-                            { "kind": "arrow", "from": {"x": 34, "y": 70}, "to": {"x": 22, "y": 70} },
-                            { "kind": "arrow", "from": {"x": 34, "y": 42}, "to": {"x": -6, "y": 42} },
-                            { "kind": "arrow", "from": {"x": 22, "y": 14}, "to": {"x": 62, "y": 14} }
                           ]
                         }
                       ]
@@ -645,24 +645,6 @@
                       "cases": [
                         {
                           "when": { "breath": "ne-sw", "tanks": "v1" },
-                          "actors": { "p1": {"x": 0, "y": -98}, "p2": {"x": 14, "y": -42}, "p3": {"x": -98, "y": 0}, "p4": {"x": -42, "y": 14}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": -14}, "p7": {"x": 98, "y": 0}, "p8": {"x": 0, "y": 98}, "p9": {"x": -14, "y": 42}, "p10": {"x": 14, "y": 14} },
-                          "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3", "C1", "C2", "A4", "B3", "A3", "E4", "F3", "D6", "D5", "F4"] },
-                            { "kind": "tiles", "tone": "bait", "cells": ["D2", "B4", "C3", "E3", "C5", "D4"] },
-                            { "kind": "arrow", "from": {"x": -10.4, "y": -77.2}, "to": {"x": -3.6, "y": -90.8} },
-                            { "kind": "arrow", "from": {"x": -6, "y": -42}, "to": {"x": 6, "y": -42} },
-                            { "kind": "arrow", "from": {"x": -77.2, "y": 10.4}, "to": {"x": -90.8, "y": 3.6} },
-                            { "kind": "arrow", "from": {"x": -42, "y": -6}, "to": {"x": -42, "y": 6} },
-                            { "kind": "arrow", "from": {"x": -62, "y": -14}, "to": {"x": -22, "y": -14} },
-                            { "kind": "arrow", "from": {"x": 42, "y": 6}, "to": {"x": 42, "y": -6} },
-                            { "kind": "arrow", "from": {"x": 77.2, "y": -10.4}, "to": {"x": 90.8, "y": -3.6} },
-                            { "kind": "arrow", "from": {"x": 10.4, "y": 77.2}, "to": {"x": 3.6, "y": 90.8} },
-                            { "kind": "arrow", "from": {"x": 6, "y": 42}, "to": {"x": -6, "y": 42} },
-                            { "kind": "arrow", "from": {"x": 62, "y": 14}, "to": {"x": 22, "y": 14} }
-                          ]
-                        },
-                        {
-                          "when": { "breath": "ne-sw", "tanks": "v2" },
                           "actors": { "p1": {"x": 0, "y": -98}, "p2": {"x": 14, "y": -42}, "p3": {"x": -98, "y": 0}, "p4": {"x": -42, "y": 14}, "p5": {"x": -14, "y": 70}, "p6": {"x": 42, "y": -14}, "p7": {"x": 98, "y": 0}, "p8": {"x": 0, "y": 98}, "p9": {"x": -14, "y": 42}, "p10": {"x": 14, "y": -70} },
                           "effects": [
                             { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4", "C1", "C2", "A4", "B3", "A3", "E4", "F3", "D6", "D5", "F4"] },
@@ -680,25 +662,25 @@
                           ]
                         },
                         {
-                          "when": { "breath": "nw-se", "tanks": "v1" },
-                          "actors": { "p1": {"x": 0, "y": -98}, "p2": {"x": -14, "y": -42}, "p3": {"x": -98, "y": 0}, "p4": {"x": -42, "y": -14}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": 14}, "p7": {"x": 98, "y": 0}, "p8": {"x": 0, "y": 98}, "p9": {"x": 14, "y": 42}, "p10": {"x": 14, "y": 14} },
+                          "when": { "breath": "ne-sw", "tanks": "v2" },
+                          "actors": { "p1": {"x": 0, "y": -98}, "p2": {"x": 14, "y": -42}, "p3": {"x": -98, "y": 0}, "p4": {"x": -42, "y": 14}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": -14}, "p7": {"x": 98, "y": 0}, "p8": {"x": 0, "y": 98}, "p9": {"x": -14, "y": 42}, "p10": {"x": 14, "y": 14} },
                           "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3", "C1", "D2", "A4", "B4", "A3", "E3", "F3", "D6", "C5", "F4"] },
-                            { "kind": "tiles", "tone": "bait", "cells": ["C2", "B3", "C3", "E4", "D5", "D4"] },
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3", "C1", "C2", "A4", "B3", "A3", "E4", "F3", "D6", "D5", "F4"] },
+                            { "kind": "tiles", "tone": "bait", "cells": ["D2", "B4", "C3", "E3", "C5", "D4"] },
                             { "kind": "arrow", "from": {"x": -10.4, "y": -77.2}, "to": {"x": -3.6, "y": -90.8} },
-                            { "kind": "arrow", "from": {"x": 6, "y": -42}, "to": {"x": -6, "y": -42} },
+                            { "kind": "arrow", "from": {"x": -6, "y": -42}, "to": {"x": 6, "y": -42} },
                             { "kind": "arrow", "from": {"x": -77.2, "y": 10.4}, "to": {"x": -90.8, "y": 3.6} },
-                            { "kind": "arrow", "from": {"x": -42, "y": 6}, "to": {"x": -42, "y": -6} },
+                            { "kind": "arrow", "from": {"x": -42, "y": -6}, "to": {"x": -42, "y": 6} },
                             { "kind": "arrow", "from": {"x": -62, "y": -14}, "to": {"x": -22, "y": -14} },
-                            { "kind": "arrow", "from": {"x": 42, "y": -6}, "to": {"x": 42, "y": 6} },
+                            { "kind": "arrow", "from": {"x": 42, "y": 6}, "to": {"x": 42, "y": -6} },
                             { "kind": "arrow", "from": {"x": 77.2, "y": -10.4}, "to": {"x": 90.8, "y": -3.6} },
                             { "kind": "arrow", "from": {"x": 10.4, "y": 77.2}, "to": {"x": 3.6, "y": 90.8} },
-                            { "kind": "arrow", "from": {"x": -6, "y": 42}, "to": {"x": 6, "y": 42} },
+                            { "kind": "arrow", "from": {"x": 6, "y": 42}, "to": {"x": -6, "y": 42} },
                             { "kind": "arrow", "from": {"x": 62, "y": 14}, "to": {"x": 22, "y": 14} }
                           ]
                         },
                         {
-                          "when": { "breath": "nw-se", "tanks": "v2" },
+                          "when": { "breath": "nw-se", "tanks": "v1" },
                           "actors": { "p1": {"x": 0, "y": -98}, "p2": {"x": -14, "y": -42}, "p3": {"x": -98, "y": 0}, "p4": {"x": -42, "y": -14}, "p5": {"x": -14, "y": 70}, "p6": {"x": 42, "y": 14}, "p7": {"x": 98, "y": 0}, "p8": {"x": 0, "y": 98}, "p9": {"x": 14, "y": 42}, "p10": {"x": 14, "y": -70} },
                           "effects": [
                             { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4", "C1", "D2", "A4", "B4", "A3", "E3", "F3", "D6", "C5", "F4"] },
@@ -713,6 +695,24 @@
                             { "kind": "arrow", "from": {"x": 10.4, "y": 77.2}, "to": {"x": 3.6, "y": 90.8} },
                             { "kind": "arrow", "from": {"x": -6, "y": 42}, "to": {"x": 6, "y": 42} },
                             { "kind": "arrow", "from": {"x": 65.6, "y": 7.3}, "to": {"x": 18.4, "y": -63.3} }
+                          ]
+                        },
+                        {
+                          "when": { "breath": "nw-se", "tanks": "v2" },
+                          "actors": { "p1": {"x": 0, "y": -98}, "p2": {"x": -14, "y": -42}, "p3": {"x": -98, "y": 0}, "p4": {"x": -42, "y": -14}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": 14}, "p7": {"x": 98, "y": 0}, "p8": {"x": 0, "y": 98}, "p9": {"x": 14, "y": 42}, "p10": {"x": 14, "y": 14} },
+                          "effects": [
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3", "C1", "D2", "A4", "B4", "A3", "E3", "F3", "D6", "C5", "F4"] },
+                            { "kind": "tiles", "tone": "bait", "cells": ["C2", "B3", "C3", "E4", "D5", "D4"] },
+                            { "kind": "arrow", "from": {"x": -10.4, "y": -77.2}, "to": {"x": -3.6, "y": -90.8} },
+                            { "kind": "arrow", "from": {"x": 6, "y": -42}, "to": {"x": -6, "y": -42} },
+                            { "kind": "arrow", "from": {"x": -77.2, "y": 10.4}, "to": {"x": -90.8, "y": 3.6} },
+                            { "kind": "arrow", "from": {"x": -42, "y": 6}, "to": {"x": -42, "y": -6} },
+                            { "kind": "arrow", "from": {"x": -62, "y": -14}, "to": {"x": -22, "y": -14} },
+                            { "kind": "arrow", "from": {"x": 42, "y": -6}, "to": {"x": 42, "y": 6} },
+                            { "kind": "arrow", "from": {"x": 77.2, "y": -10.4}, "to": {"x": 90.8, "y": -3.6} },
+                            { "kind": "arrow", "from": {"x": 10.4, "y": 77.2}, "to": {"x": 3.6, "y": 90.8} },
+                            { "kind": "arrow", "from": {"x": -6, "y": 42}, "to": {"x": 6, "y": 42} },
+                            { "kind": "arrow", "from": {"x": 62, "y": 14}, "to": {"x": 22, "y": 14} }
                           ]
                         }
                       ]
@@ -789,7 +789,7 @@
               "steps": [
                 "Bait your 4 AoEs along your path. Squares you bait turn red, except the one safe spot, which turns blue.",
                 "With no breath, each inner healer takes the closer of their two remaining squares on bait 3, and the other on bait 4.",
-                "The tanks have the same two routes as in Bingo 1: Variation 1 from the outside in, or Variation 2 with the two middle squares first.",
+                "The tanks have the same two routes as in Bingo 1: Variation 1 with the two middle squares first, or Variation 2 from the outside in.",
                 "Orbs fall on the four corners twice. The DPS collect them after the second bait and again after the third, so their last bait lands outside the grid.",
                 "Between the second and third baits, two offset rings expand from Ludra's hands in the north. Jump over both.",
                 "Inside the blue safe spot you take no damage except from the orbs, so the orbs must still be collected."
@@ -823,16 +823,16 @@
                       "cases": [
                         {
                           "when": { "tanks": "v1" },
-                          "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 70}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -70} },
+                          "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -14} },
                           "effects": [
-                            { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] }
+                            { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3"] }
                           ]
                         },
                         {
                           "when": { "tanks": "v2" },
-                          "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -14} },
+                          "actors": { "p1": {"x": -70, "y": -70}, "p2": {"x": -70, "y": -42}, "p3": {"x": -70, "y": 70}, "p4": {"x": -42, "y": 70}, "p5": {"x": -14, "y": 70}, "p6": {"x": 42, "y": -70}, "p7": {"x": 70, "y": -70}, "p8": {"x": 70, "y": 70}, "p9": {"x": 70, "y": 42}, "p10": {"x": 14, "y": -70} },
                           "effects": [
-                            { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3"] }
+                            { "kind": "tiles", "tone": "bait", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] }
                           ]
                         }
                       ]
@@ -849,24 +849,6 @@
                       "cases": [
                         {
                           "when": { "tanks": "v1" },
-                          "actors": { "p1": {"x": -42, "y": -70}, "p2": {"x": -42, "y": -42}, "p3": {"x": -70, "y": 42}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 70, "y": -42}, "p8": {"x": 42, "y": 70}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": -14} },
-                          "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] },
-                            { "kind": "tiles", "tone": "bait", "cells": ["B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
-                            { "kind": "arrow", "from": {"x": -62, "y": -70}, "to": {"x": -50, "y": -70} },
-                            { "kind": "arrow", "from": {"x": -62, "y": -42}, "to": {"x": -50, "y": -42} },
-                            { "kind": "arrow", "from": {"x": -70, "y": 62}, "to": {"x": -70, "y": 50} },
-                            { "kind": "arrow", "from": {"x": -42, "y": 62}, "to": {"x": -42, "y": 50} },
-                            { "kind": "arrow", "from": {"x": -14, "y": 62}, "to": {"x": -14, "y": 22} },
-                            { "kind": "arrow", "from": {"x": 42, "y": -62}, "to": {"x": 42, "y": -50} },
-                            { "kind": "arrow", "from": {"x": 70, "y": -62}, "to": {"x": 70, "y": -50} },
-                            { "kind": "arrow", "from": {"x": 62, "y": 70}, "to": {"x": 50, "y": 70} },
-                            { "kind": "arrow", "from": {"x": 62, "y": 42}, "to": {"x": 50, "y": 42} },
-                            { "kind": "arrow", "from": {"x": 14, "y": -62}, "to": {"x": 14, "y": -22} }
-                          ]
-                        },
-                        {
-                          "when": { "tanks": "v2" },
                           "actors": { "p1": {"x": -42, "y": -70}, "p2": {"x": -42, "y": -42}, "p3": {"x": -70, "y": 42}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 70, "y": -42}, "p8": {"x": 42, "y": 70}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": 14} },
                           "effects": [
                             { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3"] },
@@ -881,6 +863,24 @@
                             { "kind": "arrow", "from": {"x": 62, "y": 70}, "to": {"x": 50, "y": 70} },
                             { "kind": "arrow", "from": {"x": 62, "y": 42}, "to": {"x": 50, "y": 42} },
                             { "kind": "arrow", "from": {"x": 14, "y": -6}, "to": {"x": 14, "y": 6} }
+                          ]
+                        },
+                        {
+                          "when": { "tanks": "v2" },
+                          "actors": { "p1": {"x": -42, "y": -70}, "p2": {"x": -42, "y": -42}, "p3": {"x": -70, "y": 42}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 70, "y": -42}, "p8": {"x": 42, "y": 70}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": -14} },
+                          "effects": [
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1"] },
+                            { "kind": "tiles", "tone": "bait", "cells": ["B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
+                            { "kind": "arrow", "from": {"x": -62, "y": -70}, "to": {"x": -50, "y": -70} },
+                            { "kind": "arrow", "from": {"x": -62, "y": -42}, "to": {"x": -50, "y": -42} },
+                            { "kind": "arrow", "from": {"x": -70, "y": 62}, "to": {"x": -70, "y": 50} },
+                            { "kind": "arrow", "from": {"x": -42, "y": 62}, "to": {"x": -42, "y": 50} },
+                            { "kind": "arrow", "from": {"x": -14, "y": 62}, "to": {"x": -14, "y": 22} },
+                            { "kind": "arrow", "from": {"x": 42, "y": -62}, "to": {"x": 42, "y": -50} },
+                            { "kind": "arrow", "from": {"x": 70, "y": -62}, "to": {"x": 70, "y": -50} },
+                            { "kind": "arrow", "from": {"x": 62, "y": 70}, "to": {"x": 50, "y": 70} },
+                            { "kind": "arrow", "from": {"x": 62, "y": 42}, "to": {"x": 50, "y": 42} },
+                            { "kind": "arrow", "from": {"x": 14, "y": -62}, "to": {"x": 14, "y": -22} }
                           ]
                         }
                       ]
@@ -897,9 +897,9 @@
                       "cases": [
                         {
                           "when": { "tanks": "v1" },
-                          "actors": { "p1": {"x": -97, "y": -97}, "p2": {"x": -42, "y": -42}, "p3": {"x": -97, "y": 97}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 97, "y": -97}, "p8": {"x": 97, "y": 97}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": -14} },
+                          "actors": { "p1": {"x": -97, "y": -97}, "p2": {"x": -42, "y": -42}, "p3": {"x": -97, "y": 97}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 97, "y": -97}, "p8": {"x": 97, "y": 97}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": 14} },
                           "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] },
                             { "kind": "arrow", "from": {"x": -49.2, "y": -73.5}, "to": {"x": -89.8, "y": -93.5} },
                             { "kind": "arrow", "from": {"x": -73.5, "y": 49.2}, "to": {"x": -93.5, "y": 89.8} },
                             { "kind": "arrow", "from": {"x": 73.5, "y": -49.2}, "to": {"x": 93.5, "y": -89.8} },
@@ -908,9 +908,9 @@
                         },
                         {
                           "when": { "tanks": "v2" },
-                          "actors": { "p1": {"x": -97, "y": -97}, "p2": {"x": -42, "y": -42}, "p3": {"x": -97, "y": 97}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 97, "y": -97}, "p8": {"x": 97, "y": 97}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": 14} },
+                          "actors": { "p1": {"x": -97, "y": -97}, "p2": {"x": -42, "y": -42}, "p3": {"x": -97, "y": 97}, "p4": {"x": -42, "y": 42}, "p5": {"x": -14, "y": 14}, "p6": {"x": 42, "y": -42}, "p7": {"x": 97, "y": -97}, "p8": {"x": 97, "y": 97}, "p9": {"x": 42, "y": 42}, "p10": {"x": 14, "y": -14} },
                           "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] },
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
                             { "kind": "arrow", "from": {"x": -49.2, "y": -73.5}, "to": {"x": -89.8, "y": -93.5} },
                             { "kind": "arrow", "from": {"x": -73.5, "y": 49.2}, "to": {"x": -93.5, "y": 89.8} },
                             { "kind": "arrow", "from": {"x": 73.5, "y": -49.2}, "to": {"x": 93.5, "y": -89.8} },
@@ -930,13 +930,13 @@
                         {
                           "when": { "tanks": "v1" },
                           "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] }
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] }
                           ]
                         },
                         {
                           "when": { "tanks": "v2" },
                           "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] }
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] }
                           ]
                         }
                       ]
@@ -955,24 +955,6 @@
                           "when": { "tanks": "v1" },
                           "actors": { "p1": {"x": -14, "y": -70}, "p2": {"x": -14, "y": -42}, "p3": {"x": -70, "y": 14}, "p4": {"x": -42, "y": 14}, "p5": {"x": -70, "y": -14}, "p6": {"x": 42, "y": -14}, "p7": {"x": 70, "y": -14}, "p8": {"x": 14, "y": 70}, "p9": {"x": 14, "y": 42}, "p10": {"x": 70, "y": 14} },
                           "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
-                            { "kind": "tiles", "tone": "bait", "cells": ["C1", "C2", "A4", "B4", "A3", "E3", "F3", "D6", "D5", "F4"] },
-                            { "kind": "arrow", "from": {"x": -89.4, "y": -94.5}, "to": {"x": -21.6, "y": -72.5} },
-                            { "kind": "arrow", "from": {"x": -34, "y": -42}, "to": {"x": -22, "y": -42} },
-                            { "kind": "arrow", "from": {"x": -94.5, "y": 89.4}, "to": {"x": -72.5, "y": 21.6} },
-                            { "kind": "arrow", "from": {"x": -42, "y": 34}, "to": {"x": -42, "y": 22} },
-                            { "kind": "arrow", "from": {"x": -21.2, "y": 10.4}, "to": {"x": -62.8, "y": -10.4} },
-                            { "kind": "arrow", "from": {"x": 42, "y": -34}, "to": {"x": 42, "y": -22} },
-                            { "kind": "arrow", "from": {"x": 94.5, "y": -89.4}, "to": {"x": 72.5, "y": -21.6} },
-                            { "kind": "arrow", "from": {"x": 89.4, "y": 94.5}, "to": {"x": 21.6, "y": 72.5} },
-                            { "kind": "arrow", "from": {"x": 34, "y": 42}, "to": {"x": 22, "y": 42} },
-                            { "kind": "arrow", "from": {"x": 21.2, "y": -10.4}, "to": {"x": 62.8, "y": 10.4} }
-                          ]
-                        },
-                        {
-                          "when": { "tanks": "v2" },
-                          "actors": { "p1": {"x": -14, "y": -70}, "p2": {"x": -14, "y": -42}, "p3": {"x": -70, "y": 14}, "p4": {"x": -42, "y": 14}, "p5": {"x": -70, "y": -14}, "p6": {"x": 42, "y": -14}, "p7": {"x": 70, "y": -14}, "p8": {"x": 14, "y": 70}, "p9": {"x": 14, "y": 42}, "p10": {"x": 70, "y": 14} },
-                          "effects": [
                             { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4"] },
                             { "kind": "tiles", "tone": "bait", "cells": ["C1", "C2", "A4", "B4", "A3", "E3", "F3", "D6", "D5", "F4"] },
                             { "kind": "arrow", "from": {"x": -89.4, "y": -94.5}, "to": {"x": -21.6, "y": -72.5} },
@@ -985,6 +967,24 @@
                             { "kind": "arrow", "from": {"x": 89.4, "y": 94.5}, "to": {"x": 21.6, "y": 72.5} },
                             { "kind": "arrow", "from": {"x": 34, "y": 42}, "to": {"x": 22, "y": 42} },
                             { "kind": "arrow", "from": {"x": 22, "y": 14}, "to": {"x": 62, "y": 14} }
+                          ]
+                        },
+                        {
+                          "when": { "tanks": "v2" },
+                          "actors": { "p1": {"x": -14, "y": -70}, "p2": {"x": -14, "y": -42}, "p3": {"x": -70, "y": 14}, "p4": {"x": -42, "y": 14}, "p5": {"x": -70, "y": -14}, "p6": {"x": 42, "y": -14}, "p7": {"x": 70, "y": -14}, "p8": {"x": 14, "y": 70}, "p9": {"x": 14, "y": 42}, "p10": {"x": 70, "y": 14} },
+                          "effects": [
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3"] },
+                            { "kind": "tiles", "tone": "bait", "cells": ["C1", "C2", "A4", "B4", "A3", "E3", "F3", "D6", "D5", "F4"] },
+                            { "kind": "arrow", "from": {"x": -89.4, "y": -94.5}, "to": {"x": -21.6, "y": -72.5} },
+                            { "kind": "arrow", "from": {"x": -34, "y": -42}, "to": {"x": -22, "y": -42} },
+                            { "kind": "arrow", "from": {"x": -94.5, "y": 89.4}, "to": {"x": -72.5, "y": 21.6} },
+                            { "kind": "arrow", "from": {"x": -42, "y": 34}, "to": {"x": -42, "y": 22} },
+                            { "kind": "arrow", "from": {"x": -21.2, "y": 10.4}, "to": {"x": -62.8, "y": -10.4} },
+                            { "kind": "arrow", "from": {"x": 42, "y": -34}, "to": {"x": 42, "y": -22} },
+                            { "kind": "arrow", "from": {"x": 94.5, "y": -89.4}, "to": {"x": 72.5, "y": -21.6} },
+                            { "kind": "arrow", "from": {"x": 89.4, "y": 94.5}, "to": {"x": 21.6, "y": 72.5} },
+                            { "kind": "arrow", "from": {"x": 34, "y": 42}, "to": {"x": 22, "y": 42} },
+                            { "kind": "arrow", "from": {"x": 21.2, "y": -10.4}, "to": {"x": 62.8, "y": 10.4} }
                           ]
                         }
                       ]
@@ -1001,24 +1001,6 @@
                       "cases": [
                         {
                           "when": { "tanks": "v1" },
-                          "actors": { "p1": {"x": -97, "y": -97}, "p2": {"x": 14, "y": -42}, "p3": {"x": -97, "y": 97}, "p4": {"x": -42, "y": -14}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": 14}, "p7": {"x": 97, "y": -97}, "p8": {"x": 97, "y": 97}, "p9": {"x": -14, "y": 42}, "p10": {"x": 14, "y": 14} },
-                          "effects": [
-                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3", "C1", "C2", "A4", "B4", "A3", "E3", "F3", "D6", "D5", "F4"] },
-                            { "kind": "tiles", "tone": "bait", "cells": ["D2", "B3", "C3", "E4", "C5", "D4"] },
-                            { "kind": "arrow", "from": {"x": -21.6, "y": -72.5}, "to": {"x": -89.4, "y": -94.5} },
-                            { "kind": "arrow", "from": {"x": -6, "y": -42}, "to": {"x": 6, "y": -42} },
-                            { "kind": "arrow", "from": {"x": -72.5, "y": 21.6}, "to": {"x": -94.5, "y": 89.4} },
-                            { "kind": "arrow", "from": {"x": -42, "y": 6}, "to": {"x": -42, "y": -6} },
-                            { "kind": "arrow", "from": {"x": -62, "y": -14}, "to": {"x": -22, "y": -14} },
-                            { "kind": "arrow", "from": {"x": 42, "y": -6}, "to": {"x": 42, "y": 6} },
-                            { "kind": "arrow", "from": {"x": 72.5, "y": -21.6}, "to": {"x": 94.5, "y": -89.4} },
-                            { "kind": "arrow", "from": {"x": 21.6, "y": 72.5}, "to": {"x": 89.4, "y": 94.5} },
-                            { "kind": "arrow", "from": {"x": 6, "y": 42}, "to": {"x": -6, "y": 42} },
-                            { "kind": "arrow", "from": {"x": 62, "y": 14}, "to": {"x": 22, "y": 14} }
-                          ]
-                        },
-                        {
-                          "when": { "tanks": "v2" },
                           "actors": { "p1": {"x": -97, "y": -97}, "p2": {"x": 14, "y": -42}, "p3": {"x": -97, "y": 97}, "p4": {"x": -42, "y": -14}, "p5": {"x": -14, "y": 70}, "p6": {"x": 42, "y": 14}, "p7": {"x": 97, "y": -97}, "p8": {"x": 97, "y": 97}, "p9": {"x": -14, "y": 42}, "p10": {"x": 14, "y": -70} },
                           "effects": [
                             { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B1", "B2", "A5", "B5", "C3", "E2", "F2", "E6", "E5", "D4", "C1", "C2", "A4", "B4", "A3", "E3", "F3", "D6", "D5", "F4"] },
@@ -1033,6 +1015,24 @@
                             { "kind": "arrow", "from": {"x": 21.6, "y": 72.5}, "to": {"x": 89.4, "y": 94.5} },
                             { "kind": "arrow", "from": {"x": 6, "y": 42}, "to": {"x": -6, "y": 42} },
                             { "kind": "arrow", "from": {"x": 65.6, "y": 7.3}, "to": {"x": 18.4, "y": -63.3} }
+                          ]
+                        },
+                        {
+                          "when": { "tanks": "v2" },
+                          "actors": { "p1": {"x": -97, "y": -97}, "p2": {"x": 14, "y": -42}, "p3": {"x": -97, "y": 97}, "p4": {"x": -42, "y": -14}, "p5": {"x": -14, "y": -14}, "p6": {"x": 42, "y": 14}, "p7": {"x": 97, "y": -97}, "p8": {"x": 97, "y": 97}, "p9": {"x": -14, "y": 42}, "p10": {"x": 14, "y": 14} },
+                          "effects": [
+                            { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C6", "E1", "F1", "F6", "F5", "D1", "B1", "B2", "A5", "B5", "C4", "E2", "F2", "E6", "E5", "D3", "C1", "C2", "A4", "B4", "A3", "E3", "F3", "D6", "D5", "F4"] },
+                            { "kind": "tiles", "tone": "bait", "cells": ["D2", "B3", "C3", "E4", "C5", "D4"] },
+                            { "kind": "arrow", "from": {"x": -21.6, "y": -72.5}, "to": {"x": -89.4, "y": -94.5} },
+                            { "kind": "arrow", "from": {"x": -6, "y": -42}, "to": {"x": 6, "y": -42} },
+                            { "kind": "arrow", "from": {"x": -72.5, "y": 21.6}, "to": {"x": -94.5, "y": 89.4} },
+                            { "kind": "arrow", "from": {"x": -42, "y": 6}, "to": {"x": -42, "y": -6} },
+                            { "kind": "arrow", "from": {"x": -62, "y": -14}, "to": {"x": -22, "y": -14} },
+                            { "kind": "arrow", "from": {"x": 42, "y": -6}, "to": {"x": 42, "y": 6} },
+                            { "kind": "arrow", "from": {"x": 72.5, "y": -21.6}, "to": {"x": 94.5, "y": -89.4} },
+                            { "kind": "arrow", "from": {"x": 21.6, "y": 72.5}, "to": {"x": 89.4, "y": 94.5} },
+                            { "kind": "arrow", "from": {"x": 6, "y": 42}, "to": {"x": -6, "y": 42} },
+                            { "kind": "arrow", "from": {"x": 62, "y": 14}, "to": {"x": 22, "y": 14} }
                           ]
                         }
                       ]
