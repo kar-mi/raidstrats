@@ -47,9 +47,12 @@ export class StrategyView {
     return [{ id: 'overview', label: 'Overview' }, ...groups, { id: 'resources', label: 'Videos & resources' }];
   }
 
-  /** Every TOC id in page order, each group before its children. */
+  /**
+   * Every TOC id the scroll spy tracks, in page order, each group before its children. Individual attacks are
+   * left out: they sit side by side in a grid, so the spy can't tell same-row cards apart; the group lights up instead.
+   */
   get tocIds(): string[] {
-    return this.toc.flatMap(e => [e.id, ...(e.children ?? []).map(c => c.id)]);
+    return this.toc.flatMap(e => [e.id, ...(e.id === 'attacks' ? [] : (e.children ?? []).map(c => c.id))]);
   }
 
   get updated(): string {

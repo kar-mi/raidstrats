@@ -18,7 +18,7 @@ describe('StrategyView.toc', () => {
       { id: 'timeline', label: 'Fight timeline', children: [{ id: 'phase-bingo', label: 'BINGO' }] },
       { id: 'resources', label: 'Videos & resources' },
     ]);
-    expect(view.tocIds).toEqual(['overview', 'attacks', 'attack-swipe', 'repeating', 'phase-orbs', 'timeline', 'phase-bingo', 'resources']);
+    expect(view.tocIds).toEqual(['overview', 'attacks', 'repeating', 'phase-orbs', 'timeline', 'phase-bingo', 'resources']);
   });
 
   test('fight layout leaves out empty groups', () => {
