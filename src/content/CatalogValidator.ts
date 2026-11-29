@@ -26,5 +26,6 @@ export class CatalogValidator {
 }
 
 export function validateCatalog(input: unknown, assetExists?: AssetCheck): asserts input is Catalog {
-  new CatalogValidator(assetExists).validate(input);
+  const validator: CatalogValidator = new CatalogValidator(assetExists);
+  validator.validate(input);
 }

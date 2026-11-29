@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { root } from '../src/content';
+import { root } from '../src/paths';
 
 test('production pages load scripts and styles from every route depth', async () => {
   const build = Bun.spawn([process.execPath, 'scripts/build.ts'], { cwd: root, stdout: 'ignore', stderr: 'inherit' });

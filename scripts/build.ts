@@ -1,4 +1,5 @@
-import { loadCatalog, root } from '../src/content';
+import { loadCatalog } from '../src/content/ContentLoader';
+import { root } from '../src/paths';
 import { resolve } from 'node:path';
 import { SveltePlugin } from 'bun-plugin-svelte';
 await loadCatalog();

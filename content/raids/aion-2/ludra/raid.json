@@ -1,0 +1,9 @@
+{
+  "id": "ludra",
+  "gameId": "aion-2",
+  "name": "Sanctuary: Ludra",
+  "description": "The Sanctuary raid Ludra, available on Normal and Hard. The raid opens with a split pull: party 1 takes Rahu while party 2 takes Ketu, before the fight with Ludra.",
+  "sample": false,
+  "tags": ["sanctuary", "normal", "hard"],
+  "encounters": ["rahu", "ketu", "ludra"]
+}

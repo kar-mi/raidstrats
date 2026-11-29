@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { loadCatalog, validateCatalog } from '../src/content';
+import { loadCatalog } from '../src/content/ContentLoader';
+import { validateCatalog } from '../src/content/CatalogValidator';
 import { apiResponse } from '../src/api';
 import type { Catalog, MechanicAnimation } from '../src/types';
 const catalog = await loadCatalog();

@@ -1,5 +1,6 @@
 import { resolve, relative, isAbsolute } from 'node:path';
-import { loadCatalog, root } from './content';
+import { loadCatalog } from './content/ContentLoader';
+import { root } from './paths';
 import { apiResponse } from './api';
 import { parseRoute } from './lib/routes';
 
