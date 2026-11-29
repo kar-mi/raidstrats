@@ -1,6 +1,9 @@
 import type { Attack, Game, Phase, Strategy } from '../types';
 import { tagNames } from './tags';
 
+/** One entry in the encounter's table of contents. `id` is the DOM id the entry links to. */
+export interface TocEntry { id: string; label: string; children?: TocEntry[] }
+
 const DATE_FORMAT: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' };
 
 /**
@@ -24,6 +27,25 @@ export class StrategyView {
   unlockedAt(phase: Phase): Attack[] {
     const w = phase.hp?.length === 1 ? phase.hp[0] : undefined;
     return w && w.to === undefined ? this.attacks.filter(a => a.unlocksAt === w.from) : [];
+  }
+
+  /** The page outline, in the order the encounter page renders its sections. */
+  get toc(): TocEntry[] {
+    const phase = (p: Phase): TocEntry => ({ id: `phase-${p.id}`, label: p.title });
+    const groups: TocEntry[] = [];
+    if (this.fightLayout) {
+      if (this.attacks.length) groups.push({ id: 'attacks', label: 'Basic attacks', children: this.attacks.map(a => ({ id: `attack-${a.id}`, label: a.name })) });
+      if (this.repeating.length) groups.push({ id: 'repeating', label: 'Repeating mechanics', children: this.repeating.map(phase) });
+      if (this.timeline.length) groups.push({ id: 'timeline', label: 'Fight timeline', children: this.timeline.map(phase) });
+    } else {
+      groups.push(...this.strategy.phases.map(phase));
+    }
+    return [{ id: 'overview', label: 'Overview' }, ...groups, { id: 'resources', label: 'Videos & resources' }];
+  }
+
+  /** Every TOC id in page order, each group before its children. */
+  get tocIds(): string[] {
+    return this.toc.flatMap(e => [e.id, ...(e.children ?? []).map(c => c.id)]);
   }
 
   get updated(): string {

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Phase } from '../../types';
   import type { AnimationStates, Media } from '../../lib/AnimationStates.svelte';
+  import AnchorLink from '../ui/AnchorLink.svelte';
   import HpBar from '../ui/HpBar.svelte';
   import PhaseBody from './PhaseBody.svelte';
 
@@ -12,7 +13,7 @@
   <p class="group-intro">These come back during the fight, and can overlap with the timeline below.</p>
   {#each phases as p (p.id)}
     <section id="phase-{p.id}" class="mechanic">
-      <div class="mechanic-heading"><h3>{p.title}</h3>{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox} inline/>{/if}</div>
+      <div class="mechanic-heading"><h3>{p.title}<AnchorLink id="phase-{p.id}" label={p.title}/></h3>{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox} inline/>{/if}</div>
       <PhaseBody phase={p} {states} {paused} {onenlarge}/>
     </section>
   {/each}

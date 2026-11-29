@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Encounter, Game, Raid, Strategy } from '../../types';
   import { AnimationStates, type Media } from '../../lib/AnimationStates.svelte';
+  import { ScrollSpy } from '../../lib/ScrollSpy.svelte';
   import { StrategyView } from '../../lib/StrategyView';
   import { encounterPath, raidPath } from '../../lib/routes';
   import { resolveTags } from '../../lib/tags';
@@ -23,6 +24,8 @@
   let media = $state.raw<Media>();
   const states = new AnimationStates();
   const view = $derived(new StrategyView(strategy));
+  const spy = new ScrollSpy();
+  $effect(() => spy.observe(view.tocIds));
   const paused = $derived(media?.kind === 'animation');
   const enlarge = (m: Media) => (media = m);
   // The first tag group (e.g. Type) labels the raid in the eyebrow.
@@ -47,7 +50,7 @@
 
 <main id="main" class="encounter-page">
   <div class="guide-layout">
-    <EncounterSidebar {raid} {encounter} {view}/>
+    <EncounterSidebar {raid} {encounter} {view} activeId={spy.active}/>
 
     <article class="guide-content">
       <div class="eyebrow">ENCOUNTER GUIDE <span class="eyebrow-divider">/</span> {raidType ?? raid.difficulty ?? 'Raid'}</div>

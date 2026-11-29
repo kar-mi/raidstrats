@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Attack } from '../../types';
   import type { Media } from '../../lib/AnimationStates.svelte';
+  import AnchorLink from '../ui/AnchorLink.svelte';
   import DiagramFigure from './DiagramFigure.svelte';
 
   let { attacks, onenlarge }: { attacks: Attack[]; onenlarge: (media: Media) => void } = $props();
@@ -20,7 +21,7 @@
               {#if a.unlocksAt !== undefined}<span class="pill unlock">From {a.unlocksAt}% HP</span>{/if}
             </div>
           {/if}
-          <h3>{a.name}</h3>
+          <h3>{a.name}<AnchorLink id="attack-{a.id}" label={a.name}/></h3>
           <p>{a.description}</p>
         </div>
       </article>

@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export type GlyphName = 'logo' | 'search' | 'grid' | 'book' | 'play' | 'close' | 'expand' | 'check' | 'link' | 'chevron';
+  export type GlyphName = 'logo' | 'search' | 'grid' | 'book' | 'play' | 'close' | 'expand' | 'check' | 'link' | 'anchor' | 'chevron';
 </script>
 
 <script lang="ts">
@@ -17,5 +17,6 @@
   {:else if name === 'chevron'}<path d="m6 9 6 6 6-6"/>
   {:else if name === 'check'}<path d="m5 12 4 4L19 6"/>
   {:else if name === 'link'}<path d="M14 3h7v7m0-7L10 14"/><path d="M10 4H4v16h16v-6"/>
+  {:else if name === 'anchor'}<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.6 6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6"/>
   {/if}
 </svg>
