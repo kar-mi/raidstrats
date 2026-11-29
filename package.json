@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun --hot src/server.ts",
-    "start": "bun src/server.ts --production",
+    "dev": "bun --hot src/server/main.ts",
+    "start": "bun src/server/main.ts --production",
     "build": "bun scripts/build.ts",
     "validate": "bun scripts/validate.ts",
     "typecheck": "tsc --noEmit && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",

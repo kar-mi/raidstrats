@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { resolveFrames, resolveChoices, cellCenter } from '../src/lib/animation';
+import { resolveFrames, resolveChoices } from '../src/lib/animation/FrameResolver';
+import { cellCenter } from '../src/lib/animation/Grid';
 import type { MechanicAnimation } from '../src/types';
 
 const anim: MechanicAnimation = {

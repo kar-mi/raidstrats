@@ -1,11 +1,12 @@
 <script lang="ts">
-  import type { Catalog, Game, Raid } from '../types';
-  import { gamePath, raidPath } from '../lib/routes';
-  import Glyph from './Glyph.svelte';
+  import type { Game, Raid } from '../../types';
+  import type { CatalogIndex } from '../../lib/CatalogIndex';
+  import { gamePath, raidPath } from '../../lib/routes';
+  import Glyph from '../ui/Glyph.svelte';
 
   // `game` / `raid` are the deepest valid parts of the requested URL, if any.
   // Inside a game the page only links within that game; the game list shows only outside one.
-  let { catalog, game, raid }: { catalog: Catalog; game?: Game; raid?: Raid } = $props();
+  let { index, game, raid }: { index: CatalogIndex; game?: Game; raid?: Raid } = $props();
 
   const path = decodeURIComponentSafe(location.pathname);
 
@@ -30,11 +31,11 @@
     {/if}
   </div>
 
-  {#if !game && catalog.games.length}
+  {#if !game && index.games.length}
     <nav class="not-found-games" aria-labelledby="not-found-games-heading">
       <span class="eyebrow" id="not-found-games-heading">OR PICK A FIELD GUIDE</span>
       <ul>
-        {#each catalog.games as g (g.id)}
+        {#each index.games as g (g.id)}
           <li><a href={gamePath(g.id)}><Glyph name="book" size={17}/><span>{g.name}{#if g.tagline}<small>{g.tagline}</small>{/if}</span></a></li>
         {/each}
       </ul>

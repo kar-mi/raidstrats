@@ -4,7 +4,7 @@ import { root } from '../src/paths';
 test('production pages load scripts and styles from every route depth', async () => {
   const build = Bun.spawn([process.execPath, 'scripts/build.ts'], { cwd: root, stdout: 'ignore', stderr: 'inherit' });
   expect(await build.exited).toBe(0);
-  const server = Bun.spawn([process.execPath, 'src/server.ts', '--production'], {
+  const server = Bun.spawn([process.execPath, 'src/server/main.ts', '--production'], {
     cwd: root, env: { ...process.env, HOST: '127.0.0.1', PORT: '0' }, stdout: 'pipe', stderr: 'inherit',
   });
   const timeout = setTimeout(() => server.kill(), 15000);

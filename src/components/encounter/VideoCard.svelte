@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Strategy, Video } from '../types';
-  import { youtubeId } from '../lib/youtube';
-  import Glyph from './Glyph.svelte';
+  import type { Strategy, Video } from '../../types';
+  import { youtubeId } from '../../lib/youtube';
+  import Glyph from '../ui/Glyph.svelte';
 
   let { video, strategy }: { video: Video; strategy: Strategy } = $props();
   let playing = $state(false);

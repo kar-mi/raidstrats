@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { loadCatalog } from '../src/content/ContentLoader';
 import { validateCatalog } from '../src/content/CatalogValidator';
-import { apiResponse } from '../src/api';
+import { ApiRouter } from '../src/server/ApiRouter';
+import { CatalogIndex } from '../src/lib/CatalogIndex';
 import type { Catalog, MechanicAnimation } from '../src/types';
 const catalog = await loadCatalog();
 const clone = () => structuredClone(catalog);
@@ -32,7 +33,7 @@ describe('content validation', () => {
   test('accepts omitted optional media', () => { const c = clone(); delete c.raids[0].image; const s = c.raids[0].encounters[0].strategies[0]; delete s.videos; delete s.boards; delete s.diagrams; expect(() => validateCatalog(c)).not.toThrow(); });
 });
 describe('read API', () => {
-  const call = (path: string, method = 'GET') => apiResponse(new Request(`http://localhost${path}`, { method }), catalog);
+  const call = (path: string, method = 'GET') => new ApiRouter(new CatalogIndex(catalog)).handle(new Request(`http://localhost${path}`, { method }));
   test('returns library, raid, and encounter', async () => { expect((await call('/api/library').json()).games[0].id).toBe('aion-2'); expect((await call('/api/games/aion-2/raids/ludra').json()).id).toBe('ludra'); expect((await call('/api/games/aion-2/raids/ludra/encounters/rahu').json()).id).toBe('rahu'); });
   test('returns consistent errors for unknown resources', async () => { for (const path of ['/api/nope', '/api/games/nope/raids/ludra', '/api/games/aion-2/raids/ludra/encounters/nope']) { const r = call(path); expect(r.status).toBe(404); expect((await r.json()).error.code).toBe('NOT_FOUND'); } });
   test('rejects writes', async () => { const r = call('/api/library', 'POST'); expect(r.status).toBe(405); expect(r.headers.get('Allow')).toBe('GET'); expect((await r.json()).error.code).toBe('METHOD_NOT_ALLOWED'); });

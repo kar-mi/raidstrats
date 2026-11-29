@@ -1,0 +1,74 @@
+<script lang="ts">
+  import { untrack } from 'svelte';
+  import type { MechanicAnimation } from '../../types';
+  import { AnimationPlayer } from '../../lib/animation/AnimationPlayer.svelte';
+  import type { Choices } from '../../lib/animation/FrameResolver';
+  import { Grid } from '../../lib/animation/Grid';
+  import Arena from './Arena.svelte';
+  import ActorToken from './ActorToken.svelte';
+  import AnimationCaption from './AnimationCaption.svelte';
+  import AnimationControls from './AnimationControls.svelte';
+  import AnimationOptions from './AnimationOptions.svelte';
+  import Arrow from './effects/Arrow.svelte';
+  import Band from './effects/Band.svelte';
+  import Line from './effects/Line.svelte';
+  import Orb from './effects/Orb.svelte';
+  import Puddle from './effects/Puddle.svelte';
+  import Ring from './effects/Ring.svelte';
+  import Tiles from './effects/Tiles.svelte';
+
+  let { animation, startKey, paused = false, large = false, currentKey = $bindable(), choices = $bindable() }:
+    { animation: MechanicAnimation; startKey?: string; paused?: boolean; large?: boolean; currentKey?: string; choices?: Choices } = $props();
+
+  const uid = Math.random().toString(36).slice(2, 8);
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const player = new AnimationPlayer(
+    { animation: () => animation, choices: () => choices, setChoices: c => (choices = c) },
+    reduced,
+    untrack(() => startKey),
+  );
+  const grid = $derived(animation.grid ? new Grid(animation.grid) : undefined);
+  const frame = $derived(player.frame);
+  const moment = $derived(player.moment);
+
+  $effect(() => { currentKey = frame.key; });
+  $effect(() => { if (paused) player.pause(); });
+  $effect(() => player.run());
+</script>
+
+<div class="anim" class:anim-large={large}>
+  <svg viewBox="-120 -120 240 240" role="img" aria-label="{animation.title}: top-down view of the arena. {frame.caption}">
+    <Arena {grid} {uid}>
+      {#snippet floor()}
+        {#each frame.effects as e}
+          {#if e.kind === 'tiles' && e.tone !== 'bait' && grid}<Tiles effect={e} {grid} alpha={moment.effectAlpha}/>{/if}
+        {/each}
+      {/snippet}
+    </Arena>
+
+    {#each frame.effects as e}
+      {#if e.kind === 'tiles' && e.tone === 'bait' && grid}<Tiles effect={e} {grid} alpha={moment.effectAlpha}/>{/if}
+    {/each}
+    {#each frame.effects as e}
+      {#if e.kind === 'ring'}<Ring effect={e} {moment}/>
+      {:else if e.kind === 'band'}<Band effect={e} alpha={moment.effectAlpha}/>
+      {:else if e.kind === 'orb'}<Orb at={player.at(e.at)}/>
+      {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} alpha={moment.puddleAlpha}/>
+      {:else if e.kind === 'arrow'}<Arrow from={player.at(e.from)} to={player.at(e.to)} alpha={moment.arrowAlpha} marker="head-{uid}"/>
+      {/if}
+    {/each}
+    {#each frame.effects as e}
+      {#if e.kind === 'line'}<Line effect={e} from={player.at(e.from)} to={player.at(e.to)} state={moment.line}/>{/if}
+    {/each}
+
+    {#each animation.actors as a (a.id)}
+      {#if !frame.actors[a.id].hidden}
+        <ActorToken actor={a} state={frame.actors[a.id]} at={player.positions[a.id]} dead={player.shownDead(a.id)}/>
+      {/if}
+    {/each}
+  </svg>
+
+  <AnimationCaption {player}/>
+  {#if animation.options?.length}<AnimationOptions {animation} {player}/>{/if}
+  <AnimationControls {animation} {player}/>
+</div>

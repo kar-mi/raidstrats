@@ -1,0 +1,17 @@
+<script lang="ts">
+  import type { Phase } from '../../types';
+  import type { AnimationStates, Media } from '../../lib/AnimationStates.svelte';
+  import { pad } from '../../lib/routes';
+  import PhaseBody from './PhaseBody.svelte';
+
+  let { phases, states, paused, onenlarge }: { phases: Phase[]; states: AnimationStates; paused: boolean; onenlarge: (media: Media) => void } = $props();
+</script>
+
+<div class="phases">
+  {#each phases as p, i (p.id)}
+    <section id="phase-{p.id}" class="phase">
+      <div class="phase-heading"><span class="phase-number">{pad(i + 1)}</span><div><span class="eyebrow">PHASE {i + 1}</span><h2>{p.title}</h2></div></div>
+      <PhaseBody phase={p} {states} {paused} {onenlarge}/>
+    </section>
+  {/each}
+</div>

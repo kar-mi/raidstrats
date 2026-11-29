@@ -1,0 +1,26 @@
+import type { Role } from '../../types';
+
+export const palette = {
+  background: '#101820',
+  floor: '#141f28',
+  gridLine: '#283440',
+  arenaLine: '#455966',
+  arenaCross: '#2a3b47',
+  gridBorder: '#c0453f',
+  compass: '#a6b9c2',
+  outline: '#101820',
+  ink: '#10181e',
+  arrow: '#e8eef2',
+  danger: '#e0524d',
+  dangerLight: '#ff8a80',
+  dangerPale: '#ffb4ac',
+  impact: '#fff3e0',
+  miss: '#b5413d',
+  bait: '#f2c94c',
+  safe: '#3f6bd6',
+  safeLight: '#9db8ff',
+  boss: { fill: '#26343d', stroke: '#5b7078', text: '#b7c6cb' },
+  add: { fill: '#b5413d', stroke: '#ff8a80', text: '#fff3f0' },
+  deadAdd: { fill: '#3a444c', stroke: '#5b6872', cross: '#9aa8b2' },
+  roles: { tank: '#8babed', healer: '#6edac0', dps: '#d2b77b' } satisfies Record<Role, string>,
+};

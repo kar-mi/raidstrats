@@ -1,8 +1,9 @@
 <script lang="ts">
-  import type { Catalog } from '../types';
-  import { gamePath } from '../lib/routes';
-  import Glyph from './Glyph.svelte';
-  let { catalog }: { catalog: Catalog } = $props();
+  import type { CatalogIndex } from '../../lib/CatalogIndex';
+  import { gamePath } from '../../lib/routes';
+  import Glyph from '../ui/Glyph.svelte';
+
+  let { index }: { index: CatalogIndex } = $props();
 </script>
 
 <main id="main" class="library game-landing">
@@ -14,8 +15,8 @@
   <section aria-labelledby="games-heading">
     <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDES</span><h2 id="games-heading">Choose your game</h2></div><p>One home for every raid group.</p></div>
     <div class="raid-grid game-grid">
-      {#each catalog.games as game (game.id)}
-        {@const raids = catalog.raids.filter(r => r.gameId === game.id)}
+      {#each index.games as game (game.id)}
+        {@const raids = index.raidsFor(game.id)}
         {@const artwork = raids.find(r => r.image)?.image}
         <a class="raid-card game-card" href={gamePath(game.id)}>
           <div class="card-art">

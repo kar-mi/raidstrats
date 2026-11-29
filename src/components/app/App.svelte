@@ -1,0 +1,60 @@
+<script lang="ts">
+  import type { Catalog } from '../../types';
+  import { CatalogIndex } from '../../lib/CatalogIndex';
+  import { gameIdFromPath, gamePath, parseRoute } from '../../lib/routes';
+  import EncounterPage from '../encounter/EncounterPage.svelte';
+  import GameLanding from '../library/GameLanding.svelte';
+  import Library from '../library/Library.svelte';
+  import RaidPage from '../library/RaidPage.svelte';
+  import NotFound from './NotFound.svelte';
+  import StatusPage from './StatusPage.svelte';
+  import TopBar from './TopBar.svelte';
+
+  let index = $state.raw<CatalogIndex>();
+  let error = $state('');
+  let retry = $state(0);
+
+  $effect(() => {
+    retry; // re-run when the user asks to try again
+    const controller = new AbortController();
+    error = '';
+    fetch('/api/library', { signal: controller.signal })
+      .then(async r => { if (!r.ok) throw new Error('The library could not be loaded.'); return r.json() as Promise<Catalog>; })
+      .then(c => { index = new CatalogIndex(c); })
+      .catch(e => { if (e.name !== 'AbortError') error = e.message; });
+    return () => controller.abort();
+  });
+
+  const route = $derived(index ? parseRoute(location.pathname, index) : undefined);
+
+  // Inside a game, every "home" link stays within that game; other games are never linked from it.
+  const pathGameId = gameIdFromPath(location.pathname);
+  const home = $derived(route?.game ? gamePath(route.game.id) : pathGameId && !index ? gamePath(pathGameId) : '/');
+
+  $effect(() => {
+    if (!route) return;
+    const { valid, encounter, raid, game } = route;
+    document.title = `${valid ? encounter?.name ?? raid?.name ?? game?.name ?? 'Choose your game' : 'Page not found'} · RaidStrats`;
+  });
+</script>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<TopBar {home} game={route?.game}/>
+
+{#if !index || !route}
+  <StatusPage {error} onretry={() => retry++}/>
+{:else if !route.valid}
+  <NotFound {index} game={route.game} raid={route.raid}/>
+{:else if route.encounter && route.raid && route.game}
+  {#key route.encounter.id}
+    <EncounterPage raid={route.raid} encounter={route.encounter} game={route.game}/>
+  {/key}
+{:else if route.raid && route.game}
+  <RaidPage raid={route.raid} game={route.game}/>
+{:else if route.game}
+  <Library {index} game={route.game}/>
+{:else}
+  <GameLanding {index}/>
+{/if}
+
+<footer><a class="footer-brand" href={home}>raidstrats</a></footer>

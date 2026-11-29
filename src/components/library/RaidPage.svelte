@@ -1,10 +1,9 @@
 <script lang="ts">
-  import type { Catalog, Raid } from '../types';
-  import { encounterPath, pad } from '../lib/routes';
-  import { tagNames } from '../lib/tags';
+  import type { Game, Raid } from '../../types';
+  import { encounterPath, pad } from '../../lib/routes';
+  import { tagNames } from '../../lib/tags';
 
-  let { raid, catalog }: { raid: Raid; catalog: Catalog } = $props();
-  const game = $derived(catalog.games.find(g => g.id === raid.gameId)!);
+  let { raid, game }: { raid: Raid; game: Game } = $props();
   const tags = $derived(tagNames(game, raid.tags));
 </script>
 

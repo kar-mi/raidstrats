@@ -1,0 +1,147 @@
+import type { MechanicAnimation, Point } from '../../types';
+import { FrameResolver, type Choices, type Frame } from './FrameResolver';
+import { FrameTimeline } from './Timeline';
+import { lerp } from './geometry';
+
+/** Far enough past every frame's end that it renders fully played. */
+const SETTLED = 1e9;
+const MAX_TICK_MS = 100;
+
+export interface PlayerSource {
+  animation(): MechanicAnimation;
+  choices(): Choices | undefined;
+  setChoices(choices: Choices): void;
+}
+
+/** Playback state for a mechanic animation: which frame is shown, how far into it, and where actors are drawn. */
+export class AnimationPlayer {
+  #source: PlayerSource;
+  #reduced: boolean;
+  #from = $state.raw<Record<string, Point>>({});
+
+  index = $state(0);
+  t = $state(0);
+  playing = $state(false);
+
+  readonly resolver = $derived.by(() => new FrameResolver(this.#source.animation()));
+  readonly selected = $derived.by(() => this.resolver.choices(this.#source.choices()));
+  readonly frames = $derived.by(() => this.resolver.frames(this.selected));
+  readonly mainFrames = $derived.by(() => this.frames.filter(f => f.main));
+  readonly frame = $derived.by(() => this.frames[this.index]);
+  readonly previousMain = $derived.by(() => this.mainFrames[this.frame.stopIndex - 1]);
+  readonly timeline = $derived.by(() => new FrameTimeline(this.frame, this.#reduced));
+  readonly moment = $derived.by(() => this.timeline.at(this.t));
+  readonly title = $derived.by(() => this.resolver.title(this.frame));
+  readonly allCaptions = $derived.by(() => this.resolver.allCaptions());
+  readonly isFirst = $derived.by(() => this.frame.stopIndex === 0);
+  readonly isLast = $derived.by(() => this.frame.stopIndex === this.mainFrames.length - 1);
+
+  readonly positions = $derived.by(() => {
+    const u = this.moment.movement;
+    const out: Record<string, Point> = {};
+    for (const id in this.frame.actors) out[id] = lerp(this.#from[id] ?? this.frame.actors[id], this.frame.actors[id], u);
+    return out;
+  });
+
+  constructor(source: PlayerSource, reduced: boolean, startKey?: string) {
+    this.#source = source;
+    this.#reduced = reduced;
+    this.index = Math.max(0, this.frames.findIndex(f => f.key === startKey));
+    this.t = reduced || startKey ? SETTLED : 0;
+  }
+
+  get reduced(): boolean {
+    return this.#reduced;
+  }
+
+  at(p: Point | string): Point {
+    return typeof p === 'string' ? this.positions[p] ?? { x: 0, y: 0 } : p;
+  }
+
+  /** A predator shows as dead once the line that kills it has landed. */
+  shownDead(id: string): boolean {
+    return this.frame.actors[id].dead && (!!this.previousMain?.actors[id]?.dead || this.moment.lineDone);
+  }
+
+  goto(i: number, keepPlaying = false): void {
+    if (i < 0 || i >= this.frames.length) return;
+    this.#glideFromHere();
+    this.index = i;
+    if (!keepPlaying) this.playing = false;
+  }
+
+  gotoKey(key: string): void {
+    this.goto(this.frames.findIndex(f => f.key === key));
+  }
+
+  gotoStop(stopIndex: number, keepPlaying = false): void {
+    this.goto(this.#mainIndex(stopIndex), keepPlaying);
+  }
+
+  step(delta: number): void {
+    if (this.#mainIndex(this.frame.stopIndex + delta) >= 0) this.gotoStop(this.frame.stopIndex + delta);
+  }
+
+  /** Switches an option in place: same stop, and actors glide to where the new choice puts them. */
+  choose(option: string, choice: string): void {
+    if (this.selected[option] === choice) return;
+    this.#glideFromHere();
+    this.#source.setChoices({ ...this.selected, [option]: choice });
+  }
+
+  restart(play = false): void {
+    this.#from = {};
+    this.index = 0;
+    this.#rewind();
+    this.playing = play;
+  }
+
+  toggle(): void {
+    if (this.playing) this.playing = false;
+    else if (this.isLast && this.t >= this.timeline.end) this.restart(true);
+    else this.playing = true;
+  }
+
+  pause(): void {
+    this.playing = false;
+  }
+
+  /** Starts the frame loop; returns a function that stops it. */
+  run(): () => void {
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      this.#advance(Math.min(MAX_TICK_MS, now - last));
+      last = now;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }
+
+  #advance(dt: number): void {
+    const { end, holdEnd } = this.timeline;
+    if (this.t < end || (this.playing && this.t < holdEnd)) this.t += dt;
+    else if (this.playing) {
+      const next = this.#mainIndex(this.frame.stopIndex + 1);
+      if (next >= 0) this.goto(next, true);
+      else this.playing = false;
+    }
+  }
+
+  #mainIndex(stopIndex: number): number {
+    const f = this.mainFrames[stopIndex];
+    return f ? this.frames.indexOf(f) : -1;
+  }
+
+  #glideFromHere(): void {
+    const snapshot: Record<string, Point> = {};
+    for (const id in this.positions) snapshot[id] = { ...this.positions[id] };
+    this.#from = snapshot;
+    this.#rewind();
+  }
+
+  #rewind(): void {
+    this.t = this.#reduced ? SETTLED : 0;
+  }
+}

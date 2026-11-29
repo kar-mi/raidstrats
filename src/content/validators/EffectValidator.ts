@@ -1,5 +1,5 @@
 import type { EffectKind } from '../../types';
-import { cellCenter } from '../../lib/animation';
+import { Grid } from '../../lib/animation/Grid';
 import type { Obj, Validator } from '../Validator';
 
 export interface ArenaContext { actorIds: Set<string>; grid?: number }
@@ -28,7 +28,7 @@ export class EffectValidator {
       if (grid === undefined) return this.v.fail(`${p}.kind`, 'tiles need a grid arena');
       this.v.oneOf(e.tone, ['miss', 'bait', 'safe'], `${p}.tone`, 'expected miss, bait or safe');
       this.v.list(e.cells, `${p}.cells`, true).forEach((cell, i) => {
-        if (typeof cell !== 'string' || !cellCenter(cell, grid)) this.v.fail(`${p}.cells[${i}]`, 'expected a cell on the grid, like A1');
+        if (typeof cell !== 'string' || !new Grid(grid).cellCenter(cell)) this.v.fail(`${p}.cells[${i}]`, 'expected a cell on the grid, like A1');
       });
     },
     orb: (e, p) => this.target(e.at, `${p}.at`),
