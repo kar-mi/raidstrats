@@ -1,6 +1,6 @@
-import type { ActorState, AnimEffect, MechanicAnimation, PlayerColor } from '../../types';
+import type { ActorState, AnimCast, AnimEffect, MechanicAnimation, PlayerColor } from '../../types';
 
-export interface FullState { x: number; y: number; hidden: boolean; dead: boolean; marker?: 'eye'; color?: PlayerColor }
+export interface FullState { x: number; y: number; hidden: boolean; dead: boolean; marker?: 'eye'; color?: PlayerColor; cracked?: boolean; invuln?: boolean; facing?: number }
 export type ActorStates = Record<string, FullState>;
 export type Choices = Record<string, string>;
 
@@ -16,6 +16,7 @@ export interface Frame {
   caption: string;
   moveMs: number;
   holdMs: number;
+  cast?: AnimCast;
 }
 
 const DEFAULT_MOVE_MS = 1200;
@@ -32,6 +33,10 @@ function applyStates(state: ActorStates, changes: Record<string, ActorState> = {
     if (change.y !== undefined) s.y = change.y;
     if (change.hidden !== undefined) s.hidden = change.hidden;
     if (change.dead !== undefined) s.dead = change.dead;
+    if (change.cracked !== undefined) s.cracked = change.cracked;
+    if (change.invuln !== undefined) s.invuln = change.invuln;
+    if (change.facing === null) delete s.facing;
+    else if (change.facing !== undefined) s.facing = change.facing;
     if ('marker' in change) {
       if (change.marker) s.marker = change.marker;
       else delete s.marker;
@@ -72,7 +77,7 @@ export class FrameResolver {
         effects = [...effects, ...(c.effects ?? [])];
         if (c.caption) caption = `${caption} ${c.caption}`;
       }
-      const timing = { moveMs: stop.moveMs ?? DEFAULT_MOVE_MS, holdMs: stop.holdMs ?? DEFAULT_HOLD_MS };
+      const timing = { moveMs: stop.moveMs ?? DEFAULT_MOVE_MS, holdMs: stop.holdMs ?? DEFAULT_HOLD_MS, cast: stop.cast };
       if (!stop.variants?.length) {
         frames.push({ key: stop.id, stopIndex, main: true, actors, effects, caption, ...timing });
         carry = actors;

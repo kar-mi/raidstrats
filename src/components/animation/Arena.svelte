@@ -29,6 +29,7 @@
   <g class="compass" fill={palette.compass} aria-hidden="true"><text y={-W - 6}>N</text><text x={W + 8} y="3">E</text><text y={W + 12}>S</text><text x={-W - 8} y="3">W</text></g>
 {:else}
   <g fill="none" stroke={palette.arenaLine} stroke-width=".8"><circle r="100" fill={palette.floor}/><path d="M0-100V100M-100 0H100" stroke={palette.arenaCross}/></g>
+  {@render floor?.()}
   <g class="compass" fill={palette.compass} aria-hidden="true"><text y="-105">N</text><text x="108" y="3">E</text><text y="112">S</text><text x="-108" y="3">W</text></g>
 {/if}
 

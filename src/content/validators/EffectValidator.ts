@@ -18,7 +18,8 @@ export class EffectValidator {
     puddle: (e, p) => {
       this.target(e.at, `${p}.at`);
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
-      if (e.tone !== undefined) this.v.oneOf(e.tone, ['bait'], `${p}.tone`, 'expected bait');
+      if (e.tone !== undefined) this.v.oneOf(e.tone, ['bait', 'safe'], `${p}.tone`, 'expected bait or safe');
+      this.v.optionalBoolean(e.steady, `${p}.steady`);
     },
     arrow: (e, p) => {
       this.target(e.from, `${p}.from`);
@@ -35,6 +36,8 @@ export class EffectValidator {
     orb: (e, p) => {
       this.target(e.at, `${p}.at`);
       if (e.color !== undefined) this.v.oneOf(e.color, ['red', 'blue'], `${p}.color`, 'expected red or blue');
+      this.v.optionalBoolean(e.eye, `${p}.eye`);
+      if (e.order !== undefined) this.v.integer(e.order, `${p}.order`, 1, 9);
     },
     band: (e, p) => this.band(e, p),
     lightning: (e, p) => {
@@ -65,6 +68,7 @@ export class EffectValidator {
       if (this.arena.grid !== undefined) this.v.fail(`${p}.kind`, 'a donut needs a round arena');
       const inner = this.v.positive(e.inner, `${p}.inner`);
       if (e.outer !== undefined && this.v.number(e.outer, `${p}.outer`) <= inner) this.v.fail(`${p}.outer`, 'expected more than inner');
+      if (e.at !== undefined) this.point(e.at, `${p}.at`);
     },
     tornado: (e, p) => {
       this.point(e.from, `${p}.from`);
@@ -74,7 +78,8 @@ export class EffectValidator {
     cone: (e, p) => {
       this.target(e.from, `${p}.from`);
       this.target(e.to, `${p}.to`);
-      this.v.oneOf(e.stage, ['telegraph', 'strike'], `${p}.stage`, 'expected telegraph or strike');
+      this.v.oneOf(e.stage, ['telegraph', 'strike', 'follow'], `${p}.stage`, 'expected telegraph, strike or follow');
+      if (e.tone !== undefined) this.v.oneOf(e.tone, ['red'], `${p}.tone`, 'expected red');
       if (e.angle !== undefined && this.v.positive(e.angle, `${p}.angle`) > 360) this.v.fail(`${p}.angle`, 'expected at most 360');
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
       if (e.fill !== undefined) {
@@ -82,6 +87,16 @@ export class EffectValidator {
         if (fill < 0 || fill > 1) this.v.fail(`${p}.fill`, 'expected a fraction from 0 to 1');
       }
       this.v.optionalDuration(e.chargeMs, `${p}.chargeMs`);
+    },
+    slice: (e, p) => {
+      this.target(e.from, `${p}.from`);
+      this.v.number(e.fromDeg, `${p}.fromDeg`);
+      this.v.number(e.toDeg, `${p}.toDeg`);
+      if (e.angle !== undefined && this.v.positive(e.angle, `${p}.angle`) > 180) this.v.fail(`${p}.angle`, 'expected at most 180');
+    },
+    shot: (e, p) => {
+      this.target(e.from, `${p}.from`);
+      this.target(e.to, `${p}.to`);
     },
   };
 

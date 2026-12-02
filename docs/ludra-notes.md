@@ -112,34 +112,42 @@ Ketu Guide
             red has an eye, you look at this orb
             blue is sold, you look away
             follow the orb spawn order, and resolve accordingly
-            if 3 orbs on the ground, you will need to get into a donut safespot after the boss re appears
+            if 3 orbs on the ground, you will need to get into a donut safespot around the boss after he re appears in the same spot
+
+            orbs are near the center and often grouped, for example 2 ne slightly offset and 1 sw. take a small step to change direction
 
         Falling orbs/towers
             boss will say "sink silently and perish "
-            2 orbs spawn, that are falling
+            2 orbs spawn, that are falling. each can be cardinal or intercard, in any combo. tank can take one
             these need to be collected
             happens same time along with any basic attack
         
         Abyssal Gaze 1 - 70%
-            glowling white pizza slices rotate around dealing damage
+            two 30 degree white pizza slices start south at 4 seconds, one cw and one ccw
+                they stop before meeting, leaving a 30 degree safe spot north
                 start south, and go north
-            at the same time, laser wave will come from south to north
+            at 2 seconds, one laser wave comes from south to north, with uniform gaps
+            around 15 adds spawn randomly
+            ketu is not there. a puddle in the middle blocks players, and turns into a green safe circle after the white slices stop. everyone goes in for the heavy damage
             need to kill adds from south and end up north
             heavy damage at the end, just needs cleric to heal
 
         Abyssal Gaze 2
-            same as one, but 2 red or blue orbs spawn 
+            same as one, but 2 red or blue orbs spawn, one after another
+            first is 60% through the white slices moving, second around 30% later
             can be red red or blue blue or even red blue etc
 
         crystals invuln mech
             every player gets a red aoe pizza shape, that can't be blocked
-            the boss then does dot dmg over time
-            only way to survive is by kill green crystal
-                crystall takes 2 hits and gives 3 seconds of invuln
-            each player must go south, and 2 players can hit the crystal
-            one then rotates cw and other rotates ccw, picking up more crystals
-
-            might be possible for all, but usually 2 do the mech and rest use a crystal after
+            16 green crystals spawn at random spots near the edge
+            red pizza is 90 degrees, and eruption of power is a 10 second cast
+            red pizza locks in place at around 4 seconds left of the eruption of power cast
+            stack south of the boss to bait, then step out. the pizza breaks the crystals south, which may leave players without one
+            after eruption of power, the boss does dot dmg for around 6 seconds
+            only way to survive is by breaking green crystals
+                crystal takes 2 hits, and the breaking hit gives 4 seconds of invuln to the hitter only
+                must be in the small green aoe to hit it
+            2 crystals are enough, for example a tank can use the surviving one nearest south, and then dash to one west
 
 
 ludra guide

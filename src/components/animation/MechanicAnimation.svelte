@@ -10,6 +10,7 @@
   import AnimationCaption from './AnimationCaption.svelte';
   import AnimationControls from './AnimationControls.svelte';
   import AnimationOptions from './AnimationOptions.svelte';
+  import CastBar from './CastBar.svelte';
   import Arrow from './effects/Arrow.svelte';
   import Band from './effects/Band.svelte';
   import Beam from './effects/Beam.svelte';
@@ -20,6 +21,8 @@
   import Orb from './effects/Orb.svelte';
   import Puddle from './effects/Puddle.svelte';
   import Ring from './effects/Ring.svelte';
+  import Shot from './effects/Shot.svelte';
+  import Slice from './effects/Slice.svelte';
   import Sweep from './effects/Sweep.svelte';
   import Tiles from './effects/Tiles.svelte';
   import Tornado from './effects/Tornado.svelte';
@@ -37,6 +40,9 @@
   const grid = $derived(animation.grid ? new Grid(animation.grid) : undefined);
   // Room around the arena for the compass letters.
   const view = $derived(grid ? grid.wall + 16 : 120);
+  const hasCast = $derived(animation.stops.some(s => s.cast));
+  // Crystals go under the other tokens, so their circles never cover a player.
+  const drawOrder = $derived([...animation.actors.filter(a => a.kind === 'crystal'), ...animation.actors.filter(a => a.kind !== 'crystal')]);
   const frame = $derived(player.frame);
   const moment = $derived(player.moment);
 
@@ -46,12 +52,13 @@
 </script>
 
 <div class="anim" class:anim-large={large}>
+  {#if hasCast}<CastBar cast={frame.cast} left={moment.castLeft}/>{/if}
   <svg viewBox="{-view} {-view} {view * 2} {view * 2}" role="img" aria-label="{animation.title}: top-down view of the arena. {frame.caption}">
     <Arena {grid} {uid} {view}>
       {#snippet floor()}
         {#each frame.effects as e}
           {#if e.kind === 'tiles' && e.tone !== 'bait' && grid}<Tiles effect={e} {grid} alpha={moment.effectAlpha}/>
-          {:else if e.kind === 'donut'}<Donut effect={e}/>{/if}
+          {:else if e.kind === 'donut'}<Donut effect={e} clip="arena-{uid}"/>{/if}
         {/each}
       {/snippet}
     </Arena>
@@ -66,8 +73,10 @@
       {:else if e.kind === 'sweep'}<Sweep effect={e} {moment} clip="arena-{uid}" reach={grid ? grid.wall * Math.SQRT2 : undefined}/>
       {:else if e.kind === 'beam'}<Beam effect={e} from={player.at(e.from)} {moment} clip="arena-{uid}"/>
       {:else if e.kind === 'tornado'}<Tornado effect={e} {moment}/>
-      {:else if e.kind === 'orb'}<Orb at={player.at(e.at)} color={e.color}/>
-      {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} tone={e.tone} alpha={moment.puddleAlpha}/>
+      {:else if e.kind === 'orb'}<Orb at={player.at(e.at)} color={e.color} eye={e.eye} order={e.order}/>
+      {:else if e.kind === 'slice'}<Slice effect={e} from={player.at(e.from)} {moment} clip="arena-{uid}"/>
+      {:else if e.kind === 'shot'}<Shot from={player.at(e.from)} to={player.at(e.to)} alpha={moment.shotAlpha}/>
+      {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} tone={e.tone} alpha={e.steady ? 1 : moment.puddleAlpha}/>
       {:else if e.kind === 'arrow'}<Arrow from={player.at(e.from)} to={player.at(e.to)} alpha={moment.arrowAlpha} marker="head-{uid}"/>
       {/if}
     {/each}
@@ -83,9 +92,16 @@
         <circle cx={player.positions[a.id].x} cy={player.positions[a.id].y} r="9" fill="none" stroke={palette.colors[state.color]} stroke-width="2.2"/>
       {/if}
     {/each}
-    {#each animation.actors as a (a.id)}
+    {#each drawOrder as a (a.id)}
       {#if !frame.actors[a.id].hidden}
-        <ActorToken actor={a} state={frame.actors[a.id]} at={player.positions[a.id]} dead={player.shownDead(a.id)}/>
+        <ActorToken actor={a} state={frame.actors[a.id]} at={player.positions[a.id]} dead={player.shownDead(a.id)} cracked={player.shown(a.id, 'cracked')} invuln={player.shown(a.id, 'invuln')}/>
+      {/if}
+    {/each}
+    <!-- Look pointers go on top, so a tight group never hides them. -->
+    {#each animation.actors as a (a.id)}
+      {@const state = frame.actors[a.id]}
+      {#if state.facing !== undefined && !state.hidden}
+        <path d="M-3.5-5 0-12 3.5-5Z" transform="translate({player.positions[a.id].x} {player.positions[a.id].y}) rotate({state.facing})" fill={palette.facing} stroke={palette.outline} stroke-width=".6"/>
       {/if}
     {/each}
   </svg>

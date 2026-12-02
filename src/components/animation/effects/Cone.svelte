@@ -8,6 +8,7 @@
 
   let { effect, from, to, moment, clip }: { effect: ConeEffect; from: Point; to: Point; moment: Moment; clip: string } = $props();
   const s = $derived(moment.cone(effect.stage, effect.fill, effect.chargeMs));
+  const warn = $derived(effect.tone === 'red' ? palette.danger : palette.bait);
   const end = $derived(lineEnd(from, to, true));
   const len = $derived(effect.r ?? Math.hypot(end.x - from.x, end.y - from.y));
   const full = $derived(conePath(from, to, effect.angle, len));
@@ -17,8 +18,8 @@
 
 <g clip-path="url(#{clip})">
   {#if s.telegraph > 0}
-    <path d={full} fill={palette.bait} fill-opacity={0.22 * s.telegraph} stroke={palette.bait} stroke-opacity={0.7 * s.telegraph} stroke-width=".6"/>
-    <path d={front} fill={palette.telegraph} fill-opacity={0.6 * s.telegraph}/>
+    <path d={full} fill={warn} fill-opacity={0.22 * s.telegraph} stroke={warn} stroke-opacity={0.7 * s.telegraph} stroke-width=".6"/>
+    <path d={front} fill={effect.tone === 'red' ? palette.danger : palette.telegraph} fill-opacity={0.6 * s.telegraph}/>
   {/if}
   {#if s.hit > 0}
     <path d={full} fill={palette.danger} fill-opacity={0.4 * s.hit} stroke={palette.dangerLight} stroke-opacity={0.8 * s.hit} stroke-width=".6"/>

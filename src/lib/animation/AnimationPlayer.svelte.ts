@@ -58,9 +58,14 @@ export class AnimationPlayer {
     return typeof p === 'string' ? this.positions[p] ?? { x: 0, y: 0 } : p;
   }
 
-  /** A predator shows as dead once the line that kills it has landed. */
+  /** An actor shows as dead once players have arrived and any line that kills it has landed. */
   shownDead(id: string): boolean {
-    return this.frame.actors[id].dead && (!!this.previousMain?.actors[id]?.dead || this.moment.lineDone);
+    return this.frame.actors[id].dead && (!!this.previousMain?.actors[id]?.dead || (this.moment.arrived && this.moment.lineDone));
+  }
+
+  /** Cracks and invulnerability also start once players arrive. */
+  shown(id: string, flag: 'cracked' | 'invuln'): boolean {
+    return !!this.frame.actors[id][flag] && (!!this.previousMain?.actors[id]?.[flag] || this.moment.arrived);
   }
 
   goto(i: number, keepPlaying = false): void {

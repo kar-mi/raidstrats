@@ -131,8 +131,8 @@ export function sectorPath(a: Point, fromDeg: number, toDeg: number, len: number
   return `M${r2(a.x)} ${r2(a.y)}L${p.x} ${p.y}A${len} ${len} 0 ${large} ${sweep} ${q.x} ${q.y}Z`;
 }
 
-/** SVG path of a ring around the arena centre between two radii; draw it with fill-rule="evenodd". */
-export function donutPath(inner: number, outer = ARENA_RADIUS): string {
-  const circle = (r: number) => `M${-r} 0A${r} ${r} 0 1 0 ${r} 0A${r} ${r} 0 1 0 ${-r} 0Z`;
+/** SVG path of a ring around `at` (default the arena centre) between two radii; draw it with fill-rule="evenodd". */
+export function donutPath(inner: number, outer = ARENA_RADIUS, at: Point = { x: 0, y: 0 }): string {
+  const circle = (r: number) => `M${at.x - r} ${at.y}A${r} ${r} 0 1 0 ${at.x + r} ${at.y}A${r} ${r} 0 1 0 ${at.x - r} ${at.y}Z`;
   return circle(outer) + circle(inner);
 }

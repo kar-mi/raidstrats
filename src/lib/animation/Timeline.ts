@@ -50,6 +50,8 @@ export class FrameTimeline {
     const plays = frame.effects.flatMap(e => (e.kind === 'ring' ? [(e.delayMs ?? 0) + (e.durMs ?? RING_MS)] : e.kind === 'sweep' ? [e.durMs ?? SWEEP_MS]
       : e.kind === 'beam' ? [e.durMs ?? BEAM_MS]
       : e.kind === 'tornado' ? [TORNADO_WARN_MS + (e.durMs ?? TORNADO_MS)]
+      : e.kind === 'shot' ? [FLASH_MS]
+      : e.kind === 'cone' && e.stage === 'follow' ? []
       : e.kind === 'cone' ? [e.stage === 'telegraph' ? FADE_MS + (e.chargeMs ?? CHARGE_MS) : FLASH_MS]
       : e.kind === 'lightning' && e.hit === 'outside' ? [FADE_MS + FLASH_MS] : []));
     this.hasLine = lines.length > 0;
@@ -90,6 +92,29 @@ export class Moment {
     const { lead, arrive } = this.timeline;
     const duration = arrive - lead;
     return duration <= 0 ? 1 : ease(clamp01((this.t - lead) / duration));
+  }
+
+  get arrived(): boolean {
+    return this.t >= this.timeline.arrive;
+  }
+
+  /** Seconds left on the frame's cast bar. */
+  get castLeft(): number {
+    const cast = this.timeline.frame.cast;
+    if (!cast) return 0;
+    const { arrive } = this.timeline;
+    return cast.fromS + (cast.toS - cast.fromS) * (arrive > 0 ? clamp01(this.t / arrive) : 1);
+  }
+
+  /** A turning slice's middle bearing. It moves with the actors, or fades in on arrival if it doesn't turn. */
+  slice(fromDeg: number, toDeg: number): { deg: number; alpha: number } {
+    return { deg: fromDeg + (toDeg - fromDeg) * this.movement, alpha: fromDeg === toDeg ? this.effectAlpha : 1 };
+  }
+
+  /** A shot flashes on arrival, then stays faint. */
+  get shotAlpha(): number {
+    if (!this.arrived) return 0;
+    return Math.max(0.25, this.timeline.reduced ? 0 : 1 - (this.t - this.timeline.arrive) / FLASH_MS);
   }
 
   /** Arrows fade in during the lead, stay while actors move, then dim once they arrive. */
@@ -165,8 +190,9 @@ export class Moment {
    * A cone telegraph: once actors arrive, a yellow cone fades in and fills outward from its source up to `fill`, then stays.
    * A cone strike: the yellow cone, already `fill` full, finishes filling while actors move; once they arrive it strikes, flashes and stays down dimmed.
    */
-  cone(stage: 'telegraph' | 'strike', fill = 1, chargeMs = CHARGE_MS): ConeState {
+  cone(stage: 'telegraph' | 'strike' | 'follow', fill = 1, chargeMs = CHARGE_MS): ConeState {
     const { reduced, arrive } = this.timeline;
+    if (stage === 'follow') return { telegraph: 1, fill: 0, hit: 0, flash: 0 };
     if (stage === 'telegraph') {
       const since = reduced ? Infinity : this.t - arrive - FADE_MS;
       return { telegraph: this.effectAlpha, fill: fill * clamp01(since / (chargeMs || 1)), hit: 0, flash: 0 };

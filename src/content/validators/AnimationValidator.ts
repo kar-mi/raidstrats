@@ -1,7 +1,7 @@
 import type { Obj, Validator } from '../Validator';
 import { EffectValidator } from './EffectValidator';
 
-const ACTOR_KINDS = ['boss', 'player', 'add'] as const;
+const ACTOR_KINDS = ['boss', 'player', 'add', 'crystal'] as const;
 const ROLES = ['tank', 'healer', 'dps'] as const;
 
 export class AnimationValidator {
@@ -39,7 +39,7 @@ export class AnimationValidator {
     actors.forEach((actor, i) => {
       const p = `${path}[${i}]`;
       this.v.text(actor.label, `${p}.label`);
-      this.v.oneOf(actor.kind, ACTOR_KINDS, `${p}.kind`, 'expected boss, player or add');
+      this.v.oneOf(actor.kind, ACTOR_KINDS, `${p}.kind`, 'expected boss, player, add or crystal');
       if (actor.role !== undefined) this.v.oneOf(actor.role, ROLES, `${p}.role`, 'expected tank, healer or dps');
     });
     return new Set(actors.map(a => a.id as string));
@@ -55,9 +55,20 @@ class StopValidator {
     this.v.text(stop.caption, `${path}.caption`);
     this.v.optionalDuration(stop.moveMs, `${path}.moveMs`);
     this.v.optionalDuration(stop.holdMs, `${path}.holdMs`);
+    if (stop.cast !== undefined) this.cast(stop.cast, `${path}.cast`);
     this.layer(stop, path);
     this.v.optionalList(stop.cases, `${path}.cases`).forEach((c, i) => this.case(c, `${path}.cases[${i}]`));
     if (stop.variants !== undefined) this.variants(stop.variants, `${path}.variants`);
+  }
+
+  private cast(value: unknown, path: string): void {
+    const c = this.v.object(value, path);
+    this.v.text(c.label, `${path}.label`);
+    const total = this.v.positive(c.totalS, `${path}.totalS`);
+    for (const key of ['fromS', 'toS']) {
+      const s = this.v.number(c[key], `${path}.${key}`);
+      if (s < 0 || s > total) this.v.fail(`${path}.${key}`, 'expected from 0 to totalS');
+    }
   }
 
   private layer(o: Obj, path: string): void {
@@ -95,7 +106,8 @@ class StopValidator {
       this.effects.actor(id, p);
       const s = this.v.object(state, p);
       for (const axis of ['x', 'y']) if (s[axis] !== undefined) this.v.number(s[axis], `${p}.${axis}`);
-      for (const flag of ['hidden', 'dead']) this.v.optionalBoolean(s[flag], `${p}.${flag}`);
+      for (const flag of ['hidden', 'dead', 'cracked', 'invuln']) this.v.optionalBoolean(s[flag], `${p}.${flag}`);
+      if (s.facing !== undefined && s.facing !== null) this.v.number(s.facing, `${p}.facing`);
       if (s.marker !== undefined && s.marker !== null && s.marker !== 'eye') this.v.fail(`${p}.marker`, 'expected eye or null');
       if (s.color !== undefined && s.color !== null) this.v.oneOf(s.color, ['red', 'blue'], `${p}.color`, 'expected red, blue or null');
     }
