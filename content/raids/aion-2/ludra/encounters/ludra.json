@@ -6,13 +6,9 @@
     {
       "id": "standard",
       "name": "Standard",
-      "overview": "Ludra is the raid's final boss. The tank keeps Ludra facing them while the party dodges his basic attacks: tornadoes, cross AoEs, laser breath, baited AoEs and expanding rings. Orbs and Uruguru alternate early in the fight (around 90%, 80%, 70% and 60%). Bingo 1 starts at around 50%, followed by Zikel lines, a second orb pattern and Bingo 2 at around 33%. Below 50%, Zikel lines and the second orb pattern can repeat if damage is low. Late in the fight, Ludra splits the party into red and blue colors, which change how several mechanics are resolved, ending with the color safe spot at around 20%. In phase 2, Double lines and Pizza cones join his rotation.",
+      "overview": "Ludra is the raid's final boss. His basic attacks and recurring mechanics are covered below.",
       "updated": "2026-11-28",
-      "reminders": [
-        "Tank: stay in front of Ludra. If he has to turn to you, he does a tail swipe.",
-        "The red orb must be taken with a block, preferably by the main tank. However divine aura or a chanter/sin can block this.",
-        "Tornadoes can be baited by spirit master's earth spirit, but timing may not align."
-      ],
+      "reminders": [],
       "attacks": [
         {
           "id": "tail-swipe",
@@ -28,7 +24,7 @@
         {
           "id": "tornado",
           "name": "Tornadoes",
-          "description": "Ludra roars and tornadoes appear. Ranged players, or a low-DPS melee who isn't tanking, can bait them away from the melee group. The tank can bait them a little, but if the tank moves too far, Ludra follows them erratically."
+          "description": "Ludra roars and tornadoes appear. Ranged players, or a low-DPS melee who isn't tanking, can bait them away from the melee group. The tank can bait them a little, but if the tank moves too far, Ludra follows them erratically. A spirit master's earth spirit can also bait them, but the timing may not line up."
         },
         { "id": "cross-aoes", "name": "Cross AoEs", "description": "Cross AoEs appear on the cardinals. The intercardinals are safe." },
         {

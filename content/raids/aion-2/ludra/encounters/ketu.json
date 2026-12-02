@@ -6,12 +6,9 @@
     {
       "id": "standard",
       "name": "Standard",
-      "overview": "Ketu is always fought by party 2, at the same time as party 1 fights Rahu. Alongside his basic attacks, Ketu has recurring mechanics: red and blue orbs, falling orbs, two versions of Abyssal Gaze, and a crystal invulnerability mechanic. Laser waves join his rotation after 50%.",
+      "overview": "Ketu is boss 1B, fought by party 2 at the same time as party 1 fights Rahu. His basic attacks and recurring mechanics are covered below.",
       "updated": "2026-11-20",
-      "reminders": [
-        "Avoid the outgoing lines from Double Swipe. They give a debuff that makes the next attacks deal double damage.",
-        "A tank or chanter can block the Dash attack's hit, which removes the jump ring."
-      ],
+      "reminders": [],
       "attacks": [
         {
           "id": "double-swipe",

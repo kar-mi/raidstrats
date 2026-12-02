@@ -6,13 +6,9 @@
     {
       "id": "standard",
       "name": "Standard",
-      "overview": "Rahu is always fought by party 1, at the same time as party 2 fights Ketu. The tank keeps Rahu close and handles the tank cleaves. On top of his basic attacks, Rahu has repeating mechanics: the eye mechanic, a bomb that is passed around from about 80% until he dies, and donut rings. Fight timeline mechanics happen at 66% (Wheel of Torment), 50% (Arena Split) and 33% (Feeding Time). After Wheel of Torment, Puddles and the Laser attack join his rotation.",
+      "overview": "Rahu is boss 1A, fought by party 1 at the same time as party 2 fights Ketu. His basic attacks and recurring mechanics are covered below.",
       "updated": "2026-11-20",
-      "reminders": [
-        "Tank: stay close to Rahu. If the main target is too far away, he cleaves everyone with heavy ranged attacks.",
-        "From around 80%, the bomb is in play until Rahu dies. Share its explosion with at least one other player.",
-        "A ranger can cleanse the bomb with Nature's Blessing, which removes it for the rest of the encounter."
-      ],
+      "reminders": [],
       "attacks": [
         {
           "id": "range-cleave",

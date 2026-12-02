@@ -7,7 +7,7 @@
 </script>
 
 <section id="overview" class="overview">
-  <h2>At a glance</h2>
+  <h2>Overview</h2>
   <p>{strategy.overview}</p>
   {#if strategy.reminders.length > 0}
     <div class="reminders">
