@@ -170,6 +170,7 @@ ludra guide
 
     repeating + timeline mechanics
         orbs phase 1
+            the boss picks a cardinal or intercard to face and stays there for the mechanic. the tank does not control this, and the orbs are relative to that direction
             the boss roars and breathes into the sky. at this time, 5 orbs spawn. one red relative north to the boss, and blue orbs at ne,nw, se, sw. these blue orbs are slighlty more towards north/south then east/west. a player must soak these orbs or high damage will occur. for the red orb, this must be taken with a block (preferabbly the main tank)
 
         orbs phase 2

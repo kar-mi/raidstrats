@@ -1,7 +1,7 @@
 {
   "id": "orbs-1-flow",
   "title": "Orbs (phase 1): step by step",
-  "caption": "Top-down view with Ludra in the middle, facing north toward the tank. Red: the orb the tank blocks. Blue: orbs a player must soak. Soakers here are examples.",
+  "caption": "Top-down view with Ludra in the middle. He picks which way to face; north here is only an example. Red: the orb the tank blocks. Blue: orbs a player must soak. Soakers here are examples.",
   "actors": [
     { "id": "ludra", "kind": "boss", "label": "Ludra" },
     { "id": "p1", "kind": "player", "label": "1", "role": "dps" },
@@ -19,7 +19,7 @@
     {
       "id": "1",
       "label": "Roar",
-      "caption": "Ludra roars and breathes into the sky. The tank keeps him facing north.",
+      "caption": "Ludra roars and breathes into the sky. He turns to a cardinal or intercardinal, here north, and keeps facing that way until the orbs are done.",
       "actors": {
         "ludra": { "x": 0, "y": 0 },
         "p5": { "x": 0, "y": -22 },
@@ -37,7 +37,7 @@
     {
       "id": "2",
       "label": "Orbs spawn",
-      "caption": "Five orbs spawn. Red is north of Ludra, in front of him. The four blue orbs sit north-east, north-west, south-east and south-west, closer to north and south than to east and west. Each soaker heads to their orb.",
+      "caption": "Five orbs spawn, placed by where Ludra faces. Red is in front of him. Two blue orbs are to his front left and front right, and two are to his back left and back right. The blue orbs are nearer his front and back than his sides. Each soaker heads to their orb.",
       "effects": [
         { "kind": "orb", "at": { "x": 0, "y": -45 }, "color": "red" },
         { "kind": "orb", "at": { "x": 42, "y": -50 } },

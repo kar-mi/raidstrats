@@ -80,7 +80,8 @@
           "hpApprox": true,
           "summary": "Ludra roars and breathes into the sky, and five orbs spawn around him. Follow the animation below.",
           "steps": [
-            "One red orb in front of Ludra, four blue orbs on the diagonals, nearer north and south.",
+            "Ludra picks a cardinal or intercardinal to face and stays facing it. The tank doesn't control this.",
+            "One red orb in front of Ludra, four blue orbs on his diagonals, nearer his front and back than his sides.",
             "Red: the main tank takes it with a block.",
             "Blue: one player soaks each, or the party takes high damage."
           ],
