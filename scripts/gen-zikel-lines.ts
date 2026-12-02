@@ -1,6 +1,7 @@
 /** Generates content/raids/aion-2/ludra/animations/zikel-lines-movement.json. Run: bun scripts/gen-zikel-lines.ts */
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { Grid } from '../src/lib/animation/Grid';
 import { contentDir } from '../src/paths';
 
 type P = { x: number; y: number };
@@ -18,19 +19,22 @@ const BAND_W = 30;
 const HALF = BAND_W / 2;
 const TOKEN = 6.5;
 const CLEAR = HALF + TOKEN + 1.5; // centre distance from the line axis to be safely outside it
-const ROWS = [-7, 0, 7];
-const SPACING = 9.8; // players may overlap slightly (tokens are 13 across)
-const GAPS = [-70, -42, -14, 14, 42, 70]; // one per grid column, 28 apart
-const GAP_W = 14;
-// Phase 2 arena: the square bingo grid, half-width 84 (Grid.HALF). Ludra stands against the arena wall, two cells north of it.
-const SQUARE = 84;
-const inSquare = (p: P) => Math.max(Math.abs(p.x), Math.abs(p.y)) <= SQUARE - TOKEN;
+const SPACING = 10.4; // players may overlap slightly (tokens are 13 across)
+// The wall repeats evenly every 35 across the whole arena, with a half bar at each end.
+const GAPS = [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5];
+const GAP_W = 26;
+const STEP = 32; // how far beside the line a group waits, measured between centres
+const CHARGE_MS = 2400; // yellow lasts long enough to walk over while it fills
+const MIN_SPLIT = 60; // red and blue group centres stay at least this far apart
+// Phase 2 arena: a square out to the wall, two cells past the bingo grid. Ludra stands against its north side.
+const ARENA = new Grid(6).wall;
+const inArena = (p: P) => Math.max(Math.abs(p.x), Math.abs(p.y)) <= ARENA - TOKEN;
 const LUDRA = pt(0, -126);
 const SWEEPS: [P, P][] = [
-  [pt(0, SQUARE), pt(0, -SQUARE)], // south to north
-  [pt(SQUARE, 0), pt(-SQUARE, 0)], // east to west
-  [pt(-SQUARE, 0), pt(SQUARE, 0)], // west to east
-  [pt(0, -SQUARE), pt(0, SQUARE)], // north to south
+  [pt(0, ARENA), pt(0, -ARENA)], // south to north
+  [pt(ARENA, 0), pt(-ARENA, 0)], // east to west
+  [pt(-ARENA, 0), pt(ARENA, 0)], // west to east
+  [pt(0, -ARENA), pt(0, ARENA)], // north to south
 ];
 const SWEEP_NAME = ['south to north', 'east to west', 'west to east', 'north to south'];
 
@@ -42,18 +46,20 @@ const warn: string[] = [];
 const normal = (d: P): P => ({ x: -d.y, y: d.x });
 const wallAxis = (k: number) => { const [f, t] = SWEEPS[k]; const len = dist(f, t); return normal({ x: (t.x - f.x) / len, y: (t.y - f.y) / len }); };
 
-/** Spots inside the line at angle k that sit in a laser gap, on one end of the line. */
-function slots(k: number, side: number): P[] {
+// Group centres inside each line, all about the same distance from mid and each lined up with a gap.
+const RED_AT = [pt(87.5, 0), pt(52.5, -52.5), pt(0, -87.5), pt(-52.5, -52.5)];
+const BLUE_AT = [pt(-87.5, 0), pt(-52.5, 52.5), pt(0, 87.5), pt(52.5, 52.5)];
+
+/** Five spots around a centre, inside the line at angle k and all in one laser gap. */
+function formation(k: number, centre: P): P[] {
   const d = dir(ANGLES[k]), m = normal(d), n = wallAxis(k);
-  const out: P[] = [];
-  for (const g of GAPS) for (const c of ROWS) {
-    const t = (g - c * dot(m, n)) / dot(d, n);
-    if (Math.sign(t) !== side || Math.abs(t) < 14) continue;
-    const p = add({ x: d.x * t, y: d.y * t }, m, c);
-    if (!inSquare(p) || dist(p, LUDRA) < 14 + TOKEN + 1) continue;
-    out.push(p);
-  }
-  return out.sort((a, b) => Math.abs(Math.hypot(a.x, a.y) - 58) - Math.abs(Math.hypot(b.x, b.y) - 58));
+  const diagonal = ANGLES[k] % 90 !== 0;
+  // On a diagonal, lean the group along the gap rather than square to the line.
+  const lean = -Math.sign(dot(d, n) * dot(m, n));
+  const offsets = diagonal
+    ? [[0, 0], [6, 8.5 * lean], [17.5, 8.5 * lean], [-6, -8.5 * lean], [-17.5, -8.5 * lean]]
+    : [[0, 0], [6.5, 8.5], [6.5, -8.5], [-6.5, 8.5], [-6.5, -8.5]];
+  return offsets.map(([t, c]) => add(add(centre, d, t), m, c));
 }
 
 function permutations<T>(xs: T[]): T[][] {
@@ -63,33 +69,12 @@ function permutations<T>(xs: T[]): T[][] {
 
 /** Gives each player one of the spots, keeping total movement small. */
 function assign(ids: string[], spots: P[], from: Record<string, P>): Record<string, P> {
-  const chosen: P[] = [];
-  for (const s of spots) if (chosen.length < ids.length && chosen.every(c => dist(c, s) >= SPACING)) chosen.push(s);
-  if (chosen.length < ids.length) throw new Error(`only ${chosen.length} spots for ${ids.join(',')}`);
-  let best: P[] = chosen, cost = Infinity;
-  for (const perm of permutations(chosen)) {
+  let best: P[] = spots, cost = Infinity;
+  for (const perm of permutations(spots)) {
     const c = perm.reduce((sum, s, i) => sum + dist(s, from[ids[i]]), 0);
     if (c < cost) { cost = c; best = perm; }
   }
   return Object.fromEntries(ids.map((id, i) => [id, pt(best[i].x, best[i].y)]));
-}
-
-/** Pushes anyone standing in the line at angle k out to the nearer edge. */
-function outsideOf(k: number, pos: Record<string, P>): Record<string, P> {
-  const m = normal(dir(ANGLES[k]));
-  const out: Record<string, P> = {};
-  const inside: string[] = [];
-  for (const [id, p] of Object.entries(pos)) (Math.abs(dot(p, m)) >= CLEAR ? (out[id] = p) : inside.push(id));
-  // Step each one out to the nearer edge, further still if someone already stands there.
-  inside.sort((a, b) => Math.abs(dot(pos[b], m)) - Math.abs(dot(pos[a], m)));
-  for (const id of inside) {
-    const p = pos[id], c = dot(p, m), side = Math.sign(c || 1);
-    for (let target = CLEAR; ; target += 3) {
-      const q = add(p, m, side * target - c);
-      if (Object.values(out).every(o => dist(o, q) >= SPACING)) { out[id] = pt(q.x, q.y); break; }
-    }
-  }
-  return out;
 }
 
 function check(label: string, pos: Record<string, P>, k: number, inside: boolean) {
@@ -97,18 +82,19 @@ function check(label: string, pos: Record<string, P>, k: number, inside: boolean
   const ids = Object.keys(pos);
   for (const id of ids) {
     const p = pos[id], c = Math.abs(dot(p, m));
-    if (inside && c > HALF - TOKEN + 0.01) warn.push(`${label} ${id} sticks out of the line (${c.toFixed(1)})`);
+    if (inside && c > HALF - TOKEN + 0.1) warn.push(`${label} ${id} sticks out of the line (${c.toFixed(1)})`);
     if (!inside && c < CLEAR - 0.01) warn.push(`${label} ${id} is in the line (${c.toFixed(1)})`);
-    if (!inSquare(p)) warn.push(`${label} ${id} is off the arena`);
+    if (!inArena(p)) warn.push(`${label} ${id} is off the arena`);
     if (dist(p, LUDRA) < 14 + TOKEN) warn.push(`${label} ${id} overlaps Ludra`);
     if (inside) {
       const s = dot(p, wallAxis(k));
-      if (!GAPS.some(g => Math.abs(s - g) <= GAP_W / 2 - TOKEN + 0.01)) warn.push(`${label} ${id} is not in a gap (${s.toFixed(1)})`);
+      if (!GAPS.some(g => Math.abs(s - g) <= GAP_W / 2 - TOKEN + 0.1)) warn.push(`${label} ${id} is not in a gap (${s.toFixed(1)})`);
     }
   }
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
     if (dist(pos[ids[i]], pos[ids[j]]) < SPACING - 0.1) warn.push(`${label} ${ids[i]} and ${ids[j]} overlap`);
   }
+  if (dist(centroid(red, pos), centroid(blue, pos)) < MIN_SPLIT) warn.push(`${label} red and blue are too close`);
 }
 
 const centroid = (ids: string[], pos: Record<string, P>): P => {
@@ -126,16 +112,16 @@ function arrows(from: Record<string, P>, to: Record<string, P>) {
 
 const lightning = (k: number, hit: 'line' | 'outside') => {
   const d = dir(ANGLES[k]);
-  // Run edge to edge across the square, corner to corner on the diagonals.
-  const s = SQUARE / Math.max(Math.abs(d.x), Math.abs(d.y));
-  return { kind: 'lightning', from: pt(-d.x * s, -d.y * s), to: pt(d.x * s, d.y * s), width: BAND_W, hit };
+  // Run wall to wall across the arena, corner to corner on the diagonals.
+  const s = ARENA / Math.max(Math.abs(d.x), Math.abs(d.y));
+  return { kind: 'lightning', from: pt(-d.x * s, -d.y * s), to: pt(d.x * s, d.y * s), width: BAND_W, hit, ...(hit === 'line' && { chargeMs: CHARGE_MS }) };
 };
 
-// Start: stacked north under Ludra, red on the east half (right, facing Ludra) and blue on the west.
+// Start: two groups just south of Ludra, red east (right, facing Ludra) and blue west.
 const start: Record<string, P> = {};
-[[-33, -77], [-20, -77], [-7, -77], [-26.5, -64], [-13.5, -64]].forEach(([x, y], i) => {
-  start[red[i]] = pt(-x, y);
-  start[blue[i]] = pt(x, y);
+formation(0, pt(45, -75)).forEach((p, i) => {
+  start[red[i]] = pt(p.x, p.y);
+  start[blue[i]] = pt(-p.x, p.y);
 });
 check('start', start, 0, false);
 
@@ -144,32 +130,36 @@ const colorOf = (id: string) => (red.includes(id) ? 'red' : 'blue');
 stops.push({
   id: '1',
   label: 'Start',
-  caption: 'Stack north, under Ludra.',
+  caption: 'Split into two groups, just south of Ludra.',
   actors: { ludra: LUDRA, ...start },
   cases: [{ when: { colors: 'on' }, caption: 'Facing Ludra, red goes right and blue goes left.', actors: Object.fromEntries(all.map(id => [id, { color: colorOf(id) }])) }],
 });
 
 let pos = start;
 ANGLES.forEach((_deg, k) => {
-  const inLine = { ...assign(red, slots(k, 1), pos), ...assign(blue, slots(k, -1), pos) };
-  // Line hit: the first time, step from the stack to just north of where you'll enter; after that, stay put unless the new line reaches you.
-  const lineHit = k === 0 ? outsideOf(0, Object.fromEntries(Object.entries(inLine).map(([id, p]) => [id, add(p, { x: 0, y: -1 }, 30)]))) : outsideOf(k, pos);
+  const inLine = { ...assign(red, formation(k, RED_AT[k]), pos), ...assign(blue, formation(k, BLUE_AT[k]), pos) };
+  // While the line is yellow, each group walks to just beside where it will step in, on the side it comes from.
+  const m = normal(dir(ANGLES[k]));
+  const lineHit = Object.fromEntries([red, blue].flatMap(ids => {
+    const side = Math.sign(dot(centroid(ids, pos), m));
+    return ids.map(id => { const p = add(inLine[id], m, side * STEP); return [id, pt(p.x, p.y)]; });
+  }));
   check(`line ${k + 1}`, lineHit, k, false);
   check(`outside ${k + 1}`, inLine, k, true);
-  const moved = Object.keys(lineHit).filter(id => dist(lineHit[id], pos[id]) > 0.05);
   stops.push({
     id: String(stops.length + 1),
     label: `Line ${k + 1}`,
     caption: k === 0
-      ? 'Move to your safe spot just north of the middle. A yellow line appears across the arena, fills in, then strikes purple. Stay out of it.'
-      : 'The next yellow line appears, 45 degrees counter-clockwise. It fills in, then strikes purple. Stay out of it.',
-    ...(moved.length ? { actors: Object.fromEntries(moved.map(id => [id, lineHit[id]])) } : { moveMs: 400 }),
+      ? 'A yellow line appears across the arena. While it fills in, move to your side and wait just north of it. It then strikes purple. Stay out of it.'
+      : 'The next yellow line appears, 45 degrees counter-clockwise. While it fills in, move up and wait right beside it. It then strikes purple. Stay out of it.',
+    moveMs: 1200,
+    actors: lineHit,
     effects: [lightning(k, 'line'), ...arrows(pos, lineHit)],
   });
   stops.push({
     id: String(stops.length + 1),
     label: `Outside ${k + 1}`,
-    caption: `The purple line stays on the ground for 2 seconds: step into it, lined up with a gap in the laser wall. Then everything outside the line is hit, as the wall sweeps ${SWEEP_NAME[k]}.`,
+    caption: `The purple line stays on the ground for 2 seconds: step into it, with your whole group in one gap of the laser wall. Then everything outside the line is hit, as the wall sweeps ${SWEEP_NAME[k]}.`,
     moveMs: 2000,
     actors: inLine,
     effects: [lightning(k, 'outside'), ...arrows(lineHit, inLine), { kind: 'sweep', from: SWEEPS[k][0], to: SWEEPS[k][1], gaps: GAPS, gapWidth: GAP_W }],
@@ -181,7 +171,7 @@ const animation = {
   id: 'zikel-lines-movement',
   title: 'Zikel lines: movement',
   grid: 6,
-  caption: 'The square phase 2 arena, with Ludra north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand in line with a gap. In the fight, the laser walls are thinner than drawn here.',
+  caption: 'The square phase 2 arena, with Ludra north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand with your group in one gap. In the fight, the laser walls are thinner than drawn here.',
   options: [{ id: 'colors', label: 'Colors', choices: [{ id: 'off', label: 'No colors' }, { id: 'on', label: 'Red and blue' }] }],
   actors: [
     { id: 'ludra', kind: 'boss', label: 'Ludra' },

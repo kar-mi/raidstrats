@@ -18,6 +18,7 @@ export class EffectValidator {
     puddle: (e, p) => {
       this.target(e.at, `${p}.at`);
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
+      if (e.tone !== undefined) this.v.oneOf(e.tone, ['bait'], `${p}.tone`, 'expected bait');
     },
     arrow: (e, p) => {
       this.target(e.from, `${p}.from`);

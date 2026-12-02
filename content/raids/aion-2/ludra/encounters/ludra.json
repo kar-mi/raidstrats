@@ -101,7 +101,8 @@
             "Tornadoes: the tank faces Ludra toward a cardinal. Stand in the gaps between the 8 paths.",
             "Orbs: soak each blue orb (2 then 3, or 3 then 2).",
             "Breath: the eye player baits the cone close to Ludra, away from the party, and steps out once it shows. Same spot both times.",
-            "Baited AoEs: spread out. Then tornadoes, orbs and breath repeat, and the red circle ends it: get out, the party groups south and the tanks go north."
+            "Baited AoEs (once, after the first breath): spread out and watch for Ludra to raise his hand. The AoEs hit fast, so dodge or block.",
+            "Tornadoes, orbs and breath repeat, then the red circle ends it: get out, the party groups south and the tanks go north."
           ],
           "roleNotes": [
             { "role": "Tank", "text": "Face Ludra toward a cardinal before the tornadoes, so they go out on the cardinals and intercardinals." },

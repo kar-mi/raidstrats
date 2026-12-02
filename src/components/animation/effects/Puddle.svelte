@@ -1,10 +1,12 @@
 <svelte:options namespace="svg"/>
 
 <script lang="ts">
-  import type { Point } from '../../../types';
+  import type { Point, PuddleEffect } from '../../../types';
   import { palette } from '../../../lib/animation/palette';
 
-  let { at, r = 12, alpha }: { at: Point; r?: number; alpha: number } = $props();
+  let { at, r = 12, tone, alpha }: { at: Point; r?: number; tone?: PuddleEffect['tone']; alpha: number } = $props();
+  const fill = $derived(tone === 'bait' ? palette.bait : palette.danger);
+  const stroke = $derived(tone === 'bait' ? palette.bait : palette.dangerLight);
 </script>
 
-<circle cx={at.x} cy={at.y} {r} fill={palette.danger} fill-opacity={0.35 * alpha} stroke={palette.dangerLight} stroke-opacity={alpha} stroke-width=".8"/>
+<circle cx={at.x} cy={at.y} {r} {fill} fill-opacity={0.35 * alpha} {stroke} stroke-opacity={alpha} stroke-width=".8"/>

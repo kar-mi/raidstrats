@@ -4,6 +4,7 @@
   import { AnimationPlayer } from '../../lib/animation/AnimationPlayer.svelte';
   import type { Choices } from '../../lib/animation/FrameResolver';
   import { Grid } from '../../lib/animation/Grid';
+  import { palette } from '../../lib/animation/palette';
   import Arena from './Arena.svelte';
   import ActorToken from './ActorToken.svelte';
   import AnimationCaption from './AnimationCaption.svelte';
@@ -66,7 +67,7 @@
       {:else if e.kind === 'beam'}<Beam effect={e} from={player.at(e.from)} {moment} clip="arena-{uid}"/>
       {:else if e.kind === 'tornado'}<Tornado effect={e} {moment}/>
       {:else if e.kind === 'orb'}<Orb at={player.at(e.at)} color={e.color}/>
-      {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} alpha={moment.puddleAlpha}/>
+      {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} tone={e.tone} alpha={moment.puddleAlpha}/>
       {:else if e.kind === 'arrow'}<Arrow from={player.at(e.from)} to={player.at(e.to)} alpha={moment.arrowAlpha} marker="head-{uid}"/>
       {/if}
     {/each}
@@ -75,6 +76,13 @@
       {:else if e.kind === 'cone'}<Cone effect={e} from={player.at(e.from)} to={player.at(e.to)} {moment} clip="arena-{uid}"/>{/if}
     {/each}
 
+    <!-- Color rings go under every token, so a tight group's rings never cover a label. -->
+    {#each animation.actors as a (a.id)}
+      {@const state = frame.actors[a.id]}
+      {#if a.kind === 'player' && state.color && !state.hidden}
+        <circle cx={player.positions[a.id].x} cy={player.positions[a.id].y} r="9" fill="none" stroke={palette.colors[state.color]} stroke-width="2.2"/>
+      {/if}
+    {/each}
     {#each animation.actors as a (a.id)}
       {#if !frame.actors[a.id].hidden}
         <ActorToken actor={a} state={frame.actors[a.id]} at={player.positions[a.id]} dead={player.shownDead(a.id)}/>

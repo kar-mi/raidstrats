@@ -11,7 +11,8 @@ export interface AnimActor { id: string; kind: ActorKind; label: string; role?: 
 export interface ActorState { x?: number; y?: number; hidden?: boolean; dead?: boolean; marker?: 'eye' | null; color?: PlayerColor | null }
 
 export interface LineEffect { kind: 'line'; from: string; to: string; extend?: boolean; castMs?: number; result?: 'hit' | 'miss' }
-export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number }
+/** Red by default; `tone: 'bait'` is yellow. */
+export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number; tone?: 'bait' }
 export interface ArrowEffect { kind: 'arrow'; from: Point | string; to: Point | string }
 /** Cells like "A1": column letter west→east, row number north→south. Grid arenas only. */
 export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' }

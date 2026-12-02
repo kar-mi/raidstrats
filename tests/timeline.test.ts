@@ -44,11 +44,17 @@ describe('FrameTimeline', () => {
   });
   test('a lightning line charges in yellow, strikes purple and stays down', () => {
     const tl = new FrameTimeline(frame([{ kind: 'lightning', from: { x: -100, y: 0 }, to: { x: 100, y: 0 }, hit: 'line' }]), false);
-    const strike = tl.arrive + FADE_MS + CHARGE_MS;
+    // It charges from the start, while actors move.
+    const strike = FADE_MS + CHARGE_MS;
     expect(tl.end).toBe(strike + FLASH_MS + FADE_MS);
-    expect(tl.at(tl.arrive + FADE_MS + CHARGE_MS / 2).lightning('line')).toEqual({ telegraph: 1, fill: 0.5, line: 0, outside: 0, flash: 0 });
+    expect(tl.at(FADE_MS + CHARGE_MS / 2).lightning('line')).toEqual({ telegraph: 1, fill: 0.5, line: 0, outside: 0, flash: 0 });
     expect(tl.at(strike).lightning('line')).toMatchObject({ telegraph: 0, line: 1, flash: 1 });
     expect(tl.at(tl.holdEnd).lightning('line')).toMatchObject({ line: 1, flash: 0 });
+  });
+  test('a lightning line waits for actors to arrive before striking', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'lightning', from: { x: -100, y: 0 }, to: { x: 100, y: 0 }, hit: 'line', chargeMs: 100 }], 5000), false);
+    expect(tl.at(tl.arrive - 1).lightning('line', 100)).toMatchObject({ telegraph: 1, line: 0 });
+    expect(tl.at(tl.arrive).lightning('line', 100)).toMatchObject({ telegraph: 0, line: 1, flash: 1 });
   });
   test('an outside hit keeps the line down while actors move in, then strikes outside', () => {
     const tl = new FrameTimeline(frame([{ kind: 'lightning', from: { x: -100, y: 0 }, to: { x: 100, y: 0 }, hit: 'outside' }]), false);

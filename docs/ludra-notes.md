@@ -183,7 +183,7 @@ ludra guide
             1. torando aoes come out from the center going out. these can root players if hit
             2. 3 or 2 blue orbs will show up  that must be soaked by a player
             3. the player with an eye gets a cone breath attack baited at them. try to bait this in the same spot if possible
-            4. the boss raises his hand, for the fast circle aoe baited on each player
+            4. the boss raises his hand, for the fast circle aoe baited on each player. watch for the raised hand, then dodge or block. only happens once, after the first breath
             5. tornado again like step 1.
             6. orb again like stop 2.
             7. breath again like step 3.

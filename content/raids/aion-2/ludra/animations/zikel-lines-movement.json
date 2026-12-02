@@ -2,7 +2,7 @@
   "id": "zikel-lines-movement",
   "title": "Zikel lines: movement",
   "grid": 6,
-  "caption": "The square phase 2 arena, with Ludra north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand in line with a gap. In the fight, the laser walls are thinner than drawn here.",
+  "caption": "The square phase 2 arena, with Ludra north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand with your group in one gap. In the fight, the laser walls are thinner than drawn here.",
   "options": [{ "id": "colors", "label": "Colors", "choices": [{ "id": "off", "label": "No colors" }, { "id": "on", "label": "Red and blue" }] }],
   "actors": [
     { "id": "ludra", "kind": "boss", "label": "Ludra" },
@@ -21,19 +21,19 @@
     {
       "id": "1",
       "label": "Start",
-      "caption": "Stack north, under Ludra.",
+      "caption": "Split into two groups, just south of Ludra.",
       "actors": {
         "ludra": { "x": 0, "y": -126 },
-        "p1": { "x": 33, "y": -77 },
-        "p6": { "x": -33, "y": -77 },
-        "p2": { "x": 20, "y": -77 },
-        "p7": { "x": -20, "y": -77 },
-        "p3": { "x": 7, "y": -77 },
-        "p8": { "x": -7, "y": -77 },
-        "p4": { "x": 26.5, "y": -64 },
-        "p9": { "x": -26.5, "y": -64 },
-        "p5": { "x": 13.5, "y": -64 },
-        "p10": { "x": -13.5, "y": -64 }
+        "p1": { "x": 45, "y": -75 },
+        "p6": { "x": -45, "y": -75 },
+        "p2": { "x": 51.5, "y": -66.5 },
+        "p7": { "x": -51.5, "y": -66.5 },
+        "p3": { "x": 51.5, "y": -83.5 },
+        "p8": { "x": -51.5, "y": -83.5 },
+        "p4": { "x": 38.5, "y": -66.5 },
+        "p9": { "x": -38.5, "y": -66.5 },
+        "p5": { "x": 38.5, "y": -83.5 },
+        "p10": { "x": -38.5, "y": -83.5 }
       },
       "cases": [
         {
@@ -57,140 +57,213 @@
     {
       "id": "2",
       "label": "Line 1",
-      "caption": "Move to your safe spot just north of the middle. A yellow line appears across the arena, fills in, then strikes purple. Stay out of it.",
+      "caption": "A yellow line appears across the arena. While it fills in, move to your side and wait just north of it. It then strikes purple. Stay out of it.",
+      "moveMs": 1200,
       "actors": {
-        "p1": { "x": 70, "y": -30 },
-        "p2": { "x": 42, "y": -23 },
-        "p3": { "x": 14, "y": -23 },
-        "p4": { "x": 42, "y": -37 },
-        "p5": { "x": 14, "y": -37 },
-        "p6": { "x": -70, "y": -30 },
-        "p7": { "x": -42, "y": -23 },
-        "p8": { "x": -14, "y": -23 },
-        "p9": { "x": -42, "y": -37 },
-        "p10": { "x": -14, "y": -37 }
+        "p1": { "x": 87.5, "y": -32 },
+        "p2": { "x": 94, "y": -23.5 },
+        "p3": { "x": 94, "y": -40.5 },
+        "p4": { "x": 81, "y": -23.5 },
+        "p5": { "x": 81, "y": -40.5 },
+        "p6": { "x": -87.5, "y": -32 },
+        "p7": { "x": -94, "y": -23.5 },
+        "p8": { "x": -94, "y": -40.5 },
+        "p9": { "x": -81, "y": -23.5 },
+        "p10": { "x": -81, "y": -40.5 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": -84, "y": 0 }, "to": { "x": 84, "y": 0 }, "width": 30, "hit": "line" },
-        { "kind": "arrow", "from": { "x": 24, "y": -61.6 }, "to": { "x": 32.4, "y": -40.2 } },
-        { "kind": "arrow", "from": { "x": -24, "y": -61.6 }, "to": { "x": -32.4, "y": -40.2 } }
+        { "kind": "lightning", "from": { "x": -140, "y": 0 }, "to": { "x": 140, "y": 0 }, "width": 30, "hit": "line", "chargeMs": 2400 },
+        { "kind": "arrow", "from": { "x": 52.7, "y": -67.2 }, "to": { "x": 79.8, "y": -39.8 } },
+        { "kind": "arrow", "from": { "x": -52.7, "y": -67.2 }, "to": { "x": -79.8, "y": -39.8 } }
       ]
     },
     {
       "id": "3",
       "label": "Outside 1",
-      "caption": "The purple line stays on the ground for 2 seconds: step into it, lined up with a gap in the laser wall. Then everything outside the line is hit, as the wall sweeps south to north.",
+      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your whole group in one gap of the laser wall. Then everything outside the line is hit, as the wall sweeps south to north.",
       "moveMs": 2000,
       "actors": {
-        "p1": { "x": 70, "y": 0 },
-        "p2": { "x": 42, "y": 7 },
-        "p3": { "x": 14, "y": 7 },
-        "p4": { "x": 42, "y": -7 },
-        "p5": { "x": 14, "y": -7 },
-        "p6": { "x": -70, "y": 0 },
-        "p7": { "x": -42, "y": 7 },
-        "p8": { "x": -14, "y": 7 },
-        "p9": { "x": -42, "y": -7 },
-        "p10": { "x": -14, "y": -7 }
+        "p1": { "x": 87.5, "y": 0 },
+        "p2": { "x": 94, "y": 8.5 },
+        "p3": { "x": 94, "y": -8.5 },
+        "p4": { "x": 81, "y": 8.5 },
+        "p5": { "x": 81, "y": -8.5 },
+        "p6": { "x": -87.5, "y": 0 },
+        "p7": { "x": -94, "y": 8.5 },
+        "p8": { "x": -94, "y": -8.5 },
+        "p9": { "x": -81, "y": 8.5 },
+        "p10": { "x": -81, "y": -8.5 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": -84, "y": 0 }, "to": { "x": 84, "y": 0 }, "width": 30, "hit": "outside" },
-        { "kind": "arrow", "from": { "x": 36.4, "y": -19 }, "to": { "x": 36.4, "y": -11 } },
-        { "kind": "arrow", "from": { "x": -36.4, "y": -19 }, "to": { "x": -36.4, "y": -11 } },
-        { "kind": "sweep", "from": { "x": 0, "y": 84 }, "to": { "x": 0, "y": -84 }, "gaps": [-70, -42, -14, 14, 42, 70], "gapWidth": 14 }
+        { "kind": "lightning", "from": { "x": -140, "y": 0 }, "to": { "x": 140, "y": 0 }, "width": 30, "hit": "outside" },
+        { "kind": "arrow", "from": { "x": 87.5, "y": -21 }, "to": { "x": 87.5, "y": -11 } },
+        { "kind": "arrow", "from": { "x": -87.5, "y": -21 }, "to": { "x": -87.5, "y": -11 } },
+        {
+          "kind": "sweep",
+          "from": { "x": 0, "y": 140 },
+          "to": { "x": 0, "y": -140 },
+          "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5],
+          "gapWidth": 26
+        }
       ]
     },
     {
       "id": "4",
       "label": "Line 2",
-      "caption": "The next yellow line appears, 45 degrees counter-clockwise. It fills in, then strikes purple. Stay out of it.",
-      "actors": { "p3": { "x": 19.8, "y": 12.8 }, "p10": { "x": -19.8, "y": -12.8 }, "p5": { "x": 26.8, "y": 5.8 }, "p8": { "x": -26.8, "y": -5.8 } },
-      "effects": [{ "kind": "lightning", "from": { "x": -84, "y": 84 }, "to": { "x": 84, "y": -84 }, "width": 30, "hit": "line" }]
+      "caption": "The next yellow line appears, 45 degrees counter-clockwise. While it fills in, move up and wait right beside it. It then strikes purple. Stay out of it.",
+      "moveMs": 1200,
+      "actors": {
+        "p1": { "x": 75.1, "y": -29.9 },
+        "p2": { "x": 85.4, "y": -28.1 },
+        "p3": { "x": 93.5, "y": -36.3 },
+        "p4": { "x": 56.7, "y": -23.5 },
+        "p5": { "x": 64.8, "y": -31.7 },
+        "p6": { "x": -75.1, "y": 29.9 },
+        "p7": { "x": -93.5, "y": 36.3 },
+        "p8": { "x": -85.4, "y": 28.1 },
+        "p9": { "x": -64.8, "y": 31.7 },
+        "p10": { "x": -56.7, "y": 23.5 }
+      },
+      "effects": [
+        { "kind": "lightning", "from": { "x": -140, "y": 140 }, "to": { "x": 140, "y": -140 }, "width": 30, "hit": "line", "chargeMs": 2400 },
+        { "kind": "arrow", "from": { "x": 83.3, "y": -10.2 }, "to": { "x": 79.3, "y": -19.7 } },
+        { "kind": "arrow", "from": { "x": -83.3, "y": 10.2 }, "to": { "x": -79.3, "y": 19.7 } }
+      ]
     },
     {
       "id": "5",
       "label": "Outside 2",
-      "caption": "The purple line stays on the ground for 2 seconds: step into it, lined up with a gap in the laser wall. Then everything outside the line is hit, as the wall sweeps east to west.",
+      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your whole group in one gap of the laser wall. Then everything outside the line is hit, as the wall sweeps east to west.",
       "moveMs": 2000,
       "actors": {
-        "p1": { "x": 60.1, "y": -70 },
-        "p2": { "x": 51.9, "y": -42 },
-        "p3": { "x": 23.9, "y": -14 },
-        "p4": { "x": 42, "y": -42 },
-        "p5": { "x": 32.1, "y": -42 },
-        "p6": { "x": -60.1, "y": 70 },
-        "p7": { "x": -42, "y": 42 },
-        "p8": { "x": -32.1, "y": 42 },
-        "p9": { "x": -51.9, "y": 42 },
-        "p10": { "x": -23.9, "y": 14 }
+        "p1": { "x": 52.5, "y": -52.5 },
+        "p2": { "x": 62.8, "y": -50.7 },
+        "p3": { "x": 70.9, "y": -58.9 },
+        "p4": { "x": 34.1, "y": -46.1 },
+        "p5": { "x": 42.2, "y": -54.3 },
+        "p6": { "x": -52.5, "y": 52.5 },
+        "p7": { "x": -70.9, "y": 58.9 },
+        "p8": { "x": -62.8, "y": 50.7 },
+        "p9": { "x": -42.2, "y": 54.3 },
+        "p10": { "x": -34.1, "y": 46.1 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": -84, "y": 84 }, "to": { "x": 84, "y": -84 }, "width": 30, "hit": "outside" },
-        { "kind": "arrow", "from": { "x": 40.6, "y": -7.3 }, "to": { "x": 41.5, "y": -31 } },
-        { "kind": "arrow", "from": { "x": -40.6, "y": 7.3 }, "to": { "x": -41.5, "y": 31 } },
-        { "kind": "sweep", "from": { "x": 84, "y": 0 }, "to": { "x": -84, "y": 0 }, "gaps": [-70, -42, -14, 14, 42, 70], "gapWidth": 14 }
+        { "kind": "lightning", "from": { "x": -140, "y": 140 }, "to": { "x": 140, "y": -140 }, "width": 30, "hit": "outside" },
+        { "kind": "arrow", "from": { "x": 67.3, "y": -37.7 }, "to": { "x": 60.3, "y": -44.7 } },
+        { "kind": "arrow", "from": { "x": -67.3, "y": 37.7 }, "to": { "x": -60.3, "y": 44.7 } },
+        {
+          "kind": "sweep",
+          "from": { "x": 140, "y": 0 },
+          "to": { "x": -140, "y": 0 },
+          "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5],
+          "gapWidth": 26
+        }
       ]
     },
     {
       "id": "6",
       "label": "Line 3",
-      "caption": "The next yellow line appears, 45 degrees counter-clockwise. It fills in, then strikes purple. Stay out of it.",
-      "moveMs": 400,
-      "effects": [{ "kind": "lightning", "from": { "x": 0, "y": 84 }, "to": { "x": 0, "y": -84 }, "width": 30, "hit": "line" }]
+      "caption": "The next yellow line appears, 45 degrees counter-clockwise. While it fills in, move up and wait right beside it. It then strikes purple. Stay out of it.",
+      "moveMs": 1200,
+      "actors": {
+        "p1": { "x": 32, "y": -87.5 },
+        "p2": { "x": 23.5, "y": -94 },
+        "p3": { "x": 40.5, "y": -94 },
+        "p4": { "x": 23.5, "y": -81 },
+        "p5": { "x": 40.5, "y": -81 },
+        "p6": { "x": -32, "y": 87.5 },
+        "p7": { "x": -40.5, "y": 94 },
+        "p8": { "x": -23.5, "y": 94 },
+        "p9": { "x": -40.5, "y": 81 },
+        "p10": { "x": -23.5, "y": 81 }
+      },
+      "effects": [
+        { "kind": "lightning", "from": { "x": 0, "y": 140 }, "to": { "x": 0, "y": -140 }, "width": 30, "hit": "line", "chargeMs": 2400 },
+        { "kind": "arrow", "from": { "x": 46.9, "y": -62 }, "to": { "x": 37.6, "y": -78 } },
+        { "kind": "arrow", "from": { "x": -46.9, "y": 62 }, "to": { "x": -37.6, "y": 78 } }
+      ]
     },
     {
       "id": "7",
       "label": "Outside 3",
-      "caption": "The purple line stays on the ground for 2 seconds: step into it, lined up with a gap in the laser wall. Then everything outside the line is hit, as the wall sweeps west to east.",
+      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your whole group in one gap of the laser wall. Then everything outside the line is hit, as the wall sweeps west to east.",
       "moveMs": 2000,
       "actors": {
-        "p1": { "x": 0, "y": -70 },
-        "p2": { "x": -7, "y": -14 },
-        "p3": { "x": 7, "y": -14 },
-        "p4": { "x": -7, "y": -42 },
-        "p5": { "x": 7, "y": -42 },
-        "p6": { "x": 0, "y": 70 },
-        "p7": { "x": -7, "y": 42 },
-        "p8": { "x": 7, "y": 42 },
-        "p9": { "x": 7, "y": 14 },
-        "p10": { "x": -7, "y": 14 }
+        "p1": { "x": 0, "y": -87.5 },
+        "p2": { "x": -8.5, "y": -94 },
+        "p3": { "x": 8.5, "y": -94 },
+        "p4": { "x": -8.5, "y": -81 },
+        "p5": { "x": 8.5, "y": -81 },
+        "p6": { "x": 0, "y": 87.5 },
+        "p7": { "x": -8.5, "y": 94 },
+        "p8": { "x": 8.5, "y": 94 },
+        "p9": { "x": -8.5, "y": 81 },
+        "p10": { "x": 8.5, "y": 81 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": 0, "y": 84 }, "to": { "x": 0, "y": -84 }, "width": 30, "hit": "outside" },
-        { "kind": "arrow", "from": { "x": 31.1, "y": -40.5 }, "to": { "x": 10.9, "y": -37.9 } },
-        { "kind": "arrow", "from": { "x": -31.1, "y": 40.5 }, "to": { "x": -10.9, "y": 37.9 } },
-        { "kind": "sweep", "from": { "x": -84, "y": 0 }, "to": { "x": 84, "y": 0 }, "gaps": [-70, -42, -14, 14, 42, 70], "gapWidth": 14 }
+        { "kind": "lightning", "from": { "x": 0, "y": 140 }, "to": { "x": 0, "y": -140 }, "width": 30, "hit": "outside" },
+        { "kind": "arrow", "from": { "x": 21, "y": -87.5 }, "to": { "x": 11, "y": -87.5 } },
+        { "kind": "arrow", "from": { "x": -21, "y": 87.5 }, "to": { "x": -11, "y": 87.5 } },
+        {
+          "kind": "sweep",
+          "from": { "x": -140, "y": 0 },
+          "to": { "x": 140, "y": 0 },
+          "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5],
+          "gapWidth": 26
+        }
       ]
     },
     {
       "id": "8",
       "label": "Line 4",
-      "caption": "The next yellow line appears, 45 degrees counter-clockwise. It fills in, then strikes purple. Stay out of it.",
-      "actors": { "p3": { "x": 12.8, "y": -19.8 }, "p10": { "x": -12.8, "y": 19.8 }, "p2": { "x": 5.8, "y": -26.8 }, "p9": { "x": -5.8, "y": 26.8 } },
-      "effects": [{ "kind": "lightning", "from": { "x": 84, "y": 84 }, "to": { "x": -84, "y": -84 }, "width": 30, "hit": "line" }]
+      "caption": "The next yellow line appears, 45 degrees counter-clockwise. While it fills in, move up and wait right beside it. It then strikes purple. Stay out of it.",
+      "moveMs": 1200,
+      "actors": {
+        "p1": { "x": -29.9, "y": -75.1 },
+        "p2": { "x": -36.3, "y": -93.5 },
+        "p3": { "x": -28.1, "y": -85.4 },
+        "p4": { "x": -31.7, "y": -64.8 },
+        "p5": { "x": -23.5, "y": -56.7 },
+        "p6": { "x": 29.9, "y": 75.1 },
+        "p7": { "x": 28.1, "y": 85.4 },
+        "p8": { "x": 36.3, "y": 93.5 },
+        "p9": { "x": 23.5, "y": 56.7 },
+        "p10": { "x": 31.7, "y": 64.8 }
+      },
+      "effects": [
+        { "kind": "lightning", "from": { "x": 140, "y": 140 }, "to": { "x": -140, "y": -140 }, "width": 30, "hit": "line", "chargeMs": 2400 },
+        { "kind": "arrow", "from": { "x": -10.2, "y": -83.3 }, "to": { "x": -19.7, "y": -79.3 } },
+        { "kind": "arrow", "from": { "x": 10.2, "y": 83.3 }, "to": { "x": 19.7, "y": 79.3 } }
+      ]
     },
     {
       "id": "9",
       "label": "Outside 4",
-      "caption": "The purple line stays on the ground for 2 seconds: step into it, lined up with a gap in the laser wall. Then everything outside the line is hit, as the wall sweeps north to south.",
+      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your whole group in one gap of the laser wall. Then everything outside the line is hit, as the wall sweeps north to south.",
       "moveMs": 2000,
       "actors": {
-        "p1": { "x": -70, "y": -60.1 },
-        "p2": { "x": -42, "y": -32.1 },
-        "p3": { "x": -14, "y": -23.9 },
-        "p4": { "x": -42, "y": -42 },
-        "p5": { "x": -42, "y": -51.9 },
-        "p6": { "x": 70, "y": 60.1 },
-        "p7": { "x": 42, "y": 51.9 },
-        "p8": { "x": 42, "y": 42 },
-        "p9": { "x": 42, "y": 32.1 },
-        "p10": { "x": 14, "y": 23.9 }
+        "p1": { "x": -52.5, "y": -52.5 },
+        "p2": { "x": -58.9, "y": -70.9 },
+        "p3": { "x": -50.7, "y": -62.8 },
+        "p4": { "x": -54.3, "y": -42.2 },
+        "p5": { "x": -46.1, "y": -34.1 },
+        "p6": { "x": 52.5, "y": 52.5 },
+        "p7": { "x": 50.7, "y": 62.8 },
+        "p8": { "x": 58.9, "y": 70.9 },
+        "p9": { "x": 46.1, "y": 34.1 },
+        "p10": { "x": 54.3, "y": 42.2 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": 84, "y": 84 }, "to": { "x": -84, "y": -84 }, "width": 30, "hit": "outside" },
-        { "kind": "arrow", "from": { "x": -7.3, "y": -40.6 }, "to": { "x": -31, "y": -41.5 } },
-        { "kind": "arrow", "from": { "x": 7.3, "y": 40.6 }, "to": { "x": 31, "y": 41.5 } },
-        { "kind": "sweep", "from": { "x": 0, "y": -84 }, "to": { "x": 0, "y": 84 }, "gaps": [-70, -42, -14, 14, 42, 70], "gapWidth": 14 }
+        { "kind": "lightning", "from": { "x": 140, "y": 140 }, "to": { "x": -140, "y": -140 }, "width": 30, "hit": "outside" },
+        { "kind": "arrow", "from": { "x": -37.7, "y": -67.3 }, "to": { "x": -44.7, "y": -60.3 } },
+        { "kind": "arrow", "from": { "x": 37.7, "y": 67.3 }, "to": { "x": 44.7, "y": 60.3 } },
+        {
+          "kind": "sweep",
+          "from": { "x": 0, "y": -140 },
+          "to": { "x": 0, "y": 140 },
+          "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5],
+          "gapWidth": 26
+        }
       ]
     }
   ]

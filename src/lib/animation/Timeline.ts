@@ -30,7 +30,8 @@ export interface LightningState { telegraph: number; fill: number; line: number;
 
 /**
  * When each part of a frame plays, in ms from the frame's start.
- * Arrows lead, then actors move, then effects fade in, line casts run and flash, rings expand, walls sweep, tornadoes travel, and cones and lightning charge and strike.
+ * Arrows lead, then actors move, then effects fade in, line casts run and flash, rings expand, walls sweep, tornadoes travel, and cones charge and strike.
+ * Lightning lines charge from the frame's start, so actors move while the yellow fills in, and strike once everyone has arrived.
  */
 export class FrameTimeline {
   readonly hasLine: boolean;
@@ -50,11 +51,12 @@ export class FrameTimeline {
       : e.kind === 'beam' ? [e.durMs ?? BEAM_MS]
       : e.kind === 'tornado' ? [TORNADO_WARN_MS + (e.durMs ?? TORNADO_MS)]
       : e.kind === 'cone' ? [e.stage === 'telegraph' ? FADE_MS + (e.chargeMs ?? CHARGE_MS) : FLASH_MS]
-      : e.kind === 'lightning' ? [FADE_MS + (e.hit === 'line' ? e.chargeMs ?? CHARGE_MS : 0) + FLASH_MS] : []));
+      : e.kind === 'lightning' && e.hit === 'outside' ? [FADE_MS + FLASH_MS] : []));
     this.hasLine = lines.length > 0;
     this.cast = Math.min(CAST_MAX_MS, Math.max(0, ...lines.map(e => (e.castMs ?? DEFAULT_CAST_MS) * CAST_SCALE)));
     this.lead = reduced || !frame.effects.some(e => e.kind === 'arrow') ? 0 : ARROW_LEAD_MS;
     this.arrive = reduced ? 0 : this.lead + frame.moveMs;
+    plays.push(...frame.effects.flatMap(e => (e.kind === 'lightning' && e.hit === 'line' ? [this.lightningStrike(e.chargeMs) - this.arrive + FLASH_MS] : [])));
     const playMs = reduced ? 0 : Math.max(0, ...plays);
     this.end = this.arrive + Math.max(this.hasLine ? FADE_MS + this.cast + FLASH_MS : FADE_MS, playMs ? playMs + FADE_MS : 0);
     this.holdEnd = this.end + frame.holdMs;
@@ -63,6 +65,11 @@ export class FrameTimeline {
   /** The moment a line lands. */
   get impact(): number {
     return this.arrive + FADE_MS + this.cast;
+  }
+
+  /** When a lightning line strikes: after its charge, but never before actors arrive. */
+  lightningStrike(chargeMs = CHARGE_MS): number {
+    return Math.max(FADE_MS + chargeMs, this.arrive);
   }
 
   at(t: number): Moment {
@@ -176,17 +183,18 @@ export class Moment {
    */
   lightning(hit: 'line' | 'outside', chargeMs = CHARGE_MS): LightningState {
     const { reduced, arrive } = this.timeline;
-    const since = reduced ? Infinity : this.t - arrive - FADE_MS;
     if (hit === 'line') {
-      const struck = since >= chargeMs;
+      const strike = this.timeline.lightningStrike(chargeMs);
+      const struck = reduced || this.t >= strike;
       return {
-        telegraph: struck ? 0 : this.effectAlpha,
-        fill: clamp01(since / (chargeMs || 1)),
+        telegraph: struck ? 0 : clamp01(this.t / FADE_MS),
+        fill: reduced ? 1 : clamp01((this.t - FADE_MS) / (strike - FADE_MS || 1)),
         line: struck ? 1 : 0,
         outside: 0,
-        flash: struck ? Math.max(0, 1 - (since - chargeMs) / FLASH_MS) : 0,
+        flash: struck && !reduced ? Math.max(0, 1 - (this.t - strike) / FLASH_MS) : 0,
       };
     }
+    const since = reduced ? Infinity : this.t - arrive - FADE_MS;
     const struck = since >= 0;
     return {
       telegraph: 0,
