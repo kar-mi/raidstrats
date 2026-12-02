@@ -189,7 +189,7 @@
           ]
         }
       ],
-      "videos": [],
+      "videos": [{ "title": "Ludra video guide", "url": "https://www.youtube.com/watch?v=I9y-NeoN3-o" }],
       "boards": []
     }
   ]
