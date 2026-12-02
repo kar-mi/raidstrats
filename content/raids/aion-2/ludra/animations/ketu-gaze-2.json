@@ -22,12 +22,12 @@
       "label": "Orb 2",
       "choices": [
         {
-          "id": "red",
-          "label": "Red"
-        },
-        {
           "id": "blue",
           "label": "Blue"
+        },
+        {
+          "id": "red",
+          "label": "Red"
         }
       ]
     }
@@ -203,7 +203,7 @@
         },
         "a15": {
           "x": 0,
-          "y": -86
+          "y": -72
         },
         "tank": {
           "x": -20,
@@ -564,7 +564,7 @@
           "from": "range1",
           "to": {
             "x": 0,
-            "y": -86
+            "y": -72
           }
         },
         {
@@ -572,7 +572,7 @@
           "from": "range2",
           "to": {
             "x": 0,
-            "y": -86
+            "y": -72
           }
         }
       ]
@@ -581,27 +581,27 @@
       "id": "6",
       "label": "First orb",
       "moveMs": 1620,
-      "caption": "About 60% of the way through the cones, the first orb appears. Keep moving north and take a small step to turn the right way.",
+      "caption": "About 60% of the way through the cones, the first orb appears in the north. Keep moving north and take a small step to turn the right way.",
       "actors": {
         "tank": {
-          "x": -6,
-          "y": -66
+          "x": -5,
+          "y": -58
         },
         "healer": {
           "x": 0,
-          "y": -50
+          "y": -44
         },
         "melee": {
-          "x": 6,
-          "y": -66
+          "x": 5,
+          "y": -58
         },
         "range1": {
-          "x": -8,
-          "y": -82
+          "x": -6,
+          "y": -72
         },
         "range2": {
-          "x": 8,
-          "y": -82
+          "x": 6,
+          "y": -72
         }
       },
       "effects": [
@@ -642,8 +642,8 @@
             {
               "kind": "orb",
               "at": {
-                "x": -42,
-                "y": -46
+                "x": -9,
+                "y": -90
               },
               "order": 1,
               "color": "red",
@@ -659,8 +659,8 @@
             {
               "kind": "orb",
               "at": {
-                "x": -42,
-                "y": -46
+                "x": -9,
+                "y": -90
               },
               "order": 1,
               "color": "blue"
@@ -674,29 +674,29 @@
           "caption": "Orb 1 is red, so look at it.",
           "actors": {
             "tank": {
-              "x": -8.6,
-              "y": -64.5,
-              "facing": 241
+              "x": -5.4,
+              "y": -61,
+              "facing": 353
             },
             "healer": {
-              "x": -3,
-              "y": -49.7,
-              "facing": 265
+              "x": -0.6,
+              "y": -46.9,
+              "facing": 349
             },
             "melee": {
-              "x": 3.2,
-              "y": -64.8,
-              "facing": 247
+              "x": 3.8,
+              "y": -60.7,
+              "facing": 336
             },
             "range1": {
-              "x": -10,
-              "y": -79.8,
-              "facing": 223
+              "x": -6.5,
+              "y": -75,
+              "facing": 351
             },
             "range2": {
-              "x": 5.6,
-              "y": -80.2,
-              "facing": 234
+              "x": 4.1,
+              "y": -74.3,
+              "facing": 320
             }
           }
         },
@@ -707,29 +707,29 @@
           "caption": "Orb 1 is blue, so look away from it.",
           "actors": {
             "tank": {
-              "x": -3.4,
-              "y": -67.5,
-              "facing": 61
+              "x": -4.6,
+              "y": -55,
+              "facing": 173
             },
             "healer": {
-              "x": 3,
-              "y": -50.3,
-              "facing": 85
+              "x": 0.6,
+              "y": -41.1,
+              "facing": 169
             },
             "melee": {
-              "x": 8.8,
-              "y": -67.2,
-              "facing": 67
+              "x": 6.2,
+              "y": -55.3,
+              "facing": 156
             },
             "range1": {
-              "x": -6,
-              "y": -84.2,
-              "facing": 43
+              "x": -5.5,
+              "y": -69,
+              "facing": 171
             },
             "range2": {
-              "x": 10.4,
-              "y": -83.8,
-              "facing": 54
+              "x": 7.9,
+              "y": -69.7,
+              "facing": 140
             }
           }
         }
@@ -739,7 +739,7 @@
       "id": "7",
       "label": "Second orb",
       "moveMs": 540,
-      "caption": "The second orb appears near the end. The slices stop without touching, leaving a safe gap about 30 degrees wide in the north.",
+      "caption": "The second orb appears near the end, also in the north. The slices stop without touching, leaving a safe gap about 30 degrees wide in the north.",
       "effects": [
         {
           "kind": "slice",
@@ -778,8 +778,8 @@
             {
               "kind": "orb",
               "at": {
-                "x": 44,
-                "y": -42
+                "x": 9,
+                "y": -90
               },
               "order": 2,
               "color": "red",
@@ -795,8 +795,8 @@
             {
               "kind": "orb",
               "at": {
-                "x": 44,
-                "y": -42
+                "x": 9,
+                "y": -90
               },
               "order": 2,
               "color": "blue"
@@ -810,29 +810,29 @@
           "caption": "Orb 2 is red, so look at it.",
           "actors": {
             "tank": {
-              "x": -3.3,
-              "y": -64.7,
-              "facing": 116
+              "x": -3.8,
+              "y": -60.7,
+              "facing": 24
             },
             "healer": {
-              "x": 3,
-              "y": -49.5,
-              "facing": 100
+              "x": 0.6,
+              "y": -46.9,
+              "facing": 11
             },
             "melee": {
-              "x": 8.5,
-              "y": -64.4,
-              "facing": 122
+              "x": 5.4,
+              "y": -61,
+              "facing": 7
             },
             "range1": {
-              "x": -5.6,
-              "y": -80.2,
-              "facing": 128
+              "x": -4.1,
+              "y": -74.3,
+              "facing": 40
             },
             "range2": {
-              "x": 10,
-              "y": -79.8,
-              "facing": 138
+              "x": 6.5,
+              "y": -75,
+              "facing": 9
             }
           }
         },
@@ -843,29 +843,29 @@
           "caption": "Orb 2 is blue, so look away from it.",
           "actors": {
             "tank": {
-              "x": -8.7,
-              "y": -67.3,
-              "facing": 296
+              "x": -6.2,
+              "y": -55.3,
+              "facing": 204
             },
             "healer": {
-              "x": -3,
-              "y": -50.5,
-              "facing": 280
+              "x": -0.6,
+              "y": -41.1,
+              "facing": 191
             },
             "melee": {
-              "x": 3.5,
-              "y": -67.6,
-              "facing": 302
+              "x": 4.6,
+              "y": -55,
+              "facing": 187
             },
             "range1": {
-              "x": -10.4,
-              "y": -83.8,
-              "facing": 308
+              "x": -7.9,
+              "y": -69.7,
+              "facing": 220
             },
             "range2": {
-              "x": 6,
-              "y": -84.2,
-              "facing": 318
+              "x": 5.5,
+              "y": -69,
+              "facing": 189
             }
           }
         }

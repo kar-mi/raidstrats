@@ -21,10 +21,13 @@ type Spots = [number, number][];
 /** Positions in the order tank, healer, melee, range1, range2. */
 const place = (spots: Spots): Record<string, ActorState> => Object.fromEntries(ids.map((id, i) => [id, pt(...spots[i])]));
 const each = (state: ActorState): Record<string, ActorState> => Object.fromEntries(ids.map(id => [id, { ...state }]));
-const colorOption = (id: string, label: string): AnimOption => ({ id, label, choices: [{ id: 'red', label: 'Red' }, { id: 'blue', label: 'Blue' }] });
+/** The first choice is the default. */
+const colorOption = (id: string, label: string, first: PlayerColor): AnimOption => {
+  const choices = [{ id: 'red', label: 'Red' }, { id: 'blue', label: 'Blue' }];
+  return { id, label, choices: first === 'red' ? choices : choices.reverse() };
+};
 
 const COLORS: PlayerColor[] = ['red', 'blue'];
-const other = (c: PlayerColor): PlayerColor => (c === 'red' ? 'blue' : 'red');
 const orbEffect = (at: Point, order: number, color: PlayerColor): AnimEffect => ({ kind: 'orb', at, order, color, ...(color === 'red' ? { eye: true } : {}) });
 /** Draws orbs `first`..`last` in whichever color is selected. */
 const orbCases = (orbs: Point[], first: number, last: number): AnimCase[] =>
@@ -68,8 +71,8 @@ function crystals(): MechanicAnimation {
   };
   const brokenBy = (bait: Spots): Record<string, ActorState> =>
     Object.fromEntries(spots.flatMap((_, i) => (bait.some(at => inCone(i, at)) ? [[crystalId(i), { dead: true }]] : [])));
-  const eruption = (fromS: number, toS: number) => ({ label: 'Eruption of Power', fromS, toS, totalS: 10 });
-  const damage = (fromS: number, toS: number) => ({ label: 'Damage over time', fromS, toS, totalS: 6 });
+  const eruption = (fromS: number, toS: number) => ({ label: 'Eruption of Power', fromS, toS, totalS: 10, under: 'ketu' });
+  const damage = (fromS: number, toS: number) => ({ label: 'Damage over time', fromS, toS, totalS: 6, under: 'ketu' });
   const used = (n: 0 | 1, state: ActorState): Record<string, ActorState> => Object.fromEntries(ids.map((_, p) => [crystalId(pair(p)[n]), { ...state }]));
   const at = (n: 0 | 1): Spots => ids.map((_, p) => beside(pair(p)[n]));
 
@@ -85,7 +88,7 @@ function crystals(): MechanicAnimation {
         actors: {
           ketu: pt(0, 0),
           ...Object.fromEntries(spots.map(([x, y], i) => [crystalId(i), pt(x, y)])),
-          ...place([[-24, 20], [24, 20], [0, 28], [-30, -16], [30, -16]]),
+          ...place([[-38, 20], [38, 20], [0, 40], [-30, -16], [30, -16]]),
         },
         effects: cones(ids, 'follow'),
       },
@@ -139,7 +142,7 @@ function gaze(second: boolean): MechanicAnimation {
   const ADDS: Spots = [[-42, 73], [44, 72], [-4, 90], [62, 56],
     [-68, 30], [68, 30], [-34, 44], [30, 48],
     [-74, -20], [74, -20], [-44, -4], [44, -2],
-    [-38, -58], [40, -56], [0, -86]];
+    [-38, -58], [40, -56], [0, -72]];
   const addId = (n: number) => `a${n}`;
   const dead = (first: number, last: number): Record<string, ActorState> =>
     Object.fromEntries(ADDS.flatMap((_, i) => (i + 1 >= first && i + 1 <= last ? [[addId(i + 1), { dead: true }]] : [])));
@@ -153,8 +156,8 @@ function gaze(second: boolean): MechanicAnimation {
     { kind: 'slice', from: centre, fromDeg: 360 - from, toDeg: 360 - to },
     puddle,
   ];
-  const north: Spots = [[-6, -66], [0, -50], [6, -66], [-8, -82], [8, -82]];
-  const orbs = [pt(-42, -46), pt(44, -42)];
+  const north: Spots = [[-5, -58], [0, -44], [5, -58], [-6, -72], [6, -72]];
+  const orbs = [pt(-9, -90), pt(9, -90)]; // Always north.
   const NUDGE = 3;
 
   const stops: AnimStop[] = [
@@ -197,7 +200,7 @@ function gaze(second: boolean): MechanicAnimation {
     {
       // The cones are 60% of the way round when this starts.
       id: '6', label: second ? 'First orb' : 'North', moveMs: 1620,
-      caption: second ? 'About 60% of the way through the cones, the first orb appears. Keep moving north and take a small step to turn the right way.' : 'Move into the north while the slices close in.',
+      caption: second ? 'About 60% of the way through the cones, the first orb appears in the north. Keep moving north and take a small step to turn the right way.' : 'Move into the north while the slices close in.',
       actors: place(north),
       effects: slices(270, 315),
       ...(second ? { cases: [...orbCases(orbs, 1, 1), ...lookCases(orbs, 1, north, NUDGE)] } : {}),
@@ -205,7 +208,7 @@ function gaze(second: boolean): MechanicAnimation {
     {
       // And 90% here.
       id: '7', label: second ? 'Second orb' : 'North safe spot', moveMs: 540,
-      caption: `${second ? 'The second orb appears near the end. ' : ''}The slices stop without touching, leaving a safe gap about 30 degrees wide in the north.`,
+      caption: `${second ? 'The second orb appears near the end, also in the north. ' : ''}The slices stop without touching, leaving a safe gap about 30 degrees wide in the north.`,
       effects: slices(315, 330),
       ...(second ? { cases: [...orbCases(orbs, 2, 2), ...lookCases(orbs, 2, north, NUDGE)] } : {}),
     },
@@ -225,7 +228,7 @@ function gaze(second: boolean): MechanicAnimation {
     id: second ? 'ketu-gaze-2' : 'ketu-gaze-1',
     title: `Abyssal Gaze ${second ? 2 : 1}: step by step`,
     caption: `Top-down view. Red circle in the middle: a puddle you cannot enter. Add spots are random; this is one example. White: rotating slices. Purple: the laser wave.${second ? ' White pointers show which way players look. Orb spots and timing are examples.' : ''}`,
-    ...(second ? { options: [colorOption('orb1', 'Orb 1'), colorOption('orb2', 'Orb 2')] } : {}),
+    ...(second ? { options: [colorOption('orb1', 'Orb 1', 'red'), colorOption('orb2', 'Orb 2', 'blue')] } : {}),
     actors: [...ADDS.map((_, i): AnimActor => ({ id: addId(i + 1), kind: 'add', label: 'A' })), ...PLAYERS],
     stops,
   };
@@ -239,7 +242,7 @@ function orbs(): MechanicAnimation {
     id: 'ketu-orbs',
     title: 'Red and blue orbs: step by step',
     caption: 'Top-down view showing a set of 3 orbs. Orbs appear near the middle. Here two are close together in the north-east and one is south-west; these spots are examples. White pointers show which way players look.',
-    options: [1, 2, 3].map(n => colorOption(`orb${n}`, `Orb ${n}`)),
+    options: (['red', 'red', 'blue'] as const).map((color, i) => colorOption(`orb${i + 1}`, `Orb ${i + 1}`, color)),
     actors: [KETU, ...PLAYERS],
     stops: [
       { id: '1', label: 'Before', caption: 'Remember where Ketu is standing. He returns to this spot later.', actors: { ketu: home, ...place(spots) } },

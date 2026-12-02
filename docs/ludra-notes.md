@@ -133,7 +133,7 @@ Ketu Guide
             heavy damage at the end, just needs cleric to heal
 
         Abyssal Gaze 2
-            same as one, but 2 red or blue orbs spawn, one after another
+            same as one, but 2 red or blue orbs spawn, always north, one after another
             first is 60% through the white slices moving, second around 30% later
             can be red red or blue blue or even red blue etc
 

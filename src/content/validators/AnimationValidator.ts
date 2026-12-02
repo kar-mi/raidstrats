@@ -64,6 +64,7 @@ class StopValidator {
   private cast(value: unknown, path: string): void {
     const c = this.v.object(value, path);
     this.v.text(c.label, `${path}.label`);
+    this.effects.actor(c.under, `${path}.under`);
     const total = this.v.positive(c.totalS, `${path}.totalS`);
     for (const key of ['fromS', 'toS']) {
       const s = this.v.number(c[key], `${path}.${key}`);

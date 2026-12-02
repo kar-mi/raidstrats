@@ -127,7 +127,8 @@
         "label": "Eruption of Power",
         "fromS": 10,
         "toS": 9,
-        "totalS": 10
+        "totalS": 10,
+        "under": "ketu"
       },
       "caption": "16 crystals appear at random spots near the edge. Ketu starts casting Eruption of Power, which takes 10 seconds, and a red pizza slice points from him at every player.",
       "actors": {
@@ -200,16 +201,16 @@
           "y": -70.3
         },
         "tank": {
-          "x": -24,
+          "x": -38,
           "y": 20
         },
         "healer": {
-          "x": 24,
+          "x": 38,
           "y": 20
         },
         "melee": {
           "x": 0,
-          "y": 28
+          "y": 40
         },
         "range1": {
           "x": -30,
@@ -286,7 +287,8 @@
         "label": "Eruption of Power",
         "fromS": 9,
         "toS": 4,
-        "totalS": 10
+        "totalS": 10,
+        "under": "ketu"
       },
       "caption": "Everyone stacks south of Ketu so the slices overlap. Use the Eruption of Power cast to time it: the slices lock in place with about 4 seconds left.",
       "actors": {
@@ -376,7 +378,8 @@
         "label": "Eruption of Power",
         "fromS": 4,
         "toS": 3,
-        "totalS": 10
+        "totalS": 10,
+        "under": "ketu"
       },
       "caption": "About 4 seconds left: the slices stop following players. Step out of the red.",
       "actors": {
@@ -481,7 +484,8 @@
         "label": "Eruption of Power",
         "fromS": 3,
         "toS": 2,
-        "totalS": 10
+        "totalS": 10,
+        "under": "ketu"
       },
       "caption": "The slices hit and break the south crystals. Nobody gets invulnerability from those, and losing too many may leave players without a crystal to stay alive.",
       "actors": {
@@ -579,7 +583,8 @@
         "label": "Eruption of Power",
         "fromS": 2,
         "toS": 0.5,
-        "totalS": 10
+        "totalS": 10,
+        "under": "ketu"
       },
       "caption": "Each player goes to their own crystal and hits it once. Stand inside its green circle. Save the second hit until the damage starts.",
       "actors": {
@@ -628,7 +633,8 @@
         "label": "Damage over time",
         "fromS": 6,
         "toS": 6,
-        "totalS": 6
+        "totalS": 6,
+        "under": "ketu"
       },
       "caption": "Eruption of Power finishes and about 6 seconds of damage begins. Hit your crystal again. The second hit breaks it and gives only you 4 seconds of invulnerability.",
       "actors": {
@@ -672,7 +678,8 @@
         "label": "Damage over time",
         "fromS": 6,
         "toS": 3.5,
-        "totalS": 6
+        "totalS": 6,
+        "under": "ketu"
       },
       "caption": "While invulnerable, go to another crystal and hit it once. Here the tank dashes from the crystal nearest south to one in the west.",
       "actors": {
@@ -721,7 +728,8 @@
         "label": "Damage over time",
         "fromS": 3.5,
         "toS": 2.5,
-        "totalS": 6
+        "totalS": 6,
+        "under": "ketu"
       },
       "caption": "Break the second crystal before your first 4 seconds run out.",
       "actors": {
@@ -750,7 +758,8 @@
         "label": "Damage over time",
         "fromS": 2.5,
         "toS": 0,
-        "totalS": 6
+        "totalS": 6,
+        "under": "ketu"
       },
       "caption": "The damage ends. Two crystals are enough, because each gives 4 seconds and the damage lasts about 6."
     }

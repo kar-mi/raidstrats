@@ -40,7 +40,6 @@
   const grid = $derived(animation.grid ? new Grid(animation.grid) : undefined);
   // Room around the arena for the compass letters.
   const view = $derived(grid ? grid.wall + 16 : 120);
-  const hasCast = $derived(animation.stops.some(s => s.cast));
   // Crystals go under the other tokens, so their circles never cover a player.
   const drawOrder = $derived([...animation.actors.filter(a => a.kind === 'crystal'), ...animation.actors.filter(a => a.kind !== 'crystal')]);
   const frame = $derived(player.frame);
@@ -52,7 +51,6 @@
 </script>
 
 <div class="anim" class:anim-large={large}>
-  {#if hasCast}<CastBar cast={frame.cast} left={moment.castLeft}/>{/if}
   <svg viewBox="{-view} {-view} {view * 2} {view * 2}" role="img" aria-label="{animation.title}: top-down view of the arena. {frame.caption}">
     <Arena {grid} {uid} {view}>
       {#snippet floor()}
@@ -97,6 +95,7 @@
         <ActorToken actor={a} state={frame.actors[a.id]} at={player.positions[a.id]} dead={player.shownDead(a.id)} cracked={player.shown(a.id, 'cracked')} invuln={player.shown(a.id, 'invuln')}/>
       {/if}
     {/each}
+    {#if frame.cast}<CastBar cast={frame.cast} left={moment.castLeft} at={player.at(frame.cast.under)}/>{/if}
     <!-- Look pointers go on top, so a tight group never hides them. -->
     {#each animation.actors as a (a.id)}
       {@const state = frame.actors[a.id]}

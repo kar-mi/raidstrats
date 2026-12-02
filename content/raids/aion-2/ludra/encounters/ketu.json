@@ -39,13 +39,10 @@
           "id": "red-blue-orbs",
           "title": "Red and blue orbs",
           "repeats": true,
-          "summary": "Red and blue orbs can spawn on the ground throughout the fight.",
+          "summary": "Ketu disappears and red and blue orbs appear near the middle. Can happen throughout the fight.",
           "steps": [
-            "Ketu disappears and orbs appear near the middle, for example two close together and a third a little away. He returns to the spot where he disappeared.",
-            "Red orbs have an eye: look at them.",
-            "Blue orbs are solid: look away from them. Take a small step to change the way you face.",
-            "Resolve the orbs in the order they spawned.",
-            "If there are 3 orbs, run close to Ketu when he reappears, inside the donut safe spot."
+            "Resolve the orbs in the order they appeared: look at red, look away from blue.",
+            "If there were 3 orbs, run to Ketu when he returns. The donut is safe close to him."
           ],
           "animations": ["ketu-orbs"]
         },
@@ -53,25 +50,25 @@
           "id": "falling-orbs",
           "title": "Falling orbs",
           "repeats": true,
-          "summary": "Ketu says \"Sink silently and perish\" and two falling orbs spawn. This can happen at the same time as any basic attack.",
-          "steps": ["Two falling orbs spawn at random spots. Each can be on a cardinal or an intercardinal, in any combination.", "Collect both orbs. The tank can take one."],
+          "summary": "Ketu says \"Sink silently and perish\" and two orbs fall. Can overlap any basic attack.",
+          "steps": [
+            "One player collects each orb. The tank can take one."
+          ],
           "animations": ["ketu-falling-orbs"]
         },
         {
           "id": "abyssal-gaze-1",
           "title": "Abyssal Gaze 1",
           "repeats": true,
-          "summary": "Rotating pizza slices and a laser wave push the party from south to north.",
+          "summary": "A laser wave and two white slices push the party from south to north.",
           "steps": [
-            "Ketu is gone, and a puddle covers the middle. Players can't enter it.",
-            "Start south and move north.",
-            "2 seconds in, one laser wave sweeps from south to north. Stand in one of its evenly spaced gaps.",
-            "4 seconds in, two glowing white 30-degree slices start in the south. One turns clockwise and the other counterclockwise. They stop before meeting, leaving a 30-degree safe spot in the north.",
-            "Adds spawn at random spots. Kill them starting from the south, and finish in the north.",
-            "When the slices stop, the puddle turns into a green safe circle. Everyone moves into it.",
-            "Heavy damage hits at the end. A cleric just needs to heal through it."
+            "Start south and dodge the laser wave through a gap.",
+            "Kill the adds from south to north, staying ahead of the white slices.",
+            "Finish in the north safe spot, then move into the green circle for heavy damage."
           ],
-          "roleNotes": [{ "role": "Cleric", "text": "Heal the party through the heavy damage at the end." }],
+          "roleNotes": [
+            { "role": "Cleric", "text": "Heal the party through the heavy damage at the end." }
+          ],
           "animations": ["ketu-gaze-1"]
         },
         {
@@ -80,9 +77,7 @@
           "repeats": true,
           "summary": "The same as Abyssal Gaze 1, with two red or blue orbs added.",
           "steps": [
-            "Resolve Abyssal Gaze as in the first version.",
-            "Two orbs also spawn, one after another: the first about 60% of the way through the white slices' movement, and the second about 30% later. They can be any combination: red and red, blue and blue, or red and blue.",
-            "Resolve the orbs as in the red and blue orbs mechanic."
+            "While moving north, two orbs appear in the north, one after another. Look at red, look away from blue."
           ],
           "animations": ["ketu-gaze-2"]
         },
@@ -90,14 +85,11 @@
           "id": "crystals",
           "title": "Crystal invulnerability",
           "repeats": true,
-          "summary": "Every player gets an unblockable red pizza-slice AoE, then Ketu deals damage over time. Break green crystals to survive it.",
+          "summary": "Break green crystals to survive about 6 seconds of damage after Eruption of Power.",
           "steps": [
-            "16 green crystals appear at random spots near the edge, and a 90-degree red pizza slice points from Ketu at every player. The slices can't be blocked.",
-            "Stack south of Ketu so the slices overlap. Watch his 10-second Eruption of Power cast: the slices lock in place with about 4 seconds left. Then step out.",
-            "The slices break the crystals they hit, and those give no invulnerability. Breaking too many may leave players without a crystal to stay alive.",
-            "When Eruption of Power finishes, damage over time hits for about 6 seconds.",
-            "A crystal takes 2 hits. Stand in its small green circle to hit it. The hit that breaks it gives only that player 4 seconds of invulnerability.",
-            "Each player needs 2 crystals: break the first as the damage starts, and the second before the first 4 seconds run out."
+            "Stack south of Ketu. Step out when the red slices lock, with about 4 seconds left on Eruption of Power.",
+            "Hit a surviving crystal once, then break it with a second hit as the damage starts. Only the player who breaks it gets 4 seconds of invulnerability.",
+            "Break a second crystal before the first 4 seconds run out."
           ],
           "roleNotes": [
             { "role": "Tank", "text": "You can break the surviving crystal nearest south first, then dash west for the second." }

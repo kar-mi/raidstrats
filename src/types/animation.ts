@@ -73,8 +73,8 @@ export interface AnimOption { id: string; label: string; choices: { id: string; 
 /** Applied on top of its stop when every option in `when` has the given choice selected. Its caption is appended to the stop's. */
 export interface AnimCase { when: Record<string, string>; caption?: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }
 
-/** A countdown bar that runs from `fromS` to `toS` seconds left, out of `totalS`, while actors move. */
-export interface AnimCast { label: string; fromS: number; toS: number; totalS: number }
+/** A small countdown bar beneath the actor `under` that runs from `fromS` to `toS` seconds left, out of `totalS`, while actors move. */
+export interface AnimCast { label: string; fromS: number; toS: number; totalS: number; under: string }
 
 export interface AnimStop {
   id: string;

@@ -103,6 +103,10 @@ test('players look at red orbs and away from blue ones', () => {
     }
   }
 });
+test('orb colors default to red, red, blue, and red then blue in Gaze 2', () => {
+  expect(new FrameResolver(get('ketu-orbs')).choices()).toEqual({ orb1: 'red', orb2: 'red', orb3: 'blue' });
+  expect(new FrameResolver(get('ketu-gaze-2')).choices()).toEqual({ orb1: 'red', orb2: 'blue' });
+});
 test('falling orbs are collected in every combination', () => {
   for (const orb1 of ['cardinal', 'intercardinal']) for (const orb2 of ['cardinal', 'intercardinal']) for (const first of ['ranged', 'tank']) {
     const f = new FrameResolver(get('ketu-falling-orbs')).frames({ orb1, orb2, first })[2];
@@ -118,7 +122,7 @@ test('everyone reaches the donut safe spot', () => {
 });
 
 describe('timeline', () => {
-  const frame = (effects: AnimEffect[]): Frame => ({ key: '1', stopIndex: 0, main: true, actors: {}, effects, caption: '', moveMs: 1000, holdMs: 0, cast: { label: 'C', fromS: 8, toS: 4, totalS: 8 } });
+  const frame = (effects: AnimEffect[]): Frame => ({ key: '1', stopIndex: 0, main: true, actors: {}, effects, caption: '', moveMs: 1000, holdMs: 0, cast: { label: 'C', fromS: 8, toS: 4, totalS: 8, under: 'ketu' } });
   test('the cast bar counts down while actors move', () => {
     const tl = new FrameTimeline(frame([]), false);
     expect([0, 500, 1000, 5000].map(t => tl.at(t).castLeft)).toEqual([8, 6, 4, 4]);
@@ -136,6 +140,7 @@ describe('timeline', () => {
 
 test.each([
   ['a cast outside its total', (a: MechanicAnimation) => { a.stops[0].cast!.fromS = 11; }],
+  ['a cast under an unknown actor', (a: MechanicAnimation) => { a.stops[0].cast!.under = 'nobody'; }],
   ['a facing that is not a number', (a: MechanicAnimation) => { a.stops[0].actors!.tank.facing = 'north' as unknown as number; }],
   ['a slice from an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'slice', from: 'nobody', fromDeg: 0, toDeg: 1 }]; }],
   ['a shot at an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'shot', from: 'tank', to: 'nobody' }]; }],

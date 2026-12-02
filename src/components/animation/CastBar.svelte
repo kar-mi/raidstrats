@@ -1,34 +1,17 @@
-<script lang="ts">
-  import type { AnimCast } from '../../types';
+<svelte:options namespace="svg"/>
 
-  let { cast, left }: { cast?: AnimCast; left: number } = $props();
+<script lang="ts">
+  import type { AnimCast, Point } from '../../types';
+  import { palette } from '../../lib/animation/palette';
+
+  let { cast, left, at }: { cast: AnimCast; left: number; at: Point } = $props();
+  const WIDTH = 34;
+  const BOX = 60;
 </script>
 
-<!-- Always takes up its space, so the arena doesn't jump between steps. -->
-<div class="cast">
-  {#if cast}
-    <span>{cast.label}: {left.toFixed(1)}s left</span>
-    <div class="track"><div class="fill" style:width="{(left / cast.totalS) * 100}%"></div></div>
-  {/if}
-</div>
-
-<style>
-  .cast {
-    width: 100%;
-    max-width: 320px;
-    height: 34px;
-    font-size: .8125rem;
-    text-align: center;
-  }
-  .track {
-    height: 7px;
-    margin-top: 4px;
-    border-radius: 4px;
-    background: #26343d;
-    overflow: hidden;
-  }
-  .fill {
-    height: 100%;
-    background: #e0524d;
-  }
-</style>
+<g transform="translate({at.x} {at.y + 18})">
+  <rect x={-BOX / 2} y="-2.5" width={BOX} height="14" rx="1.5" fill={palette.boss.fill} fill-opacity=".75" stroke={palette.boss.stroke} stroke-width=".6"/>
+  <rect x={-WIDTH / 2} width={WIDTH} height="3" rx="1.5" fill={palette.outline}/>
+  <rect x={-WIDTH / 2} width={(WIDTH * left) / cast.totalS} height="3" rx="1.5" fill={palette.danger}/>
+  <text y="8.5" font-size="4.5" text-anchor="middle" font-family="system-ui, sans-serif" fill={palette.arrow}>{cast.label}: {left.toFixed(1)}s</text>
+</g>

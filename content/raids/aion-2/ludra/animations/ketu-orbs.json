@@ -36,12 +36,12 @@
       "label": "Orb 3",
       "choices": [
         {
-          "id": "red",
-          "label": "Red"
-        },
-        {
           "id": "blue",
           "label": "Blue"
+        },
+        {
+          "id": "red",
+          "label": "Red"
         }
       ]
     }
