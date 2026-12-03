@@ -25,6 +25,7 @@ export const palette = {
   colors: { red: '#ff6b62', blue: '#5b8cff' } satisfies Record<PlayerColor, string>,
   telegraph: '#c9971c',
   crystal: { fill: '#2fae66', stroke: '#a5f3c4' },
+  barrier: { fill: '#2f7bff', stroke: '#5cb8ff' },
   slice: '#f4f8ff',
   facing: '#ffffff',
   tornado: '#a8e4ec',

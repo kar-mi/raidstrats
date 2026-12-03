@@ -31,25 +31,31 @@ describe('crystals', () => {
   const strike = frames.find(f => f.effects.some(e => e.kind === 'cone' && e.stage === 'strike'))!;
   const cones = strike.effects.flatMap(e => (e.kind === 'cone' ? [e.to as Point] : []));
   test('there are 16 crystals', () => { expect(crystals.length).toBe(16); });
-  test('players are clear of the red when it hits', () => {
-    for (const id of PLAYERS) for (const c of cones) expect(clearance(strike.actors[id], bearing(c), 45)).toBeGreaterThan(TOKEN);
+  test('players are clear of the red when it hits, except the invulnerable tank', () => {
+    expect(strike.actors.tank.invuln).toBe(true);
+    expect(cones.some(c => clearance(strike.actors.tank, bearing(c), 45) < 0)).toBe(true);
+    for (const id of PLAYERS.slice(1)) for (const c of cones) expect(clearance(strike.actors[id], bearing(c), 45)).toBeGreaterThan(TOKEN);
   });
   test('the red breaks exactly the crystals inside it', () => {
     for (const id of crystals) expect(strike.actors[id].dead).toBe(cones.some(c => clearance(strike.actors[id], bearing(c), 45) <= 0));
   });
-  test('each player breaks two crystals of their own, inside the green circle', () => {
-    const dead = (f: Frame) => crystals.filter(id => f.actors[id].dead);
+  test('the tank breaks three crystals and the others two, each cracked first and inside the green circle', () => {
     const used: string[] = [];
-    for (const key of ['6', '8']) {
-      const i = frames.findIndex(f => f.key === key);
-      const broken = dead(frames[i]).filter(id => !dead(frames[i - 1]).includes(id));
-      expect(broken.length).toBe(5);
+    const breakers: Record<string, string[]> = { '4': ['tank'], '7': PLAYERS.slice(1), '8': ['tank'], '9': PLAYERS.slice(1), '10': ['tank'] };
+    for (const [key, players] of Object.entries(breakers)) {
+      const i = frames.findIndex(f => f.key === key), f = frames[i];
+      const broken = crystals.filter(id => f.actors[id].dead && !frames[i - 1].actors[id].dead);
+      expect(broken.length).toBe(players.length);
+      expect(f.effects.flatMap(e => (e.kind === 'burst' ? [e.at as string] : [])).sort()).toEqual([...broken].sort());
+      for (const p of players) expect(f.actors[p].invuln).toBe(true);
       for (const id of broken) expect(frames[i - 1].actors[id].cracked).toBe(true);
-      const hit = PLAYERS.map(p => broken.filter(id => Math.hypot(frames[i].actors[p].x - frames[i].actors[id].x, frames[i].actors[p].y - frames[i].actors[id].y) <= 9));
-      for (const h of hit) expect(h.length).toBe(1);
-      used.push(...hit.flat());
+      for (const p of players) {
+        const hit = broken.filter(id => Math.hypot(f.actors[p].x - f.actors[id].x, f.actors[p].y - f.actors[id].y) <= 9);
+        expect(hit.length).toBe(1);
+        used.push(...hit);
+      }
     }
-    expect(new Set(used).size).toBe(10);
+    expect(new Set(used).size).toBe(11);
   });
   test('crystals are near the edge', () => {
     for (const id of crystals) expect(Math.hypot(strike.actors[id].x, strike.actors[id].y)).toBeGreaterThan(70);
@@ -132,6 +138,12 @@ describe('timeline', () => {
     expect(tl.at(500).slice(180, 240)).toEqual({ deg: 210, alpha: 1 });
     expect(tl.at(500).slice(180, 180)).toEqual({ deg: 180, alpha: 0 });
   });
+  test('a burst starts on arrival, grows and fades, then stays faint', () => {
+    const tl = new FrameTimeline(frame([{ kind: 'burst', at: 'c1' }]), false);
+    expect(tl.at(999).burst.alpha).toBe(0);
+    expect(tl.at(1000).burst).toEqual({ progress: 0, alpha: 1 });
+    expect(tl.at(tl.end).burst).toEqual({ progress: 1, alpha: 0.25 });
+  });
   test('deaths wait for arrival', () => {
     const tl = new FrameTimeline(frame([]), false);
     expect([tl.at(999).arrived, tl.at(1000).arrived]).toEqual([false, true]);
@@ -144,6 +156,7 @@ test.each([
   ['a facing that is not a number', (a: MechanicAnimation) => { a.stops[0].actors!.tank.facing = 'north' as unknown as number; }],
   ['a slice from an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'slice', from: 'nobody', fromDeg: 0, toDeg: 1 }]; }],
   ['a shot at an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'shot', from: 'tank', to: 'nobody' }]; }],
+  ['a burst on an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'burst', at: 'nobody' }]; }],
   ['a bad cone tone', (a: MechanicAnimation) => { (a.stops[0].effects![0] as { tone: string }).tone = 'green'; }],
 ])('rejects %s', (_name, mutate) => {
   const c = structuredClone(catalog);

@@ -25,7 +25,7 @@
     <circle r="7" fill={palette.add.fill} stroke={palette.add.stroke} stroke-width=".8"/>
     <text y="2" font-size="5.5" fill={palette.add.text} font-weight="700">{actor.label}</text>
   {:else}
-    {#if invuln}<circle r="9.5" fill={palette.crystal.fill} fill-opacity=".5" stroke={palette.crystal.stroke} stroke-width="1.4"/>{/if}
+    {#if invuln}<circle r="10.5" fill={palette.barrier.fill} fill-opacity=".4" stroke={palette.barrier.stroke} stroke-width="1.8"/>{/if}
     <circle r="6.5" fill={palette.roles[actor.role ?? 'dps']} stroke={palette.outline} stroke-width=".8"/>
     <text y="2.2" font-size="5.5" font-weight="700" fill={palette.ink}>{actor.label}</text>
     {#if state.marker === 'eye'}

@@ -92,7 +92,7 @@
             "Break a second crystal before the first 4 seconds run out."
           ],
           "roleNotes": [
-            { "role": "Tank", "text": "You can break the surviving crystal nearest south first, then dash west for the second." }
+            { "role": "Solo", "text": "Alternate path if you want just one person to do the mechanic: stay in the red and use 3 crystals. Break a crystal there just before the slices hit, survive them with its 4 seconds of invulnerability, then dash west for the second and third." }
           ],
           "animations": ["ketu-crystals"]
         }

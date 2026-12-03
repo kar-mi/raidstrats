@@ -3,6 +3,7 @@ import { clamp01, ease } from './geometry';
 
 export const FADE_MS = 300;
 export const FLASH_MS = 450;
+export const BURST_MS = 900;
 export const RING_MS = 2200;
 export const SWEEP_MS = 1800;
 export const BEAM_MS = 2400;
@@ -51,6 +52,7 @@ export class FrameTimeline {
       : e.kind === 'beam' ? [e.durMs ?? BEAM_MS]
       : e.kind === 'tornado' ? [TORNADO_WARN_MS + (e.durMs ?? TORNADO_MS)]
       : e.kind === 'shot' ? [FLASH_MS]
+      : e.kind === 'burst' ? [BURST_MS]
       : e.kind === 'cone' && e.stage === 'follow' ? []
       : e.kind === 'cone' ? [e.stage === 'telegraph' ? FADE_MS + (e.chargeMs ?? CHARGE_MS) : FLASH_MS]
       : e.kind === 'lightning' && e.hit === 'outside' ? [FADE_MS + FLASH_MS] : []));
@@ -115,6 +117,13 @@ export class Moment {
   get shotAlpha(): number {
     if (!this.arrived) return 0;
     return Math.max(0.25, this.timeline.reduced ? 0 : 1 - (this.t - this.timeline.arrive) / FLASH_MS);
+  }
+
+  /** A burst grows and fades once actors arrive, then stays faint. */
+  get burst(): { progress: number; alpha: number } {
+    if (!this.arrived) return { progress: 0, alpha: 0 };
+    const u = this.timeline.reduced ? 1 : clamp01((this.t - this.timeline.arrive) / BURST_MS);
+    return { progress: ease(u), alpha: Math.max(0.25, 1 - u) };
   }
 
   /** Arrows fade in during the lead, stay while actors move, then dim once they arrive. */

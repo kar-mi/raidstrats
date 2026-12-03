@@ -1,7 +1,7 @@
 {
   "id": "ketu-crystals",
   "title": "Crystal invulnerability: step by step",
-  "caption": "Top-down view with Ketu in the middle. Green diamonds: crystals, each with the circle you must stand in to hit it. Red: pizza slices. Green glow: invulnerable. Crystal spots are random; this is one example.",
+  "caption": "Top-down view with Ketu in the middle. Green diamonds: crystals, each with the circle you must stand in to hit it. Red: pizza slices. Green flash: a player breaks a crystal. Blue barrier: that player is protected. Crystal spots are random; this is one example. The tank shows an alternate path, staying in the red and using 3 crystals, for when you want just one person to do the mechanic.",
   "actors": [
     {
       "id": "ketu",
@@ -381,11 +381,11 @@
         "totalS": 10,
         "under": "ketu"
       },
-      "caption": "About 4 seconds left: the slices stop following players. Step out of the red.",
+      "caption": "About 4 seconds left: the slices stop following players. Everyone steps out except the tank, who hits a crystal inside the red once.",
       "actors": {
         "tank": {
-          "x": -57,
-          "y": 25
+          "x": -9.9,
+          "y": 70.3
         },
         "healer": {
           "x": 57,
@@ -402,6 +402,9 @@
         "range2": {
           "x": -38,
           "y": -18
+        },
+        "c3": {
+          "cracked": true
         }
       },
       "effects": [
@@ -479,15 +482,113 @@
     },
     {
       "id": "4",
-      "label": "Slices hit",
+      "label": "Tank breaks in red",
+      "moveMs": 800,
       "cast": {
         "label": "Eruption of Power",
         "fromS": 3,
+        "toS": 2.2,
+        "totalS": 10,
+        "under": "ketu"
+      },
+      "caption": "Just before the slices hit, the tank hits that crystal again. It breaks and makes only the tank invulnerable for 4 seconds.",
+      "actors": {
+        "c3": {
+          "dead": true
+        },
+        "tank": {
+          "invuln": true
+        }
+      },
+      "effects": [
+        {
+          "kind": "cone",
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": -6,
+            "y": 58
+          },
+          "stage": "follow",
+          "angle": 90,
+          "tone": "red"
+        },
+        {
+          "kind": "cone",
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 6,
+            "y": 58
+          },
+          "stage": "follow",
+          "angle": 90,
+          "tone": "red"
+        },
+        {
+          "kind": "cone",
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 48
+          },
+          "stage": "follow",
+          "angle": 90,
+          "tone": "red"
+        },
+        {
+          "kind": "cone",
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": -3,
+            "y": 68
+          },
+          "stage": "follow",
+          "angle": 90,
+          "tone": "red"
+        },
+        {
+          "kind": "cone",
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 3,
+            "y": 68
+          },
+          "stage": "follow",
+          "angle": 90,
+          "tone": "red"
+        },
+        {
+          "kind": "burst",
+          "at": "c3"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Slices hit",
+      "moveMs": 200,
+      "cast": {
+        "label": "Eruption of Power",
+        "fromS": 2.2,
         "toS": 2,
         "totalS": 10,
         "under": "ketu"
       },
-      "caption": "The slices hit and break the south crystals. Nobody gets invulnerability from those, and losing too many may leave players without a crystal to stay alive.",
+      "caption": "The slices hit. The tank is invulnerable and survives. The other south crystals break and protect nobody. Losing too many may leave players without one.",
       "actors": {
         "c1": {
           "dead": true
@@ -576,9 +677,9 @@
       ]
     },
     {
-      "id": "5",
-      "label": "Hit your first crystal",
-      "moveMs": 1800,
+      "id": "6",
+      "label": "Go to crystals",
+      "moveMs": 1500,
       "cast": {
         "label": "Eruption of Power",
         "fromS": 2,
@@ -586,11 +687,11 @@
         "totalS": 10,
         "under": "ketu"
       },
-      "caption": "Each player goes to their own crystal and hits it once. Stand inside its green circle. Save the second hit until the damage starts.",
+      "caption": "Still invulnerable, the tank dashes west to another crystal. Everyone else goes to their own. Stand inside the green circle and hit it once.",
       "actors": {
         "tank": {
-          "x": -63.2,
-          "y": 36.5
+          "x": -79.5,
+          "y": 9.7
         },
         "healer": {
           "x": 67.4,
@@ -608,9 +709,6 @@
           "x": -35.4,
           "y": -63.9
         },
-        "c5": {
-          "cracked": true
-        },
         "c7": {
           "cracked": true
         },
@@ -622,11 +720,14 @@
         },
         "c13": {
           "cracked": true
+        },
+        "c6": {
+          "cracked": true
         }
       }
     },
     {
-      "id": "6",
+      "id": "7",
       "label": "Break it",
       "moveMs": 800,
       "cast": {
@@ -636,11 +737,8 @@
         "totalS": 6,
         "under": "ketu"
       },
-      "caption": "Eruption of Power finishes and about 6 seconds of damage begins. Hit your crystal again. The second hit breaks it and gives only you 4 seconds of invulnerability.",
+      "caption": "About 6 seconds of damage begins. Everyone but the tank breaks their crystal, and each gets 4 seconds of invulnerability. The tank is still protected by the first crystal.",
       "actors": {
-        "c5": {
-          "dead": true
-        },
         "c7": {
           "dead": true
         },
@@ -668,20 +766,38 @@
         "range2": {
           "invuln": true
         }
-      }
+      },
+      "effects": [
+        {
+          "kind": "burst",
+          "at": "c7"
+        },
+        {
+          "kind": "burst",
+          "at": "c9"
+        },
+        {
+          "kind": "burst",
+          "at": "c11"
+        },
+        {
+          "kind": "burst",
+          "at": "c13"
+        }
+      ]
     },
     {
-      "id": "7",
-      "label": "Second crystal",
-      "moveMs": 2400,
+      "id": "8",
+      "label": "Tank breaks second",
+      "moveMs": 1500,
       "cast": {
         "label": "Damage over time",
         "fromS": 6,
-        "toS": 3.5,
+        "toS": 4.5,
         "totalS": 6,
         "under": "ketu"
       },
-      "caption": "While invulnerable, go to another crystal and hit it once. Here the tank dashes from the crystal nearest south to one in the west.",
+      "caption": "The tank breaks the west crystal before the first 4 seconds run out. Everyone else goes to a second crystal and hits it once.",
       "actors": {
         "tank": {
           "x": -79.5,
@@ -703,9 +819,6 @@
           "x": -8.4,
           "y": -79.5
         },
-        "c6": {
-          "cracked": true
-        },
         "c8": {
           "cracked": true
         },
@@ -717,51 +830,106 @@
         },
         "c14": {
           "cracked": true
+        },
+        "c6": {
+          "dead": true
         }
-      }
-    },
-    {
-      "id": "8",
-      "label": "Break the second",
-      "moveMs": 1000,
-      "cast": {
-        "label": "Damage over time",
-        "fromS": 3.5,
-        "toS": 2.5,
-        "totalS": 6,
-        "under": "ketu"
       },
-      "caption": "Break the second crystal before your first 4 seconds run out.",
-      "actors": {
-        "c6": {
-          "dead": true
-        },
-        "c8": {
-          "dead": true
-        },
-        "c10": {
-          "dead": true
-        },
-        "c12": {
-          "dead": true
-        },
-        "c14": {
-          "dead": true
+      "effects": [
+        {
+          "kind": "burst",
+          "at": "c6"
         }
-      }
+      ]
     },
     {
       "id": "9",
-      "label": "Damage ends",
+      "label": "Others break second",
+      "moveMs": 1500,
+      "cast": {
+        "label": "Damage over time",
+        "fromS": 4.5,
+        "toS": 3,
+        "totalS": 6,
+        "under": "ketu"
+      },
+      "caption": "Everyone else breaks their second crystal before their first 4 seconds run out. The tank goes to a third crystal and hits it once.",
+      "actors": {
+        "c8": {
+          "dead": true
+        },
+        "c10": {
+          "dead": true
+        },
+        "c12": {
+          "dead": true
+        },
+        "c14": {
+          "dead": true
+        },
+        "tank": {
+          "x": -63.2,
+          "y": 36.5
+        },
+        "c5": {
+          "cracked": true
+        }
+      },
+      "effects": [
+        {
+          "kind": "burst",
+          "at": "c8"
+        },
+        {
+          "kind": "burst",
+          "at": "c10"
+        },
+        {
+          "kind": "burst",
+          "at": "c12"
+        },
+        {
+          "kind": "burst",
+          "at": "c14"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": "Tank breaks third",
       "moveMs": 2000,
       "cast": {
         "label": "Damage over time",
-        "fromS": 2.5,
+        "fromS": 3,
+        "toS": 1,
+        "totalS": 6,
+        "under": "ketu"
+      },
+      "caption": "The tank breaks the third crystal before the second 4 seconds run out.",
+      "actors": {
+        "c5": {
+          "dead": true
+        }
+      },
+      "effects": [
+        {
+          "kind": "burst",
+          "at": "c5"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "label": "Damage ends",
+      "moveMs": 1000,
+      "cast": {
+        "label": "Damage over time",
+        "fromS": 1,
         "toS": 0,
         "totalS": 6,
         "under": "ketu"
       },
-      "caption": "The damage ends. Two crystals are enough, because each gives 4 seconds and the damage lasts about 6."
+      "caption": "The damage ends. The tank needed 3 crystals because the first was used in the red. Everyone else needed 2."
     }
   ]
 }

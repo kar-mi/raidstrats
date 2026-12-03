@@ -49,11 +49,13 @@ function save(a: MechanicAnimation): void {
 }
 
 function crystals(): MechanicAnimation {
-  // All near the edge. The first four are inside the stacked red slices. The next ten are used in pairs, two per player; the rest are spare.
+  // All near the edge. The first four are inside the stacked red slices. The four players besides the tank use the pairs from the seventh on; the rest are spare.
   const polar: Spots = [[140, 82], [161, 88], [188, 78], [213, 86],
     [240, 80], [263, 87], [119, 84], [99, 78], [78, 88], [58, 80], [287, 79], [309, 88], [331, 80], [354, 87],
     [15, 78], [37, 88]];
   const spots: Spots = polar.map(([deg, r]) => [r1(Math.sin((deg * Math.PI) / 180) * r), r1(-Math.cos((deg * Math.PI) / 180) * r)]);
+  // The tank breaks RED inside the slices, then WEST, then THIRD. Everyone else uses a pair.
+  const RED = 2, WEST = 5, THIRD = 4;
   const crystalId = (i: number) => `c${i + 1}`;
   const pair = (player: number) => [4 + player * 2, 5 + player * 2];
   /** Beside a crystal, on the side nearer Ketu and inside its green circle. */
@@ -73,13 +75,15 @@ function crystals(): MechanicAnimation {
     Object.fromEntries(spots.flatMap((_, i) => (bait.some(at => inCone(i, at)) ? [[crystalId(i), { dead: true }]] : [])));
   const eruption = (fromS: number, toS: number) => ({ label: 'Eruption of Power', fromS, toS, totalS: 10, under: 'ketu' });
   const damage = (fromS: number, toS: number) => ({ label: 'Damage over time', fromS, toS, totalS: 6, under: 'ketu' });
-  const used = (n: 0 | 1, state: ActorState): Record<string, ActorState> => Object.fromEntries(ids.map((_, p) => [crystalId(pair(p)[n]), { ...state }]));
+  const burst = (...crystal: number[]): AnimEffect[] => crystal.map(i => ({ kind: 'burst', at: crystalId(i) }));
+  const burstPairs = (n: 0 | 1) => burst(...ids.slice(1).map((_, i) => pair(i + 1)[n]));
+  const used = (n: 0 | 1, state: ActorState): Record<string, ActorState> => Object.fromEntries(ids.slice(1).map((_, i) => [crystalId(pair(i + 1)[n]), { ...state }]));
   const at = (n: 0 | 1): Spots => ids.map((_, p) => beside(pair(p)[n]));
 
   return {
     id: 'ketu-crystals',
     title: 'Crystal invulnerability: step by step',
-    caption: 'Top-down view with Ketu in the middle. Green diamonds: crystals, each with the circle you must stand in to hit it. Red: pizza slices. Green glow: invulnerable. Crystal spots are random; this is one example.',
+    caption: 'Top-down view with Ketu in the middle. Green diamonds: crystals, each with the circle you must stand in to hit it. Red: pizza slices. Green flash: a player breaks a crystal. Blue barrier: that player is protected. Crystal spots are random; this is one example. The tank shows an alternate path, staying in the red and using 3 crystals, for when you want just one person to do the mechanic.',
     actors: [KETU, ...spots.map((_, i): AnimActor => ({ id: crystalId(i), kind: 'crystal', label: 'C' })), ...PLAYERS],
     stops: [
       {
@@ -100,39 +104,54 @@ function crystals(): MechanicAnimation {
       },
       {
         id: '3', label: 'Slices lock', cast: eruption(4, 3),
-        caption: 'About 4 seconds left: the slices stop following players. Step out of the red.',
-        actors: place([[-57, 25], [57, 25], [52, 2], [-52, 2], [-38, -18]]),
+        caption: 'About 4 seconds left: the slices stop following players. Everyone steps out except the tank, who hits a crystal inside the red once.',
+        actors: { ...place([beside(RED), [57, 25], [52, 2], [-52, 2], [-38, -18]]), [crystalId(RED)]: { cracked: true } },
         effects: cones(locked, 'follow'),
       },
       {
-        id: '4', label: 'Slices hit', cast: eruption(3, 2),
-        caption: 'The slices hit and break the south crystals. Nobody gets invulnerability from those, and losing too many may leave players without a crystal to stay alive.',
+        id: '4', label: 'Tank breaks in red', moveMs: 800, cast: eruption(3, 2.2),
+        caption: 'Just before the slices hit, the tank hits that crystal again. It breaks and makes only the tank invulnerable for 4 seconds.',
+        actors: { [crystalId(RED)]: { dead: true }, tank: { invuln: true } },
+        effects: [...cones(locked, 'follow'), ...burst(RED)],
+      },
+      {
+        id: '5', label: 'Slices hit', moveMs: 200, cast: eruption(2.2, 2),
+        caption: 'The slices hit. The tank is invulnerable and survives. The other south crystals break and protect nobody. Losing too many may leave players without one.',
         actors: brokenBy(stack),
         effects: cones(locked, 'strike'),
       },
       {
-        id: '5', label: 'Hit your first crystal', moveMs: 1800, cast: eruption(2, 0.5),
-        caption: 'Each player goes to their own crystal and hits it once. Stand inside its green circle. Save the second hit until the damage starts.',
-        actors: { ...place(at(0)), ...used(0, { cracked: true }) },
+        id: '6', label: 'Go to crystals', moveMs: 1500, cast: eruption(2, 0.5),
+        caption: 'Still invulnerable, the tank dashes west to another crystal. Everyone else goes to their own. Stand inside the green circle and hit it once.',
+        actors: { ...place([beside(WEST), ...at(0).slice(1)]), ...used(0, { cracked: true }), [crystalId(WEST)]: { cracked: true } },
       },
       {
-        id: '6', label: 'Break it', moveMs: 800, cast: damage(6, 6),
-        caption: 'Eruption of Power finishes and about 6 seconds of damage begins. Hit your crystal again. The second hit breaks it and gives only you 4 seconds of invulnerability.',
+        id: '7', label: 'Break it', moveMs: 800, cast: damage(6, 6),
+        caption: 'About 6 seconds of damage begins. Everyone but the tank breaks their crystal, and each gets 4 seconds of invulnerability. The tank is still protected by the first crystal.',
         actors: { ...used(0, { dead: true }), ...each({ invuln: true }) },
+        effects: burstPairs(0),
       },
       {
-        id: '7', label: 'Second crystal', moveMs: 2400, cast: damage(6, 3.5),
-        caption: 'While invulnerable, go to another crystal and hit it once. Here the tank dashes from the crystal nearest south to one in the west.',
-        actors: { ...place(at(1)), ...used(1, { cracked: true }) },
+        id: '8', label: 'Tank breaks second', moveMs: 1500, cast: damage(6, 4.5),
+        caption: 'The tank breaks the west crystal before the first 4 seconds run out. Everyone else goes to a second crystal and hits it once.',
+        actors: { ...place([beside(WEST), ...at(1).slice(1)]), ...used(1, { cracked: true }), [crystalId(WEST)]: { dead: true } },
+        effects: burst(WEST),
       },
       {
-        id: '8', label: 'Break the second', moveMs: 1000, cast: damage(3.5, 2.5),
-        caption: 'Break the second crystal before your first 4 seconds run out.',
-        actors: used(1, { dead: true }),
+        id: '9', label: 'Others break second', moveMs: 1500, cast: damage(4.5, 3),
+        caption: 'Everyone else breaks their second crystal before their first 4 seconds run out. The tank goes to a third crystal and hits it once.',
+        actors: { ...used(1, { dead: true }), tank: pt(...beside(THIRD)), [crystalId(THIRD)]: { cracked: true } },
+        effects: burstPairs(1),
       },
       {
-        id: '9', label: 'Damage ends', moveMs: 2000, cast: damage(2.5, 0),
-        caption: 'The damage ends. Two crystals are enough, because each gives 4 seconds and the damage lasts about 6.',
+        id: '10', label: 'Tank breaks third', moveMs: 2000, cast: damage(3, 1),
+        caption: 'The tank breaks the third crystal before the second 4 seconds run out.',
+        actors: { [crystalId(THIRD)]: { dead: true } },
+        effects: burst(THIRD),
+      },
+      {
+        id: '11', label: 'Damage ends', moveMs: 1000, cast: damage(1, 0),
+        caption: 'The damage ends. The tank needed 3 crystals because the first was used in the red. Everyone else needed 2.',
       },
     ],
   };

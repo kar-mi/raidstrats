@@ -94,6 +94,7 @@ export class EffectValidator {
       this.v.number(e.toDeg, `${p}.toDeg`);
       if (e.angle !== undefined && this.v.positive(e.angle, `${p}.angle`) > 180) this.v.fail(`${p}.angle`, 'expected at most 180');
     },
+    burst: (e, p) => this.target(e.at, `${p}.at`),
     shot: (e, p) => {
       this.target(e.from, `${p}.from`);
       this.target(e.to, `${p}.to`);

@@ -14,6 +14,7 @@
   import Arrow from './effects/Arrow.svelte';
   import Band from './effects/Band.svelte';
   import Beam from './effects/Beam.svelte';
+  import Burst from './effects/Burst.svelte';
   import Cone from './effects/Cone.svelte';
   import Donut from './effects/Donut.svelte';
   import Lightning from './effects/Lightning.svelte';
@@ -81,6 +82,11 @@
     {#each frame.effects as e}
       {#if e.kind === 'line'}<Line effect={e} from={player.at(e.from)} to={player.at(e.to)} state={moment.line}/>
       {:else if e.kind === 'cone'}<Cone effect={e} from={player.at(e.from)} to={player.at(e.to)} {moment} clip="arena-{uid}"/>{/if}
+    {/each}
+
+    <!-- Bursts go over the cones, so red never hides one. -->
+    {#each frame.effects as e}
+      {#if e.kind === 'burst'}<Burst at={player.at(e.at)} {moment}/>{/if}
     {/each}
 
     <!-- Color rings go under every token, so a tight group's rings never cover a label. -->

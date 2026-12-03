@@ -59,10 +59,12 @@ export interface ConeEffect { kind: 'cone'; from: Point | string; to: Point | st
 /** A white slice from `from`, `angle` degrees wide (default 30), whose middle turns between two compass bearings while actors move. Equal bearings make it fade in on arrival. */
 export interface SliceEffect { kind: 'slice'; from: Point | string; fromDeg: number; toDeg: number; angle?: number }
 /** A brief pale line, e.g. a ranged player killing an add. */
+/** A green flash around a crystal as a player breaks it. */
+export interface BurstEffect { kind: 'burst'; at: Point | string }
 export interface ShotEffect { kind: 'shot'; from: Point | string; to: Point | string }
 
 export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | RingEffect | SweepEffect | BeamEffect | LightningEffect
-  | DonutEffect | TornadoEffect | ConeEffect | SliceEffect | ShotEffect;
+  | DonutEffect | TornadoEffect | ConeEffect | SliceEffect | ShotEffect | BurstEffect;
 export type EffectKind = AnimEffect['kind'];
 
 export interface AnimVariant { id: string; label: string; caption: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }
