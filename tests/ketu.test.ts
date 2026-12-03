@@ -25,37 +25,48 @@ test('every animation is linked', () => {
   expect(animations.map(a => a.id).sort()).toEqual(['ketu-crystals', 'ketu-falling-orbs', 'ketu-gaze-1', 'ketu-gaze-2', 'ketu-orbs']);
 });
 
-describe('crystals', () => {
-  const frames = main(get('ketu-crystals'));
+describe.each(['party', 'solo'])('crystals: %s', variation => {
+  const solo = variation === 'solo';
+  const frames = new FrameResolver(get('ketu-crystals')).frames({ variation });
   const crystals = get('ketu-crystals').actors.filter(a => a.kind === 'crystal').map(a => a.id);
   const strike = frames.find(f => f.effects.some(e => e.kind === 'cone' && e.stage === 'strike'))!;
   const cones = strike.effects.flatMap(e => (e.kind === 'cone' ? [e.to as Point] : []));
-  test('there are 16 crystals', () => { expect(crystals.length).toBe(16); });
-  test('players are clear of the red when it hits, except the invulnerable tank', () => {
-    expect(strike.actors.tank.invuln).toBe(true);
-    expect(cones.some(c => clearance(strike.actors.tank, bearing(c), 45) < 0)).toBe(true);
-    for (const id of PLAYERS.slice(1)) for (const c of cones) expect(clearance(strike.actors[id], bearing(c), 45)).toBeGreaterThan(TOKEN);
+  const doers = solo ? ['tank'] : PLAYERS;
+  test('there are 16 crystals, and party is the default', () => {
+    expect(crystals.length).toBe(16);
+    expect(new FrameResolver(get('ketu-crystals')).choices()).toEqual({ variation: 'party' });
+  });
+  test('players are clear of the red, or in solo all in it with only the tank protected', () => {
+    for (const id of PLAYERS) {
+      const inRed = cones.some(c => clearance(strike.actors[id], bearing(c), 45) < 0);
+      if (solo) expect(inRed).toBe(true);
+      else for (const c of cones) expect(clearance(strike.actors[id], bearing(c), 45)).toBeGreaterThan(TOKEN);
+      expect(!!strike.actors[id].invuln).toBe(solo && id === 'tank');
+      expect(strike.actors[id].dead).toBe(solo && id !== 'tank');
+    }
+  });
+  test('everyone is alive at the end', () => {
+    for (const id of PLAYERS) expect(frames.at(-1)!.actors[id].dead).toBe(false);
   });
   test('the red breaks exactly the crystals inside it', () => {
     for (const id of crystals) expect(strike.actors[id].dead).toBe(cones.some(c => clearance(strike.actors[id], bearing(c), 45) <= 0));
   });
-  test('the tank breaks three crystals and the others two, each cracked first and inside the green circle', () => {
+  test('crystals are cracked, then broken by a player inside the green circle', () => {
     const used: string[] = [];
-    const breakers: Record<string, string[]> = { '4': ['tank'], '7': PLAYERS.slice(1), '8': ['tank'], '9': PLAYERS.slice(1), '10': ['tank'] };
-    for (const [key, players] of Object.entries(breakers)) {
+    for (const key of solo ? ['4', '8', '10'] : ['7', '9']) {
       const i = frames.findIndex(f => f.key === key), f = frames[i];
       const broken = crystals.filter(id => f.actors[id].dead && !frames[i - 1].actors[id].dead);
-      expect(broken.length).toBe(players.length);
+      expect(broken.length).toBe(doers.length);
       expect(f.effects.flatMap(e => (e.kind === 'burst' ? [e.at as string] : [])).sort()).toEqual([...broken].sort());
-      for (const p of players) expect(f.actors[p].invuln).toBe(true);
       for (const id of broken) expect(frames[i - 1].actors[id].cracked).toBe(true);
-      for (const p of players) {
+      for (const p of doers) {
+        expect(f.actors[p].invuln).toBe(true);
         const hit = broken.filter(id => Math.hypot(f.actors[p].x - f.actors[id].x, f.actors[p].y - f.actors[id].y) <= 9);
         expect(hit.length).toBe(1);
         used.push(...hit);
       }
     }
-    expect(new Set(used).size).toBe(11);
+    expect(new Set(used).size).toBe(solo ? 3 : 10);
   });
   test('crystals are near the edge', () => {
     for (const id of crystals) expect(Math.hypot(strike.actors[id].x, strike.actors[id].y)).toBeGreaterThan(70);

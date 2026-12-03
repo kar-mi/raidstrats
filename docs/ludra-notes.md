@@ -147,7 +147,7 @@ Ketu Guide
             only way to survive is by breaking green crystals
                 crystal takes 2 hits, and the breaking hit gives 4 seconds of invuln to the hitter only
                 must be in the small green aoe to hit it
-            2 crystals are enough if you step out of the red. alternate path if you want just one person to do the mech: tank breaks one inside the red just before it hits, invulns through the red, then dashes west for 2 more (3 total)
+            2 crystals are enough if you step out of the red. solo variation: everyone else dies in the red and gets resurrected after. tank breaks one inside the red just before it hits, invulns through the red, then dashes west for 2 more (3 total)
 
 
 ludra guide

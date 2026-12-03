@@ -58,9 +58,10 @@ export class AnimationPlayer {
     return typeof p === 'string' ? this.positions[p] ?? { x: 0, y: 0 } : p;
   }
 
-  /** An actor shows as dead once players have arrived and any line that kills it has landed. */
+  /** An actor shows as dead once players have arrived and any line that kills it has landed. A player's resurrection also waits for arrival. */
   shownDead(id: string): boolean {
-    return this.frame.actors[id].dead && (!!this.previousMain?.actors[id]?.dead || (this.moment.arrived && this.moment.lineDone));
+    const was = !!this.previousMain?.actors[id]?.dead;
+    return this.frame.actors[id].dead ? was || (this.moment.arrived && this.moment.lineDone) : was && !this.moment.arrived && this.resolver.animation.actors.some(a => a.id === id && a.kind === 'player');
   }
 
   /** Cracks and invulnerability also start once players arrive. */

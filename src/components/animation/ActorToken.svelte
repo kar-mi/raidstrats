@@ -24,6 +24,10 @@
   {:else if actor.kind === 'add'}
     <circle r="7" fill={palette.add.fill} stroke={palette.add.stroke} stroke-width=".8"/>
     <text y="2" font-size="5.5" fill={palette.add.text} font-weight="700">{actor.label}</text>
+  {:else if dead}
+    <circle r="6.5" fill={palette.deadAdd.fill} stroke={palette.deadAdd.stroke} stroke-width=".8"/>
+    <text y="2.2" font-size="5.5" font-weight="700" fill={palette.deadAdd.cross}>{actor.label}</text>
+    <path d="m-4.5-4.5 9 9m0-9-9 9" stroke={palette.danger} stroke-width="1.2" stroke-linecap="round"/>
   {:else}
     {#if invuln}<circle r="10.5" fill={palette.barrier.fill} fill-opacity=".4" stroke={palette.barrier.stroke} stroke-width="1.8"/>{/if}
     <circle r="6.5" fill={palette.roles[actor.role ?? 'dps']} stroke={palette.outline} stroke-width=".8"/>
