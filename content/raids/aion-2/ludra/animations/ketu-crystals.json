@@ -1,7 +1,7 @@
 {
   "id": "ketu-crystals",
   "title": "Crystal invulnerability: step by step",
-  "caption": "Top-down view with Ketu in the middle. Green diamonds: crystals, each with the circle you must stand in to hit it. Red: pizza slices. Green flash: a player breaks a crystal. Blue barrier: that player is protected. Crystal spots are random; this is one example. Solo: only the tank does the mechanic, and everyone else is resurrected after.",
+  "caption": "Top-down view with Ketu in the middle. Green diamonds: crystals, each with the circle you must stand in to hit it. Red: pizza slices. Green flash: a player breaks a crystal. Blue barrier: that player is protected. Crystal spots are random; this is one example. Solo: only the tank does the mechanic, and everyone else dies and needs to res themselves after.",
   "options": [
     {
       "id": "variation",
@@ -1195,7 +1195,7 @@
           "when": {
             "variation": "solo"
           },
-          "caption": "Everyone else is resurrected.",
+          "caption": "Everyone else needs to res themselves.",
           "actors": {
             "healer": {
               "dead": false

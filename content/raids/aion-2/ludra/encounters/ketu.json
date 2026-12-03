@@ -92,7 +92,7 @@
             "Break a second crystal before the first 4 seconds run out."
           ],
           "roleNotes": [
-            { "role": "Solo", "text": "Solo variation: only you do the mechanic, and everyone else dies in the red and is resurrected after. You need 3 crystals. Break a crystal in the red just before the slices hit, survive them with its 4 seconds of invulnerability, then dash west for the second and third." }
+            { "role": "Solo", "text": "Solo variation: only you do the mechanic, and everyone else dies in the red and needs to res themselves after. You need 3 crystals. Break a crystal in the red just before the slices hit, survive them with its 4 seconds of invulnerability, then dash west for the second and third." }
           ],
           "animations": ["ketu-crystals"]
         }

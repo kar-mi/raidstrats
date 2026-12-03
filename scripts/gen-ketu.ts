@@ -86,7 +86,7 @@ function crystals(): MechanicAnimation {
   return {
     id: 'ketu-crystals',
     title: 'Crystal invulnerability: step by step',
-    caption: 'Top-down view with Ketu in the middle. Green diamonds: crystals, each with the circle you must stand in to hit it. Red: pizza slices. Green flash: a player breaks a crystal. Blue barrier: that player is protected. Crystal spots are random; this is one example. Solo: only the tank does the mechanic, and everyone else is resurrected after.',
+    caption: 'Top-down view with Ketu in the middle. Green diamonds: crystals, each with the circle you must stand in to hit it. Red: pizza slices. Green flash: a player breaks a crystal. Blue barrier: that player is protected. Crystal spots are random; this is one example. Solo: only the tank does the mechanic, and everyone else dies and needs to res themselves after.',
     options: [{ id: 'variation', label: 'Variation', choices: [{ id: 'party', label: 'Party' }, { id: 'solo', label: 'Solo' }] }],
     actors: [KETU, ...spots.map((_, i): AnimActor => ({ id: crystalId(i), kind: 'crystal', label: 'C' })), ...PLAYERS],
     stops: [
@@ -189,7 +189,7 @@ function crystals(): MechanicAnimation {
         actors: each({ invuln: false }),
         cases: [
           party('Return to Ketu.', { actors: place([[0, 34], [-24, 30], [24, 30], [-40, 14], [40, 14]]) }),
-          solo('Everyone else is resurrected.', { actors: Object.fromEntries(others.map(id => [id, { dead: false }])) }),
+          solo('Everyone else needs to res themselves.', { actors: Object.fromEntries(others.map(id => [id, { dead: false }])) }),
         ],
       },
     ],
