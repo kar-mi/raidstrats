@@ -1,7 +1,7 @@
 {
   "id": "rahu-eye",
   "title": "Eye mechanic: step by step",
-  "caption": "Top-down view of the arena. The thin red wedge is the eye line. The timer above R2 counts down to the hit.",
+  "caption": "Top-down view of the arena. Red slice: the eye line. Yellow: Rahu's attack coming. The timer above R2 counts down to the hit.",
   "actors": [
     {
       "id": "rahu",
@@ -103,18 +103,18 @@
         "under": "range2",
         "above": true
       },
-      "caption": "Everyone hides in the narrow wedge behind Rahu. R2 gets the eye and baits the line just outside the wedge, pointing away from the party.",
+      "caption": "Rahu starts his attack. Everyone hides in the thin wedge behind him. R2 gets the eye and baits the line just outside the wedge, pointing away from the party.",
       "actors": {
         "tank": {
           "x": 0,
-          "y": -24
+          "y": -28
         },
         "healer": {
-          "x": -8,
+          "x": -5,
           "y": -48
         },
         "melee": {
-          "x": 8,
+          "x": 5,
           "y": -48
         },
         "range1": {
@@ -122,8 +122,8 @@
           "y": -62
         },
         "range2": {
-          "x": 35.4,
-          "y": -42.1,
+          "x": 38.9,
+          "y": -38.9,
           "marker": "eye"
         }
       },
@@ -131,9 +131,19 @@
         {
           "kind": "cone",
           "from": "rahu",
+          "to": {
+            "x": 0,
+            "y": 60
+          },
+          "stage": "telegraph",
+          "angle": 330
+        },
+        {
+          "kind": "cone",
+          "from": "rahu",
           "to": "range2",
           "stage": "follow",
-          "angle": 8,
+          "angle": 20,
           "tone": "red"
         }
       ]
@@ -162,11 +172,21 @@
           "kind": "cone",
           "from": "rahu",
           "to": {
-            "x": 35.4,
-            "y": -42.1
+            "x": 0,
+            "y": 60
           },
           "stage": "follow",
-          "angle": 8,
+          "angle": 330
+        },
+        {
+          "kind": "cone",
+          "from": "rahu",
+          "to": {
+            "x": 38.9,
+            "y": -38.9
+          },
+          "stage": "follow",
+          "angle": 20,
           "tone": "red"
         }
       ]
@@ -174,7 +194,7 @@
     {
       "id": "5",
       "label": "Hit",
-      "moveMs": 1200,
+      "moveMs": 400,
       "caption": "Rahu hits everything except the wedge behind him, and the line hits empty ground.",
       "effects": [
         {
@@ -185,19 +205,17 @@
             "y": 60
           },
           "stage": "strike",
-          "angle": 320,
-          "tone": "red",
-          "fill": 0
+          "angle": 330
         },
         {
           "kind": "cone",
           "from": "rahu",
           "to": {
-            "x": 35.4,
-            "y": -42.1
+            "x": 38.9,
+            "y": -38.9
           },
           "stage": "strike",
-          "angle": 8,
+          "angle": 20,
           "tone": "red"
         }
       ]

@@ -1,7 +1,7 @@
 {
   "id": "feeding-time-flow",
   "title": "Feeding Time: step by step",
-  "caption": "Top-down view of the arena. Step through the four markers, and use the a and b buttons on steps 2 and 6 to compare outcomes.",
+  "caption": "Top-down view of the arena. Use the a and b buttons on steps 2 and 6 to compare a hit and a miss.",
   "actors": [
     { "id": "rahu", "kind": "boss", "label": "Rahu", "small": true },
     { "id": "pred-n", "kind": "add", "label": "P" },
@@ -18,7 +18,7 @@
     {
       "id": "1",
       "label": "Spawn",
-      "caption": "Four abyss predators spawn around the arena, either on the cardinals or the intercardinals. In this pull they are north, north-east, south and west. They do not move. The party waits south-west of Rahu, away from the lines.",
+      "caption": "Four predators spawn and stay in place. The party waits away from the lines.",
       "actors": {
         "rahu": { "x": 0, "y": 0 },
         "pred-n": { "x": 0, "y": -62 },
@@ -35,21 +35,21 @@
     {
       "id": "2",
       "label": "Eye on M",
-      "caption": "M gets the eye marker and stands between Rahu and the north predator, so the line runs through it. The line hits 5 seconds after the marker appears. Press Space to dodge it in place, or tank the hit.",
+      "caption": "M gets the eye and lines up Rahu and the north predator. The line hits after 5 seconds: dodge in place with Space, or tank it.",
       "actors": { "melee": { "x": 0, "y": -34, "marker": "eye" } },
       "effects": [{ "kind": "arrow", "from": { "x": -36, "y": 34 }, "to": { "x": -3, "y": -30 } }],
       "variants": [
         {
           "id": "a",
           "label": "Hit",
-          "caption": "Hit: the line passes through the predator and kills it.",
+          "caption": "The line kills the predator.",
           "actors": { "pred-n": { "dead": true } },
           "effects": [{ "kind": "line", "from": "rahu", "to": "melee", "extend": true, "castMs": 5000, "result": "hit" }]
         },
         {
           "id": "b",
           "label": "Miss",
-          "caption": "Miss: M moved off the line as it locked, so it misses and the predator survives. After Feeding Time ends, every surviving predator leaves a puddle where it stands.",
+          "caption": "M moved as the line locked, so it misses and the predator survives.",
           "actors": { "melee": { "x": 14, "y": -32 } },
           "effects": [{ "kind": "line", "from": "rahu", "to": "melee", "extend": true, "castMs": 5000, "result": "miss" }]
         }
@@ -58,7 +58,7 @@
     {
       "id": "3",
       "label": "Eye on Healer",
-      "caption": "1 second later, the healer gets the eye marker and stands between Rahu and the north-east predator. M returns to the group. Dodge in place with Space, or tank the hit.",
+      "caption": "The healer gets the next eye and lines up the north-east predator.",
       "actors": {
         "pred-ne": { "dead": true },
         "melee": { "x": -36, "y": 34, "marker": null },
@@ -72,7 +72,7 @@
     {
       "id": "4",
       "label": "Eye on M again",
-      "caption": "The same player can get the marker twice. M stands between Rahu and the south predator. Dodge in place with Space, or tank the hit.",
+      "caption": "The same player can get it twice. M lines up the south predator.",
       "actors": {
         "pred-s": { "dead": true },
         "healer": { "x": -14, "y": 34, "marker": null },
@@ -86,7 +86,7 @@
     {
       "id": "5",
       "label": "Eye on Tank",
-      "caption": "The tank gets the last marker and stands between Rahu and the west predator. Tank the hit or dodge it in place.",
+      "caption": "The tank gets the last eye and lines up the west predator.",
       "actors": { "pred-w": { "dead": true }, "melee": { "x": -36, "y": 34, "marker": null }, "tank": { "x": -34, "y": 0, "marker": "eye" } },
       "effects": [
         { "kind": "arrow", "from": { "x": -26, "y": 22 }, "to": { "x": -32, "y": 4 } },
@@ -96,14 +96,14 @@
     {
       "id": "6",
       "label": "Feeding Time ends",
-      "caption": "Feeding Time ends and the tank returns to the group.",
+      "caption": "Feeding Time ends.",
       "actors": { "tank": { "x": -26, "y": 22, "marker": null } },
       "variants": [
-        { "id": "a", "label": "All down", "caption": "All four predators were hit, so nothing is left behind." },
+        { "id": "a", "label": "All down", "caption": "All four predators died." },
         {
           "id": "b",
           "label": "One survived",
-          "caption": "The north predator was missed on step 2b. It survives, and leaves a puddle where it stands now that Feeding Time has ended.",
+          "caption": "The predator missed on step 2b leaves a puddle.",
           "actors": { "pred-n": { "dead": false } },
           "effects": [{ "kind": "puddle", "at": "pred-n" }]
         }

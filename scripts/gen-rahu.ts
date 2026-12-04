@@ -42,18 +42,23 @@ const ringsAt = (spots: Spots, r: number, durMs: number): AnimEffect[] => atSpot
 /** Compass bearing from one point to another (0 north, 90 east). */
 const bearingTo = (from: Point, to: Point) => Math.round((Math.atan2(to.x - from.x, from.y - to.y) * 180) / Math.PI + 360) % 360;
 
+/** How wide the eye line is, in degrees. */
+const LINE = 20;
+
 function eye(): MechanicAnimation {
-  // Rahu faces south, so the 40 degree safe wedge is north of him.
+  // Rahu faces south, so the 30 degree safe wedge is north of him.
   const front = pt(0, 60);
-  const wedge: Spots = [[0, -24], [-8, -48], [8, -48], [0, -62], [0, -76]];
+  const wedge: Spots = [[0, -28], [-5, -48], [5, -48], [0, -62], [0, -76]];
+  /** Rahu's attack: yellow while it comes, then it hits everything except the wedge behind him. */
+  const attack = (stage: 'telegraph' | 'follow' | 'strike'): AnimEffect => ({ kind: 'cone', from: 'rahu', to: front, stage, angle: 330 });
   // R2 baits just outside the wedge, close to the party, so the line points north-east, clear of everyone.
-  const bait = polar(40, 55);
-  const line = (to: Point | string, stage: 'follow' | 'strike'): AnimEffect => ({ kind: 'cone', from: 'rahu', to, stage, angle: 8, tone: 'red' });
+  const bait = polar(45, 55);
+  const line = (to: Point | string, stage: 'follow' | 'strike'): AnimEffect => ({ kind: 'cone', from: 'rahu', to, stage, angle: LINE, tone: 'red' });
   const timer = (fromS: number, toS: number): AnimCast => ({ label: 'Eye', fromS, toS, totalS: 5, under: 'range2', above: true });
   return {
     id: 'rahu-eye',
     title: 'Eye mechanic: step by step',
-    caption: 'Top-down view of the arena. The thin red wedge is the eye line. The timer above R2 counts down to the hit.',
+    caption: 'Top-down view of the arena. Red slice: the eye line. Yellow: Rahu\'s attack coming. The timer above R2 counts down to the hit.',
     actors: [RAHU, ...PLAYERS],
     stops: [
       {
@@ -69,20 +74,20 @@ function eye(): MechanicAnimation {
       },
       {
         id: '3', label: 'Bait', moveMs: 1600, cast: timer(5, 2),
-        caption: 'Everyone hides in the narrow wedge behind Rahu. R2 gets the eye and baits the line just outside the wedge, pointing away from the party.',
+        caption: 'Rahu starts his attack. Everyone hides in the thin wedge behind him. R2 gets the eye and baits the line just outside the wedge, pointing away from the party.',
         actors: { ...place(wedge), range2: { ...bait, marker: 'eye' } },
-        effects: [line('range2', 'follow')],
+        effects: [attack('telegraph'), line('range2', 'follow')],
       },
       {
         id: '4', label: 'Line locks', moveMs: 1600, cast: timer(2, 0),
         caption: 'At 2 seconds the line locks. R2 runs back into the wedge.',
         actors: { range2: pt(0, -76) },
-        effects: [line(bait, 'follow')],
+        effects: [attack('follow'), line(bait, 'follow')],
       },
       {
-        id: '5', label: 'Hit', moveMs: 1200,
+        id: '5', label: 'Hit', moveMs: 400,
         caption: 'Rahu hits everything except the wedge behind him, and the line hits empty ground.',
-        effects: [{ kind: 'cone', from: 'rahu', to: front, stage: 'strike', angle: 320, tone: 'red', fill: 0 }, line(bait, 'strike')],
+        effects: [attack('strike'), line(bait, 'strike')],
       },
       {
         id: '6', label: 'Back to the fight',
@@ -196,6 +201,7 @@ function arenaSplit(): MechanicAnimation {
   /** The two purple strips that split the arena, leaving north, east, south and west safe. */
   const strips: AnimEffect[] = [[45, 225], [135, 315]].map(([a, b]) => ({ kind: 'band', from: polar(a, 94), to: polar(b, 94), width: W, tone: 'purple', steady: true }));
   // The tank holds Rahu in the top right of the north area, as far right as still leaves room all around him.
+  // The tank stands south-west of him looking out, so his back is to the wall and his attacks point into the open.
   const R = pt(16, -70);
   const cross = (degs: number[]): AnimEffect[] => degs.map(d => ({ kind: 'band', from: R, to: toward(R, d, 40), width: 16 }));
   /** Each player's three puddles, packed into the top-left corner. They stay for the whole split. */
@@ -209,31 +215,31 @@ function arenaSplit(): MechanicAnimation {
     atSpots(spots).map(at => ({ kind: 'puddle', at, r: PUDDLE_R, ...(steady || i < n - 1 ? { steady: true } : {}) })));
   // While the tank drops its puddles, Rahu follows it towards the corner.
   const chase = pt(4, -66);
-  const tankFront = toward(R, 45, 20), tankBack = toward(R, 225, 20);
-  const home: Spots = [[tankFront.x, tankFront.y], [8, -48], [-2, -58], [-14, -72], [-6, -86]];
+  const tankBack = toward(R, 225, 20), tankSide = toward(R, 135, 20);
+  const FACING = 225;
   const slash = (): AnimEffect => ({ kind: 'cone', from: 'rahu', to: 'tank', stage: 'strike', angle: 50, r: 40 });
   // With Rahu facing south-west, the party waits on his north-east side, away from the slashes.
   const behind: Spots = [[tankBack.x, tankBack.y], ...around(R, [45, 90], 22), ...around(R, [315, 270], 20)];
-  const rings1: Spots = [[tankFront.x, tankFront.y], [0, -46], [36, -80], [-5, -51], [5, -51]];
-  const rings2: Spots = [[tankBack.x, tankBack.y], [31.6, -85.6], [-4, -52], [25, -88], [36, -80]];
+  const home: Spots = [[tankBack.x, tankBack.y], ...around(R, [45, 90], 22), ...around(R, [315], 20), ...around(R, [0], 22)];
+  const rings: Spots = [[tankBack.x, tankBack.y], [31.6, -85.6], [-4, -52], [25, -88], [36, -80]];
   const front: Spots = [...around(R, [180, 200, 220], 30), ...around(R, [200, 230], 40)];
   /** Every stop shows the strips, and from the first drop on, the puddles. */
   const stop = (s: AnimStop, withPuddles = true): AnimStop => ({ ...s, effects: [...strips, ...(withPuddles ? puddles(3, true) : []), ...(s.effects ?? [])] });
   return {
     id: 'rahu-arena-split',
     title: 'Arena Split: step by step',
-    caption: 'Top-down view of the arena. Purple strips: the split, with north, east, south and west safe. This pull uses the north. Yellow: Rahu\'s attacks. Red: puddles and hits. Purple circles: donut rings.',
+    caption: 'Top-down view of the arena. Purple strips: the split, with north, east, south and west safe. This pull uses the north. Yellow: Rahu\'s attacks. Red: puddles and hits. Purple circles: donut rings. The tank movement and bait spots are one example: adjust them to your group.',
     actors: [RAHU, ...PLAYERS],
     stops: [
       stop({
         id: '1', label: 'Split',
-        caption: 'Rahu splits the arena. The party goes north, and the tank to its top right.',
+        caption: 'Rahu splits the arena. The party goes north. The tank takes Rahu to its top right and looks outward, so his back is to the wall.',
         actors: { rahu: { ...pt(0, 0), facing: 0 }, ...place(home) },
       }, false),
       stop({
         id: '2', label: '1. Jump to tank',
         caption: 'Rahu jumps to the tank and hits around them.',
-        actors: { rahu: { ...R, facing: 45 } },
+        actors: { rahu: { ...R, facing: FACING } },
         effects: [{ kind: 'puddle', at: 'tank', r: 14 }],
       }, false),
       ...[1, 2, 3].map((n): AnimStop => stop({
@@ -246,42 +252,43 @@ function arenaSplit(): MechanicAnimation {
       }, false)),
       stop({
         id: '6', label: '3. Cross',
-        caption: 'The tank brings Rahu back to the top right. Stand in the gaps of his cross.',
-        actors: { rahu: { ...R, facing: 45 }, ...place([...around(R, [0, 180, 270, 90], 21), ...around(R, [180], 30)]) },
+        caption: 'The tank brings Rahu back to the top right, back to the wall. Stand in the gaps of his cross.',
+        actors: { rahu: { ...R, facing: FACING }, ...place([...around(R, [180, 0, 270, 90], 21), ...around(R, [180], 30)]) },
         effects: cross([45, 135, 225, 315]),
       }),
       stop({
         id: '7', label: '3. Diagonal cross',
         caption: 'Then the diagonal cross. Step onto the lines of the first one.',
-        actors: place([...around(R, [45, 135, 225, 315], 21), ...around(R, [225], 33)]),
+        actors: place([...around(R, [225, 45, 135, 315], 21), ...around(R, [225], 33)]),
         effects: cross([0, 90, 180, 270]),
       }),
       stop({
         id: '8', label: '4. Rings',
         caption: 'Donut rings: tank and melee stack in front of Rahu, healer and ranged behind him.',
-        actors: place(rings1),
-        effects: donutsAt(rings1),
+        actors: place(rings),
+        effects: donutsAt(rings),
       }),
       stop({
         id: '9', label: '4. Rings expand', moveMs: 300, holdMs: 1200,
         caption: 'Jump over the other group\'s rings.',
-        effects: ringsAt(rings1, 60, 2000),
+        effects: ringsAt(rings, 60, 2000),
       }),
       stop({
         id: '10', label: '5. Triple Slash',
-        caption: 'Triple Slash on the tank. The tank moves to Rahu\'s south-west, so his back faces the wall. The party stays out of the front.',
-        actors: { rahu: { facing: 225 }, ...place(behind) },
+        caption: 'Triple Slash on the tank. The party stays out of the front.',
+        actors: place(behind),
         effects: [slash()],
       }),
       stop({
         id: '11', label: '5. Line cleave', moveMs: 400,
-        caption: 'The last slash is a line through the tank.',
-        effects: [{ kind: 'band', from: R, to: toward(R, 225, 130), width: 14, tone: 'red' }],
+        caption: 'The last slash is a line through the tank. The tank steps to the side, so the line points into the purple strip instead of across the party.',
+        actors: { rahu: { facing: 135 }, tank: tankSide },
+        effects: [{ kind: 'band', from: R, to: toward(R, 135, 130), width: 14, tone: 'red' }],
       }),
       stop({
         id: '12', label: '6. Lasers', moveMs: 1600,
-        caption: 'Lasers sweep behind Rahu and a half circle hits in front. Stand in front, just outside it.',
-        actors: place(front),
+        caption: 'The tank goes back, so Rahu\'s back is to the wall again. Lasers sweep behind him and a half circle hits in front. Stand in front, just outside it.',
+        actors: { rahu: { facing: FACING }, ...place(front) },
         effects: [
           { kind: 'beam', from: 'rahu', fromDeg: 135, toDeg: 45 },
           { kind: 'beam', from: 'rahu', fromDeg: 315, toDeg: 405 },
@@ -297,13 +304,13 @@ function arenaSplit(): MechanicAnimation {
       stop({
         id: '14', label: '8. Rings',
         caption: 'Donut rings again, in two tight groups.',
-        actors: place(rings2),
-        effects: donutsAt(rings2),
+        actors: place(rings),
+        effects: donutsAt(rings),
       }),
       stop({
         id: '15', label: '8. Rings expand', moveMs: 300, holdMs: 1200,
         caption: 'Jump over the other group\'s rings.',
-        effects: ringsAt(rings2, 60, 2000),
+        effects: ringsAt(rings, 60, 2000),
       }),
       {
         id: '16', label: 'Split ends',

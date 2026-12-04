@@ -110,16 +110,12 @@
           "id": "arena-split",
           "title": "Arena Split",
           "hp": [{ "from": 50 }],
-          "summary": "Rahu splits the arena, leaving each cardinal safe, and uses his attacks in a fixed order.",
+          "summary": "Rahu splits the arena, leaving each cardinal safe.",
           "steps": [
-            "The party takes the north safe area. The tank keeps Rahu in its top right.",
-            "Rahu jumps to the tank. Everyone baits 3 puddles in the top-left corner; they stay for the whole split.",
-            "Cross, then diagonal cross. Then donut rings.",
-            "Triple Slash. The tank turns Rahu so his back faces the wall, then lasers sweep behind him. Stand in front, outside the half circle.",
-            "Double Slash, donut rings, and the split ends."
+            "Rahu uses a set of attacks inside the split arena, which must be resolved there. The animation shows one way to do it; adjust baits and tank movement to your group."
           ],
           "roleNotes": [
-            { "role": "Tank", "text": "Keep Rahu in the top right. After the Triple Slash, turn his back to the wall for the lasers." }
+            { "role": "Tank", "text": "Keep Rahu's back to the wall so his attacks point into the open. Only turn him to aim the line cleave into a strip." }
           ],
           "animations": ["rahu-arena-split"]
         },
@@ -129,16 +125,12 @@
           "hp": [{ "from": 33 }],
           "summary": "Four eye markers in a row, used to kill the four abyss predators.",
           "steps": [
-            "Four abyss predators spawn around the arena, either on the cardinals or the intercardinals. They stay in place.",
-            "One player gets an eye marker. A line AoE goes from Rahu toward that player and hits 5 seconds later.",
-            "The marked player stands between Rahu and a predator so the line passes through it and kills it. They can dodge the line in place with Space, or tank it.",
-            "This happens 4 times, to random players, with 1 second between lines. The same player can get it more than once.",
-            "If the line misses, the predator survives. After Feeding Time ends, each surviving predator leaves a puddle where it stands.",
-            "The line can be blocked, or tanked with enough HP.",
-            "It can be hard to aim: moving at the wrong moment can make the line miss the adds."
+            "Four abyss predators spawn on the cardinals or intercardinals and stay in place.",
+            "One player at a time gets an eye marker, 4 times. Stand so the line from Rahu passes through a predator, then dodge in place with Space or tank it.",
+            "Each predator the line misses leaves a puddle when Feeding Time ends."
           ],
           "roleNotes": [
-            { "role": "Eye marker", "text": "Aim the line through the abyss predators. Moving at the wrong moment can make it miss them." }
+            { "role": "Eye marker", "text": "Line up Rahu, yourself and a predator, and don't move as the line locks." }
           ],
           "animations": ["feeding-time-flow"]
         }

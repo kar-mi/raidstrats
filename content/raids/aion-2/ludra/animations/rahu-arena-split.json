@@ -1,7 +1,7 @@
 {
   "id": "rahu-arena-split",
   "title": "Arena Split: step by step",
-  "caption": "Top-down view of the arena. Purple strips: the split, with north, east, south and west safe. This pull uses the north. Yellow: Rahu's attacks. Red: puddles and hits. Purple circles: donut rings.",
+  "caption": "Top-down view of the arena. Purple strips: the split, with north, east, south and west safe. This pull uses the north. Yellow: Rahu's attacks. Red: puddles and hits. Purple circles: donut rings. The tank movement and bait spots are one example: adjust them to your group.",
   "actors": [
     {
       "id": "rahu",
@@ -44,7 +44,7 @@
     {
       "id": "1",
       "label": "Split",
-      "caption": "Rahu splits the arena. The party goes north, and the tank to its top right.",
+      "caption": "Rahu splits the arena. The party goes north. The tank takes Rahu to its top right and looks outward, so his back is to the wall.",
       "actors": {
         "rahu": {
           "x": 0,
@@ -52,24 +52,24 @@
           "facing": 0
         },
         "tank": {
-          "x": 30.1,
-          "y": -84.1
+          "x": 1.9,
+          "y": -55.9
         },
         "healer": {
-          "x": 8,
-          "y": -48
+          "x": 31.6,
+          "y": -85.6
         },
         "melee": {
-          "x": -2,
-          "y": -58
+          "x": 38,
+          "y": -70
         },
         "range1": {
-          "x": -14,
-          "y": -72
+          "x": 1.9,
+          "y": -84.1
         },
         "range2": {
-          "x": -6,
-          "y": -86
+          "x": 16,
+          "y": -92
         }
       },
       "effects": [
@@ -111,7 +111,7 @@
         "rahu": {
           "x": 16,
           "y": -70,
-          "facing": 45
+          "facing": 225
         }
       },
       "effects": [
@@ -600,20 +600,20 @@
     {
       "id": "6",
       "label": "3. Cross",
-      "caption": "The tank brings Rahu back to the top right. Stand in the gaps of his cross.",
+      "caption": "The tank brings Rahu back to the top right, back to the wall. Stand in the gaps of his cross.",
       "actors": {
         "rahu": {
           "x": 16,
           "y": -70,
-          "facing": 45
+          "facing": 225
         },
         "tank": {
           "x": 16,
-          "y": -91
+          "y": -49
         },
         "healer": {
           "x": 16,
-          "y": -49
+          "y": -91
         },
         "melee": {
           "x": -5,
@@ -848,15 +848,15 @@
       "caption": "Then the diagonal cross. Step onto the lines of the first one.",
       "actors": {
         "tank": {
-          "x": 30.8,
-          "y": -84.8
+          "x": 1.2,
+          "y": -55.2
         },
         "healer": {
           "x": 30.8,
-          "y": -55.2
+          "y": -84.8
         },
         "melee": {
-          "x": 1.2,
+          "x": 30.8,
           "y": -55.2
         },
         "range1": {
@@ -1088,24 +1088,24 @@
       "caption": "Donut rings: tank and melee stack in front of Rahu, healer and ranged behind him.",
       "actors": {
         "tank": {
-          "x": 30.1,
-          "y": -84.1
+          "x": 1.9,
+          "y": -55.9
         },
         "healer": {
-          "x": 0,
-          "y": -46
+          "x": 31.6,
+          "y": -85.6
         },
         "melee": {
-          "x": 36,
-          "y": -80
+          "x": -4,
+          "y": -52
         },
         "range1": {
-          "x": -5,
-          "y": -51
+          "x": 25,
+          "y": -88
         },
         "range2": {
-          "x": 5,
-          "y": -51
+          "x": 36,
+          "y": -80
         }
       },
       "effects": [
@@ -1275,8 +1275,8 @@
         {
           "kind": "donut",
           "at": {
-            "x": 30.1,
-            "y": -84.1
+            "x": 1.9,
+            "y": -55.9
           },
           "inner": 14,
           "outer": 18,
@@ -1285,8 +1285,28 @@
         {
           "kind": "donut",
           "at": {
-            "x": 0,
-            "y": -46
+            "x": 31.6,
+            "y": -85.6
+          },
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
+        },
+        {
+          "kind": "donut",
+          "at": {
+            "x": -4,
+            "y": -52
+          },
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
+        },
+        {
+          "kind": "donut",
+          "at": {
+            "x": 25,
+            "y": -88
           },
           "inner": 14,
           "outer": 18,
@@ -1297,26 +1317,6 @@
           "at": {
             "x": 36,
             "y": -80
-          },
-          "inner": 14,
-          "outer": 18,
-          "tone": "purple"
-        },
-        {
-          "kind": "donut",
-          "at": {
-            "x": -5,
-            "y": -51
-          },
-          "inner": 14,
-          "outer": 18,
-          "tone": "purple"
-        },
-        {
-          "kind": "donut",
-          "at": {
-            "x": 5,
-            "y": -51
           },
           "inner": 14,
           "outer": 18,
@@ -1497,8 +1497,8 @@
         {
           "kind": "ring",
           "at": {
-            "x": 30.1,
-            "y": -84.1
+            "x": 1.9,
+            "y": -55.9
           },
           "r": 60,
           "durMs": 2000,
@@ -1507,8 +1507,28 @@
         {
           "kind": "ring",
           "at": {
-            "x": 0,
-            "y": -46
+            "x": 31.6,
+            "y": -85.6
+          },
+          "r": 60,
+          "durMs": 2000,
+          "tone": "purple"
+        },
+        {
+          "kind": "ring",
+          "at": {
+            "x": -4,
+            "y": -52
+          },
+          "r": 60,
+          "durMs": 2000,
+          "tone": "purple"
+        },
+        {
+          "kind": "ring",
+          "at": {
+            "x": 25,
+            "y": -88
           },
           "r": 60,
           "durMs": 2000,
@@ -1523,37 +1543,14 @@
           "r": 60,
           "durMs": 2000,
           "tone": "purple"
-        },
-        {
-          "kind": "ring",
-          "at": {
-            "x": -5,
-            "y": -51
-          },
-          "r": 60,
-          "durMs": 2000,
-          "tone": "purple"
-        },
-        {
-          "kind": "ring",
-          "at": {
-            "x": 5,
-            "y": -51
-          },
-          "r": 60,
-          "durMs": 2000,
-          "tone": "purple"
         }
       ]
     },
     {
       "id": "10",
       "label": "5. Triple Slash",
-      "caption": "Triple Slash on the tank. The tank moves to Rahu's south-west, so his back faces the wall. The party stays out of the front.",
+      "caption": "Triple Slash on the tank. The party stays out of the front.",
       "actors": {
-        "rahu": {
-          "facing": 225
-        },
         "tank": {
           "x": 1.9,
           "y": -55.9
@@ -1753,7 +1750,16 @@
       "id": "11",
       "label": "5. Line cleave",
       "moveMs": 400,
-      "caption": "The last slash is a line through the tank.",
+      "caption": "The last slash is a line through the tank. The tank steps to the side, so the line points into the purple strip instead of across the party.",
+      "actors": {
+        "rahu": {
+          "facing": 135
+        },
+        "tank": {
+          "x": 30.1,
+          "y": -55.9
+        }
+      },
       "effects": [
         {
           "kind": "band",
@@ -1925,7 +1931,7 @@
             "y": -70
           },
           "to": {
-            "x": -75.9,
+            "x": 107.9,
             "y": 21.9
           },
           "width": 14,
@@ -1937,8 +1943,11 @@
       "id": "12",
       "label": "6. Lasers",
       "moveMs": 1600,
-      "caption": "Lasers sweep behind Rahu and a half circle hits in front. Stand in front, just outside it.",
+      "caption": "The tank goes back, so Rahu's back is to the wall again. Lasers sweep behind him and a half circle hits in front. Stand in front, just outside it.",
       "actors": {
+        "rahu": {
+          "facing": 225
+        },
         "tank": {
           "x": 16,
           "y": -40

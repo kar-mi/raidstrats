@@ -32,6 +32,8 @@ const clearOfCone = (f: Frame, c: ConeEffect, p: Point) => {
 };
 /** Every player is within `gap` of someone else, so groups are tight. */
 const tight = (f: Frame, gap: number) => PLAYERS.every(p => PLAYERS.some(q => q !== p && dist(f.actors[p], f.actors[q]) <= gap));
+/** The point `len` from `from` along compass bearing `deg`. */
+const toward = (from: Point, deg: number, len: number): Point => ({ x: from.x + Math.sin((deg * Math.PI) / 180) * len, y: from.y - Math.cos((deg * Math.PI) / 180) * len });
 const main = (a: MechanicAnimation) => new FrameResolver(a).frames().filter(f => f.main);
 const all = (a: MechanicAnimation) => new FrameResolver(a).frames();
 const of = <K extends Frame['effects'][number]['kind']>(f: Frame, kind: K) =>
@@ -48,29 +50,33 @@ test('every animation uses the same five players', () => {
 describe('eye mechanic', () => {
   const frames = all(get('rahu-eye'));
   const strike = frames.find(f => of(f, 'cone').some(c => c.stage === 'strike'))!;
-  test('the attack shows only once, when it hits, and everyone is inside the 40 degree wedge behind Rahu', () => {
-    expect(frames.filter(f => of(f, 'cone').some(c => c.angle === 320)).map(f => f.key)).toEqual([strike.key]);
+  test('the attack shows in yellow from the bait step, then hits with everyone inside the 30 degree wedge behind Rahu', () => {
+    const attack = (f: Frame) => of(f, 'cone').find(c => c.angle === 330);
+    expect(frames.map(f => attack(f)?.stage ?? null)).toEqual([null, null, 'telegraph', 'follow', 'strike', null]);
+    expect(frames.every(f => !attack(f)?.tone)).toBe(true);
     const back = strike.actors.rahu.facing! + 180;
-    for (const p of PLAYERS) expect(wedgeClearance(strike.actors.rahu, strike.actors[p], back, 20)).toBeLessThan(-TOKEN);
+    for (const p of PLAYERS) expect(wedgeClearance(strike.actors.rahu, strike.actors[p], back, 15)).toBeLessThan(-TOKEN);
   });
   test('there is one bait, and R2 runs back when the timer above them reaches 2', () => {
     expect(frames.every(f => f.main)).toBe(true);
     const back = frames.find(f => f.cast?.fromS === 2)!;
     expect(back.cast).toMatchObject({ under: 'range2', above: true, toS: 0 });
-    expect(wedgeClearance(back.actors.rahu, back.actors.range2, 0, 20)).toBeLessThan(-TOKEN);
+    expect(wedgeClearance(back.actors.rahu, back.actors.range2, 0, 15)).toBeLessThan(-TOKEN);
     // R2 baits on the same step the party hides, before the line locks.
     const bait = frames.find(f => f.cast?.fromS === 5)!;
     expect(bait.actors.range2.marker).toBe('eye');
-    for (const p of PLAYERS.filter(p => p !== 'range2')) expect(wedgeClearance(bait.actors.rahu, bait.actors[p], 0, 20)).toBeLessThan(-TOKEN);
+    for (const p of PLAYERS.filter(p => p !== 'range2')) expect(wedgeClearance(bait.actors.rahu, bait.actors[p], 0, 15)).toBeLessThan(-TOKEN);
   });
   test('the jump only hits around Rahu', () => {
     const f = frames.find(x => of(x, 'puddle').some(c => c.at === 'rahu'))!;
     expect(of(f, 'puddle')[0].r!).toBeLessThan(40);
   });
   test('the eye line points away from the party', () => {
-    for (const f of frames) for (const c of of(f, 'cone').filter(c => c.angle === 8)) {
-      const to = typeof c.to === 'string' ? f.actors[c.to] : c.to;
-      for (const p of PLAYERS.filter(p => p !== 'range2')) expect(wedgeClearance(f.actors.rahu, f.actors[p], bearing(f.actors.rahu, to), 4)).toBeGreaterThan(TOKEN);
+    const lines = frames.flatMap(f => of(f, 'cone').filter(c => c.tone === 'red').map(c => [f, c] as const));
+    expect(lines.length).toBe(3);
+    for (const [f, c] of lines) {
+      expect(c.angle).toBeGreaterThanOrEqual(20);
+      for (const p of PLAYERS.filter(p => p !== 'range2')) expect(clearOfCone(f, c, f.actors[p])).toBe(true);
     }
   });
 });
@@ -157,6 +163,19 @@ describe('arena split', () => {
   test('the party starts north and Rahu stays in the top right', () => {
     expect(frames.every(f => PLAYERS.every(p => f.actors[p].y < 0))).toBe(true);
     for (const f of frames.slice(1)) expect(f.actors.rahu.x > 0 && f.actors.rahu.y < -50).toBe(true);
+  });
+  test('the tank keeps Rahu facing into the open, back to the wall, except while dropping puddles and for the line cleave', () => {
+    for (const f of frames.slice(1)) {
+      const facing = f.actors.rahu.facing!;
+      if (['3', '4', '5'].includes(f.key)) continue;
+      if (of(f, 'band').some(b => b.width === 14)) {
+        // The line cleave points into a strip, not across the party.
+        const line = of(f, 'band').find(b => b.width === 14)!;
+        expect(strips(f).some(s => bandClearance(s, lineEnd(f.actors.rahu, line.to, false)) < 0 || bandClearance(s, toward(f.actors.rahu, facing, 30)) < 0)).toBe(true);
+        continue;
+      }
+      expect(facing).toBe(225);
+    }
   });
   test('the party drops its puddles in the top left', () => {
     for (const f of frames.filter(x => ['3', '4', '5'].includes(x.key))) for (const p of PLAYERS.filter(p => p !== 'tank')) expect(f.actors[p].x < 0 && f.actors[p].y < -40).toBe(true);
