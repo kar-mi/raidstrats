@@ -1,8 +1,9 @@
 <script lang="ts">
   import type { Phase } from '../../types';
-  import { encounterMedia } from '../../lib/EncounterMedia.svelte';
+  import { EncounterMedia, encounterMedia } from '../../lib/EncounterMedia.svelte';
   import { phaseAnchor } from '../../lib/StrategyView';
   import MechanicAnimation from '../animation/MechanicAnimation.svelte';
+  import CopyLinkButton from '../ui/CopyLinkButton.svelte';
   import Glyph from '../ui/Glyph.svelte';
   import DiagramFigure from './DiagramFigure.svelte';
 
@@ -21,7 +22,7 @@
 {#each phase.animations ?? [] as a (a.id)}
   <figure class="diagram anim-figure">
     <MechanicAnimation animation={a} paused={media.paused} bind:currentKey={media.keys[a.id]} bind:choices={media.choices[a.id]}/>
-    <figcaption>{a.caption}<button class="anim-enlarge" onclick={() => media.enlarge({ kind: 'animation', animation: a, startKey: media.keys[a.id] })} aria-label="Enlarge animation: {a.title}"><Glyph name="expand" size={16}/>Enlarge</button></figcaption>
+    <figcaption>{a.caption}<span class="anim-actions"><CopyLinkButton class="anim-action" href={() => EncounterMedia.href(a.id)} label={a.title}/><button class="anim-action" onclick={() => media.enlarge({ kind: 'animation', animation: a, startKey: media.keys[a.id] })} aria-label="Enlarge animation: {a.title}" title="Enlarge"><Glyph name="expand" size={16}/></button></span></figcaption>
   </figure>
 {/each}
 {#each phase.diagrams ?? [] as d}<DiagramFigure diagram={d}/>{/each}
@@ -53,19 +54,20 @@
       grid-template-columns: 1fr;
     }
   }
-  .anim-enlarge {
+  .anim-actions {
     display: flex;
-    align-items: center;
-    gap: 6px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .anim-actions :global(.anim-action) {
+    display: flex;
     background: #1c2a34;
     border: 1px solid #455a67;
     border-radius: 5px;
-    padding: 7px 10px;
+    padding: 7px;
     color: #c8d7df;
-    font-size: .75rem;
-    white-space: nowrap;
   }
-  .anim-enlarge:hover {
+  .anim-actions :global(.anim-action:hover) {
     background: #26394a;
   }
 </style>

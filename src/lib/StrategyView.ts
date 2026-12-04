@@ -1,4 +1,4 @@
-import type { Attack, Game, Phase, Strategy } from '../types';
+import type { Attack, Game, MechanicAnimation, Phase, Strategy } from '../types';
 import { tagNames } from './tags';
 
 /** DOM ids of a phase's and an attack's sections, shared by the page, its TOC and in-page links. */
@@ -31,6 +31,14 @@ export class StrategyView {
   unlockedAt(phase: Phase): Attack[] {
     const w = phase.hp?.length === 1 ? phase.hp[0] : undefined;
     return w && w.to === undefined ? this.attacks.filter(a => a.unlocksAt === w.from) : [];
+  }
+
+  /** The animation with this id in any of the strategy's phases, e.g. for a `?mechanic=` deep link. */
+  animation(id: string): MechanicAnimation | undefined {
+    for (const p of this.strategy.phases) {
+      const found = p.animations?.find(a => a.id === id);
+      if (found) return found;
+    }
   }
 
   /** The page outline, in the order the encounter page renders its sections. */

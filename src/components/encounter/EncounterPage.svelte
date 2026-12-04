@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { Encounter, Game, Raid, Strategy } from '../../types';
   import { EncounterMedia } from '../../lib/EncounterMedia.svelte';
   import { ScrollSpy } from '../../lib/ScrollSpy.svelte';
@@ -24,12 +25,13 @@
   const view = $derived(new StrategyView(strategy));
   const spy = new ScrollSpy();
   $effect(() => spy.observe(view.tocIds));
-  new EncounterMedia().provide();
+  const media = new EncounterMedia().provide();
+  media.syncFromUrl(untrack(() => view)); // ?mechanic= deep link
   // The first tag group (e.g. Type) labels the raid in the eyebrow.
   const raidType = $derived(resolveTags(game, raid.tags)[0]?.tag.name);
 
   $effect(() => {
-    const pop = () => { strategy = fromUrl(); };
+    const pop = () => { strategy = fromUrl(); media.syncFromUrl(new StrategyView(strategy)); };
     window.addEventListener('popstate', pop);
     return () => window.removeEventListener('popstate', pop);
   });
@@ -40,6 +42,7 @@
   });
 
   function selectStrategy(id: string) {
+    media.media = undefined; // the new URL below drops ?mechanic=
     strategy = encounter.strategies.find(s => s.id === id)!;
     history.pushState(null, '', `${encounterPath(raid, encounter)}?strategy=${id}`);
   }

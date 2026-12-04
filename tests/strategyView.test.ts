@@ -36,3 +36,19 @@ describe('StrategyView.toc', () => {
     ]);
   });
 });
+
+describe('StrategyView.animation', () => {
+  const anim = (id: string) => ({ id }) as unknown as NonNullable<Phase['animations']>[number];
+  const view = new StrategyView(strategy({
+    phases: [phase('orbs', { repeats: true, animations: [anim('wheel')] }), phase('bingo', { hp: [{ from: 50 }], animations: [anim('eye')] })],
+  }));
+
+  test('finds animations in repeating and timeline phases', () => {
+    expect(view.animation('wheel')?.id).toBe('wheel');
+    expect(view.animation('eye')?.id).toBe('eye');
+  });
+
+  test('returns undefined for an unknown id', () => {
+    expect(view.animation('bogus')).toBeUndefined();
+  });
+});

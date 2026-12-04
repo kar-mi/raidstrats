@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { encounterMedia } from '../../lib/EncounterMedia.svelte';
+  import { EncounterMedia, encounterMedia } from '../../lib/EncounterMedia.svelte';
   import MechanicAnimation from '../animation/MechanicAnimation.svelte';
+  import CopyLinkButton from '../ui/CopyLinkButton.svelte';
   import Glyph from '../ui/Glyph.svelte';
 
   const shared = encounterMedia();
@@ -9,8 +10,9 @@
   let dialog: HTMLDialogElement;
 
   $effect(() => {
-    if (!media) return;
-    dialog.showModal();
+    // Back/Forward can clear `media` while the dialog is still open.
+    if (!media) { if (dialog.open) dialog.close(); return; }
+    if (!dialog.open) dialog.showModal();
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = previous; };
@@ -21,7 +23,7 @@
 <dialog bind:this={dialog} class="image-dialog" aria-label="Enlarged strategy diagram" onclose={() => shared.close()} onclick={e => { if (e.target === e.currentTarget) dialog.close(); }}>
   {#if media}
     <!-- svelte-ignore a11y_autofocus (focus the close button when the modal opens) -->
-    <div class="dialog-toolbar"><span>{title}</span><button autofocus onclick={() => dialog.close()} aria-label="Close enlarged {media.kind === 'image' ? 'diagram' : 'animation'}"><Glyph name="close"/></button></div>
+    <div class="dialog-toolbar"><span>{title}</span><div class="dialog-actions">{#if media.kind === 'animation'}{@const id = media.animation.id}<CopyLinkButton class="copy-link" href={() => EncounterMedia.href(id)} label={media.animation.title}/>{/if}<button autofocus onclick={() => dialog.close()} aria-label="Close enlarged {media.kind === 'image' ? 'diagram' : 'animation'}"><Glyph name="close"/></button></div></div>
     {#if media.kind === 'image'}
       <img src={media.src} alt={media.alt}/>
     {:else}
@@ -51,6 +53,23 @@
     justify-content: space-between;
     gap: 20px;
     font-size: .875rem;
+  }
+  .dialog-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dialog-actions :global(.copy-link) {
+    display: inline-flex;
+    padding: 5px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: #8aa4b0;
+  }
+  .dialog-actions :global(.copy-link:hover) {
+    color: #d0e1e8;
+    background: #17232b;
   }
   @media (max-width: 760px) {
     .dialog-toolbar {
