@@ -127,7 +127,7 @@
           "roleNotes": [
             {
               "role": "Orb collectors",
-              "text": "DPS orbs: 1 north, 3 west, 7 east, 8 south."
+              "text": "DPS orbs: 1 north, 3 west, 7 east, 9 south."
             }
           ],
           "animations": ["bingo-1-movement"]
@@ -174,7 +174,7 @@
           "roleNotes": [
             {
               "role": "Orb collectors",
-              "text": "DPS orbs: 1 north-west, 7 north-east, 8 south-east, 3 south-west."
+              "text": "DPS orbs: 1 north-west, 7 north-east, 9 south-east, 3 south-west."
             }
           ],
           "animations": ["bingo-2-movement"]

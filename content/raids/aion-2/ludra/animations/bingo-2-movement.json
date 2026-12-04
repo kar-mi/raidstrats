@@ -14,8 +14,8 @@
     { "id": "p5", "kind": "player", "label": "5", "role": "tank" },
     { "id": "p6", "kind": "player", "label": "6", "role": "healer" },
     { "id": "p7", "kind": "player", "label": "7", "role": "dps" },
-    { "id": "p8", "kind": "player", "label": "8", "role": "dps" },
-    { "id": "p9", "kind": "player", "label": "9", "role": "healer" },
+    { "id": "p8", "kind": "player", "label": "9", "role": "dps" },
+    { "id": "p9", "kind": "player", "label": "8", "role": "healer" },
     { "id": "p10", "kind": "player", "label": "10", "role": "tank" }
   ],
   "stops": [
