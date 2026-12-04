@@ -164,18 +164,15 @@ describe('arena split', () => {
     expect(frames.every(f => PLAYERS.every(p => f.actors[p].y < 0))).toBe(true);
     for (const f of frames.slice(1)) expect(f.actors.rahu.x > 0 && f.actors.rahu.y < -50).toBe(true);
   });
-  test('the tank keeps Rahu facing into the open, back to the wall, except while dropping puddles and for the line cleave', () => {
-    for (const f of frames.slice(1)) {
-      const facing = f.actors.rahu.facing!;
-      if (['3', '4', '5'].includes(f.key)) continue;
-      if (of(f, 'band').some(b => b.width === 14)) {
-        // The line cleave points into a strip, not across the party.
-        const line = of(f, 'band').find(b => b.width === 14)!;
-        expect(strips(f).some(s => bandClearance(s, lineEnd(f.actors.rahu, line.to, false)) < 0 || bandClearance(s, toward(f.actors.rahu, facing, 30)) < 0)).toBe(true);
-        continue;
-      }
-      expect(facing).toBe(225);
-    }
+  test('the tank keeps Rahu facing into the open, back to the wall, except while dropping puddles', () => {
+    for (const f of frames.slice(1).filter(f => !['3', '4', '5'].includes(f.key))) expect(f.actors.rahu.facing).toBe(225);
+  });
+  test('the line cleave ends inside the other strip', () => {
+    const f = frames.find(f => of(f, 'band').some(b => b.width === 14))!;
+    const line = of(f, 'band').find(b => b.width === 14)!;
+    const end = line.to as Point;
+    const [, nwse] = strips(f);
+    expect(bandClearance(nwse, end)).toBeLessThan(0);
   });
   test('the party drops its puddles in the top left', () => {
     for (const f of frames.filter(x => ['3', '4', '5'].includes(x.key))) for (const p of PLAYERS.filter(p => p !== 'tank')) expect(f.actors[p].x < 0 && f.actors[p].y < -40).toBe(true);

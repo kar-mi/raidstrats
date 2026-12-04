@@ -1750,16 +1750,7 @@
       "id": "11",
       "label": "5. Line cleave",
       "moveMs": 400,
-      "caption": "The last slash is a line through the tank. The tank steps to the side, so the line points into the purple strip instead of across the party.",
-      "actors": {
-        "rahu": {
-          "facing": 135
-        },
-        "tank": {
-          "x": 30.1,
-          "y": -55.9
-        }
-      },
+      "caption": "The last slash is a line through the tank. The tank stays put, so the line runs into the far purple strip and Rahu keeps his back to the wall. The party stays off the line.",
       "effects": [
         {
           "kind": "band",
@@ -1931,8 +1922,8 @@
             "y": -70
           },
           "to": {
-            "x": 107.9,
-            "y": 21.9
+            "x": -30.7,
+            "y": -23.3
           },
           "width": 14,
           "tone": "red"
@@ -1943,11 +1934,8 @@
       "id": "12",
       "label": "6. Lasers",
       "moveMs": 1600,
-      "caption": "The tank goes back, so Rahu's back is to the wall again. Lasers sweep behind him and a half circle hits in front. Stand in front, just outside it.",
+      "caption": "Lasers sweep behind Rahu and a half circle hits in front. Stand in front, just outside it.",
       "actors": {
-        "rahu": {
-          "facing": 225
-        },
         "tank": {
           "x": 16,
           "y": -40

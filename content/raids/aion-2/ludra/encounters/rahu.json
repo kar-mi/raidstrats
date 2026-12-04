@@ -115,7 +115,7 @@
             "Rahu uses a set of attacks inside the split arena, which must be resolved there. The animation shows one way to do it; adjust baits and tank movement to your group."
           ],
           "roleNotes": [
-            { "role": "Tank", "text": "Keep Rahu's back to the wall so his attacks point into the open. Only turn him to aim the line cleave into a strip." }
+            { "role": "Tank", "text": "Keep Rahu's back to the wall so his attacks point into the open, and the line cleave runs into the far strip." }
           ],
           "animations": ["rahu-arena-split"]
         },

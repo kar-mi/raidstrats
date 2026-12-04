@@ -215,8 +215,10 @@ function arenaSplit(): MechanicAnimation {
     atSpots(spots).map(at => ({ kind: 'puddle', at, r: PUDDLE_R, ...(steady || i < n - 1 ? { steady: true } : {}) })));
   // While the tank drops its puddles, Rahu follows it towards the corner.
   const chase = pt(4, -66);
-  const tankBack = toward(R, 225, 20), tankSide = toward(R, 135, 20);
+  const tankBack = toward(R, 225, 20);
   const FACING = 225;
+  /** The line cleave ends inside the far (north-west to south-east) strip. */
+  const LINE_CLEAVE = 66;
   const slash = (): AnimEffect => ({ kind: 'cone', from: 'rahu', to: 'tank', stage: 'strike', angle: 50, r: 40 });
   // With Rahu facing south-west, the party waits on his north-east side, away from the slashes.
   const behind: Spots = [[tankBack.x, tankBack.y], ...around(R, [45, 90], 22), ...around(R, [315, 270], 20)];
@@ -281,14 +283,13 @@ function arenaSplit(): MechanicAnimation {
       }),
       stop({
         id: '11', label: '5. Line cleave', moveMs: 400,
-        caption: 'The last slash is a line through the tank. The tank steps to the side, so the line points into the purple strip instead of across the party.',
-        actors: { rahu: { facing: 135 }, tank: tankSide },
-        effects: [{ kind: 'band', from: R, to: toward(R, 135, 130), width: 14, tone: 'red' }],
+        caption: 'The last slash is a line through the tank. The tank stays put, so the line runs into the far purple strip and Rahu keeps his back to the wall. The party stays off the line.',
+        effects: [{ kind: 'band', from: R, to: toward(R, FACING, LINE_CLEAVE), width: 14, tone: 'red' }],
       }),
       stop({
         id: '12', label: '6. Lasers', moveMs: 1600,
-        caption: 'The tank goes back, so Rahu\'s back is to the wall again. Lasers sweep behind him and a half circle hits in front. Stand in front, just outside it.',
-        actors: { rahu: { facing: FACING }, ...place(front) },
+        caption: 'Lasers sweep behind Rahu and a half circle hits in front. Stand in front, just outside it.',
+        actors: place(front),
         effects: [
           { kind: 'beam', from: 'rahu', fromDeg: 135, toDeg: 45 },
           { kind: 'beam', from: 'rahu', fromDeg: 315, toDeg: 405 },
