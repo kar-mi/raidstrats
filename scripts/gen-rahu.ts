@@ -70,7 +70,7 @@ function eye(): MechanicAnimation {
         id: '2', label: 'Jump',
         caption: 'Rahu jumps to the middle and hits the area around him.',
         actors: { rahu: pt(0, 0) },
-        effects: [{ kind: 'puddle', at: 'rahu', r: 28 }],
+        effects: [{ kind: 'puddle', at: 'rahu', r: 18 }],
       },
       {
         id: '3', label: 'Bait', moveMs: 1600, cast: timer(5, 2),
@@ -156,8 +156,8 @@ function wheel(): MechanicAnimation {
     const slice = h * 30, r = RADII[h];
     if (h > 0) group = dodge(group, slice, r, SPREAD + 6.5);
     const round = h < 4 ? 1 : 2, band = h % 4;
-    const area: AnimEffect = band === 0 ? { kind: 'puddle', at: pt(0, 0), r: outer } : { kind: 'donut', inner, ...(outer < 100 ? { outer } : {}) };
-    const slices: AnimEffect[] = [slice, slice + 180].map(deg => ({ kind: 'cone', from: 'rahu', to: polar(deg % 360, 50), stage: 'strike', angle: 30, tone: 'red' }));
+    const area: AnimEffect = band === 0 ? { kind: 'puddle', at: pt(0, 0), r: outer, tone: 'yellow' } : { kind: 'donut', inner, ...(outer < 100 ? { outer } : {}), tone: 'yellow' };
+    const slices: AnimEffect[] = [slice, slice + 180].map(deg => ({ kind: 'cone', from: 'rahu', to: polar(deg % 360, 50), stage: 'strike', angle: 30, tone: 'yellow' }));
     const captions = [
       'Two opposite pizza slices hit from Rahu, then hit again 30 degrees further clockwise each time. The circle hits the middle. R1 gets the stack marker.',
       'Right behind the circle, everyone runs in and stacks on R1. The first donut hits outside you.',
@@ -178,7 +178,7 @@ function wheel(): MechanicAnimation {
   return {
     id: 'rahu-wheel',
     title: 'Wheel of Torment: step by step',
-    caption: 'Top-down view of the arena. Yellow, then red: the pizza slices and the circle and donuts. Yellow circle: the stack marker on R1.',
+    caption: 'Top-down view of the arena. Yellow, flashing white as they hit: the pizza slices and the circle and donuts. Small yellow circle: the stack marker on R1.',
     actors: [RAHU, ...PLAYERS],
     stops: [
       {

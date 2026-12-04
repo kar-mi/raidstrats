@@ -57,7 +57,7 @@
       {#snippet floor()}
         {#each frame.effects as e}
           {#if e.kind === 'tiles' && e.tone !== 'bait' && grid}<Tiles effect={e} {grid} alpha={moment.effectAlpha}/>
-          {:else if e.kind === 'donut'}<Donut effect={e} clip="arena-{uid}"/>{/if}
+          {:else if e.kind === 'donut'}<Donut effect={e} clip="arena-{uid}" flash={moment.areaFlash}/>{/if}
         {/each}
       {/snippet}
     </Arena>
@@ -75,7 +75,7 @@
       {:else if e.kind === 'orb'}<Orb at={player.at(e.at)} color={e.color} eye={e.eye} order={e.order}/>
       {:else if e.kind === 'slice'}<Slice effect={e} from={player.at(e.from)} {moment} clip="arena-{uid}"/>
       {:else if e.kind === 'shot'}<Shot from={player.at(e.from)} to={player.at(e.to)} alpha={moment.shotAlpha}/>
-      {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} tone={e.tone} alpha={e.steady ? 1 : moment.puddleAlpha}/>
+      {:else if e.kind === 'puddle'}<Puddle at={player.at(e.at)} r={e.r} tone={e.tone} alpha={e.steady || e.tone === 'yellow' ? 1 : moment.puddleAlpha} flash={moment.areaFlash}/>
       {:else if e.kind === 'arrow'}<Arrow from={player.at(e.from)} to={player.at(e.to)} alpha={moment.arrowAlpha} marker="head-{uid}"/>
       {/if}
     {/each}

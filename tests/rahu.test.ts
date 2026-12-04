@@ -93,13 +93,13 @@ describe('wheel of torment', () => {
     for (const f of frames.slice(0, 2)) for (const p of PLAYERS) for (const q of PLAYERS) if (p < q) expect(dist(f.actors[p], f.actors[q])).toBeGreaterThan(2 * TOKEN);
   });
   test('the circle and donuts go out twice', () => {
-    const hits = frames.flatMap(f => [...of(f, 'puddle').filter(c => !c.tone).map(() => 0), ...of(f, 'donut').map(d => d.inner)]);
+    const hits = frames.flatMap(f => [...of(f, 'puddle').filter(c => c.tone === 'yellow').map(() => 0), ...of(f, 'donut').map(d => d.inner)]);
     expect(hits).toEqual([0, 40, 62, 82, 0, 40, 62, 82]);
   });
   test('players are outside the circle and donuts when they hit', () => {
     for (const f of frames) for (const p of PLAYERS) {
       const r = Math.hypot(f.actors[p].x, f.actors[p].y);
-      for (const c of of(f, 'puddle').filter(c => !c.tone)) expect(r).toBeGreaterThan(c.r! + TOKEN);
+      for (const c of of(f, 'puddle').filter(c => c.tone === 'yellow')) expect(r).toBeGreaterThan(c.r! + TOKEN);
       for (const d of of(f, 'donut')) expect(r < d.inner - TOKEN || r > (d.outer ?? 100) + TOKEN).toBe(true);
     }
   });

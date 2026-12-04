@@ -1,7 +1,7 @@
 {
   "id": "feeding-time-flow",
   "title": "Feeding Time: step by step",
-  "caption": "Top-down view of the arena. Use the a and b buttons on steps 2 and 6 to compare a hit and a miss.",
+  "caption": "Top-down view of the arena.",
   "actors": [
     { "id": "rahu", "kind": "boss", "label": "Rahu", "small": true },
     { "id": "pred-n", "kind": "add", "label": "P" },
@@ -36,23 +36,10 @@
       "id": "2",
       "label": "Eye on M",
       "caption": "M gets the eye and lines up Rahu and the north predator. The line hits after 5 seconds: dodge in place with Space, or tank it.",
-      "actors": { "melee": { "x": 0, "y": -34, "marker": "eye" } },
-      "effects": [{ "kind": "arrow", "from": { "x": -36, "y": 34 }, "to": { "x": -3, "y": -30 } }],
-      "variants": [
-        {
-          "id": "a",
-          "label": "Hit",
-          "caption": "The line kills the predator.",
-          "actors": { "pred-n": { "dead": true } },
-          "effects": [{ "kind": "line", "from": "rahu", "to": "melee", "extend": true, "castMs": 5000, "result": "hit" }]
-        },
-        {
-          "id": "b",
-          "label": "Miss",
-          "caption": "M moved as the line locked, so it misses and the predator survives.",
-          "actors": { "melee": { "x": 14, "y": -32 } },
-          "effects": [{ "kind": "line", "from": "rahu", "to": "melee", "extend": true, "castMs": 5000, "result": "miss" }]
-        }
+      "actors": { "melee": { "x": 0, "y": -34, "marker": "eye" }, "pred-n": { "dead": true } },
+      "effects": [
+        { "kind": "arrow", "from": { "x": -36, "y": 34 }, "to": { "x": -3, "y": -30 } },
+        { "kind": "line", "from": "rahu", "to": "melee", "extend": true, "castMs": 5000, "result": "hit" }
       ]
     },
     {
@@ -96,18 +83,8 @@
     {
       "id": "6",
       "label": "Feeding Time ends",
-      "caption": "Feeding Time ends.",
-      "actors": { "tank": { "x": -26, "y": 22, "marker": null } },
-      "variants": [
-        { "id": "a", "label": "All down", "caption": "All four predators died." },
-        {
-          "id": "b",
-          "label": "One survived",
-          "caption": "The predator missed on step 2b leaves a puddle.",
-          "actors": { "pred-n": { "dead": false } },
-          "effects": [{ "kind": "puddle", "at": "pred-n" }]
-        }
-      ]
+      "caption": "Feeding Time ends. Any predator a line missed leaves a puddle now.",
+      "actors": { "tank": { "x": -26, "y": 22, "marker": null } }
     }
   ]
 }

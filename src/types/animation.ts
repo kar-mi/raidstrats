@@ -16,7 +16,7 @@ export interface ActorState { x?: number; y?: number; hidden?: boolean; dead?: b
 
 export interface LineEffect { kind: 'line'; from: string; to: string; extend?: boolean; castMs?: number; result?: 'hit' | 'miss' }
 /** Red by default; `tone: 'bait'` is yellow and `'safe'` green. `steady` keeps it at full strength instead of fading in each step. */
-export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number; tone?: 'bait' | 'safe'; steady?: boolean }
+export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number; tone?: 'bait' | 'safe' | 'yellow'; steady?: boolean }
 export interface ArrowEffect { kind: 'arrow'; from: Point | string; to: Point | string }
 /** Cells like "A1": column letter west→east, row number north→south. Grid arenas only. */
 export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' }
@@ -45,7 +45,7 @@ export interface SweepEffect { kind: 'sweep'; from: Point; to: Point; gaps?: num
 export interface BeamEffect { kind: 'beam'; from: Point | string; fromDeg: number; toDeg: number; durMs?: number }
 
 /** A danger ring around `at` (default the arena centre), between radius `inner` and `outer` (default the arena edge), red by default. Round arenas only. */
-export interface DonutEffect { kind: 'donut'; inner: number; outer?: number; at?: Point; tone?: 'purple' }
+export interface DonutEffect { kind: 'donut'; inner: number; outer?: number; at?: Point; tone?: 'purple' | 'yellow' }
 /** A tornado travelling from `from` to `to`. */
 export interface TornadoEffect { kind: 'tornado'; from: Point; to: Point; durMs?: number }
 /**
@@ -53,10 +53,10 @@ export interface TornadoEffect { kind: 'tornado'; from: Point; to: Point; durMs?
  * `stage: 'telegraph'`: a yellow cone fills outward from its source, up to `fill` of its length (default 1).
  * `stage: 'strike'`: the yellow cone starts `fill` full (default 1) and finishes filling while actors move out, then it strikes.
  * `stage: 'follow'`: shown for the whole step, turning with whoever it is aimed at.
- * `tone: 'red'` draws the warning in red instead of yellow.
+ * `tone: 'red'` draws the warning in red instead of yellow. `tone: 'yellow'` keeps the strike yellow and flashes it white.
  * Aim a strike at a point so it doesn't follow the baiter as they leave.
  */
-export interface ConeEffect { kind: 'cone'; from: Point | string; to: Point | string; stage: 'telegraph' | 'strike' | 'follow'; tone?: 'red'; angle?: number; r?: number; fill?: number; chargeMs?: number }
+export interface ConeEffect { kind: 'cone'; from: Point | string; to: Point | string; stage: 'telegraph' | 'strike' | 'follow'; tone?: 'red' | 'yellow'; angle?: number; r?: number; fill?: number; chargeMs?: number }
 
 /** A white slice from `from`, `angle` degrees wide (default 30), whose middle turns between two compass bearings while actors move. Equal bearings make it fade in on arrival. */
 export interface SliceEffect { kind: 'slice'; from: Point | string; fromDeg: number; toDeg: number; angle?: number }

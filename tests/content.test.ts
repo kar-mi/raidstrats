@@ -48,12 +48,12 @@ describe('mechanic animations', () => {
   test('a valid animation passes', () => { const c = clone(); expect(find(c).animations![0].stops.length).toBeGreaterThan(1); expect(() => validateCatalog(c)).not.toThrow(); });
   test.each([
     ['unknown actor id', (a: MechanicAnimation) => { a.stops[1].actors!.nobody = { x: 0 }; }],
-    ['unknown actor in a line', (a: MechanicAnimation) => { a.stops[1].variants![0].effects = [{ kind: 'line', from: 'rahu', to: 'nobody' }]; }],
+    ['unknown actor in a line', (a: MechanicAnimation) => { a.stops[1].effects = [{ kind: 'line', from: 'rahu', to: 'nobody' }]; }],
     ['duplicate stop id', (a: MechanicAnimation) => { a.stops[1].id = a.stops[0].id; }],
     ['bad actor kind', (a: MechanicAnimation) => { (a.actors[0] as { kind: string }).kind = 'dragon'; }],
     ['non-finite coordinate', (a: MechanicAnimation) => { a.stops[0].actors!.rahu = { x: Infinity }; }],
     ['negative duration', (a: MechanicAnimation) => { a.stops[0].holdMs = -1; }],
-    ['a single variant', (a: MechanicAnimation) => { a.stops[1].variants = a.stops[1].variants!.slice(0, 1); }],
+    ['a single variant', (a: MechanicAnimation) => { a.stops[1].variants = [{ id: 'a', label: 'A', caption: 'A' }]; }],
     ['empty stops', (a: MechanicAnimation) => { a.stops = []; }],
     ['tiles without a grid', (a: MechanicAnimation) => { delete a.grid; a.stops[0].effects = [{ kind: 'tiles', tone: 'miss', cells: ['A1'] }]; }],
     ['a cell off the grid', (a: MechanicAnimation) => { a.grid = 6; a.stops[0].effects = [{ kind: 'tiles', tone: 'miss', cells: ['G1'] }]; }],

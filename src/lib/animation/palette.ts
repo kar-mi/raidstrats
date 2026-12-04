@@ -15,6 +15,7 @@ export const palette = {
   dangerLight: '#ff8a80',
   dangerPale: '#ffb4ac',
   impact: '#fff3e0',
+  flash: '#ffffff',
   miss: '#b5413d',
   bait: '#f2c94c',
   safe: '#3f6bd6',

@@ -8,6 +8,7 @@
 
   let { effect, from, to, moment, clip }: { effect: ConeEffect; from: Point; to: Point; moment: Moment; clip: string } = $props();
   const s = $derived(moment.cone(effect.stage, effect.fill, effect.chargeMs));
+  const yellow = $derived(effect.tone === 'yellow');
   const warn = $derived(effect.tone === 'red' ? palette.danger : palette.bait);
   const end = $derived(lineEnd(from, to, true));
   const len = $derived(effect.r ?? Math.hypot(end.x - from.x, end.y - from.y));
@@ -22,7 +23,7 @@
     <path d={front} fill={effect.tone === 'red' ? palette.danger : palette.telegraph} fill-opacity={0.6 * s.telegraph}/>
   {/if}
   {#if s.hit > 0}
-    <path d={full} fill={palette.danger} fill-opacity={0.4 * s.hit} stroke={palette.dangerLight} stroke-opacity={0.8 * s.hit} stroke-width=".6"/>
-    {#if s.flash > 0}<path d={full} fill={palette.impact} fill-opacity={0.8 * s.flash}/>{/if}
+    <path d={full} fill={yellow ? palette.bait : palette.danger} fill-opacity={0.4 * s.hit} stroke={yellow ? palette.bait : palette.dangerLight} stroke-opacity={0.8 * s.hit} stroke-width=".6"/>
+    {#if s.flash > 0}<path d={full} fill={yellow ? palette.flash : palette.impact} fill-opacity={0.8 * s.flash}/>{/if}
   {/if}
 </g>

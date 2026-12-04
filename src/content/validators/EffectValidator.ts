@@ -18,7 +18,7 @@ export class EffectValidator {
     puddle: (e, p) => {
       this.target(e.at, `${p}.at`);
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
-      if (e.tone !== undefined) this.v.oneOf(e.tone, ['bait', 'safe'], `${p}.tone`, 'expected bait or safe');
+      if (e.tone !== undefined) this.v.oneOf(e.tone, ['bait', 'safe', 'yellow'], `${p}.tone`, 'expected bait, safe or yellow');
       this.v.optionalBoolean(e.steady, `${p}.steady`);
     },
     arrow: (e, p) => {
@@ -74,7 +74,7 @@ export class EffectValidator {
       const inner = this.v.positive(e.inner, `${p}.inner`);
       if (e.outer !== undefined && this.v.number(e.outer, `${p}.outer`) <= inner) this.v.fail(`${p}.outer`, 'expected more than inner');
       if (e.at !== undefined) this.point(e.at, `${p}.at`);
-      this.purple(e.tone, `${p}.tone`);
+      if (e.tone !== undefined) this.v.oneOf(e.tone, ['purple', 'yellow'], `${p}.tone`, 'expected purple or yellow');
     },
     tornado: (e, p) => {
       this.point(e.from, `${p}.from`);
@@ -85,7 +85,7 @@ export class EffectValidator {
       this.target(e.from, `${p}.from`);
       this.target(e.to, `${p}.to`);
       this.v.oneOf(e.stage, ['telegraph', 'strike', 'follow'], `${p}.stage`, 'expected telegraph, strike or follow');
-      if (e.tone !== undefined) this.v.oneOf(e.tone, ['red'], `${p}.tone`, 'expected red');
+      if (e.tone !== undefined) this.v.oneOf(e.tone, ['red', 'yellow'], `${p}.tone`, 'expected red or yellow');
       if (e.angle !== undefined && this.v.positive(e.angle, `${p}.angle`) > 360) this.v.fail(`${p}.angle`, 'expected at most 360');
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
       if (e.fill !== undefined) {
