@@ -44,7 +44,7 @@ describe('read API', () => {
   test('rejects writes', async () => { const r = call('/api/library', 'POST'); expect(r.status).toBe(405); expect(r.headers.get('Allow')).toBe('GET'); expect((await r.json()).error.code).toBe('METHOD_NOT_ALLOWED'); });
 });
 describe('mechanic animations', () => {
-  const find = (c: Catalog) => c.raids.flatMap(r => r.encounters).flatMap(e => e.strategies).flatMap(s => s.phases).find(p => p.animations?.length)!;
+  const find = (c: Catalog) => c.raids.flatMap(r => r.encounters).flatMap(e => e.strategies).flatMap(s => s.phases).find(p => p.animations?.some(a => a.id === 'feeding-time-flow'))!;
   test('a valid animation passes', () => { const c = clone(); expect(find(c).animations![0].stops.length).toBeGreaterThan(1); expect(() => validateCatalog(c)).not.toThrow(); });
   test.each([
     ['unknown actor id', (a: MechanicAnimation) => { a.stops[1].actors!.nobody = { x: 0 }; }],
@@ -77,6 +77,7 @@ describe('mechanic animations', () => {
     ['a cone wider than a circle', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank', stage: 'telegraph', angle: 400 }]; }],
     ['a cone with no stage', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank' } as AnimEffect]; }],
     ['an orb with an unknown color', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'orb', at: { x: 0, y: 0 }, color: 'green' as 'red' }]; }],
+    ['a bad band tone', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'band', from: { x: 0, y: 0 }, to: { x: 0, y: 50 }, tone: 'green' as 'red' }]; }],
     ['an unknown player color',(a: MechanicAnimation) => { a.stops[0].actors = { rahu: { color: 'green' as 'red' } }; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });
 });

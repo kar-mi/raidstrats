@@ -7,7 +7,7 @@
       "id": "standard",
       "name": "Standard",
       "overview": "Rahu is boss 1A, fought by party 1 at the same time as party 2 fights Ketu. His basic attacks and recurring mechanics are covered below.",
-      "updated": "2026-11-20",
+      "updated": "2026-12-04",
       "reminders": [],
       "attacks": [
         {
@@ -68,7 +68,8 @@
               "text": "Bait the line away from the party, wait for it to lock (about 2 seconds), then return behind the boss."
             },
             { "role": "Everyone else", "text": "Stay tucked behind Rahu, the only safe spot." }
-          ]
+          ],
+          "animations": ["rahu-eye"]
         },
         {
           "id": "bomb-defusal",
@@ -98,7 +99,8 @@
             "When it expires, a jumpable ring expands outward from each donut.",
             "Rahu can cleave the tank afterwards, so tank and melee group together, and ranged group together.",
             "Ranged players stand some distance from the melee group, so each group can jump over the other group's expanding ring."
-          ]
+          ],
+          "animations": ["rahu-donut-rings"]
         },
         {
           "id": "wheel-of-torment",
@@ -114,7 +116,8 @@
           ],
           "roleNotes": [
             { "role": "Healers", "text": "Be ready to heal through the expanding circle so everyone arrives healthy for the stack." }
-          ]
+          ],
+          "animations": ["rahu-wheel"]
         },
         {
           "id": "arena-split",
@@ -136,7 +139,8 @@
               "role": "Tank",
               "text": "After the Triple Slash, turn Rahu so his back faces the edge, giving the party more room for the lasers."
             }
-          ]
+          ],
+          "animations": ["rahu-arena-split"]
         },
         {
           "id": "feeding-time",

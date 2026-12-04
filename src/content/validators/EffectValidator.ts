@@ -39,7 +39,11 @@ export class EffectValidator {
       this.v.optionalBoolean(e.eye, `${p}.eye`);
       if (e.order !== undefined) this.v.integer(e.order, `${p}.order`, 1, 9);
     },
-    band: (e, p) => this.band(e, p),
+    band: (e, p) => {
+      this.band(e, p);
+      if (e.tone !== undefined) this.v.oneOf(e.tone, ['red'], `${p}.tone`, 'expected red');
+      this.v.optionalBoolean(e.steady, `${p}.steady`);
+    },
     lightning: (e, p) => {
       this.band(e, p);
       this.v.oneOf(e.hit, ['line', 'outside'], `${p}.hit`, 'expected line or outside');

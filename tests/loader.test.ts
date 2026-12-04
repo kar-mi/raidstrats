@@ -23,7 +23,7 @@ describe('raid folders', () => {
     const raid = (await load()).raids[0];
     expect(raid.encounters.map(e => e.id)).toEqual(['rahu', 'ketu', 'ludra']);
     const animation = raid.encounters[0].strategies[0].phases.flatMap(p => p.animations ?? [])[0];
-    expect(animation.id).toBe('feeding-time-flow');
+    expect(animation.id).toBe('rahu-eye');
     expect(animation.stops.length).toBeGreaterThan(1);
   });
   test('rejects an unknown animation id', async () => {

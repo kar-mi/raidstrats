@@ -21,7 +21,8 @@ export interface ArrowEffect { kind: 'arrow'; from: Point | string; to: Point | 
 export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' }
 /** Blue by default. `eye` draws an eye on it; `order` numbers it. */
 export interface OrbEffect { kind: 'orb'; at: Point | string; color?: PlayerColor; eye?: boolean; order?: number }
-export interface BandEffect { kind: 'band'; from: Point; to: Point; width?: number }
+/** A strip from `from` to `to`. Yellow by default; `tone: 'red'` marks a danger area. `steady` keeps it at full strength instead of fading in each step. */
+export interface BandEffect { kind: 'band'; from: Point; to: Point; width?: number; tone?: 'red'; steady?: boolean }
 /**
  * A lightning line across the round arena. `hit: 'line'`: a yellow telegraph charges, flashes purple and leaves a purple line on the ground.
  * `hit: 'outside'`: that purple line is still down while actors move in, then the arena outside it flashes purple. Works on round and square (grid) arenas.

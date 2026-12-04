@@ -67,7 +67,7 @@
     {/each}
     {#each frame.effects as e}
       {#if e.kind === 'ring'}<Ring effect={e} {moment}/>
-      {:else if e.kind === 'band'}<Band effect={e} alpha={moment.effectAlpha}/>
+      {:else if e.kind === 'band'}<Band effect={e} alpha={e.steady ? 1 : moment.effectAlpha} clip="arena-{uid}"/>
       {:else if e.kind === 'lightning'}<Lightning effect={e} {moment} clip="arena-{uid}" square={grid?.wall}/>
       {:else if e.kind === 'sweep'}<Sweep effect={e} {moment} clip="arena-{uid}" reach={grid ? grid.wall * Math.SQRT2 : undefined}/>
       {:else if e.kind === 'beam'}<Beam effect={e} from={player.at(e.from)} {moment} clip="arena-{uid}"/>
@@ -106,7 +106,8 @@
     {#each animation.actors as a (a.id)}
       {@const state = frame.actors[a.id]}
       {#if state.facing !== undefined && !state.hidden}
-        <path d="M-3.5-5 0-12 3.5-5Z" transform="translate({player.positions[a.id].x} {player.positions[a.id].y}) rotate({state.facing})" fill={palette.facing} stroke={palette.outline} stroke-width=".6"/>
+        <!-- A boss's pointer sits just outside its larger token. -->
+        <path d={a.kind === 'boss' ? 'M-4-15 0-22 4-15Z' : 'M-3.5-5 0-12 3.5-5Z'} transform="translate({player.positions[a.id].x} {player.positions[a.id].y}) rotate({state.facing})" fill={palette.facing} stroke={palette.outline} stroke-width=".6"/>
       {/if}
     {/each}
   </svg>

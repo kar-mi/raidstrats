@@ -5,7 +5,9 @@
   import { bandPoints } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 
-  let { effect, alpha }: { effect: BandEffect; alpha: number } = $props();
+  let { effect, alpha, clip }: { effect: BandEffect; alpha: number; clip: string } = $props();
+  const fill = $derived(effect.tone === 'red' ? palette.danger : palette.bait);
+  const stroke = $derived(effect.tone === 'red' ? palette.dangerLight : palette.bait);
 </script>
 
-<polygon points={bandPoints(effect.from, effect.to, effect.width)} fill={palette.bait} fill-opacity={0.32 * alpha} stroke={palette.bait} stroke-opacity={0.6 * alpha} stroke-width=".6"/>
+<polygon clip-path="url(#{clip})" points={bandPoints(effect.from, effect.to, effect.width)} {fill} fill-opacity={0.32 * alpha} {stroke} stroke-opacity={0.6 * alpha} stroke-width=".6"/>
