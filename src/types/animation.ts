@@ -5,7 +5,8 @@ export type ActorKind = 'boss' | 'player' | 'add' | 'crystal';
 export type Role = 'tank' | 'healer' | 'dps';
 export type PlayerColor = 'red' | 'blue';
 
-export interface AnimActor { id: string; kind: ActorKind; label: string; role?: Role }
+/** `small` draws a boss with a smaller circle. */
+export interface AnimActor { id: string; kind: ActorKind; label: string; role?: Role; small?: boolean }
 
 /**
  * Per-stop actor state. Anything left out keeps its state from the previous stop.
@@ -21,15 +22,15 @@ export interface ArrowEffect { kind: 'arrow'; from: Point | string; to: Point | 
 export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' }
 /** Blue by default. `eye` draws an eye on it; `order` numbers it. */
 export interface OrbEffect { kind: 'orb'; at: Point | string; color?: PlayerColor; eye?: boolean; order?: number }
-/** A strip from `from` to `to`. Yellow by default; `tone: 'red'` marks a danger area. `steady` keeps it at full strength instead of fading in each step. */
-export interface BandEffect { kind: 'band'; from: Point; to: Point; width?: number; tone?: 'red'; steady?: boolean }
+/** A strip from `from` to `to`. Yellow by default, or red or purple. `steady` keeps it at full strength instead of fading in each step. */
+export interface BandEffect { kind: 'band'; from: Point; to: Point; width?: number; tone?: 'red' | 'purple'; steady?: boolean }
 /**
  * A lightning line across the round arena. `hit: 'line'`: a yellow telegraph charges, flashes purple and leaves a purple line on the ground.
  * `hit: 'outside'`: that purple line is still down while actors move in, then the arena outside it flashes purple. Works on round and square (grid) arenas.
  */
 export interface LightningEffect { kind: 'lightning'; from: Point; to: Point; width?: number; hit: 'line' | 'outside'; chargeMs?: number }
-/** An expanding ring. `delayMs` holds it back after actors arrive, so several rings can go out one after another. */
-export interface RingEffect { kind: 'ring'; at: Point; r: number; durMs?: number; delayMs?: number }
+/** An expanding ring, red by default. `delayMs` holds it back after actors arrive, so several rings can go out one after another. */
+export interface RingEffect { kind: 'ring'; at: Point; r: number; durMs?: number; delayMs?: number; tone?: 'purple' }
 
 /**
  * A wall at right angles to its travel, spanning the arena, whose centre moves from `from` to `to`.
@@ -43,8 +44,8 @@ export interface SweepEffect { kind: 'sweep'; from: Point; to: Point; gaps?: num
  */
 export interface BeamEffect { kind: 'beam'; from: Point | string; fromDeg: number; toDeg: number; durMs?: number }
 
-/** A danger ring around `at` (default the arena centre), between radius `inner` and `outer` (default the arena edge). Round arenas only. */
-export interface DonutEffect { kind: 'donut'; inner: number; outer?: number; at?: Point }
+/** A danger ring around `at` (default the arena centre), between radius `inner` and `outer` (default the arena edge), red by default. Round arenas only. */
+export interface DonutEffect { kind: 'donut'; inner: number; outer?: number; at?: Point; tone?: 'purple' }
 /** A tornado travelling from `from` to `to`. */
 export interface TornadoEffect { kind: 'tornado'; from: Point; to: Point; durMs?: number }
 /**
@@ -76,8 +77,8 @@ export interface AnimOption { id: string; label: string; choices: { id: string; 
 /** Applied on top of its stop when every option in `when` has the given choice selected. Its caption is appended to the stop's. */
 export interface AnimCase { when: Record<string, string>; caption?: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }
 
-/** A small countdown bar beneath the actor `under` that runs from `fromS` to `toS` seconds left, out of `totalS`, while actors move. */
-export interface AnimCast { label: string; fromS: number; toS: number; totalS: number; under: string }
+/** A small countdown bar beneath the actor `under` (or over it, with `above`) that runs from `fromS` to `toS` seconds left, out of `totalS`, while actors move. */
+export interface AnimCast { label: string; fromS: number; toS: number; totalS: number; under: string; above?: boolean }
 
 export interface AnimStop {
   id: string;

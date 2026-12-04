@@ -8,7 +8,7 @@ const pt = (x: number, y: number): Point => ({ x, y });
 const r1 = (v: number) => Math.round(v * 10) / 10 + 0;
 const bearing = (from: Point, to: Point) => Math.round((Math.atan2(to.x - from.x, from.y - to.y) * 180) / Math.PI + 360) % 360;
 
-const KETU: AnimActor = { id: 'ketu', kind: 'boss', label: 'Ketu' };
+const KETU: AnimActor = { id: 'ketu', kind: 'boss', label: 'Ketu', small: true };
 const PLAYERS: AnimActor[] = [
   { id: 'tank', kind: 'player', label: 'T', role: 'tank' },
   { id: 'healer', kind: 'player', label: 'H', role: 'healer' },

@@ -10,8 +10,8 @@
 
 <g class="actor" transform="translate({at.x} {at.y})">
   {#if actor.kind === 'boss'}
-    <circle r="14" fill={palette.boss.fill} stroke={palette.boss.stroke} stroke-width="1"/>
-    <text y="2.5" font-size="7" fill={palette.boss.text}>{actor.label}</text>
+    <circle r={actor.small ? 10 : 14} fill={palette.boss.fill} stroke={palette.boss.stroke} stroke-width="1"/>
+    <text y={actor.small ? 1.9 : 2.5} font-size={actor.small ? 5.2 : 7} fill={palette.boss.text}>{actor.label}</text>
   {:else if actor.kind === 'crystal' && dead}
     <path d="m-3.5-3.5 7 7m0-7-7 7" stroke={palette.deadAdd.cross} stroke-width="1.2" stroke-linecap="round"/>
   {:else if actor.kind === 'crystal'}

@@ -9,7 +9,8 @@
   const BOX = 60;
 </script>
 
-<g transform="translate({at.x} {at.y + 18})">
+<!-- Below the actor, or above it (over any marker) with `above`. -->
+<g transform="translate({at.x} {at.y + (cast.above ? -34 : 18)})">
   <rect x={-BOX / 2} y="-2.5" width={BOX} height="14" rx="1.5" fill={palette.boss.fill} fill-opacity=".75" stroke={palette.boss.stroke} stroke-width=".6"/>
   <rect x={-WIDTH / 2} width={WIDTH} height="3" rx="1.5" fill={palette.outline}/>
   <rect x={-WIDTH / 2} width={(WIDTH * left) / cast.totalS} height="3" rx="1.5" fill={palette.danger}/>

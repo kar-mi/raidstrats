@@ -3,7 +3,7 @@
   "title": "Feeding Time: step by step",
   "caption": "Top-down view of the arena. Step through the four markers, and use the a and b buttons on steps 2 and 6 to compare outcomes.",
   "actors": [
-    { "id": "rahu", "kind": "boss", "label": "Rahu" },
+    { "id": "rahu", "kind": "boss", "label": "Rahu", "small": true },
     { "id": "pred-n", "kind": "add", "label": "P" },
     { "id": "pred-ne", "kind": "add", "label": "P" },
     { "id": "pred-s", "kind": "add", "label": "P" },

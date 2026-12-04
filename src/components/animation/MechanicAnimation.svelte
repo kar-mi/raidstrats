@@ -107,7 +107,7 @@
       {@const state = frame.actors[a.id]}
       {#if state.facing !== undefined && !state.hidden}
         <!-- A boss's pointer sits just outside its larger token. -->
-        <path d={a.kind === 'boss' ? 'M-4-15 0-22 4-15Z' : 'M-3.5-5 0-12 3.5-5Z'} transform="translate({player.positions[a.id].x} {player.positions[a.id].y}) rotate({state.facing})" fill={palette.facing} stroke={palette.outline} stroke-width=".6"/>
+        <path d={a.kind !== 'boss' ? 'M-3.5-5 0-12 3.5-5Z' : a.small ? 'M-4-11 0-18 4-11Z' : 'M-4-15 0-22 4-15Z'} transform="translate({player.positions[a.id].x} {player.positions[a.id].y}) rotate({state.facing})" fill={palette.facing} stroke={palette.outline} stroke-width=".6"/>
       {/if}
     {/each}
   </svg>

@@ -22,7 +22,8 @@
     {
       "id": "ketu",
       "kind": "boss",
-      "label": "Ketu"
+      "label": "Ketu",
+      "small": true
     },
     {
       "id": "c1",

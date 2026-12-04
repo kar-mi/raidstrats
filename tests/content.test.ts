@@ -77,6 +77,10 @@ describe('mechanic animations', () => {
     ['a cone wider than a circle', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank', stage: 'telegraph', angle: 400 }]; }],
     ['a cone with no stage', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'cone', from: 'rahu', to: 'tank' } as AnimEffect]; }],
     ['an orb with an unknown color', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'orb', at: { x: 0, y: 0 }, color: 'green' as 'red' }]; }],
+    ['a bad ring tone', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'ring', at: { x: 0, y: 0 }, r: 10, tone: 'red' as 'purple' }]; }],
+    ['a bad donut tone', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'donut', inner: 10, tone: 'red' as 'purple' }]; }],
+    ['a cast whose above is not a boolean', (a: MechanicAnimation) => { a.stops[0].cast = { label: 'C', fromS: 5, toS: 2, totalS: 5, under: 'rahu', above: 'yes' as unknown as boolean }; }],
+    ['a boss whose small is not a boolean', (a: MechanicAnimation) => { a.actors[0].small = 1 as unknown as boolean; }],
     ['a bad band tone', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'band', from: { x: 0, y: 0 }, to: { x: 0, y: 50 }, tone: 'green' as 'red' }]; }],
     ['an unknown player color',(a: MechanicAnimation) => { a.stops[0].actors = { rahu: { color: 'green' as 'red' } }; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });

@@ -1,12 +1,13 @@
 {
   "id": "rahu-arena-split",
   "title": "Arena Split: step by step",
-  "caption": "Top-down view of the arena. The two red strips split it, leaving north, east, south and west safe. This pull uses the south. Yellow: an attack about to hit. Red: where an attack hits. Rahu follows the tank, so the party stays together in one safe area.",
+  "caption": "Top-down view of the arena. Purple strips: the split, with north, east, south and west safe. This pull uses the north. Yellow: Rahu's attacks. Red: puddles and hits. Purple circles: donut rings.",
   "actors": [
     {
       "id": "rahu",
       "kind": "boss",
-      "label": "Rahu"
+      "label": "Rahu",
+      "small": true
     },
     {
       "id": "tank",
@@ -43,32 +44,32 @@
     {
       "id": "1",
       "label": "Split",
-      "caption": "Rahu splits the arena with two red strips, from north-east to south-west and from south-east to north-west. The party picks the south area. The tank stands near the south wall.",
+      "caption": "Rahu splits the arena. The party goes north, and the tank to its top right.",
       "actors": {
         "rahu": {
           "x": 0,
           "y": 0,
-          "facing": 180
+          "facing": 0
         },
         "tank": {
-          "x": 0,
-          "y": 90
+          "x": 30.1,
+          "y": -84.1
         },
         "healer": {
-          "x": 22,
-          "y": 56
+          "x": 8,
+          "y": -48
         },
         "melee": {
-          "x": -22,
-          "y": 56
+          "x": -2,
+          "y": -58
         },
         "range1": {
-          "x": -10,
-          "y": 42
+          "x": -14,
+          "y": -72
         },
         "range2": {
-          "x": 10,
-          "y": 42
+          "x": -6,
+          "y": -86
         }
       },
       "effects": [
@@ -83,7 +84,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -97,7 +98,7 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         }
       ]
@@ -105,11 +106,12 @@
     {
       "id": "2",
       "label": "1. Jump to tank",
-      "caption": "Rahu jumps to the tank and deals AoE damage around them. Everyone else stays clear.",
+      "caption": "Rahu jumps to the tank and hits around them.",
       "actors": {
         "rahu": {
-          "x": 0,
-          "y": 66
+          "x": 16,
+          "y": -70,
+          "facing": 45
         }
       },
       "effects": [
@@ -124,7 +126,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -138,7 +140,7 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -153,27 +155,32 @@
       "label": "2. Puddle 1",
       "moveMs": 700,
       "holdMs": 700,
-      "caption": "Rahu raises his sword: everyone baits 3 puddles. Walk out and drop the first one.",
+      "caption": "Everyone baits 3 puddles in the top-left corner. They stay for the whole split.",
       "actors": {
+        "rahu": {
+          "x": 4,
+          "y": -66,
+          "facing": 259
+        },
         "tank": {
-          "x": -14,
-          "y": 84
+          "x": -16,
+          "y": -62
         },
         "healer": {
-          "x": 32,
-          "y": 62
+          "x": -24,
+          "y": -70
         },
         "melee": {
-          "x": -32,
-          "y": 62
+          "x": -24,
+          "y": -54
         },
         "range1": {
-          "x": -4,
-          "y": 28
+          "x": -24,
+          "y": -78
         },
         "range2": {
-          "x": 12,
-          "y": 36
+          "x": -16,
+          "y": -86
         }
       },
       "effects": [
@@ -188,7 +195,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -202,48 +209,48 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -14,
-            "y": 84
+            "x": -16,
+            "y": -62
           },
-          "r": 6
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 32,
-            "y": 62
+            "x": -24,
+            "y": -70
           },
-          "r": 6
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -32,
-            "y": 62
+            "x": -24,
+            "y": -54
           },
-          "r": 6
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -4,
-            "y": 28
+            "x": -24,
+            "y": -78
           },
-          "r": 6
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 12,
-            "y": 36
+            "x": -16,
+            "y": -86
           },
-          "r": 6
+          "r": 4
         }
       ]
     },
@@ -252,27 +259,32 @@
       "label": "2. Puddle 2",
       "moveMs": 700,
       "holdMs": 700,
-      "caption": "Keep walking and drop the second puddle.",
+      "caption": "Second puddle.",
       "actors": {
+        "rahu": {
+          "x": 4,
+          "y": -66,
+          "facing": 281
+        },
         "tank": {
-          "x": 0,
-          "y": 94
+          "x": -16,
+          "y": -70
         },
         "healer": {
-          "x": 40,
-          "y": 70
+          "x": -32,
+          "y": -70
         },
         "melee": {
-          "x": -40,
-          "y": 70
+          "x": -24,
+          "y": -62
         },
         "range1": {
-          "x": -14,
-          "y": 38
+          "x": -32,
+          "y": -78
         },
         "range2": {
-          "x": 22,
-          "y": 46
+          "x": -24,
+          "y": -86
         }
       },
       "effects": [
@@ -287,7 +299,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -301,93 +313,93 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -14,
-            "y": 84
+            "x": -16,
+            "y": -62
           },
-          "r": 6,
+          "r": 4,
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 32,
-            "y": 62
+            "x": -24,
+            "y": -70
           },
-          "r": 6,
+          "r": 4,
           "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
             "x": -32,
-            "y": 62
+            "y": -70
           },
-          "r": 6,
-          "steady": true
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -4,
-            "y": 28
+            "x": -24,
+            "y": -62
           },
-          "r": 6,
-          "steady": true
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 12,
-            "y": 36
+            "x": -32,
+            "y": -78
           },
-          "r": 6,
-          "steady": true
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 0,
-            "y": 94
+            "x": -24,
+            "y": -86
           },
-          "r": 6
-        },
-        {
-          "kind": "puddle",
-          "at": {
-            "x": 40,
-            "y": 70
-          },
-          "r": 6
-        },
-        {
-          "kind": "puddle",
-          "at": {
-            "x": -40,
-            "y": 70
-          },
-          "r": 6
-        },
-        {
-          "kind": "puddle",
-          "at": {
-            "x": -14,
-            "y": 38
-          },
-          "r": 6
-        },
-        {
-          "kind": "puddle",
-          "at": {
-            "x": 22,
-            "y": 46
-          },
-          "r": 6
+          "r": 4
         }
       ]
     },
@@ -396,27 +408,32 @@
       "label": "2. Puddle 3",
       "moveMs": 700,
       "holdMs": 700,
-      "caption": "Drop the third puddle. The tank dashes as it drops, to avoid Rahu's cleave.",
+      "caption": "Third puddle. The tank dashes as it drops, to avoid the cleave.",
       "actors": {
+        "rahu": {
+          "x": 4,
+          "y": -66,
+          "facing": 301
+        },
         "tank": {
-          "x": 14,
-          "y": 84
+          "x": -16,
+          "y": -78
         },
         "healer": {
-          "x": 48,
-          "y": 78
+          "x": -40,
+          "y": -70
         },
         "melee": {
-          "x": -48,
-          "y": 78
+          "x": -32,
+          "y": -62
         },
         "range1": {
-          "x": -26,
-          "y": 50
+          "x": -40,
+          "y": -78
         },
         "range2": {
-          "x": 26,
-          "y": 56
+          "x": -32,
+          "y": -86
         }
       },
       "effects": [
@@ -431,7 +448,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -445,165 +462,170 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -14,
-            "y": 84
+            "x": -16,
+            "y": -62
           },
-          "r": 6,
+          "r": 4,
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 32,
-            "y": 62
+            "x": -24,
+            "y": -70
           },
-          "r": 6,
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
             "x": -32,
-            "y": 62
+            "y": -70
           },
-          "r": 6,
+          "r": 4,
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -4,
-            "y": 28
+            "x": -24,
+            "y": -62
           },
-          "r": 6,
+          "r": 4,
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 12,
-            "y": 36
+            "x": -32,
+            "y": -78
           },
-          "r": 6,
+          "r": 4,
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 0,
-            "y": 94
+            "x": -24,
+            "y": -86
           },
-          "r": 6,
+          "r": 4,
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 40,
-            "y": 70
+            "x": -16,
+            "y": -78
           },
-          "r": 6,
-          "steady": true
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
             "x": -40,
-            "y": 70
+            "y": -70
           },
-          "r": 6,
-          "steady": true
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -14,
-            "y": 38
+            "x": -32,
+            "y": -62
           },
-          "r": 6,
-          "steady": true
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 22,
-            "y": 46
+            "x": -40,
+            "y": -78
           },
-          "r": 6,
-          "steady": true
+          "r": 4
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 14,
-            "y": 84
+            "x": -32,
+            "y": -86
           },
-          "r": 6
-        },
-        {
-          "kind": "puddle",
-          "at": {
-            "x": 48,
-            "y": 78
-          },
-          "r": 6
-        },
-        {
-          "kind": "puddle",
-          "at": {
-            "x": -48,
-            "y": 78
-          },
-          "r": 6
-        },
-        {
-          "kind": "puddle",
-          "at": {
-            "x": -26,
-            "y": 50
-          },
-          "r": 6
-        },
-        {
-          "kind": "puddle",
-          "at": {
-            "x": 26,
-            "y": 56
-          },
-          "r": 6
+          "r": 4
         }
       ]
     },
     {
       "id": "6",
-      "label": "3. Cardinal cross",
-      "caption": "Come back in, to the diagonals around Rahu. He hits a cross in front, behind and to each side of him.",
+      "label": "3. Cross",
+      "caption": "The tank brings Rahu back to the top right. Stand in the gaps of his cross.",
       "actors": {
+        "rahu": {
+          "x": 16,
+          "y": -70,
+          "facing": 45
+        },
         "tank": {
-          "x": -18,
-          "y": 86
+          "x": 16,
+          "y": -91
         },
         "healer": {
-          "x": 20,
-          "y": 48
+          "x": 16,
+          "y": -49
         },
         "melee": {
-          "x": -20,
-          "y": 48
+          "x": -5,
+          "y": -70
         },
         "range1": {
-          "x": 18,
-          "y": 86
+          "x": 37,
+          "y": -70
         },
         "range2": {
-          "x": -30,
-          "y": 82
+          "x": 16,
+          "y": -40
         }
       },
       "effects": [
@@ -618,7 +640,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -632,87 +654,218 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
           "kind": "band",
           "from": {
-            "x": 0,
-            "y": 66
+            "x": 16,
+            "y": -70
           },
           "to": {
-            "x": 0,
-            "y": 26
+            "x": 44.3,
+            "y": -98.3
           },
-          "width": 16,
-          "tone": "red"
+          "width": 16
         },
         {
           "kind": "band",
           "from": {
-            "x": 0,
-            "y": 66
+            "x": 16,
+            "y": -70
           },
           "to": {
-            "x": 40,
-            "y": 66
+            "x": 44.3,
+            "y": -41.7
           },
-          "width": 16,
-          "tone": "red"
+          "width": 16
         },
         {
           "kind": "band",
           "from": {
-            "x": 0,
-            "y": 66
+            "x": 16,
+            "y": -70
           },
           "to": {
-            "x": 0,
-            "y": 106
+            "x": -12.3,
+            "y": -41.7
           },
-          "width": 16,
-          "tone": "red"
+          "width": 16
         },
         {
           "kind": "band",
           "from": {
-            "x": 0,
-            "y": 66
+            "x": 16,
+            "y": -70
           },
           "to": {
-            "x": -40,
-            "y": 66
+            "x": -12.3,
+            "y": -98.3
           },
-          "width": 16,
-          "tone": "red"
+          "width": 16
         }
       ]
     },
     {
       "id": "7",
       "label": "3. Diagonal cross",
-      "caption": "Without moving, he hits a second cross on the diagonals. Step onto the straight lines around him.",
+      "caption": "Then the diagonal cross. Step onto the lines of the first one.",
       "actors": {
         "tank": {
-          "x": 0,
-          "y": 92
+          "x": 30.8,
+          "y": -84.8
         },
         "healer": {
-          "x": 30,
-          "y": 66
+          "x": 30.8,
+          "y": -55.2
         },
         "melee": {
-          "x": -30,
-          "y": 66
+          "x": 1.2,
+          "y": -55.2
         },
         "range1": {
-          "x": 0,
-          "y": 40
+          "x": 1.2,
+          "y": -84.8
         },
         "range2": {
-          "x": 0,
-          "y": 26
+          "x": -7.3,
+          "y": -46.7
         }
       },
       "effects": [
@@ -727,7 +880,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -741,87 +894,218 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
           "kind": "band",
           "from": {
-            "x": 0,
-            "y": 66
+            "x": 16,
+            "y": -70
           },
           "to": {
-            "x": 28.3,
-            "y": 37.7
+            "x": 16,
+            "y": -110
           },
-          "width": 16,
-          "tone": "red"
+          "width": 16
         },
         {
           "kind": "band",
           "from": {
-            "x": 0,
-            "y": 66
+            "x": 16,
+            "y": -70
           },
           "to": {
-            "x": 28.3,
-            "y": 94.3
+            "x": 56,
+            "y": -70
           },
-          "width": 16,
-          "tone": "red"
+          "width": 16
         },
         {
           "kind": "band",
           "from": {
-            "x": 0,
-            "y": 66
+            "x": 16,
+            "y": -70
           },
           "to": {
-            "x": -28.3,
-            "y": 94.3
+            "x": 16,
+            "y": -30
           },
-          "width": 16,
-          "tone": "red"
+          "width": 16
         },
         {
           "kind": "band",
           "from": {
-            "x": 0,
-            "y": 66
+            "x": 16,
+            "y": -70
           },
           "to": {
-            "x": -28.3,
-            "y": 37.7
+            "x": -24,
+            "y": -70
           },
-          "width": 16,
-          "tone": "red"
+          "width": 16
         }
       ]
     },
     {
       "id": "8",
       "label": "4. Rings",
-      "caption": "Donut rings. The tank and melee group up, and the healer and ranged group up on the other side of Rahu.",
+      "caption": "Donut rings: tank and melee stack in front of Rahu, healer and ranged behind him.",
       "actors": {
         "tank": {
-          "x": 0,
-          "y": 90
+          "x": 30.1,
+          "y": -84.1
         },
         "healer": {
           "x": 0,
-          "y": 34
+          "y": -46
         },
         "melee": {
-          "x": -14,
-          "y": 84
+          "x": 36,
+          "y": -80
         },
         "range1": {
-          "x": -12,
-          "y": 42
+          "x": -5,
+          "y": -51
         },
         "range2": {
-          "x": 12,
-          "y": 42
+          "x": 5,
+          "y": -51
         }
       },
       "effects": [
@@ -836,7 +1120,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -850,53 +1134,193 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
           "kind": "donut",
           "at": {
-            "x": 0,
-            "y": 90
+            "x": 30.1,
+            "y": -84.1
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
             "x": 0,
-            "y": 34
+            "y": -46
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": -14,
-            "y": 84
+            "x": 36,
+            "y": -80
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": -12,
-            "y": 42
+            "x": -5,
+            "y": -51
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": 12,
-            "y": 42
+            "x": 5,
+            "y": -51
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         }
       ]
     },
@@ -905,7 +1329,7 @@
       "label": "4. Rings expand",
       "moveMs": 300,
       "holdMs": 1200,
-      "caption": "The rings expand. Jump over the other group's rings as they reach you.",
+      "caption": "Jump over the other group's rings.",
       "effects": [
         {
           "kind": "band",
@@ -918,7 +1342,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -932,83 +1356,223 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
           "kind": "ring",
           "at": {
-            "x": 0,
-            "y": 90
+            "x": 30.1,
+            "y": -84.1
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
             "x": 0,
-            "y": 34
+            "y": -46
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": -14,
-            "y": 84
+            "x": 36,
+            "y": -80
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": -12,
-            "y": 42
+            "x": -5,
+            "y": -51
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": 12,
-            "y": 42
+            "x": 5,
+            "y": -51
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         }
       ]
     },
     {
       "id": "10",
       "label": "5. Triple Slash",
-      "caption": "Triple Slash: three slashes on the tank. The tank moves to Rahu's north side, so Rahu turns to face north. The party stays out of the front.",
+      "caption": "Triple Slash on the tank. The tank moves to Rahu's south-west, so his back faces the wall. The party stays out of the front.",
       "actors": {
         "rahu": {
-          "facing": 0
+          "facing": 225
         },
         "tank": {
-          "x": 0,
-          "y": 42
+          "x": 1.9,
+          "y": -55.9
         },
         "healer": {
-          "x": 32,
-          "y": 60
+          "x": 31.6,
+          "y": -85.6
         },
         "melee": {
-          "x": -32,
-          "y": 60
+          "x": 38,
+          "y": -70
         },
         "range1": {
-          "x": -30,
-          "y": 78
+          "x": 1.9,
+          "y": -84.1
         },
         "range2": {
-          "x": 30,
-          "y": 78
+          "x": -4,
+          "y": -70
         }
       },
       "effects": [
@@ -1023,7 +1587,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -1037,7 +1601,142 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
@@ -1054,7 +1753,7 @@
       "id": "11",
       "label": "5. Line cleave",
       "moveMs": 400,
-      "caption": "The last slash is a long line cleave through the tank. Stay out of the line. Rahu's back now faces the south wall, which leaves the party more room for the lasers.",
+      "caption": "The last slash is a line through the tank.",
       "effects": [
         {
           "kind": "band",
@@ -1067,7 +1766,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -1081,18 +1780,153 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
           "kind": "band",
           "from": {
-            "x": 0,
-            "y": 66
+            "x": 16,
+            "y": -70
           },
           "to": {
-            "x": 0,
-            "y": -64
+            "x": -75.9,
+            "y": 21.9
           },
           "width": 14,
           "tone": "red"
@@ -1103,27 +1937,27 @@
       "id": "12",
       "label": "6. Lasers",
       "moveMs": 1600,
-      "caption": "Two lasers sweep behind Rahu, from his left and right, and end directly behind him. A small AoE hits in front of him at the same time. Stand in front of Rahu, to his sides.",
+      "caption": "Lasers sweep behind Rahu and a half circle hits in front. Stand in front, just outside it.",
       "actors": {
         "tank": {
-          "x": 18,
-          "y": 46
+          "x": 16,
+          "y": -40
         },
         "healer": {
-          "x": -32,
-          "y": 58
+          "x": 5.7,
+          "y": -41.8
         },
         "melee": {
-          "x": -18,
-          "y": 46
+          "x": -3.3,
+          "y": -47
         },
         "range1": {
-          "x": 32,
-          "y": 58
+          "x": 2.3,
+          "y": -32.4
         },
         "range2": {
-          "x": 0,
-          "y": 26
+          "x": -14.6,
+          "y": -44.3
         }
       },
       "effects": [
@@ -1138,7 +1972,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -1152,55 +1986,194 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
           "kind": "beam",
           "from": "rahu",
-          "fromDeg": 270,
-          "toDeg": 180
+          "fromDeg": 135,
+          "toDeg": 45
         },
         {
           "kind": "beam",
           "from": "rahu",
-          "fromDeg": 90,
-          "toDeg": 180
+          "fromDeg": 315,
+          "toDeg": 405
         },
         {
-          "kind": "puddle",
-          "at": {
-            "x": 0,
-            "y": 46
+          "kind": "cone",
+          "from": "rahu",
+          "to": {
+            "x": 1.9,
+            "y": -55.9
           },
-          "r": 10
+          "stage": "strike",
+          "angle": 180,
+          "r": 22,
+          "tone": "red"
         }
       ]
     },
     {
       "id": "13",
       "label": "7. Double Slash",
-      "caption": "Double Slash: two slashes on the tank. The party stays out of the front.",
+      "caption": "Double Slash on the tank. Stay out of the front.",
       "actors": {
         "tank": {
-          "x": 0,
-          "y": 42
+          "x": 1.9,
+          "y": -55.9
         },
         "healer": {
-          "x": 32,
-          "y": 60
+          "x": 31.6,
+          "y": -85.6
         },
         "melee": {
-          "x": -32,
-          "y": 60
+          "x": 38,
+          "y": -70
         },
         "range1": {
-          "x": -30,
-          "y": 78
+          "x": 1.9,
+          "y": -84.1
         },
         "range2": {
-          "x": 30,
-          "y": 78
+          "x": -4,
+          "y": -70
         }
       },
       "effects": [
@@ -1215,7 +2188,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -1229,7 +2202,142 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
@@ -1245,27 +2353,27 @@
     {
       "id": "14",
       "label": "8. Rings",
-      "caption": "Donut rings again. The tank and melee group up in front of Rahu, and the healer and ranged group behind him.",
+      "caption": "Donut rings again, in two tight groups.",
       "actors": {
         "tank": {
-          "x": 0,
-          "y": 42
+          "x": 1.9,
+          "y": -55.9
         },
         "healer": {
-          "x": -20,
-          "y": 84
+          "x": 31.6,
+          "y": -85.6
         },
         "melee": {
-          "x": -18,
-          "y": 46
+          "x": -4,
+          "y": -52
         },
         "range1": {
-          "x": 20,
-          "y": 84
+          "x": 25,
+          "y": -88
         },
         "range2": {
-          "x": 0,
-          "y": 92
+          "x": 36,
+          "y": -80
         }
       },
       "effects": [
@@ -1280,7 +2388,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -1294,53 +2402,193 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
           "kind": "donut",
           "at": {
-            "x": 0,
-            "y": 42
+            "x": 1.9,
+            "y": -55.9
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": -20,
-            "y": 84
+            "x": 31.6,
+            "y": -85.6
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": -18,
-            "y": 46
+            "x": -4,
+            "y": -52
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": 20,
-            "y": 84
+            "x": 25,
+            "y": -88
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": 0,
-            "y": 92
+            "x": 36,
+            "y": -80
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         }
       ]
     },
@@ -1349,7 +2597,7 @@
       "label": "8. Rings expand",
       "moveMs": 300,
       "holdMs": 1200,
-      "caption": "The rings expand. Jump over the other group's rings.",
+      "caption": "Jump over the other group's rings.",
       "effects": [
         {
           "kind": "band",
@@ -1362,7 +2610,7 @@
             "y": 66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
           "steady": true
         },
         {
@@ -1376,60 +2624,200 @@
             "y": -66.5
           },
           "width": 20,
-          "tone": "red",
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -54
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -24,
+            "y": -86
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -16,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -70
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -62
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -40,
+            "y": -78
+          },
+          "r": 4,
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -32,
+            "y": -86
+          },
+          "r": 4,
           "steady": true
         },
         {
           "kind": "ring",
           "at": {
-            "x": 0,
-            "y": 42
+            "x": 1.9,
+            "y": -55.9
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": -20,
-            "y": 84
+            "x": 31.6,
+            "y": -85.6
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": -18,
-            "y": 46
+            "x": -4,
+            "y": -52
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": 20,
-            "y": 84
+            "x": 25,
+            "y": -88
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": 0,
-            "y": 92
+            "x": 36,
+            "y": -80
           },
           "r": 60,
-          "durMs": 2000
+          "durMs": 2000,
+          "tone": "purple"
         }
       ]
     },
     {
       "id": "16",
       "label": "Split ends",
-      "caption": "Arena Split ends and the strips disappear."
+      "caption": "Arena Split ends."
     }
   ]
 }

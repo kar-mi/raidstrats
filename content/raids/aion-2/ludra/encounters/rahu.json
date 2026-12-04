@@ -55,19 +55,12 @@
           "hpApprox": true,
           "summary": "Repeats throughout the fight. The HP ranges are estimates, and timing shifts with damage.",
           "steps": [
-            "Rahu jumps to the middle and deals medium damage.",
-            "He starts casting an attack that leaves only the area just behind him safe.",
-            "One player gets an eye marker and baits a red, lethal line.",
-            "Everyone else hides behind the boss. The marked player baits the line outside, away from the party.",
-            "After about 2 seconds the red line locks in place, and the marked player can move back behind the boss.",
-            "If baiting is difficult, the marked player can move to the wall."
+            "Rahu jumps to the middle and hits around himself.",
+            "Everyone hides in the narrow wedge behind him. One player gets the eye and baits the red line just outside the wedge, away from the party.",
+            "When the timer above them reaches 2, the line locks. They run back into the wedge before everything else is hit."
           ],
           "roleNotes": [
-            {
-              "role": "Eye marker",
-              "text": "Bait the line away from the party, wait for it to lock (about 2 seconds), then return behind the boss."
-            },
-            { "role": "Everyone else", "text": "Stay tucked behind Rahu, the only safe spot." }
+            { "role": "Eye marker", "text": "Bait just outside the wedge, then run back in at 2 seconds." }
           ],
           "animations": ["rahu-eye"]
         },
@@ -95,10 +88,8 @@
           "repeats": true,
           "summary": "Throughout the raid.",
           "steps": [
-            "Every player gets a ring around them with a smaller donut AoE on the floor.",
-            "When it expires, a jumpable ring expands outward from each donut.",
-            "Rahu can cleave the tank afterwards, so tank and melee group together, and ranged group together.",
-            "Ranged players stand some distance from the melee group, so each group can jump over the other group's expanding ring."
+            "Stack in two tight groups, apart: tank and melee, and healer and ranged.",
+            "Every player gets a ring. When it expires, it expands outward. Jump over the other group's rings."
           ],
           "animations": ["rahu-donut-rings"]
         },
@@ -108,14 +99,10 @@
           "hp": [{ "from": 66 }],
           "summary": "A rotating arena-wide mechanic that ends in a stack on the boss.",
           "steps": [
-            "Every player is teleported to the edge of the arena.",
-            "Two thin pizza-slice cleaves come out from the boss and rotate clockwise. The two slices are always opposite each other.",
-            "At the same time, a circle AoE expands into a donut AoE, moving from the center to the outer edge. Dodge it.",
-            "One player gets a stack marker. Everyone dodges and works their way to the boss for the stack damage.",
-            "The circle AoE can be tanked with heals before the stack if needed."
-          ],
-          "roleNotes": [
-            { "role": "Healers", "text": "Be ready to heal through the expanding circle so everyone arrives healthy for the stack." }
+            "Everyone is teleported to the edge. One player gets a stack marker.",
+            "Two opposite pizza slices hit from Rahu, 30 degrees further clockwise each time. Step out of each before it hits.",
+            "A circle hits the middle, then donuts hit further out to the edge, twice. Stack right behind the wave, close to Rahu.",
+            "The stack resolves at the end. Healers can heal through hits before it."
           ],
           "animations": ["rahu-wheel"]
         },
@@ -125,20 +112,14 @@
           "hp": [{ "from": 50 }],
           "summary": "Rahu splits the arena, leaving each cardinal safe, and uses his attacks in a fixed order.",
           "steps": [
-            "Rahu jumps to the tank and deals AoE damage on the tank.",
-            "Bait puddles.",
-            "Cross attack.",
-            "Donut rings.",
-            "Three-hit tank cleave (Triple Slash).",
-            "Laser attack. After the Triple Slash, try to point Rahu's back at the edge or outward to leave more room in the safe area.",
-            "Two-hit tank cleave (Double Slash).",
-            "Donut rings. Arena Split then ends."
+            "The party takes the north safe area. The tank keeps Rahu in its top right.",
+            "Rahu jumps to the tank. Everyone baits 3 puddles in the top-left corner; they stay for the whole split.",
+            "Cross, then diagonal cross. Then donut rings.",
+            "Triple Slash. The tank turns Rahu so his back faces the wall, then lasers sweep behind him. Stand in front, outside the half circle.",
+            "Double Slash, donut rings, and the split ends."
           ],
           "roleNotes": [
-            {
-              "role": "Tank",
-              "text": "After the Triple Slash, turn Rahu so his back faces the edge, giving the party more room for the lasers."
-            }
+            { "role": "Tank", "text": "Keep Rahu in the top right. After the Triple Slash, turn his back to the wall for the lasers." }
           ],
           "animations": ["rahu-arena-split"]
         },

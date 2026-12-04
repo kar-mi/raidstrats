@@ -41,7 +41,7 @@ export class EffectValidator {
     },
     band: (e, p) => {
       this.band(e, p);
-      if (e.tone !== undefined) this.v.oneOf(e.tone, ['red'], `${p}.tone`, 'expected red');
+      if (e.tone !== undefined) this.v.oneOf(e.tone, ['red', 'purple'], `${p}.tone`, 'expected red or purple');
       this.v.optionalBoolean(e.steady, `${p}.steady`);
     },
     lightning: (e, p) => {
@@ -54,6 +54,7 @@ export class EffectValidator {
       this.v.positive(e.r, `${p}.r`);
       this.v.optionalDuration(e.durMs, `${p}.durMs`);
       this.v.optionalDuration(e.delayMs, `${p}.delayMs`);
+      this.purple(e.tone, `${p}.tone`);
     },
     sweep: (e, p) => {
       this.point(e.from, `${p}.from`);
@@ -73,6 +74,7 @@ export class EffectValidator {
       const inner = this.v.positive(e.inner, `${p}.inner`);
       if (e.outer !== undefined && this.v.number(e.outer, `${p}.outer`) <= inner) this.v.fail(`${p}.outer`, 'expected more than inner');
       if (e.at !== undefined) this.point(e.at, `${p}.at`);
+      this.purple(e.tone, `${p}.tone`);
     },
     tornado: (e, p) => {
       this.point(e.from, `${p}.from`);
@@ -118,6 +120,10 @@ export class EffectValidator {
 
   actor(value: unknown, path: string): void {
     if (typeof value !== 'string' || !this.arena.actorIds.has(value)) this.v.fail(path, 'unknown actor');
+  }
+
+  private purple(value: unknown, path: string): void {
+    if (value !== undefined) this.v.oneOf(value, ['purple'], path, 'expected purple');
   }
 
   private point(value: unknown, path: string): void {

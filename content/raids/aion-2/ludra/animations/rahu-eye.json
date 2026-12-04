@@ -1,12 +1,13 @@
 {
   "id": "rahu-eye",
   "title": "Eye mechanic: step by step",
-  "caption": "Top-down view of the arena. Red: where Rahu's attack will hit. The thin red wedge is the eye line. Use the a and b buttons on step 4 to compare where to bait the line.",
+  "caption": "Top-down view of the arena. The thin red wedge is the eye line. The timer above R2 counts down to the hit.",
   "actors": [
     {
       "id": "rahu",
       "kind": "boss",
-      "label": "Rahu"
+      "label": "Rahu",
+      "small": true
     },
     {
       "id": "tank",
@@ -52,22 +53,22 @@
         },
         "tank": {
           "x": 0,
-          "y": 64
+          "y": 62
         },
         "healer": {
           "x": -26,
-          "y": 22
+          "y": 18
         },
         "melee": {
-          "x": -20,
-          "y": 36
+          "x": -22,
+          "y": 32
         },
         "range1": {
-          "x": 20,
+          "x": 22,
           "y": 30
         },
         "range2": {
-          "x": 26,
+          "x": 28,
           "y": 14
         }
       }
@@ -75,7 +76,7 @@
     {
       "id": "2",
       "label": "Jump",
-      "caption": "Rahu jumps to the middle of the arena and deals medium damage to everyone.",
+      "caption": "Rahu jumps to the middle and hits the area around him.",
       "actors": {
         "rahu": {
           "x": 0,
@@ -84,31 +85,36 @@
       },
       "effects": [
         {
-          "kind": "ring",
-          "at": {
-            "x": 0,
-            "y": 0
-          },
-          "r": 100
+          "kind": "puddle",
+          "at": "rahu",
+          "r": 28
         }
       ]
     },
     {
       "id": "3",
-      "label": "Hide behind",
+      "label": "Bait",
       "moveMs": 1600,
-      "caption": "He starts casting an attack that hits everything except a thin 30 degree wedge right behind him. Everyone hides in it.",
+      "cast": {
+        "label": "Eye",
+        "fromS": 5,
+        "toS": 2,
+        "totalS": 5,
+        "under": "range2",
+        "above": true
+      },
+      "caption": "Everyone hides in the narrow wedge behind Rahu. R2 gets the eye and baits the line just outside the wedge, pointing away from the party.",
       "actors": {
         "tank": {
           "x": 0,
-          "y": -26
+          "y": -24
         },
         "healer": {
-          "x": -6,
+          "x": -8,
           "y": -48
         },
         "melee": {
-          "x": 6,
+          "x": 8,
           "y": -48
         },
         "range1": {
@@ -116,31 +122,8 @@
           "y": -62
         },
         "range2": {
-          "x": 0,
-          "y": -76
-        }
-      },
-      "effects": [
-        {
-          "kind": "cone",
-          "from": "rahu",
-          "to": {
-            "x": 0,
-            "y": 60
-          },
-          "stage": "telegraph",
-          "angle": 330,
-          "tone": "red"
-        }
-      ]
-    },
-    {
-      "id": "4",
-      "label": "Eye marker",
-      "moveMs": 1600,
-      "caption": "R2 gets the eye marker. A lethal red line points from Rahu at them and follows them. R2 walks out to bait it away from the party.",
-      "actors": {
-        "range2": {
+          "x": 35.4,
+          "y": -42.1,
           "marker": "eye"
         }
       },
@@ -148,65 +131,26 @@
         {
           "kind": "cone",
           "from": "rahu",
-          "to": {
-            "x": 0,
-            "y": 60
-          },
+          "to": "range2",
           "stage": "follow",
-          "angle": 330,
+          "angle": 8,
           "tone": "red"
-        }
-      ],
-      "variants": [
-        {
-          "id": "a",
-          "label": "In the open",
-          "caption": "Pick a spot away from the wedge, so the line points away from the party.",
-          "actors": {
-            "range2": {
-              "x": 55,
-              "y": 6
-            }
-          },
-          "effects": [
-            {
-              "kind": "cone",
-              "from": "rahu",
-              "to": "range2",
-              "stage": "follow",
-              "angle": 8,
-              "tone": "red"
-            }
-          ]
-        },
-        {
-          "id": "b",
-          "label": "At the wall",
-          "caption": "If baiting is hard, walk all the way to the wall, so the line can't swing through the party.",
-          "actors": {
-            "range2": {
-              "x": 90,
-              "y": 6
-            }
-          },
-          "effects": [
-            {
-              "kind": "cone",
-              "from": "rahu",
-              "to": "range2",
-              "stage": "follow",
-              "angle": 8,
-              "tone": "red"
-            }
-          ]
         }
       ]
     },
     {
-      "id": "5",
+      "id": "4",
       "label": "Line locks",
       "moveMs": 1600,
-      "caption": "After about 2 seconds the line locks in place and stops following. R2 runs back into the wedge.",
+      "cast": {
+        "label": "Eye",
+        "fromS": 2,
+        "toS": 0,
+        "totalS": 5,
+        "under": "range2",
+        "above": true
+      },
+      "caption": "At 2 seconds the line locks. R2 runs back into the wedge.",
       "actors": {
         "range2": {
           "x": 0,
@@ -218,19 +162,8 @@
           "kind": "cone",
           "from": "rahu",
           "to": {
-            "x": 0,
-            "y": 60
-          },
-          "stage": "follow",
-          "angle": 330,
-          "tone": "red"
-        },
-        {
-          "kind": "cone",
-          "from": "rahu",
-          "to": {
-            "x": 55,
-            "y": 6
+            "x": 35.4,
+            "y": -42.1
           },
           "stage": "follow",
           "angle": 8,
@@ -239,10 +172,10 @@
       ]
     },
     {
-      "id": "6",
+      "id": "5",
       "label": "Hit",
-      "moveMs": 400,
-      "caption": "The attack and the line hit. Only the wedge behind Rahu is safe, and the line hits empty ground.",
+      "moveMs": 1200,
+      "caption": "Rahu hits everything except the wedge behind him, and the line hits empty ground.",
       "effects": [
         {
           "kind": "cone",
@@ -252,15 +185,16 @@
             "y": 60
           },
           "stage": "strike",
-          "angle": 330,
-          "tone": "red"
+          "angle": 320,
+          "tone": "red",
+          "fill": 0
         },
         {
           "kind": "cone",
           "from": "rahu",
           "to": {
-            "x": 55,
-            "y": 6
+            "x": 35.4,
+            "y": -42.1
           },
           "stage": "strike",
           "angle": 8,
@@ -269,9 +203,9 @@
       ]
     },
     {
-      "id": "7",
+      "id": "6",
       "label": "Back to the fight",
-      "caption": "The mechanic is over. The tank picks Rahu back up.",
+      "caption": "The tank picks Rahu back up.",
       "actors": {
         "range2": {
           "x": 26,
@@ -279,15 +213,15 @@
         },
         "tank": {
           "x": 0,
-          "y": 24
+          "y": 22
         },
         "healer": {
-          "x": -26,
+          "x": -24,
           "y": -18
         },
         "melee": {
           "x": -20,
-          "y": -32
+          "y": -30
         },
         "range1": {
           "x": 20,

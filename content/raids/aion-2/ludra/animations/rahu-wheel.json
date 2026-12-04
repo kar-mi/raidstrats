@@ -1,12 +1,13 @@
 {
   "id": "rahu-wheel",
   "title": "Wheel of Torment: step by step",
-  "caption": "Top-down view of the arena. White: the two pizza slices, which turn clockwise 30 degrees at a time. Red: the circle, then donuts, moving out from the middle. Green: the stack.",
+  "caption": "Top-down view of the arena. Yellow, then red: the pizza slices and the circle and donuts. Yellow circle: the stack marker on R1.",
   "actors": [
     {
       "id": "rahu",
       "kind": "boss",
-      "label": "Rahu"
+      "label": "Rahu",
+      "small": true
     },
     {
       "id": "tank",
@@ -43,51 +44,64 @@
     {
       "id": "1",
       "label": "Teleport",
-      "caption": "Every player is teleported to the edge of the arena.",
+      "caption": "Everyone is teleported to the edge.",
       "actors": {
         "rahu": {
           "x": 0,
           "y": 0
         },
         "tank": {
-          "x": 73.6,
-          "y": -42.5
+          "x": 84.6,
+          "y": -30.8
         },
         "healer": {
-          "x": 79.9,
-          "y": 29.1
+          "x": 77.9,
+          "y": 45
         },
         "melee": {
-          "x": -73.6,
-          "y": 42.5
+          "x": -84.6,
+          "y": 30.8
         },
         "range1": {
-          "x": -79.9,
-          "y": -29.1
+          "x": -77.9,
+          "y": -45
         },
         "range2": {
-          "x": 42.5,
-          "y": 73.6
+          "x": 45,
+          "y": 77.9
         }
       }
     },
     {
       "id": "2",
-      "label": "Circle",
-      "moveMs": 300,
-      "caption": "Two thin pizza slices come out of Rahu, opposite each other. At the same time, a circle hits the middle. Stay at the edge.",
+      "label": "Round 1: circle",
+      "moveMs": 1200,
+      "caption": "Two opposite pizza slices hit from Rahu, then hit again 30 degrees further clockwise each time. The circle hits the middle. R1 gets the stack marker.",
+      "actors": {
+        "range1": {}
+      },
       "effects": [
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 0,
-          "toDeg": 0
+          "to": {
+            "x": 0,
+            "y": -50
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 180,
-          "toDeg": 180
+          "to": {
+            "x": 0,
+            "y": 50
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
           "kind": "puddle",
@@ -95,209 +109,474 @@
             "x": 0,
             "y": 0
           },
-          "r": 25
+          "r": 40
+        },
+        {
+          "kind": "puddle",
+          "at": "range1",
+          "r": 13,
+          "tone": "bait",
+          "steady": true
         }
       ]
     },
     {
       "id": "3",
-      "label": "First donut",
-      "caption": "The slices turn 30 degrees clockwise. A donut hits just outside where the circle was. Keep waiting at the edge.",
+      "label": "Round 1: donut 1",
+      "moveMs": 1200,
+      "caption": "Right behind the circle, everyone runs in and stacks on R1. The first donut hits outside you.",
+      "actors": {
+        "tank": {
+          "x": 19.4,
+          "y": 10.5
+        },
+        "healer": {
+          "x": 27.4,
+          "y": 10.5
+        },
+        "melee": {
+          "x": 20.4,
+          "y": 17.5
+        },
+        "range1": {
+          "x": 23.4,
+          "y": 13.5
+        },
+        "range2": {
+          "x": 26.4,
+          "y": 17.5
+        }
+      },
       "effects": [
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 0,
-          "toDeg": 30
+          "to": {
+            "x": 25,
+            "y": -43.3
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 180,
-          "toDeg": 210
+          "to": {
+            "x": -25,
+            "y": 43.3
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
           "kind": "donut",
-          "inner": 25,
-          "outer": 50
+          "inner": 40,
+          "outer": 62
+        },
+        {
+          "kind": "puddle",
+          "at": "range1",
+          "r": 13,
+          "tone": "bait",
+          "steady": true
         }
       ]
     },
     {
       "id": "4",
-      "label": "Dash through",
-      "caption": "The slices turn again and reach the tank and melee. Dash backwards through the slice with Space, into the space it has already passed. The next donut hits further out.",
+      "label": "Round 1: donut 2",
+      "moveMs": 1200,
+      "caption": "The next donut hits further out. Step out of each yellow slice before it hits.",
       "actors": {
         "tank": {
-          "x": 42.5,
-          "y": -73.6
+          "x": 19.4,
+          "y": 10.5
         },
         "healer": {
-          "x": 79.9,
-          "y": 29.1
+          "x": 27.4,
+          "y": 10.5
         },
         "melee": {
-          "x": -42.5,
-          "y": 73.6
+          "x": 20.4,
+          "y": 17.5
         },
         "range1": {
-          "x": -79.9,
-          "y": -29.1
+          "x": 23.4,
+          "y": 13.5
         },
         "range2": {
-          "x": 42.5,
-          "y": 73.6
+          "x": 26.4,
+          "y": 17.5
         }
       },
       "effects": [
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 30,
-          "toDeg": 60
+          "to": {
+            "x": 43.3,
+            "y": -25
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 210,
-          "toDeg": 240
+          "to": {
+            "x": -43.3,
+            "y": 25
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
           "kind": "donut",
-          "inner": 50,
-          "outer": 75
+          "inner": 62,
+          "outer": 82
+        },
+        {
+          "kind": "puddle",
+          "at": "range1",
+          "r": 13,
+          "tone": "bait",
+          "steady": true
         }
       ]
     },
     {
       "id": "5",
-      "label": "Run in",
-      "moveMs": 1600,
-      "caption": "The last donut will hit the edge, so run in now, through the ground that was already hit. Stay out of the slices.",
+      "label": "Round 1: donut 3",
+      "moveMs": 1200,
+      "caption": "The last donut hits the edge.",
       "actors": {
         "tank": {
-          "x": 20,
-          "y": -34.6
+          "x": 15.7,
+          "y": -21.5
         },
         "healer": {
-          "x": 20,
-          "y": 34.6
+          "x": 23.7,
+          "y": -21.5
         },
         "melee": {
-          "x": -20,
-          "y": 34.6
+          "x": 16.7,
+          "y": -14.5
         },
         "range1": {
-          "x": -13.7,
-          "y": -37.6
+          "x": 19.7,
+          "y": -18.5
         },
         "range2": {
-          "x": 6.9,
-          "y": 39.4
+          "x": 22.7,
+          "y": -14.5
         }
       },
       "effects": [
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 60,
-          "toDeg": 90
+          "to": {
+            "x": 50,
+            "y": 0
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 240,
-          "toDeg": 270
+          "to": {
+            "x": -50,
+            "y": 0
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
+        },
+        {
+          "kind": "donut",
+          "inner": 82
+        },
+        {
+          "kind": "puddle",
+          "at": "range1",
+          "r": 13,
+          "tone": "bait",
+          "steady": true
         }
       ]
     },
     {
       "id": "6",
-      "label": "Last donut",
-      "caption": "The last donut hits the edge, behind everyone. R1 gets the stack marker.",
+      "label": "Round 2: circle",
+      "moveMs": 1200,
+      "caption": "Round 2: the circle hits the middle again, so the stack steps out.",
+      "actors": {
+        "tank": {
+          "x": 33.9,
+          "y": -38.6
+        },
+        "healer": {
+          "x": 41.9,
+          "y": -38.6
+        },
+        "melee": {
+          "x": 34.9,
+          "y": -31.6
+        },
+        "range1": {
+          "x": 37.9,
+          "y": -35.6
+        },
+        "range2": {
+          "x": 40.9,
+          "y": -31.6
+        }
+      },
       "effects": [
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 90,
-          "toDeg": 120
+          "to": {
+            "x": 43.3,
+            "y": 25
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 270,
-          "toDeg": 300
+          "to": {
+            "x": -43.3,
+            "y": -25
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
-          "kind": "donut",
-          "inner": 75
+          "kind": "puddle",
+          "at": {
+            "x": 0,
+            "y": 0
+          },
+          "r": 40
         },
         {
           "kind": "puddle",
           "at": "range1",
-          "r": 16,
-          "tone": "safe"
+          "r": 13,
+          "tone": "bait",
+          "steady": true
         }
       ]
     },
     {
       "id": "7",
-      "label": "Stack",
-      "moveMs": 1600,
-      "caption": "Everyone stacks on R1 next to Rahu. If a slice is in your way, dash through it. Healers can heal through the circle hits before the stack if needed.",
+      "label": "Round 2: donut 1",
+      "moveMs": 1200,
+      "caption": "Step back in, right behind it, before the first donut.",
       "actors": {
         "tank": {
-          "x": 4,
-          "y": -26
+          "x": 15.7,
+          "y": -21.5
         },
         "healer": {
-          "x": 24,
-          "y": -14
+          "x": 23.7,
+          "y": -21.5
         },
         "melee": {
-          "x": 12,
-          "y": -33
+          "x": 16.7,
+          "y": -14.5
         },
         "range1": {
-          "x": 15,
-          "y": -20
+          "x": 19.7,
+          "y": -18.5
         },
         "range2": {
-          "x": 24,
-          "y": -28
+          "x": 22.7,
+          "y": -14.5
         }
       },
       "effects": [
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 120,
-          "toDeg": 150
+          "to": {
+            "x": 25,
+            "y": 43.3
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
         },
         {
-          "kind": "slice",
+          "kind": "cone",
           "from": "rahu",
-          "fromDeg": 300,
-          "toDeg": 330
+          "to": {
+            "x": -25,
+            "y": -43.3
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
+        },
+        {
+          "kind": "donut",
+          "inner": 40,
+          "outer": 62
         },
         {
           "kind": "puddle",
           "at": "range1",
-          "r": 16,
-          "tone": "safe"
+          "r": 13,
+          "tone": "bait",
+          "steady": true
         }
       ]
     },
     {
       "id": "8",
-      "label": "Stack hits",
-      "caption": "The stack is shared by everyone and Wheel of Torment ends.",
+      "label": "Round 2: donut 2",
+      "moveMs": 1200,
+      "caption": "The next donut hits further out.",
+      "actors": {
+        "tank": {
+          "x": 15.7,
+          "y": -21.5
+        },
+        "healer": {
+          "x": 23.7,
+          "y": -21.5
+        },
+        "melee": {
+          "x": 16.7,
+          "y": -14.5
+        },
+        "range1": {
+          "x": 19.7,
+          "y": -18.5
+        },
+        "range2": {
+          "x": 22.7,
+          "y": -14.5
+        }
+      },
       "effects": [
+        {
+          "kind": "cone",
+          "from": "rahu",
+          "to": {
+            "x": 0,
+            "y": 50
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
+        },
+        {
+          "kind": "cone",
+          "from": "rahu",
+          "to": {
+            "x": 0,
+            "y": -50
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
+        },
+        {
+          "kind": "donut",
+          "inner": 62,
+          "outer": 82
+        },
         {
           "kind": "puddle",
           "at": "range1",
-          "r": 16,
-          "tone": "safe"
+          "r": 13,
+          "tone": "bait",
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": "Round 2: donut 3",
+      "moveMs": 1200,
+      "caption": "The last donut hits the edge.",
+      "actors": {
+        "tank": {
+          "x": -10.2,
+          "y": -29.3
+        },
+        "healer": {
+          "x": -2.2,
+          "y": -29.3
+        },
+        "melee": {
+          "x": -9.2,
+          "y": -22.3
+        },
+        "range1": {
+          "x": -6.2,
+          "y": -26.3
+        },
+        "range2": {
+          "x": -3.2,
+          "y": -22.3
+        }
+      },
+      "effects": [
+        {
+          "kind": "cone",
+          "from": "rahu",
+          "to": {
+            "x": -25,
+            "y": 43.3
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
+        },
+        {
+          "kind": "cone",
+          "from": "rahu",
+          "to": {
+            "x": 25,
+            "y": -43.3
+          },
+          "stage": "strike",
+          "angle": 30,
+          "tone": "red"
+        },
+        {
+          "kind": "donut",
+          "inner": 82
+        },
+        {
+          "kind": "puddle",
+          "at": "range1",
+          "r": 13,
+          "tone": "bait",
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": "Stack",
+      "caption": "The stack resolves on R1, shared by everyone. Wheel of Torment ends.",
+      "effects": [
+        {
+          "kind": "burst",
+          "at": "range1"
         }
       ]
     }

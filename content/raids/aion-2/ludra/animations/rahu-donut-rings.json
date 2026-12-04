@@ -1,12 +1,13 @@
 {
   "id": "rahu-donut-rings",
   "title": "Donut rings: step by step",
-  "caption": "Top-down view of the arena. Red circles under each player: their donut. Red rings: the jumpable rings that expand from each donut.",
+  "caption": "Top-down view of the arena. Purple: each player's ring, then the rings expanding from them.",
   "actors": [
     {
       "id": "rahu",
       "kind": "boss",
-      "label": "Rahu"
+      "label": "Rahu",
+      "small": true
     },
     {
       "id": "tank",
@@ -43,7 +44,7 @@
     {
       "id": "1",
       "label": "Two groups",
-      "caption": "Before the rings come, split into two groups: the tank and melee together, and the healer and ranged together, some distance away.",
+      "caption": "Stack in two tight groups: tank and melee, and healer and ranged, apart from each other.",
       "actors": {
         "rahu": {
           "x": 0,
@@ -52,23 +53,23 @@
         },
         "tank": {
           "x": 0,
-          "y": 24
+          "y": 22
         },
         "healer": {
           "x": 0,
           "y": -50
         },
         "melee": {
-          "x": -16,
-          "y": 26
+          "x": 6,
+          "y": 25
         },
         "range1": {
-          "x": -14,
-          "y": -56
+          "x": -6,
+          "y": -54
         },
         "range2": {
-          "x": 14,
-          "y": -56
+          "x": 6,
+          "y": -54
         }
       }
     },
@@ -76,16 +77,17 @@
       "id": "2",
       "label": "Rings appear",
       "moveMs": 300,
-      "caption": "Every player gets a ring around them with a small donut on the floor.",
+      "caption": "Every player gets a ring.",
       "effects": [
         {
           "kind": "donut",
           "at": {
             "x": 0,
-            "y": 24
+            "y": 22
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
@@ -93,35 +95,39 @@
             "x": 0,
             "y": -50
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": -16,
-            "y": 26
+            "x": 6,
+            "y": 25
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": -14,
-            "y": -56
+            "x": -6,
+            "y": -54
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         },
         {
           "kind": "donut",
           "at": {
-            "x": 14,
-            "y": -56
+            "x": 6,
+            "y": -54
           },
-          "inner": 7,
-          "outer": 12
+          "inner": 14,
+          "outer": 18,
+          "tone": "purple"
         }
       ]
     },
@@ -130,16 +136,17 @@
       "label": "Rings expand",
       "moveMs": 300,
       "holdMs": 1200,
-      "caption": "The donuts expire and a ring expands from each one. Your own group's rings pass you straight away. Watch the other group's rings coming and jump over them as they reach you.",
+      "caption": "The rings expand. Jump over the other group's rings as they reach you.",
       "effects": [
         {
           "kind": "ring",
           "at": {
             "x": 0,
-            "y": 24
+            "y": 22
           },
           "r": 75,
-          "durMs": 2400
+          "durMs": 2400,
+          "tone": "purple"
         },
         {
           "kind": "ring",
@@ -148,41 +155,45 @@
             "y": -50
           },
           "r": 75,
-          "durMs": 2400
+          "durMs": 2400,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": -16,
-            "y": 26
+            "x": 6,
+            "y": 25
           },
           "r": 75,
-          "durMs": 2400
+          "durMs": 2400,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": -14,
-            "y": -56
+            "x": -6,
+            "y": -54
           },
           "r": 75,
-          "durMs": 2400
+          "durMs": 2400,
+          "tone": "purple"
         },
         {
           "kind": "ring",
           "at": {
-            "x": 14,
-            "y": -56
+            "x": 6,
+            "y": -54
           },
           "r": 75,
-          "durMs": 2400
+          "durMs": 2400,
+          "tone": "purple"
         }
       ]
     },
     {
       "id": "4",
       "label": "Back to the fight",
-      "caption": "The rings are gone. Rahu can cleave the tank right after, which is why the ranged group stands away from him."
+      "caption": "Rahu can cleave the tank after, so the ranged group stays away from him."
     }
   ]
 }

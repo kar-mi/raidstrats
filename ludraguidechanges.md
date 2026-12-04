@@ -1,0 +1,1 @@
+if ludra jumps, always do blue left, red right, unless its 180

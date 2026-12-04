@@ -7,9 +7,11 @@
 
   let { effect, moment }: { effect: RingEffect; moment: Moment } = $props();
   const ring = $derived(moment.ring(effect.r, effect.durMs, effect.delayMs));
+  const outer = $derived(effect.tone === 'purple' ? palette.lightning.fill : palette.danger);
+  const inner = $derived(effect.tone === 'purple' ? palette.lightning.bolt : palette.dangerPale);
 </script>
 
 {#if ring.alpha > 0}
-  <circle cx={effect.at.x} cy={effect.at.y} r={ring.radius} fill="none" stroke={palette.danger} stroke-width="4" stroke-opacity={0.75 * ring.alpha}/>
-  <circle cx={effect.at.x} cy={effect.at.y} r={ring.radius} fill="none" stroke={palette.dangerPale} stroke-width="1" stroke-opacity={ring.alpha}/>
+  <circle cx={effect.at.x} cy={effect.at.y} r={ring.radius} fill="none" stroke={outer} stroke-width="4" stroke-opacity={0.75 * ring.alpha}/>
+  <circle cx={effect.at.x} cy={effect.at.y} r={ring.radius} fill="none" stroke={inner} stroke-width="1" stroke-opacity={ring.alpha}/>
 {/if}

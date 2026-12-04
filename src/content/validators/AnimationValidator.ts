@@ -41,6 +41,7 @@ export class AnimationValidator {
       this.v.text(actor.label, `${p}.label`);
       this.v.oneOf(actor.kind, ACTOR_KINDS, `${p}.kind`, 'expected boss, player, add or crystal');
       if (actor.role !== undefined) this.v.oneOf(actor.role, ROLES, `${p}.role`, 'expected tank, healer or dps');
+      this.v.optionalBoolean(actor.small, `${p}.small`);
     });
     return new Set(actors.map(a => a.id as string));
   }
@@ -65,6 +66,7 @@ class StopValidator {
     const c = this.v.object(value, path);
     this.v.text(c.label, `${path}.label`);
     this.effects.actor(c.under, `${path}.under`);
+    this.v.optionalBoolean(c.above, `${path}.above`);
     const total = this.v.positive(c.totalS, `${path}.totalS`);
     for (const key of ['fromS', 'toS']) {
       const s = this.v.number(c[key], `${path}.${key}`);
