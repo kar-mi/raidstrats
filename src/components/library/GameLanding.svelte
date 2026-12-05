@@ -8,13 +8,8 @@
 </script>
 
 <main id="main" class="library game-landing">
-  <section class="landing-intro">
-    <div class="eyebrow"><span class="small-rule"></span> YOUR NEXT CLEAR STARTS HERE</div>
-    <h1>Every game. A shared plan.<br/><span>Choose your next adventure.</span></h1>
-    <p>Find your game, explore its raids, and get your group ready for the next pull.</p>
-  </section>
   <section aria-labelledby="games-heading">
-    <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDES</span><h2 id="games-heading">Choose your game</h2></div><p>One home for every raid group.</p></div>
+    <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDES</span><h1 id="games-heading">Choose your game</h1></div></div>
     <div class="raid-grid game-grid">
       {#each index.games as game (game.id)}
         {@const raids = index.raidsFor(game.id)}
@@ -40,19 +35,9 @@
     min-height: calc(100vh - 166px);
     padding-bottom: 64px;
   }
-  .landing-intro {
-    padding: 70px 0 48px;
-    border-bottom: 1px solid var(--line);
-  }
-  .landing-intro h1 {
-    margin: 24px 0;
-    max-width: 950px;
-  }
-  .landing-intro h1 span {
-    color: #8e9eac;
-  }
-  .landing-intro p {
-    max-width: 650px;
+  .section-heading h1 {
+    font-size: 1.85rem;
+    letter-spacing: -.035em;
   }
   .game-grid {
     grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr));
@@ -71,12 +56,6 @@
     flex-wrap: wrap;
   }
   @media (max-width: 760px) {
-    .landing-intro {
-      padding: 42px 0 32px;
-    }
-    .landing-intro h1 {
-      font-size: clamp(2rem,7vw,3rem);
-    }
     .game-landing {
       padding-bottom: 40px;
     }

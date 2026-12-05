@@ -259,11 +259,6 @@ svg {
   gap: 9px;
   align-items: center;
 }
-.library-note h3 {
-  font-size: 1rem;
-  margin-bottom: 7px;
-  color: #c3d0d7;
-}
 .library-note p {
   font-size: .8125rem;
 }

@@ -33,18 +33,11 @@
         <span><Glyph name="book" size={16}/> A growing field guide</span>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
-      <div class="hero-cross"></div><div class="diamond diamond-back"></div><div class="diamond diamond-front"></div>
-      <span class="art-coordinate coord-top">PREPARE / ADAPT / CLEAR</span>
-      <span class="art-coordinate coord-bottom">THE RAID LIBRARY</span>
-    </div>
   </section>
 
   <section aria-labelledby="library-heading">
-    <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDE</span><h2 id="library-heading">{game.name} raids</h2></div><p>Choose your raid. Make a plan.</p></div>
+    <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDE</span><h2 id="library-heading">{game.name} raids</h2></div></div>
     <div class="library-toolbar">
-      <span class="field-label">Find your next encounter</span>
       <label class="search"><Glyph name="search" size={19}/><span class="sr-only">Search raids or encounters</span><input type="search" placeholder="Search raids or encounters…" bind:value={search.text}/></label>
     </div>
     {#if game.tagGroups?.length}
@@ -73,24 +66,16 @@
 
   <section class="library-note">
     <Glyph name="logo" size={32}/>
-    <div><h3>A shared plan makes all the difference.</h3><p>Encounter notes, strategy boards, and video references — ready when your group is.</p></div>
-    <span class="eyebrow">LESS GUESSWORK. MORE PROGRESS.</span>
+    <p>Encounter notes, strategy boards, and video references.</p>
   </section>
 </main>
 
 <style>
   .library-hero {
-    display: flex;
-    position: relative;
-    align-items: center;
-    min-height: 400px;
     border-bottom: 1px solid var(--line);
-    overflow: hidden;
   }
   .hero-copy {
     padding: 60px 0 48px;
-    z-index: 1;
-    flex: 1;
   }
   .hero-stats {
     display: flex;
@@ -99,78 +84,6 @@
     color: #899aa8;
     font-size: .8125rem;
     align-items: center;
-  }
-  .hero-art {
-    position: relative;
-    width: 40%;
-    height: 330px;
-    opacity: .85;
-    background: radial-gradient(ellipse at center,#29534d30,transparent 68%);
-  }
-  .orbit {
-    position: absolute;
-    border: 1px solid #48716740;
-    border-radius: 50%;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%,-50%);
-  }
-  .orbit-one {
-    width: 280px;
-    height: 280px;
-  }
-  .orbit-two {
-    width: 220px;
-    height: 220px;
-    border-style: dashed;
-  }
-  .orbit-three {
-    width: 340px;
-    height: 340px;
-    border-color: #3f5e5525;
-  }
-  .hero-cross {
-    position: absolute;
-    inset: 8% 0;
-    background: linear-gradient(90deg,transparent calc(50% - .5px),#45675c35 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),#45675c35 50%,transparent calc(50% + .5px));
-  }
-  .diamond {
-    position: absolute;
-    width: 113px;
-    height: 113px;
-    left: 50%;
-    top: 50%;
-    border: 1px solid #85c9b2;
-    transform: translate(-50%,-50%) rotate(45deg);
-    background: linear-gradient(135deg,#2f625a77,#182e3077);
-    box-shadow: 0 0 60px #7bd9bd09;
-  }
-  .diamond-front:after {
-    content: '';
-    position: absolute;
-    inset: 20px;
-    border: 1px solid #85c9b250;
-  }
-  .diamond-back {
-    width: 160px;
-    height: 160px;
-    border-color: #69b49e40;
-    background: transparent;
-  }
-  .art-coordinate {
-    font-size: .625rem;
-    letter-spacing: .2em;
-    position: absolute;
-    color: #6d978b;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-  }
-  .coord-top {
-    top: 12px;
-  }
-  .coord-bottom {
-    bottom: 10px;
   }
   .library-toolbar {
     display: flex;
@@ -184,7 +97,6 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-left: auto;
     color: #758b9b;
     max-width: 390px;
     width: 100%;
@@ -215,11 +127,6 @@
     padding: 40px 0 50px;
     color: #749c92;
   }
-  .library-note > .eyebrow {
-    margin-left: auto;
-    color: #687e86;
-    font-size: .625rem;
-  }
   .empty-state {
     text-align: center;
     padding: 70px 20px;
@@ -230,37 +137,21 @@
     margin-top: 20px;
   }
   @media (min-width: 1500px) {
-    .library-hero {
-      min-height: 440px;
-    }
     .hero-copy {
       padding: 65px 0;
     }
   }
   @media (max-width: 1050px) {
-    .hero-art {
-      width: 33%;
-      transform: scale(.85);
-    }
     .hero-stats {
       gap: 14px;
-    }
-    .library-note > .eyebrow {
-      display: none;
     }
     .results-heading .muted {
       display: none;
     }
   }
   @media (max-width: 760px) {
-    .library-hero {
-      min-height: 0;
-    }
     .hero-copy {
       padding: 45px 0 35px;
-    }
-    .hero-art {
-      display: none;
     }
     .hero-stats {
       gap: 16px;
