@@ -1,7 +1,7 @@
 import type { Obj, Validator } from '../Validator';
 import { EffectValidator } from './EffectValidator';
 
-const ACTOR_KINDS = ['boss', 'player', 'add', 'crystal', 'orb', 'blade'] as const;
+const ACTOR_KINDS = ['boss', 'player', 'add', 'crystal', 'orb', 'blade', 'spear'] as const;
 const ROLES = ['tank', 'healer', 'dps'] as const;
 
 export class AnimationValidator {
@@ -39,7 +39,7 @@ export class AnimationValidator {
     actors.forEach((actor, i) => {
       const p = `${path}[${i}]`;
       this.v.text(actor.label, `${p}.label`);
-      this.v.oneOf(actor.kind, ACTOR_KINDS, `${p}.kind`, 'expected boss, player, add, crystal, orb or blade');
+      this.v.oneOf(actor.kind, ACTOR_KINDS, `${p}.kind`, 'expected boss, player, add, crystal, orb, blade or spear');
       if (actor.role !== undefined) this.v.oneOf(actor.role, ROLES, `${p}.role`, 'expected tank, healer or dps');
       this.v.optionalBoolean(actor.small, `${p}.small`);
       this.v.optionalBoolean(actor.large, `${p}.large`);

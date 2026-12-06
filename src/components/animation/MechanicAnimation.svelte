@@ -24,7 +24,6 @@
   import Puddle from './effects/Puddle.svelte';
   import Ring from './effects/Ring.svelte';
   import Shot from './effects/Shot.svelte';
-  import Staff from './effects/Staff.svelte';
   import Slice from './effects/Slice.svelte';
   import Sweep from './effects/Sweep.svelte';
   import Tiles from './effects/Tiles.svelte';
@@ -70,7 +69,6 @@
     {#each frame.effects as e}
       {#if e.kind === 'ring'}<Ring effect={e} {moment}/>
       {:else if e.kind === 'band'}<Band effect={e} alpha={e.steady ? 1 : moment.effectAlpha} clip="arena-{uid}"/>
-      {:else if e.kind === 'staff'}<Staff at={player.at(e.at)} color={e.color} alpha={moment.effectAlpha}/>
       {:else if e.kind === 'lane'}<Lane effect={e} from={player.at(e.from)} to={player.at(e.to)} clip="arena-{uid}"/>
       {:else if e.kind === 'lightning'}<Lightning effect={e} {moment} clip="arena-{uid}" square={grid?.wall}/>
       {:else if e.kind === 'sweep'}<Sweep effect={e} {moment} clip="arena-{uid}" reach={grid ? grid.wall * Math.SQRT2 : undefined}/>
@@ -96,13 +94,14 @@
     <!-- Color rings go under every token, so a tight group's rings never cover a label. -->
     {#each animation.actors as a (a.id)}
       {@const state = frame.actors[a.id]}
-      {#if a.kind === 'player' && state.color && !state.hidden}
-        <circle cx={player.positions[a.id].x} cy={player.positions[a.id].y} r="9" fill="none" stroke={palette.colors[state.color]} stroke-width="2.2"/>
+      {@const ring = player.shownColor(a.id)}
+      {#if a.kind === 'player' && ring && !state.hidden}
+        <circle cx={player.positions[a.id].x} cy={player.positions[a.id].y} r="9" fill="none" stroke={palette.colors[ring]} stroke-width="2.2"/>
       {/if}
     {/each}
     {#each drawOrder as a (a.id)}
       {#if !frame.actors[a.id].hidden}
-        <ActorToken actor={a} state={frame.actors[a.id]} at={player.positions[a.id]} dead={player.shownDead(a.id)} cracked={player.shown(a.id, 'cracked')} invuln={player.shown(a.id, 'invuln')}/>
+        <ActorToken actor={a} state={frame.actors[a.id]} at={player.positions[a.id]} dead={player.shownDead(a.id)} cracked={player.shown(a.id, 'cracked')} invuln={player.shown(a.id, 'invuln')} color={player.shownColor(a.id)}/>
       {/if}
     {/each}
     {#if frame.cast}<CastBar cast={frame.cast} left={moment.castLeft} at={player.at(frame.cast.under)}/>{/if}

@@ -1,11 +1,11 @@
 <svelte:options namespace="svg"/>
 
 <script lang="ts">
-  import type { AnimActor, Point } from '../../types';
+  import type { AnimActor, PlayerColor, Point } from '../../types';
   import type { FullState } from '../../lib/animation/FrameResolver';
   import { palette } from '../../lib/animation/palette';
 
-  let { actor, state, at, dead, cracked = false, invuln = false }: { actor: AnimActor; state: FullState; at: Point; dead: boolean; cracked?: boolean; invuln?: boolean } = $props();
+  let { actor, state, at, dead, cracked = false, invuln = false, color }: { actor: AnimActor; state: FullState; at: Point; dead: boolean; cracked?: boolean; invuln?: boolean; color?: PlayerColor } = $props();
 </script>
 
 <g class="actor" transform="translate({at.x} {at.y})">
@@ -15,6 +15,14 @@
   {:else if actor.kind === 'orb'}
     {@const orb = palette.orbs[state.color ?? 'white']}
     {#if !dead}<circle r="3.2" fill={orb.fill} stroke={orb.stroke} stroke-width=".9"/>{/if}
+  {:else if actor.kind === 'spear'}
+    {@const glow = color ? palette.orbs[color] : undefined}
+    {#if glow}
+      <ellipse cy="-6" rx="13" ry="26" fill={glow.fill} fill-opacity=".18" stroke={glow.stroke} stroke-opacity=".45" stroke-width="1"/>
+      <ellipse cy="-6" rx="8" ry="23" fill={glow.fill} fill-opacity=".4" stroke={glow.stroke} stroke-opacity=".8" stroke-width=".8"/>
+    {/if}
+    <line y1="14" y2="-14" stroke={glow ? glow.stroke : palette.boss.stroke} stroke-width="2" stroke-linecap="round"/>
+    <path d="M0-26 4-14H-4Z" fill={glow ? glow.fill : palette.boss.text} stroke={glow ? glow.stroke : palette.boss.stroke} stroke-width="1" stroke-linejoin="round"/>
   {:else if actor.kind === 'blade' && dead}
     <path d="M-9-5-3-7-5-1ZM4-8 9-3 3-2ZM-6 4-1 3-3 9ZM3 3 8 5 4 9Z" fill={palette.deadAdd.cross}/>
   {:else if actor.kind === 'blade'}

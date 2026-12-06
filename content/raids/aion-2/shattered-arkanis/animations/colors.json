@@ -1,7 +1,7 @@
 {
   "id": "colors",
   "title": "Colors: step by step",
-  "caption": "Top-down view with Talisra in the middle. Small dots: orbs. Yellow circles: spots being dropped. White and dark circles: safe spots. The staff and numbered orbs: the order shown by the spear, one color at a time. Red: the hit. Positions and who takes which color are examples. Pick Colors 1 (two hits) or Colors 2 (three hits) and a spear order.",
+  "caption": "Top-down view with Talisra in the middle. Small dots: orbs. Yellow circles: spots being dropped. White and dark circles: safe spots. The glowing spear and numbered orbs: the order shown by the spear, one color at a time. Red: the hit. Positions and who takes which color are examples. Pick Colors 1 (two hits) or Colors 2 (three hits) and a spear order.",
   "options": [
     {
       "id": "order",
@@ -36,6 +36,11 @@
       "kind": "boss",
       "label": "Tal",
       "small": true
+    },
+    {
+      "id": "spear",
+      "kind": "spear",
+      "label": "Spear"
     },
     {
       "id": "orb1",
@@ -139,6 +144,11 @@
           "x": -30,
           "y": -30
         },
+        "spear": {
+          "x": 0,
+          "y": -18,
+          "hidden": true
+        },
         "orb1": {
           "x": 0,
           "y": -96,
@@ -204,18 +214,28 @@
       "caption": "Each player intercepts orbs of one color only. In this example T, H and R1 take white, and M and R2 take dark. The orbs keep moving toward Talisra, so stand in their way. Nobody catches every orb, so the rest reach Talisra. Taking another color stuns you and removes your buff.",
       "actors": {
         "tank": {
+          "x": 32.5,
+          "y": -32.5,
           "color": "white"
         },
         "healer": {
-          "color": "white"
-        },
-        "range1": {
+          "x": 32.5,
+          "y": 32.5,
           "color": "white"
         },
         "melee": {
+          "x": 0,
+          "y": -46,
           "color": "dark"
         },
+        "range1": {
+          "x": -32.5,
+          "y": 32.5,
+          "color": "white"
+        },
         "range2": {
+          "x": 46,
+          "y": 0,
           "color": "dark"
         },
         "orb5": {
@@ -338,13 +358,13 @@
           "x": 46,
           "y": 0
         },
-        "range1": {
-          "x": 0,
-          "y": 46
-        },
         "melee": {
           "x": 32.5,
           "y": -32.5
+        },
+        "range1": {
+          "x": 0,
+          "y": 46
         },
         "range2": {
           "x": 32.5,
@@ -470,13 +490,13 @@
           "x": 32.5,
           "y": 32.5
         },
-        "range1": {
-          "x": -32.5,
-          "y": 32.5
-        },
         "melee": {
           "x": 0,
           "y": -46
+        },
+        "range1": {
+          "x": -32.5,
+          "y": 32.5
         },
         "range2": {
           "x": 46,
@@ -528,7 +548,7 @@
       "id": "7",
       "label": "Drop",
       "moveMs": 1800,
-      "caption": "After the third round, everyone drops a yellow circle where they stand. The two melee (T and M) drop theirs next to the boss, H drops hers far away, and R1 and R2 drop theirs on top of each other.",
+      "caption": "After the third round, every player gets a yellow circle that follows them. Move to where you want your spot. The two melee (T and M) drop theirs next to the boss, H drops hers far away, and R1 and R2 drop theirs on top of each other.",
       "actors": {
         "tank": {
           "x": -22,
@@ -536,7 +556,7 @@
         },
         "healer": {
           "x": 0,
-          "y": -72
+          "y": -84
         },
         "melee": {
           "x": 22,
@@ -578,50 +598,35 @@
       "effects": [
         {
           "kind": "puddle",
-          "at": {
-            "x": -22,
-            "y": 8
-          },
+          "at": "tank",
           "r": 16,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
-          "at": {
-            "x": 0,
-            "y": -72
-          },
+          "at": "healer",
           "r": 16,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
-          "at": {
-            "x": 22,
-            "y": 8
-          },
+          "at": "melee",
           "r": 16,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
-          "at": {
-            "x": 58,
-            "y": 48
-          },
+          "at": "range1",
           "r": 16,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
-          "at": {
-            "x": 72,
-            "y": 54
-          },
+          "at": "range2",
           "r": 16,
           "tone": "bait",
           "steady": true
@@ -632,7 +637,7 @@
       "id": "8",
       "label": "Safe spots",
       "moveMs": 400,
-      "caption": "The circles turn into safe spots in the color each player collected: white for T and H, dark for M. R1 and R2 overlapped with opposite colors, so both of their spots disappear.",
+      "caption": "The circles are dropped and turn into safe spots in the color each player collected: white for T and H, dark for M. R1 and R2 overlapped with opposite colors, so both of their spots disappear.",
       "effects": [
         {
           "kind": "puddle",
@@ -648,7 +653,7 @@
           "kind": "puddle",
           "at": {
             "x": 0,
-            "y": -72
+            "y": -84
           },
           "r": 16,
           "tone": "white",
@@ -668,11 +673,16 @@
     },
     {
       "id": "9",
-      "label": "Spear 1",
-      "moveMs": 600,
-      "holdMs": 2200,
+      "label": "Raise 1",
+      "moveMs": 900,
+      "holdMs": 1400,
       "caption": "The buffs are gone. Talisra raises his spear.",
       "actors": {
+        "spear": {
+          "x": 0,
+          "y": -34,
+          "hidden": false
+        },
         "tank": {
           "color": null
         },
@@ -704,7 +714,7 @@
           "kind": "puddle",
           "at": {
             "x": 0,
-            "y": -72
+            "y": -84
           },
           "r": 16,
           "tone": "white",
@@ -726,75 +736,77 @@
           "when": {
             "order": "colors-1-white-dark"
           },
-          "caption": "The tip glows white: the first color of 2.",
-          "effects": [
-            {
-              "kind": "staff",
-              "at": "boss",
+          "caption": "It glows white: the first color of 2.",
+          "actors": {
+            "spear": {
               "color": "white"
             }
-          ]
+          },
+          "effects": []
         },
         {
           "when": {
             "order": "colors-1-dark-white"
           },
-          "caption": "The tip glows dark: the first color of 2.",
-          "effects": [
-            {
-              "kind": "staff",
-              "at": "boss",
+          "caption": "It glows dark: the first color of 2.",
+          "actors": {
+            "spear": {
               "color": "dark"
             }
-          ]
+          },
+          "effects": []
         },
         {
           "when": {
             "order": "colors-2-white-white-dark"
           },
-          "caption": "The tip glows white: the first color of 3.",
-          "effects": [
-            {
-              "kind": "staff",
-              "at": "boss",
+          "caption": "It glows white: the first color of 3.",
+          "actors": {
+            "spear": {
               "color": "white"
             }
-          ]
+          },
+          "effects": []
         },
         {
           "when": {
             "order": "colors-2-dark-dark-white"
           },
-          "caption": "The tip glows dark: the first color of 3.",
-          "effects": [
-            {
-              "kind": "staff",
-              "at": "boss",
+          "caption": "It glows dark: the first color of 3.",
+          "actors": {
+            "spear": {
               "color": "dark"
             }
-          ]
+          },
+          "effects": []
         },
         {
           "when": {
             "order": "colors-2-dark-white-white"
           },
-          "caption": "The tip glows dark: the first color of 3.",
-          "effects": [
-            {
-              "kind": "staff",
-              "at": "boss",
+          "caption": "It glows dark: the first color of 3.",
+          "actors": {
+            "spear": {
               "color": "dark"
             }
-          ]
+          },
+          "effects": []
         }
       ]
     },
     {
       "id": "10",
-      "label": "Spear 2",
-      "moveMs": 300,
-      "holdMs": 2200,
-      "caption": "The spear shows the next color.",
+      "label": "Lower 1",
+      "moveMs": 700,
+      "holdMs": 900,
+      "caption": "The spear is lowered.",
+      "actors": {
+        "spear": {
+          "x": 0,
+          "y": -18,
+          "color": null
+        }
+      },
       "effects": [
         {
           "kind": "puddle",
@@ -810,7 +822,7 @@
           "kind": "puddle",
           "at": {
             "x": 0,
-            "y": -72
+            "y": -84
           },
           "r": 16,
           "tone": "white",
@@ -832,21 +844,16 @@
           "when": {
             "order": "colors-1-white-dark"
           },
-          "caption": "The tip glows dark: the second color of 2. Memorize the order.",
+          "caption": "Remember white.",
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "white",
               "order": 1
-            },
-            {
-              "kind": "staff",
-              "at": "boss",
-              "color": "dark"
             }
           ]
         },
@@ -854,21 +861,16 @@
           "when": {
             "order": "colors-1-dark-white"
           },
-          "caption": "The tip glows white: the second color of 2. Memorize the order.",
+          "caption": "Remember dark.",
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "dark",
               "order": 1
-            },
-            {
-              "kind": "staff",
-              "at": "boss",
-              "color": "white"
             }
           ]
         },
@@ -876,21 +878,16 @@
           "when": {
             "order": "colors-2-white-white-dark"
           },
-          "caption": "The tip glows white: the second color of 3.",
+          "caption": "Remember white.",
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "white",
               "order": 1
-            },
-            {
-              "kind": "staff",
-              "at": "boss",
-              "color": "white"
             }
           ]
         },
@@ -898,21 +895,16 @@
           "when": {
             "order": "colors-2-dark-dark-white"
           },
-          "caption": "The tip glows dark: the second color of 3.",
+          "caption": "Remember dark.",
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "dark",
               "order": 1
-            },
-            {
-              "kind": "staff",
-              "at": "boss",
-              "color": "dark"
             }
           ]
         },
@@ -920,21 +912,16 @@
           "when": {
             "order": "colors-2-dark-white-white"
           },
-          "caption": "The tip glows white: the second color of 3.",
+          "caption": "Remember dark.",
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "dark",
               "order": 1
-            },
-            {
-              "kind": "staff",
-              "at": "boss",
-              "color": "white"
             }
           ]
         }
@@ -942,10 +929,17 @@
     },
     {
       "id": "11",
-      "label": "Spear 3",
-      "moveMs": 300,
-      "holdMs": 2200,
-      "caption": "The spear shows the next color.",
+      "label": "Raise 2",
+      "moveMs": 900,
+      "holdMs": 1400,
+      "caption": "Talisra raises his spear again.",
+      "actors": {
+        "spear": {
+          "x": 0,
+          "y": -34,
+          "hidden": false
+        }
+      },
       "effects": [
         {
           "kind": "puddle",
@@ -961,7 +955,343 @@
           "kind": "puddle",
           "at": {
             "x": 0,
-            "y": -72
+            "y": -84
+          },
+          "r": 16,
+          "tone": "white",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 22,
+            "y": 8
+          },
+          "r": 16,
+          "tone": "dark",
+          "steady": true
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "order": "colors-1-white-dark"
+          },
+          "caption": "It glows dark: the second color of 2.",
+          "actors": {
+            "spear": {
+              "color": "dark"
+            }
+          },
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "white",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-1-dark-white"
+          },
+          "caption": "It glows white: the second color of 2.",
+          "actors": {
+            "spear": {
+              "color": "white"
+            }
+          },
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-2-white-white-dark"
+          },
+          "caption": "It glows white: the second color of 3.",
+          "actors": {
+            "spear": {
+              "color": "white"
+            }
+          },
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "white",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-2-dark-dark-white"
+          },
+          "caption": "It glows dark: the second color of 3.",
+          "actors": {
+            "spear": {
+              "color": "dark"
+            }
+          },
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-2-dark-white-white"
+          },
+          "caption": "It glows white: the second color of 3.",
+          "actors": {
+            "spear": {
+              "color": "white"
+            }
+          },
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "label": "Lower 2",
+      "moveMs": 700,
+      "holdMs": 900,
+      "caption": "The spear is lowered.",
+      "actors": {
+        "spear": {
+          "x": 0,
+          "y": -18,
+          "color": null
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -22,
+            "y": 8
+          },
+          "r": 16,
+          "tone": "white",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 0,
+            "y": -84
+          },
+          "r": 16,
+          "tone": "white",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 22,
+            "y": 8
+          },
+          "r": 16,
+          "tone": "dark",
+          "steady": true
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "order": "colors-1-white-dark"
+          },
+          "caption": "Memorize the order.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "white",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-1-dark-white"
+          },
+          "caption": "Memorize the order.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "white",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-2-white-white-dark"
+          },
+          "caption": "Remember white.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "white",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "white",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-2-dark-dark-white"
+          },
+          "caption": "Remember dark.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-2-dark-white-white"
+          },
+          "caption": "Remember white.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "white",
+              "order": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "label": "Raise 3",
+      "moveMs": 900,
+      "holdMs": 1400,
+      "caption": "Talisra raises his spear again.",
+      "actors": {
+        "spear": {
+          "x": 0,
+          "y": -34,
+          "hidden": false
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -22,
+            "y": 8
+          },
+          "r": 16,
+          "tone": "white",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 0,
+            "y": -84
           },
           "r": 16,
           "tone": "white",
@@ -984,11 +1314,18 @@
             "order": "colors-1-white-dark"
           },
           "caption": "Colors 1 only shows two colors, so that was the whole order.",
+          "actors": {
+            "spear": {
+              "x": 0,
+              "y": -18,
+              "color": null
+            }
+          },
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "white",
@@ -997,7 +1334,7 @@
             {
               "kind": "orb",
               "at": {
-                "x": -30,
+                "x": -42,
                 "y": -34
               },
               "color": "dark",
@@ -1010,11 +1347,18 @@
             "order": "colors-1-dark-white"
           },
           "caption": "Colors 1 only shows two colors, so that was the whole order.",
+          "actors": {
+            "spear": {
+              "x": 0,
+              "y": -18,
+              "color": null
+            }
+          },
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "dark",
@@ -1023,7 +1367,7 @@
             {
               "kind": "orb",
               "at": {
-                "x": -30,
+                "x": -42,
                 "y": -34
               },
               "color": "white",
@@ -1035,12 +1379,17 @@
           "when": {
             "order": "colors-2-white-white-dark"
           },
-          "caption": "The tip glows dark: the third color of 3. Memorize the order.",
+          "caption": "It glows dark: the third color of 3.",
+          "actors": {
+            "spear": {
+              "color": "dark"
+            }
+          },
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "white",
@@ -1049,16 +1398,11 @@
             {
               "kind": "orb",
               "at": {
-                "x": -30,
+                "x": -42,
                 "y": -34
               },
               "color": "white",
               "order": 2
-            },
-            {
-              "kind": "staff",
-              "at": "boss",
-              "color": "dark"
             }
           ]
         },
@@ -1066,12 +1410,17 @@
           "when": {
             "order": "colors-2-dark-dark-white"
           },
-          "caption": "The tip glows white: the third color of 3. Memorize the order.",
+          "caption": "It glows white: the third color of 3.",
+          "actors": {
+            "spear": {
+              "color": "white"
+            }
+          },
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "dark",
@@ -1080,16 +1429,11 @@
             {
               "kind": "orb",
               "at": {
-                "x": -30,
+                "x": -42,
                 "y": -34
               },
               "color": "dark",
               "order": 2
-            },
-            {
-              "kind": "staff",
-              "at": "boss",
-              "color": "white"
             }
           ]
         },
@@ -1097,12 +1441,17 @@
           "when": {
             "order": "colors-2-dark-white-white"
           },
-          "caption": "The tip glows white: the third color of 3. Memorize the order.",
+          "caption": "It glows white: the third color of 3.",
+          "actors": {
+            "spear": {
+              "color": "white"
+            }
+          },
           "effects": [
             {
               "kind": "orb",
               "at": {
-                "x": -48,
+                "x": -60,
                 "y": -34
               },
               "color": "dark",
@@ -1111,23 +1460,223 @@
             {
               "kind": "orb",
               "at": {
-                "x": -30,
+                "x": -42,
                 "y": -34
               },
               "color": "white",
               "order": 2
-            },
-            {
-              "kind": "staff",
-              "at": "boss",
-              "color": "white"
             }
           ]
         }
       ]
     },
     {
-      "id": "12",
+      "id": "14",
+      "label": "Lower 3",
+      "moveMs": 700,
+      "holdMs": 900,
+      "caption": "The spear is lowered.",
+      "actors": {
+        "spear": {
+          "x": 0,
+          "y": -18,
+          "color": null
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -22,
+            "y": 8
+          },
+          "r": 16,
+          "tone": "white",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 0,
+            "y": -84
+          },
+          "r": 16,
+          "tone": "white",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 22,
+            "y": 8
+          },
+          "r": 16,
+          "tone": "dark",
+          "steady": true
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "order": "colors-1-white-dark"
+          },
+          "caption": "Nothing more to show.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "white",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-1-dark-white"
+          },
+          "caption": "Nothing more to show.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "white",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-2-white-white-dark"
+          },
+          "caption": "Memorize the order.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "white",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "white",
+              "order": 2
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -24,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 3
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-2-dark-dark-white"
+          },
+          "caption": "Memorize the order.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 2
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -24,
+                "y": -34
+              },
+              "color": "white",
+              "order": 3
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "colors-2-dark-white-white"
+          },
+          "caption": "Memorize the order.",
+          "effects": [
+            {
+              "kind": "orb",
+              "at": {
+                "x": -60,
+                "y": -34
+              },
+              "color": "dark",
+              "order": 1
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -42,
+                "y": -34
+              },
+              "color": "white",
+              "order": 2
+            },
+            {
+              "kind": "orb",
+              "at": {
+                "x": -24,
+                "y": -34
+              },
+              "color": "white",
+              "order": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15",
       "label": "Hit 1",
       "moveMs": 1100,
       "caption": "First hit.",
@@ -1144,7 +1693,7 @@
             },
             "healer": {
               "x": 0,
-              "y": -72
+              "y": -84
             },
             "melee": {
               "x": -29,
@@ -1152,7 +1701,7 @@
             },
             "range1": {
               "x": -7,
-              "y": -65
+              "y": -77
             },
             "range2": {
               "x": -15,
@@ -1193,7 +1742,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1243,7 +1792,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1282,7 +1831,7 @@
             },
             "healer": {
               "x": 0,
-              "y": -72
+              "y": -84
             },
             "melee": {
               "x": -29,
@@ -1290,7 +1839,7 @@
             },
             "range1": {
               "x": -7,
-              "y": -65
+              "y": -77
             },
             "range2": {
               "x": -15,
@@ -1331,7 +1880,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1381,7 +1930,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1450,7 +1999,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1480,7 +2029,7 @@
       ]
     },
     {
-      "id": "13",
+      "id": "16",
       "label": "Hit 2",
       "moveMs": 1100,
       "caption": "Second hit.",
@@ -1527,7 +2076,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1566,7 +2115,7 @@
             },
             "healer": {
               "x": 0,
-              "y": -72
+              "y": -84
             },
             "melee": {
               "x": -29,
@@ -1574,7 +2123,7 @@
             },
             "range1": {
               "x": -7,
-              "y": -65
+              "y": -77
             },
             "range2": {
               "x": -15,
@@ -1615,7 +2164,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1635,7 +2184,7 @@
             },
             "healer": {
               "x": 0,
-              "y": -72
+              "y": -84
             },
             "melee": {
               "x": -29,
@@ -1643,7 +2192,7 @@
             },
             "range1": {
               "x": -7,
-              "y": -65
+              "y": -77
             },
             "range2": {
               "x": -15,
@@ -1684,7 +2233,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1734,7 +2283,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1773,7 +2322,7 @@
             },
             "healer": {
               "x": 0,
-              "y": -72
+              "y": -84
             },
             "melee": {
               "x": -29,
@@ -1781,7 +2330,7 @@
             },
             "range1": {
               "x": -7,
-              "y": -65
+              "y": -77
             },
             "range2": {
               "x": -15,
@@ -1822,7 +2371,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1833,7 +2382,7 @@
       ]
     },
     {
-      "id": "14",
+      "id": "17",
       "label": "Hit 3",
       "moveMs": 1100,
       "caption": "Third hit.",
@@ -1858,7 +2407,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1896,7 +2445,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1956,7 +2505,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -1995,7 +2544,7 @@
             },
             "healer": {
               "x": 0,
-              "y": -72
+              "y": -84
             },
             "melee": {
               "x": -29,
@@ -2003,7 +2552,7 @@
             },
             "range1": {
               "x": -7,
-              "y": -65
+              "y": -77
             },
             "range2": {
               "x": -15,
@@ -2044,7 +2593,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",
@@ -2064,7 +2613,7 @@
             },
             "healer": {
               "x": 0,
-              "y": -72
+              "y": -84
             },
             "melee": {
               "x": -29,
@@ -2072,7 +2621,7 @@
             },
             "range1": {
               "x": -7,
-              "y": -65
+              "y": -77
             },
             "range2": {
               "x": -15,
@@ -2113,7 +2662,7 @@
               "kind": "puddle",
               "at": {
                 "x": 0,
-                "y": -72
+                "y": -84
               },
               "r": 16,
               "tone": "white",

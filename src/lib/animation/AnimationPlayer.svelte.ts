@@ -1,4 +1,4 @@
-import type { MechanicAnimation, Point } from '../../types';
+import type { MechanicAnimation, PlayerColor, Point } from '../../types';
 import { FrameResolver, type Choices, type Frame } from './FrameResolver';
 import { FrameTimeline } from './Timeline';
 import { lerp } from './geometry';
@@ -67,6 +67,13 @@ export class AnimationPlayer {
   /** Cracks and invulnerability also start once players arrive. */
   shown(id: string, flag: 'cracked' | 'invuln'): boolean {
     return !!this.frame.actors[id][flag] && (!!this.previousMain?.actors[id]?.[flag] || this.moment.arrived);
+  }
+
+  /** A newly given color shows once players have arrived, so a buff appears only after its source reaches them. */
+  shownColor(id: string): PlayerColor | undefined {
+    const now = this.frame.actors[id].color;
+    const before = this.previousMain?.actors[id]?.color;
+    return !now || !this.previousMain || before === now || this.moment.arrived ? now : before;
   }
 
   goto(i: number, keepPlaying = false): void {

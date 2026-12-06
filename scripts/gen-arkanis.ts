@@ -108,6 +108,8 @@ function colors(): MechanicAnimation {
 
   /** Which color each player collects (tank, healer, melee, range1, range2). */
   const buff: Shade[] = ['white', 'white', 'dark', 'white', 'dark'];
+  /** Talisra's spear: lowered beside him, and raised. */
+  const LOW = pt(0, -18), HIGH = pt(0, -34);
   const START = [pt(0, 30), pt(-30, 25), pt(30, 25), pt(30, -30), pt(-30, -30)];
   /**
    * Each orb travels toward Talisra along its own line. A player stands on a line to intercept its orb, and the orbs nobody catches reach Talisra.
@@ -130,9 +132,10 @@ function colors(): MechanicAnimation {
   const rings = Object.fromEntries(ids.map((p, i) => [p, { color: buff[i] }]));
 
   /** Where each player drops their spot: the two melee beside the boss, the healer far away, and R1 and R2 overlapping. */
-  const DROP = [pt(-22, 8), pt(0, -72), pt(22, 8), pt(58, 48), pt(72, 54)];
+  const DROP = [pt(-22, 8), pt(0, -84), pt(22, 8), pt(58, 48), pt(72, 54)];
   const SPOT = 16;
-  const yellow: AnimEffect[] = DROP.map(at => ({ kind: 'puddle', at, r: SPOT, tone: 'bait', steady: true }));
+  /** Each player carries a yellow circle that follows them to where they stand. */
+  const yellow: AnimEffect[] = ids.map(id => ({ kind: 'puddle', at: id, r: SPOT, tone: 'bait', steady: true }));
   /** R1 and R2 overlap with opposite colors, so both of their spots disappear. */
   const KEPT = [0, 1, 2];
   const spot = (i: number): AnimEffect => ({ kind: 'puddle', at: DROP[i], r: SPOT, tone: buff[i], steady: true });
@@ -158,7 +161,7 @@ function colors(): MechanicAnimation {
   const orders: Shade[][] = [['white', 'dark'], ['dark', 'white'], ['white', 'white', 'dark'], ['dark', 'dark', 'white'], ['dark', 'white', 'white']];
   const key = (order: Shade[]) => `colors-${order.length - 1}-${order.join('-')}`;
   const label = (order: Shade[]) => `Colors ${order.length - 1}: ${order.join(' → ')}`;
-  const spear = (shown: Shade[]): AnimEffect[] => shown.map((color, i) => ({ kind: 'orb', at: pt(-48 + i * 18, -34), color, order: i + 1 }));
+  const spear = (shown: Shade[]): AnimEffect[] => shown.map((color, i) => ({ kind: 'orb', at: pt(-60 + i * 18, -34), color, order: i + 1 }));
   const perOrder = (build: (order: Shade[]) => Omit<AnimCase, 'when'>): AnimCase[] => orders.map(order => ({ when: { order: key(order) }, ...build(order) }));
   const ORDINAL = ['First', 'Second', 'Third'];
   const gone = Object.fromEntries(orbDegs.map(d => [orbId(d), { hidden: true }]));
@@ -172,38 +175,47 @@ function colors(): MechanicAnimation {
       caption: round
         ? `Round ${round + 1}: eight new orbs, now ${names(round)}. The colors swap every round.`
         : `Talisra jumps to the middle. Round 1: eight very small orbs come in from the outside, ${names(round)}.`,
-      actors: { ...(round ? {} : { boss: pt(0, 0), ...place(START) }), ...edge(round) },
+      actors: { ...(round ? {} : { boss: pt(0, 0), ...place(START), spear: { ...LOW, hidden: true } }), ...edge(round) },
     });
     stops.push({
       id: String(stops.length + 1), label: 'Collect', moveMs: 1800,
       caption: round ? 'Collect most of them again.' : 'Each player intercepts orbs of one color only. In this example T, H and R1 take white, and M and R2 take dark. The orbs keep moving toward Talisra, so stand in their way. Nobody catches every orb, so the rest reach Talisra. Taking another color stuns you and removes your buff.',
-      actors: { ...at, ...orbs, ...(round ? {} : rings) },
+      // The first catch also gives each player their color.
+      actors: { ...Object.fromEntries(ids.map(p => [p, { ...at[p], ...(round ? {} : rings[p]) }])), ...orbs },
     });
   }
   stops.push(
     {
       id: String(stops.length + 1), label: 'Drop', moveMs: 1800,
-      caption: 'After the third round, everyone drops a yellow circle where they stand. The two melee (T and M) drop theirs next to the boss, H drops hers far away, and R1 and R2 drop theirs on top of each other.',
+      caption: 'After the third round, every player gets a yellow circle that follows them. Move to where you want your spot. The two melee (T and M) drop theirs next to the boss, H drops hers far away, and R1 and R2 drop theirs on top of each other.',
       actors: { ...place(DROP), ...gone },
       effects: yellow,
     },
     {
       id: String(stops.length + 1), label: 'Safe spots', moveMs: 400,
-      caption: 'The circles turn into safe spots in the color each player collected: white for T and H, dark for M. R1 and R2 overlapped with opposite colors, so both of their spots disappear.',
+      caption: 'The circles are dropped and turn into safe spots in the color each player collected: white for T and H, dark for M. R1 and R2 overlapped with opposite colors, so both of their spots disappear.',
       effects: spots(),
     },
   );
   const ORD = ['first', 'second', 'third'];
-  /** The spear reveals one color at a time; the colors shown so far stay numbered above it. */
-  [0, 1, 2].forEach(n => stops.push({
-    id: '', label: `Spear ${n + 1}`, moveMs: n ? 300 : 600, holdMs: 2200,
-    caption: n ? 'The spear shows the next color.' : 'The buffs are gone. Talisra raises his spear.',
-    actors: n ? undefined : Object.fromEntries(ids.map(p => [p, { color: null }])),
-    effects: spots(),
-    cases: perOrder(order => n >= order.length
-      ? { caption: 'Colors 1 only shows two colors, so that was the whole order.', effects: spear(order) }
-      : { caption: `The tip glows ${order[n]}: the ${ORD[n]} color of ${order.length}.${n === order.length - 1 ? ' Memorize the order.' : ''}`, effects: [...spear(order.slice(0, n)), { kind: 'staff', at: 'boss', color: order[n] }] }),
-  }));
+  /** Talisra's spear stays lowered, and rises glowing once for each color of the order. The colors shown so far stay numbered at the left. */
+  [0, 1, 2].forEach(n => {
+    stops.push({
+      id: '', label: `Raise ${n + 1}`, moveMs: 900, holdMs: 1400,
+      caption: n ? 'Talisra raises his spear again.' : 'The buffs are gone. Talisra raises his spear.',
+      actors: { spear: { ...HIGH, hidden: false }, ...(n ? {} : Object.fromEntries(ids.map(p => [p, { color: null }]))) },
+      effects: spots(),
+      cases: perOrder(order => n >= order.length
+        ? { caption: 'Colors 1 only shows two colors, so that was the whole order.', actors: { spear: { ...LOW, color: null } }, effects: spear(order) }
+        : { caption: `It glows ${order[n]}: the ${ORD[n]} color of ${order.length}.`, actors: { spear: { color: order[n] } }, effects: spear(order.slice(0, n)) }),
+    }, {
+      id: '', label: `Lower ${n + 1}`, moveMs: 700, holdMs: 900,
+      caption: 'The spear is lowered.',
+      actors: { spear: { ...LOW, color: null } },
+      effects: spots(),
+      cases: perOrder(order => ({ caption: n < order.length ? (n === order.length - 1 ? 'Memorize the order.' : `Remember ${order[n]}.`) : 'Nothing more to show.', effects: spear(order.slice(0, n + 1)) })),
+    });
+  });
   [0, 1, 2].forEach(n => stops.push({
     id: String(stops.length + 1), label: `Hit ${n + 1}`, moveMs: 1100, caption: `${ORDINAL[n]} hit.`,
     cases: perOrder(order => n >= order.length
@@ -220,9 +232,9 @@ function colors(): MechanicAnimation {
   return {
     id: 'colors',
     title: 'Colors: step by step',
-    caption: 'Top-down view with Talisra in the middle. Small dots: orbs. Yellow circles: spots being dropped. White and dark circles: safe spots. The staff and numbered orbs: the order shown by the spear, one color at a time. Red: the hit. Positions and who takes which color are examples. Pick Colors 1 (two hits) or Colors 2 (three hits) and a spear order.',
+    caption: 'Top-down view with Talisra in the middle. Small dots: orbs. Yellow circles: spots being dropped. White and dark circles: safe spots. The glowing spear and numbered orbs: the order shown by the spear, one color at a time. Red: the hit. Positions and who takes which color are examples. Pick Colors 1 (two hits) or Colors 2 (three hits) and a spear order.',
     options: [{ id: 'order', label: 'Variant', choices: orders.map(o => ({ id: key(o), label: label(o) })) }],
-    actors: [boss('Tal'), ...orbDegs.map((d): AnimActor => ({ id: orbId(d), kind: 'orb', label: 'orb' })), ...PLAYERS],
+    actors: [boss('Tal'), { id: 'spear', kind: 'spear', label: 'Spear' }, ...orbDegs.map((d): AnimActor => ({ id: orbId(d), kind: 'orb', label: 'orb' })), ...PLAYERS],
     stops,
   };
 }

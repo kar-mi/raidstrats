@@ -50,10 +50,6 @@ export class EffectValidator {
       if (e.width !== undefined) this.v.positive(e.width, `${p}.width`);
       this.v.optionalBoolean(e.extend, `${p}.extend`);
     },
-    staff: (e, p) => {
-      this.target(e.at, `${p}.at`);
-      this.v.oneOf(e.color, ['red', 'blue', 'white', 'dark'], `${p}.color`, 'expected red, blue, white or dark');
-    },
     lightning: (e, p) => {
       this.band(e, p);
       this.v.oneOf(e.hit, ['line', 'outside'], `${p}.hit`, 'expected line or outside');

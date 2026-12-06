@@ -1,11 +1,11 @@
 /** Arena coordinates: circle of radius 100 centred on 0,0. North is -y, east is +x. */
 export interface Point { x: number; y: number }
 
-export type ActorKind = 'boss' | 'player' | 'add' | 'crystal' | 'orb' | 'blade';
+export type ActorKind = 'boss' | 'player' | 'add' | 'crystal' | 'orb' | 'blade' | 'spear';
 export type Role = 'tank' | 'healer' | 'dps';
 export type PlayerColor = 'red' | 'blue' | 'white' | 'dark';
 
-/** An `orb` is a small moving orb in its state's `color`, and vanishes once it arrives if `dead`. A `blade` is a circular saw; `dead` shows it broken. `small` draws a boss with a smaller circle. `large` draws a crystal as a big diamond that fits around a player, with no circle. */
+/** An `orb` is a small moving orb in its state's `color`, and vanishes once it arrives if `dead`. A `spear` stands upright and glows in its state's `color`. A `blade` is a circular saw; `dead` shows it broken. `small` draws a boss with a smaller circle. `large` draws a crystal as a big diamond that fits around a player, with no circle. */
 export interface AnimActor { id: string; kind: ActorKind; label: string; role?: Role; small?: boolean; large?: boolean }
 
 /**
@@ -24,8 +24,6 @@ export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'b
 export interface OrbEffect { kind: 'orb'; at: Point | string; color?: PlayerColor; eye?: boolean; order?: number }
 /** A strip from `from` to `to`. Yellow by default, or red or purple. `steady` keeps it at full strength instead of fading in each step. */
 export interface BandEffect { kind: 'band'; from: Point; to: Point; width?: number; tone?: 'red' | 'purple'; steady?: boolean }
-/** A raised staff beside `at` (a boss, say), its tip glowing in `color`. */
-export interface StaffEffect { kind: 'staff'; at: Point | string; color: PlayerColor }
 /** A red strip from `from` to `to` (points or actors) that follows them as they move. `extend` carries it on to the arena edge. */
 export interface LaneEffect { kind: 'lane'; from: Point | string; to: Point | string; width?: number; extend?: boolean }
 /**
@@ -69,7 +67,7 @@ export interface SliceEffect { kind: 'slice'; from: Point | string; fromDeg: num
 export interface BurstEffect { kind: 'burst'; at: Point | string }
 export interface ShotEffect { kind: 'shot'; from: Point | string; to: Point | string }
 
-export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | LaneEffect | StaffEffect | RingEffect | SweepEffect | BeamEffect | LightningEffect
+export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | LaneEffect | RingEffect | SweepEffect | BeamEffect | LightningEffect
   | DonutEffect | TornadoEffect | ConeEffect | SliceEffect | ShotEffect | BurstEffect;
 export type EffectKind = AnimEffect['kind'];
 
