@@ -6,14 +6,34 @@
     {
       "id": "standard",
       "name": "Standard",
-      "overview": "Ruthilis of Pain is the second boss of Shattered Arkanis. There is no real mechanic to solve; the unsafe quadrants and puddle baits are covered below. The remaining basic attacks are still to be written up.",
+      "overview": "Ruthilis of Pain is the second boss of Shattered Arkanis. There is no real mechanic to solve; the unsafe quadrants and puddle baits are covered below. His other basic attacks are covered below.",
       "updated": "2026-12-05",
       "reminders": [],
       "attacks": [
         {
           "id": "unsafe-quadrant",
           "name": "Unsafe quadrant",
-          "description": "At set HP intervals (exact percentage still to be confirmed), the boss makes a quadrant, 25% of the arena, unsafe."
+          "description": "At set HP intervals (exact percentage still to be confirmed), the boss jumps to the middle and blasts the quadrant in front of it, 25% of the arena. This leaves a lightning puddle that kills quickly. The blasts move clockwise, with up to three puddles at once."
+        },
+        {
+          "id": "opening-blast",
+          "name": "Opening blast",
+          "target": "Everyone",
+          "description": "A huge blast toward the arena door at the start of the fight. Stand away from the door before you pull. If you die and come back while the blast is still there, walk along the very edge to rejoin."
+        },
+        {
+          "id": "leap-donut",
+          "name": "Leap → donut",
+          "target": "Farthest player",
+          "unlocksAt": 95,
+          "description": "The boss leaps onto the farthest player, followed by a donut. Get under the boss when the arena glows red."
+        },
+        {
+          "id": "line-attacks",
+          "name": "Line attacks",
+          "target": "Everyone",
+          "unlocksAt": 50,
+          "description": "Line attacks that target everyone, causing a knockdown and a bleed."
         }
       ],
       "phases": [

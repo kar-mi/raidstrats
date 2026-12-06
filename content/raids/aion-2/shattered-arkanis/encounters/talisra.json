@@ -6,9 +6,27 @@
     {
       "id": "standard",
       "name": "Standard",
-      "overview": "Talisra of the Void is the third boss of Shattered Arkanis. The fight is built around collecting colored orbs and remembering the order of the boss's spear. Basic attacks are still to be written up.",
+      "overview": "Talisra of the Void is the third boss of Shattered Arkanis. The fight is built around collecting colored orbs and remembering the order of the boss's spear. His basic attacks and the mechanics are covered below.",
       "updated": "2026-12-05",
       "reminders": [],
+      "attacks": [
+        {
+          "id": "lingering-cone",
+          "name": "Lingering cone",
+          "description": "A cone that kills in seconds. Stay close to Talisra, where it is easier to dodge. Then jump the indicator that covers the arena, and then jump it again on its return."
+        },
+        {
+          "id": "spear-cast-fall",
+          "name": "Spear and Cast Fall",
+          "description": "Talisra spawns four spears and casts Cast Fall. Listen to her line to find which spear to break, for example \"White Spear\". The white spear is right in front of her and takes about 20 hits. Let one far player bait her leap, then outrun the beam that follows the player with the big circle."
+        },
+        {
+          "id": "dash-blast",
+          "name": "Dash → point-blank blast",
+          "target": "Tank",
+          "description": "Talisra dashes at the tank, and lands every teleport with a point-blank blast."
+        }
+      ],
       "phases": [
         {
           "id": "colors",

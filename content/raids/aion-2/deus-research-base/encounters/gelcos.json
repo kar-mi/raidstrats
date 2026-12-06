@@ -1,0 +1,83 @@
+{
+  "id": "gelcos",
+  "name": "Gelcos",
+  "subtitle": "Boss 1",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Gelcos is the first boss of Deus Research Base. The fight is built around his marked dash, which leaves lightning puddles that must be kept at the edge of the arena. His basic attacks and the mechanics are covered below. HP triggers are estimates and still to be confirmed.",
+      "updated": "2026-12-05",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "whip-combo",
+          "name": "Whip combo",
+          "description": "Gelcos pulls the group in and whips in front of him. Stay behind him. Below 50%, the pull becomes an area attack whose last hit pulls and stuns."
+        },
+        {
+          "id": "crushing-wave",
+          "name": "Crushing Wave",
+          "target": "Several players",
+          "description": "A wind-up, then a hit on several players. Watch for the wind-up and step out."
+        },
+        {
+          "id": "heavy-sweep",
+          "name": "Heavy Sweep",
+          "description": "A sweep across several players, followed by a stagger. Move to the boss so you can break it."
+        },
+        {
+          "id": "spark-field",
+          "name": "Spark Field",
+          "description": "While Gelcos channels, a zone spreads under him. Step out of it."
+        }
+      ],
+      "phases": [
+        {
+          "id": "marked-dash",
+          "title": "Marked dash",
+          "repeats": true,
+          "summary": "Gelcos marks the farthest player, dashes at them and fires a line that leaves a lightning puddle, twice, then jumps on them.",
+          "steps": [
+            "Gelcos marks the farthest player with an eye.",
+            "He dashes at the marked player. The dash knocks you down if it hits.",
+            "He turns and fires a long line at the marked player, which leaves a lingering lightning puddle.",
+            "The dash and the line happen twice. Then he jumps on the marked player with an area hit.",
+            "The marked player kites him to the wall and aims the line at it, so the puddles land at the edge instead of in the middle."
+          ],
+          "animations": ["marked-dash"],
+          "related": ["puddle-lines"],
+          "roleNotes": [
+            { "role": "Eye marker", "text": "Run to the wall right away and keep the line pointing at it. Step aside as each line goes out, and move away from the group before the jump." }
+          ]
+        },
+        {
+          "id": "center-slam",
+          "title": "Center slam",
+          "hp": [{ "from": 50 }],
+          "hpApprox": true,
+          "summary": "Gelcos jumps to the middle and hits the whole arena.",
+          "steps": [
+            "Gelcos jumps to the middle of the arena and knocks players down.",
+            "He follows with an area hit, a ring and lines in a star shape.",
+            "Leave the zone or use an invulnerability skill. A block only survives a couple of hits."
+          ]
+        },
+        {
+          "id": "puddle-lines",
+          "title": "Puddle lines",
+          "hp": [{ "from": 25, "to": 0 }],
+          "hpApprox": true,
+          "summary": "The old lightning puddles stretch into lines across the arena.",
+          "steps": [
+            "Every lightning puddle left by the marked dash stretches into a line across the arena.",
+            "This is why the puddles must stay at the edge. Puddles in the middle leave little room to stand."
+          ],
+          "related": ["marked-dash"]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

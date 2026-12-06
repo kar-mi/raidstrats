@@ -20,7 +20,7 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe('raid folders', () => {
   test('assemble encounters and animations in order', async () => {
-    const raid = (await load()).raids[0];
+    const raid = (await load()).raids.find(r => r.id === 'ludra')!;
     expect(raid.encounters.map(e => e.id)).toEqual(['rahu', 'ketu', 'ludra']);
     const animation = raid.encounters[0].strategies[0].phases.flatMap(p => p.animations ?? [])[0];
     expect(animation.id).toBe('rahu-eye');
@@ -44,6 +44,6 @@ describe('raid folders', () => {
   });
   test('reports validation errors with the raid folder', async () => {
     edit('encounters/ketu.json', e => { e.strategies[0].updated = 'soon'; });
-    await expect(load()).rejects.toThrow('raids/aion-2/ludra: raids[0].encounters[1].strategies[0].updated: expected a valid YYYY-MM-DD date');
+    await expect(load()).rejects.toThrow('raids/aion-2/ludra: raids[1].encounters[1].strategies[0].updated: expected a valid YYYY-MM-DD date');
   });
 });

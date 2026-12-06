@@ -10,7 +10,7 @@ const validateCatalog = (c: unknown, assetExists?: AssetCheck) => new CatalogVal
 const catalog = await loadCatalog();
 const clone = () => structuredClone(catalog);
 describe('content validation', () => {
-  test('loads the content library', () => { expect(catalog.raids.map(r => r.id)).toEqual(['ludra', 'shattered-arkanis']); expect(catalog.raids.map(r => r.encounters.length)).toEqual([3, 3]); });
+  test('loads the content library', () => { expect(catalog.raids.map(r => r.id)).toEqual(['deus-research-base', 'ludra', 'shattered-arkanis']); expect(catalog.raids.map(r => r.encounters.length)).toEqual([3, 3, 3]); });
   test('supports a new game without component changes', () => { const c = clone(); c.games.push({ id: 'another-game', name: 'Another game', tagline: 'Another guide' }); const raid = structuredClone(c.raids[0]); raid.gameId = 'another-game'; delete raid.tags; c.raids.push(raid); expect(() => validateCatalog(c)).not.toThrow(); });
   test.each([
     ['unknown game', (c: Catalog) => { c.raids[0].gameId = 'missing'; }],

@@ -5,7 +5,7 @@ import type { BandEffect, ConeEffect, MechanicAnimation, Point } from '../src/ty
 import { lineEnd } from '../src/lib/animation/geometry';
 
 const catalog = await loadCatalog();
-const rahu = catalog.raids[0].encounters.find(e => e.id === 'rahu')!;
+const rahu = catalog.raids.find(r => r.id === 'ludra')!.encounters.find(e => e.id === 'rahu')!;
 const animations = rahu.strategies[0].phases.flatMap(p => p.animations ?? []);
 const get = (id: string) => animations.find(a => a.id === id)!;
 const PLAYERS = ['tank', 'healer', 'melee', 'range1', 'range2'];

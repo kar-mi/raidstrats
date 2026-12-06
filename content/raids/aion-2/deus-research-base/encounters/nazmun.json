@@ -1,0 +1,87 @@
+{
+  "id": "nazmun",
+  "name": "Nazmun",
+  "subtitle": "Boss 2",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Nazmun is the second boss of Deus Research Base. The tank holds him at the edge of the arena while the group avoids his beams, bombs and lasers. Don't pull him past the ramp, or he resets and heals to full. HP triggers are estimates and still to be confirmed.",
+      "updated": "2026-12-05",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "shadow-lash",
+          "name": "Shadow Lash",
+          "description": "His most frequent hit. Keep moving."
+        },
+        {
+          "id": "dark-pools",
+          "name": "Dark Pools",
+          "description": "Pools that linger on the ground. Move out of them."
+        },
+        {
+          "id": "beams",
+          "name": "Beams",
+          "target": "Tank",
+          "description": "One, then two, then three fast lines aimed at the tank. They can be blocked. Otherwise, stand outside the lines or behind him."
+        },
+        {
+          "id": "bombs",
+          "name": "Bombs",
+          "description": "Three bombs near him that damage and stun, mostly a danger for melee. Stay out of their zone, or close to the boss, where there is always a safe corner."
+        },
+        {
+          "id": "stun-device",
+          "name": "Stun device",
+          "target": "One player",
+          "description": "A device appears above one player and stuns the allies around them. If it is on you, move away from the group."
+        },
+        {
+          "id": "lunge-circles",
+          "name": "Lunge → circles",
+          "target": "Tank",
+          "description": "He lunges at the tank with an area hit, then places a small circle on each player. Move out of your circle."
+        }
+      ],
+      "phases": [
+        {
+          "id": "laser-lines",
+          "title": "Lasers",
+          "repeats": true,
+          "summary": "Laser pillars and lines that rotate across the platform and apply debuffs.",
+          "steps": [
+            "Nazmun places laser pillars throughout the fight, and their lines rotate across the platform.",
+            "The lasers apply debuffs but don't kill in one hit. Avoid them and walk around the pillars.",
+            "The pillars gather near the middle of the arena, so the tank holds Nazmun at the edge. Don't take him past the ramp, or he resets."
+          ]
+        },
+        {
+          "id": "ring-bomb",
+          "title": "Ring bomb",
+          "hp": [{ "from": 75, "to": 35 }],
+          "hpApprox": true,
+          "summary": "A ring bomb on the tank. Stay out of its white zone.",
+          "steps": [
+            "Nazmun puts a ring bomb on the tank.",
+            "Anyone in the white zone when it explodes takes damage. Stay out of it."
+          ]
+        },
+        {
+          "id": "double-mark",
+          "title": "Two ring bombs",
+          "hp": [{ "from": 35, "to": 0 }],
+          "hpApprox": true,
+          "summary": "The ring bomb now marks two players.",
+          "steps": [
+            "There are now two ring bomb marks.",
+            "Keep the marked players apart, and stay out of both white zones."
+          ],
+          "related": ["ring-bomb"]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "atiel",
+  "name": "Atiel",
+  "subtitle": "Boss 3",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Atiel is the final boss of Deus Research Base and the hardest fight. The platform breaks away during the fight, and anyone who falls can't be revived, so stay near the middle. Atiel tethers the group, calls shared hits and ends with a stagger check. Some guides mention an enrage after about 5 minutes; this is still to be confirmed, as are the HP triggers.",
+      "updated": "2026-12-05",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "waves",
+          "name": "Waves",
+          "target": "Everyone",
+          "description": "Waves from the middle that knock you back and stun. Block them, and stay away from the edge."
+        },
+        {
+          "id": "wind-streams",
+          "name": "Wind streams",
+          "description": "Streams from the blue portals push you and deal damage, so the healer has to keep up. The red winds knock you off the platform: dodge them."
+        },
+        {
+          "id": "curse",
+          "name": "Curse",
+          "target": "One player",
+          "description": "A debuff on one player. Cleanse it."
+        },
+        {
+          "id": "light-spears",
+          "name": "Light Spears",
+          "description": "Zones on the floor that hit several players. Step out of them."
+        }
+      ],
+      "phases": [
+        {
+          "id": "tether",
+          "title": "Tether",
+          "repeats": true,
+          "summary": "Atiel pulls the group in and chains everyone to the tank. Run apart to break the chains.",
+          "steps": [
+            "Atiel pulls the group in and links every player to the tank.",
+            "The chains drain health while they hold.",
+            "Run apart, away from the tank and from each other, until the chains break. One guide says to run away from the tank only."
+          ],
+          "animations": ["tether"]
+        },
+        {
+          "id": "shared-hit",
+          "title": "Shared hit",
+          "repeats": true,
+          "summary": "One player is marked with a circle and four arrows pointing inward. Everyone stacks on them to split the hit.",
+          "steps": [
+            "Atiel marks one player with a circle and four arrows pointing inward.",
+            "Everyone stacks inside the circle. The hit is split between the players in it.",
+            "At least three players keep it small. Taken alone, it is the biggest hit of the fight and can kill."
+          ],
+          "animations": ["shared-hit"]
+        },
+        {
+          "id": "shrinking-arena",
+          "title": "Shrinking arena",
+          "hp": [{ "from": 75 }, { "from": 35 }],
+          "hpApprox": true,
+          "summary": "Atiel jumps to the middle, pushes everyone outward, and the outer ring of the platform collapses.",
+          "steps": [
+            "Atiel jumps to the middle of the platform and slowly pushes everyone toward the edge, firing stunning projectiles.",
+            "After about 5 seconds, the outer ring of the platform collapses. Anyone standing on it dies and can't be revived.",
+            "Stay as close to the middle as you can, and block or dodge the projectiles."
+          ]
+        },
+        {
+          "id": "tether-to-atiel",
+          "title": "Tether to Atiel",
+          "hp": [{ "from": 50, "to": 0 }],
+          "hpApprox": true,
+          "summary": "T3 and above. Atiel also chains players to themself. Stay close.",
+          "steps": [
+            "Atiel chains players to themself, on top of the tether to the tank.",
+            "The chain turns red when you are too far. Stay close to Atiel."
+          ],
+          "related": ["tether"]
+        },
+        {
+          "id": "morphic-world",
+          "title": "Morphic World",
+          "hp": [{ "from": 25 }],
+          "hpApprox": true,
+          "summary": "A stagger check while the arena collapses. Four red cones rotate around Atiel.",
+          "steps": [
+            "Stand close to Atiel before 25%.",
+            "The whole arena starts to collapse over about 10 seconds. Four red cones in a cross rotate counterclockwise and knock players back hard.",
+            "Follow the rotation of the cones to stay in the gaps between them.",
+            "A long stagger bar appears. Break it to interrupt the cast. If it holds, the cast hits the whole group and the run fails."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

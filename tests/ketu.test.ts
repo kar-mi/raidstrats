@@ -7,7 +7,7 @@ import { lerp, ease } from '../src/lib/animation/geometry';
 import type { AnimEffect, MechanicAnimation, Point } from '../src/types';
 
 const catalog = await loadCatalog();
-const ketu = catalog.raids[0].encounters.find(e => e.id === 'ketu')!;
+const ketu = catalog.raids.find(r => r.id === 'ludra')!.encounters.find(e => e.id === 'ketu')!;
 const animations = ketu.strategies[0].phases.flatMap(p => p.animations ?? []);
 const get = (id: string) => animations.find(a => a.id === id)!;
 const PLAYERS = ['tank', 'healer', 'melee', 'range1', 'range2'];
@@ -171,6 +171,6 @@ test.each([
   ['a bad cone tone', (a: MechanicAnimation) => { (a.stops[0].effects![0] as { tone: string }).tone = 'green'; }],
 ])('rejects %s', (_name, mutate) => {
   const c = structuredClone(catalog);
-  mutate(c.raids[0].encounters.find(e => e.id === 'ketu')!.strategies[0].phases.flatMap(p => p.animations ?? []).find(a => a.id === 'ketu-crystals')!);
+  mutate(c.raids.find(r => r.id === 'ludra')!.encounters.find(e => e.id === 'ketu')!.strategies[0].phases.flatMap(p => p.animations ?? []).find(a => a.id === 'ketu-crystals')!);
   expect(() => new CatalogValidator().validate(c)).toThrow();
 });

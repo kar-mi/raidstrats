@@ -6,9 +6,33 @@
     {
       "id": "standard",
       "name": "Standard",
-      "overview": "Siliator of Deceit is the first boss of Shattered Arkanis. The blades mechanic is covered below. Basic attacks are still to be written up.",
+      "overview": "Siliator of Deceit is the first boss of Shattered Arkanis. His basic attacks and the blades mechanic are covered below.",
       "updated": "2026-12-05",
       "reminders": [],
+      "attacks": [
+        {
+          "id": "flank-chakrams",
+          "name": "Flank-line chakrams",
+          "unlocksAt": 75,
+          "description": "Red lines fire out to the sides and chakrams appear at their tips. Don't dodge to the tip of a flank line."
+        },
+        {
+          "id": "chakram-toss",
+          "name": "Chakram toss",
+          "target": "Everyone",
+          "description": "Siliator locks his stagger bar, jumps to the middle, and tosses chakrams at everyone and around the arena, then recalls them. Keep moving while the circles land. Stand between the return lines, or block them. Take at most one line, using a dodge charge."
+        },
+        {
+          "id": "big-red-circle",
+          "name": "Big red circle",
+          "description": "A large red circle. Take it away from the party."
+        },
+        {
+          "id": "frontal-donut",
+          "name": "Frontal strike → donut",
+          "description": "A frontal strike, followed by a donut. Stand at Siliator's back, and ranged players stand far away."
+        }
+      ],
       "phases": [
         {
           "id": "blades",
