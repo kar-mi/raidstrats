@@ -174,17 +174,26 @@
           "title": "Bingo 2",
           "hp": [{ "from": 33 }],
           "hpApprox": true,
-          "summary": "Bingo again, with corner orbs and jump rings. Follow your path in the animation below.",
+          "summary": "Bingo again, with corner orbs and jump rings. Pick a strat (Rak v1, Rak v2, Daint or No BS) and follow your path in the animation below.",
           "steps": [
             "Bait 4 AoEs along your path.",
-            "After bait 1, one set of four orbs falls on the corners. DPS take their second bait on their corner orb, then continue their path for baits 3 and 4.",
+            "After bait 1, one set of four orbs falls on the corners. Orb collectors take their second bait on their corner orb, then continue their path for baits 3 and 4.",
             "Between baits 2 and 3, jump over two offset rings from the north.",
-            "Move into the blue safe spot."
+            "Move into the blue safe spot.",
+            "No BS leaves column E unbaited, so the safe spot can't be found there."
           ],
           "roleNotes": [
             {
-              "role": "Orb collectors",
+              "role": "Orb collectors (Rak)",
               "text": "DPS orbs: 1 north-west, 7 north-east, 9 south-east, 3 south-west."
+            },
+            {
+              "role": "Orb collectors (Daint)",
+              "text": "Tanks and healers: 2 north-west, 5 north-east, 10 south-east, 6 south-west. Good for hard mode, where a block may be needed."
+            },
+            {
+              "role": "Orb collectors (No BS)",
+              "text": "D4s and healers start in the corners: 3 north-west, 8 north-east, 9 south-east, 4 south-west."
             }
           ],
           "animations": ["bingo-2-movement"]
