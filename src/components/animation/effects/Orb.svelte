@@ -5,8 +5,7 @@
   import { palette } from '../../../lib/animation/palette';
 
   let { at, color = 'blue', eye = false, order }: { at: Point; color?: PlayerColor; eye?: boolean; order?: number } = $props();
-  const fill = $derived(color === 'red' ? palette.danger : palette.safe);
-  const stroke = $derived(color === 'red' ? palette.dangerLight : palette.safeLight);
+  const { fill, stroke } = $derived(palette.orbs[color]);
 </script>
 
 <circle cx={at.x} cy={at.y} r="7.5" {fill} fill-opacity=".85" {stroke} stroke-width=".8"/>

@@ -1,12 +1,12 @@
 /** Arena coordinates: circle of radius 100 centred on 0,0. North is -y, east is +x. */
 export interface Point { x: number; y: number }
 
-export type ActorKind = 'boss' | 'player' | 'add' | 'crystal';
+export type ActorKind = 'boss' | 'player' | 'add' | 'crystal' | 'orb' | 'blade';
 export type Role = 'tank' | 'healer' | 'dps';
-export type PlayerColor = 'red' | 'blue';
+export type PlayerColor = 'red' | 'blue' | 'white' | 'dark';
 
-/** `small` draws a boss with a smaller circle. */
-export interface AnimActor { id: string; kind: ActorKind; label: string; role?: Role; small?: boolean }
+/** An `orb` is a small moving orb in its state's `color`, and vanishes once it arrives if `dead`. A `blade` is a circular saw; `dead` shows it broken. `small` draws a boss with a smaller circle. `large` draws a crystal as a big diamond that fits around a player, with no circle. */
+export interface AnimActor { id: string; kind: ActorKind; label: string; role?: Role; small?: boolean; large?: boolean }
 
 /**
  * Per-stop actor state. Anything left out keeps its state from the previous stop.
@@ -15,8 +15,8 @@ export interface AnimActor { id: string; kind: ActorKind; label: string; role?: 
 export interface ActorState { x?: number; y?: number; hidden?: boolean; dead?: boolean; marker?: 'eye' | null; color?: PlayerColor | null; cracked?: boolean; invuln?: boolean; facing?: number | null }
 
 export interface LineEffect { kind: 'line'; from: string; to: string; extend?: boolean; castMs?: number; result?: 'hit' | 'miss' }
-/** Red by default; `tone: 'bait'` is yellow and `'safe'` green. `steady` keeps it at full strength instead of fading in each step. */
-export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number; tone?: 'bait' | 'safe' | 'yellow'; steady?: boolean }
+/** Red by default; `tone: 'bait'` is yellow `'safe'` green, and `'white'` or `'dark'` a safe area of that color. `steady` keeps it at full strength instead of fading in each step. */
+export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number; tone?: 'bait' | 'safe' | 'yellow' | 'white' | 'dark'; steady?: boolean }
 export interface ArrowEffect { kind: 'arrow'; from: Point | string; to: Point | string }
 /** Cells like "A1": column letter west→east, row number north→south. Grid arenas only. */
 export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' }
@@ -24,6 +24,10 @@ export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'b
 export interface OrbEffect { kind: 'orb'; at: Point | string; color?: PlayerColor; eye?: boolean; order?: number }
 /** A strip from `from` to `to`. Yellow by default, or red or purple. `steady` keeps it at full strength instead of fading in each step. */
 export interface BandEffect { kind: 'band'; from: Point; to: Point; width?: number; tone?: 'red' | 'purple'; steady?: boolean }
+/** A raised staff beside `at` (a boss, say), its tip glowing in `color`. */
+export interface StaffEffect { kind: 'staff'; at: Point | string; color: PlayerColor }
+/** A red strip from `from` to `to` (points or actors) that follows them as they move. `extend` carries it on to the arena edge. */
+export interface LaneEffect { kind: 'lane'; from: Point | string; to: Point | string; width?: number; extend?: boolean }
 /**
  * A lightning line across the round arena. `hit: 'line'`: a yellow telegraph charges, flashes purple and leaves a purple line on the ground.
  * `hit: 'outside'`: that purple line is still down while actors move in, then the arena outside it flashes purple. Works on round and square (grid) arenas.
@@ -65,7 +69,7 @@ export interface SliceEffect { kind: 'slice'; from: Point | string; fromDeg: num
 export interface BurstEffect { kind: 'burst'; at: Point | string }
 export interface ShotEffect { kind: 'shot'; from: Point | string; to: Point | string }
 
-export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | RingEffect | SweepEffect | BeamEffect | LightningEffect
+export type AnimEffect = LineEffect | PuddleEffect | ArrowEffect | TilesEffect | OrbEffect | BandEffect | LaneEffect | StaffEffect | RingEffect | SweepEffect | BeamEffect | LightningEffect
   | DonutEffect | TornadoEffect | ConeEffect | SliceEffect | ShotEffect | BurstEffect;
 export type EffectKind = AnimEffect['kind'];
 

@@ -37,7 +37,7 @@ The production build writes frontend assets to `dist/`. The Bun server serves th
 
 ### Tags and filtering
 
-Each game can define `tagGroups` in `content/games.json`. Each group has an `id`, a `name`, and a non-empty list of `tags` (`id`, `name`). Tag IDs must be unique across all of a game's groups. Aion 2 defines **Type** (`transcendence`, `sanctuary`, `conquest`) and **Difficulty** (`normal`, `hard`).
+Each game can define `tagGroups` in `content/games.json`. Each group has an `id`, a `name`, and a non-empty list of `tags` (`id`, `name`). Tag IDs must be unique across all of a game's groups. Aion 2 defines **Type** (`transcendence`, `sanctuary`, `conquest`) and **Difficulty** (`normal`, `hard`, `t1`–`t4`).
 
 - A raid lists its tag IDs in `tags`, for example `["sanctuary", "normal", "hard"]`. Tag a raid with every difficulty it supports rather than creating one raid per difficulty.
 - A strategy can list `tags` when it applies to one difficulty only, for example `["hard"]`. Strategy tags must also appear on the raid. Tagged strategies show their tag names in the strategy picker.
@@ -76,7 +76,7 @@ Replace these placeholder URLs before publishing. `phaseId` is optional and must
 - `src/server/`: `main.ts` starts Bun. `Site` sends each request to `ApiRouter`, a static file, or the app's HTML.
 - `src/fs.ts`: `SafeDirectory` (paths that can't escape a folder) and the JSON/glob helpers the loader uses.
 - `src/lib/`: logic shared by the server and the app, such as routes, tags, formatting, `CatalogIndex`, and `StrategyView`. `EncounterMedia` is the encounter page's shared state (enlarged media, animation positions and choices), provided to its components through Svelte context. In `lib/animation/`, `FrameResolver` turns an animation into frames, `FrameTimeline` times each frame, and `AnimationPlayer` plays them.
-- `scripts/`: `build`, `validate`, and generators for animation JSON: `gen-zikel-lines.ts` (Zikel lines), `gen-ketu.ts` (Ketu) and `gen-rahu.ts` (Rahu, except Feeding Time). Edit the generator and rerun it rather than editing its JSON files by hand.
+- `scripts/`: `build`, `validate`, and generators for animation JSON: `gen-zikel-lines.ts` (Zikel lines), `gen-ketu.ts` (Ketu) `gen-rahu.ts` (Rahu, except Feeding Time) and `gen-arkanis.ts` (Shattered Arkanis). Edit the generator and rerun it rather than editing its JSON files by hand.
 - `docs/`: raw strategy notes.
 - `src/components/`: `app/`, `library/`, `encounter/`, `animation/`, and shared `ui/` components. Each component has its own scoped styles. `src/styles.css` holds the theme, the reset, and classes shared across components.
 

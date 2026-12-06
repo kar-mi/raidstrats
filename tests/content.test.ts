@@ -10,7 +10,7 @@ const validateCatalog = (c: unknown, assetExists?: AssetCheck) => new CatalogVal
 const catalog = await loadCatalog();
 const clone = () => structuredClone(catalog);
 describe('content validation', () => {
-  test('loads the content library', () => { expect(catalog.raids.map(r => r.id)).toEqual(['ludra']); expect(catalog.raids[0].encounters.length).toBe(3); });
+  test('loads the content library', () => { expect(catalog.raids.map(r => r.id)).toEqual(['ludra', 'shattered-arkanis']); expect(catalog.raids.map(r => r.encounters.length)).toEqual([3, 3]); });
   test('supports a new game without component changes', () => { const c = clone(); c.games.push({ id: 'another-game', name: 'Another game', tagline: 'Another guide' }); const raid = structuredClone(c.raids[0]); raid.gameId = 'another-game'; delete raid.tags; c.raids.push(raid); expect(() => validateCatalog(c)).not.toThrow(); });
   test.each([
     ['unknown game', (c: Catalog) => { c.raids[0].gameId = 'missing'; }],
@@ -81,6 +81,8 @@ describe('mechanic animations', () => {
     ['a bad donut tone', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'donut', inner: 10, tone: 'red' as 'purple' }]; }],
     ['a cast whose above is not a boolean', (a: MechanicAnimation) => { a.stops[0].cast = { label: 'C', fromS: 5, toS: 2, totalS: 5, under: 'rahu', above: 'yes' as unknown as boolean }; }],
     ['a boss whose small is not a boolean', (a: MechanicAnimation) => { a.actors[0].small = 1 as unknown as boolean; }],
+    ['a lane at an unknown actor', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'lane', from: 'rahu', to: 'nobody' }]; }],
+    ['a lane with no width', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'lane', from: 'rahu', to: { x: 0, y: 0 }, width: 0 }]; }],
     ['a bad band tone', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'band', from: { x: 0, y: 0 }, to: { x: 0, y: 50 }, tone: 'green' as 'red' }]; }],
     ['an unknown player color',(a: MechanicAnimation) => { a.stops[0].actors = { rahu: { color: 'green' as 'red' } }; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });

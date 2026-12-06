@@ -18,11 +18,13 @@
   import Cone from './effects/Cone.svelte';
   import Donut from './effects/Donut.svelte';
   import Lightning from './effects/Lightning.svelte';
+  import Lane from './effects/Lane.svelte';
   import Line from './effects/Line.svelte';
   import Orb from './effects/Orb.svelte';
   import Puddle from './effects/Puddle.svelte';
   import Ring from './effects/Ring.svelte';
   import Shot from './effects/Shot.svelte';
+  import Staff from './effects/Staff.svelte';
   import Slice from './effects/Slice.svelte';
   import Sweep from './effects/Sweep.svelte';
   import Tiles from './effects/Tiles.svelte';
@@ -68,6 +70,8 @@
     {#each frame.effects as e}
       {#if e.kind === 'ring'}<Ring effect={e} {moment}/>
       {:else if e.kind === 'band'}<Band effect={e} alpha={e.steady ? 1 : moment.effectAlpha} clip="arena-{uid}"/>
+      {:else if e.kind === 'staff'}<Staff at={player.at(e.at)} color={e.color} alpha={moment.effectAlpha}/>
+      {:else if e.kind === 'lane'}<Lane effect={e} from={player.at(e.from)} to={player.at(e.to)} clip="arena-{uid}"/>
       {:else if e.kind === 'lightning'}<Lightning effect={e} {moment} clip="arena-{uid}" square={grid?.wall}/>
       {:else if e.kind === 'sweep'}<Sweep effect={e} {moment} clip="arena-{uid}" reach={grid ? grid.wall * Math.SQRT2 : undefined}/>
       {:else if e.kind === 'beam'}<Beam effect={e} from={player.at(e.from)} {moment} clip="arena-{uid}"/>

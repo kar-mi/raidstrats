@@ -1,0 +1,365 @@
+{
+  "id": "blades",
+  "title": "Blades: step by step",
+  "caption": "Top-down view of the arena. Saws: the blades aimed at R1 and R2. Red strips: where each blade will travel, following the player it is aimed at. Blade spawn points are an example. Pick a line or a cross.",
+  "options": [
+    {
+      "id": "shape",
+      "label": "Shape",
+      "choices": [
+        {
+          "id": "line",
+          "label": "Line"
+        },
+        {
+          "id": "cross",
+          "label": "Cross"
+        }
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "id": "boss",
+      "kind": "boss",
+      "label": "Sil",
+      "small": true
+    },
+    {
+      "id": "tank",
+      "kind": "player",
+      "label": "T",
+      "role": "tank"
+    },
+    {
+      "id": "healer",
+      "kind": "player",
+      "label": "H",
+      "role": "healer"
+    },
+    {
+      "id": "melee",
+      "kind": "player",
+      "label": "M",
+      "role": "dps"
+    },
+    {
+      "id": "range1",
+      "kind": "player",
+      "label": "R1",
+      "role": "dps"
+    },
+    {
+      "id": "range2",
+      "kind": "player",
+      "label": "R2",
+      "role": "dps"
+    },
+    {
+      "id": "blade-a",
+      "kind": "blade",
+      "label": "A"
+    },
+    {
+      "id": "blade-b",
+      "kind": "blade",
+      "label": "B"
+    }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Fighting",
+      "caption": "The party is fighting Siliator.",
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 0
+        },
+        "tank": {
+          "x": 0,
+          "y": 22
+        },
+        "healer": {
+          "x": -24,
+          "y": 14
+        },
+        "melee": {
+          "x": 18,
+          "y": 18
+        },
+        "range1": {
+          "x": -35,
+          "y": 35
+        },
+        "range2": {
+          "x": 38,
+          "y": 32
+        },
+        "blade-a": {
+          "x": -65,
+          "y": -45,
+          "hidden": true
+        },
+        "blade-b": {
+          "x": 65,
+          "y": -45,
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "2",
+      "label": "Marks",
+      "caption": "R1 and R2 get the eye. A circular blade appears for each of them and aims a red line at them.",
+      "actors": {
+        "range1": {
+          "marker": "eye"
+        },
+        "range2": {
+          "marker": "eye"
+        },
+        "blade-a": {
+          "hidden": false
+        },
+        "blade-b": {
+          "hidden": false
+        }
+      },
+      "effects": [
+        {
+          "kind": "lane",
+          "from": "blade-a",
+          "to": "range1",
+          "width": 14
+        },
+        {
+          "kind": "lane",
+          "from": "blade-b",
+          "to": "range2",
+          "width": 14
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Align",
+      "caption": "The marked players line the blades up to collide. The red lines follow them as they move.",
+      "moveMs": 2000,
+      "effects": [
+        {
+          "kind": "lane",
+          "from": "blade-a",
+          "to": "range1",
+          "width": 14
+        },
+        {
+          "kind": "lane",
+          "from": "blade-b",
+          "to": "range2",
+          "width": 14
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "shape": "line"
+          },
+          "caption": "Line: both stand between the two blades, side by side, so the red lines point straight at each other.",
+          "actors": {
+            "range1": {
+              "x": -9,
+              "y": -45
+            },
+            "range2": {
+              "x": 9,
+              "y": -45
+            }
+          }
+        },
+        {
+          "when": {
+            "shape": "cross"
+          },
+          "caption": "Cross: each stands diagonally across from their blade, so the lines form an X. Both blades are the same distance from the crossing.",
+          "actors": {
+            "range1": {
+              "x": 43.3,
+              "y": 30
+            },
+            "range2": {
+              "x": -43.3,
+              "y": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Launch",
+      "caption": "The blades start moving toward their players.",
+      "moveMs": 1600,
+      "holdMs": 600,
+      "effects": [
+        {
+          "kind": "lane",
+          "from": "blade-a",
+          "to": "range1",
+          "width": 14
+        },
+        {
+          "kind": "lane",
+          "from": "blade-b",
+          "to": "range2",
+          "width": 14
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "shape": "line"
+          },
+          "actors": {
+            "blade-a": {
+              "x": -30,
+              "y": -45
+            },
+            "blade-b": {
+              "x": 30,
+              "y": -45
+            }
+          }
+        },
+        {
+          "when": {
+            "shape": "cross"
+          },
+          "actors": {
+            "blade-a": {
+              "x": -30.5,
+              "y": -21.1
+            },
+            "blade-b": {
+              "x": 30.5,
+              "y": -21.1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Closing",
+      "caption": "The blades close in on each other.",
+      "moveMs": 700,
+      "holdMs": 800,
+      "effects": [
+        {
+          "kind": "lane",
+          "from": "blade-a",
+          "to": "range1",
+          "width": 14
+        },
+        {
+          "kind": "lane",
+          "from": "blade-b",
+          "to": "range2",
+          "width": 14
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "shape": "line"
+          },
+          "caption": "Dash away from your own blade, through the other one. Your blade follows you, so the two blades end up crossing paths.",
+          "actors": {
+            "range1": {
+              "x": 40,
+              "y": -45
+            },
+            "range2": {
+              "x": -40,
+              "y": -45
+            },
+            "blade-a": {
+              "x": -13,
+              "y": -45
+            },
+            "blade-b": {
+              "x": 13,
+              "y": -45
+            }
+          }
+        },
+        {
+          "when": {
+            "shape": "cross"
+          },
+          "caption": "Keep the lines crossing so both blades reach the middle of the X together.",
+          "actors": {
+            "blade-a": {
+              "x": -9.1,
+              "y": -6.3
+            },
+            "blade-b": {
+              "x": 9.1,
+              "y": -6.3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": "Break",
+      "caption": "The blades touch and break. The mechanic is resolved.",
+      "moveMs": 500,
+      "actors": {
+        "range1": {
+          "marker": null
+        },
+        "range2": {
+          "marker": null
+        }
+      },
+      "cases": [
+        {
+          "when": {
+            "shape": "line"
+          },
+          "actors": {
+            "blade-a": {
+              "x": -8,
+              "y": -45,
+              "dead": true
+            },
+            "blade-b": {
+              "x": 8,
+              "y": -45,
+              "dead": true
+            }
+          }
+        },
+        {
+          "when": {
+            "shape": "cross"
+          },
+          "actors": {
+            "blade-a": {
+              "x": -1.7,
+              "y": -1.2,
+              "dead": true
+            },
+            "blade-b": {
+              "x": 1.7,
+              "y": -1.2,
+              "dead": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

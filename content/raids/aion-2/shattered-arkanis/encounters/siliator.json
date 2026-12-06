@@ -1,0 +1,33 @@
+{
+  "id": "siliator",
+  "name": "Siliator of Deceit",
+  "subtitle": "Boss 1",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Siliator of Deceit is the first boss of Shattered Arkanis. The blades mechanic is covered below. Basic attacks are still to be written up.",
+      "updated": "2026-12-05",
+      "reminders": [],
+      "phases": [
+        {
+          "id": "blades",
+          "title": "Blades",
+          "summary": "Two players get blades aimed at them, and must steer the blades into each other.",
+          "steps": [
+            "Two players get an eye marker. A circular blade targets each of them, shown by a red line AoE.",
+            "After 2 seconds, each blade starts moving toward its player.",
+            "Align the blades so they collide, either head-on from across each other or by crossing paths in an X shape. In a line, each player dashes away from their own blade, through the other one.",
+            "When the blades touch, they break and the mechanic is resolved."
+          ],
+          "animations": ["blades"],
+          "roleNotes": [
+            { "role": "Eye marker", "text": "Line up with the other marked player so your blades collide. In a line, dash away from your own blade and through the other player's blade, since your blade follows you." }
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

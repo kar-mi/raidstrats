@@ -1,0 +1,35 @@
+{
+  "id": "ruthilis",
+  "name": "Ruthilis of Pain",
+  "subtitle": "Boss 2",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Ruthilis of Pain is the second boss of Shattered Arkanis. There is no real mechanic to solve; the unsafe quadrants and puddle baits are covered below. The remaining basic attacks are still to be written up.",
+      "updated": "2026-12-05",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "unsafe-quadrant",
+          "name": "Unsafe quadrant",
+          "description": "At set HP intervals (exact percentage still to be confirmed), the boss makes a quadrant, 25% of the arena, unsafe."
+        }
+      ],
+      "phases": [
+        {
+          "id": "puddle-baits",
+          "title": "Puddle baits",
+          "repeats": true,
+          "summary": "The boss baits circle puddles on every player, three times.",
+          "steps": [
+            "Each player baits a circle puddle, 3 times in total.",
+            "If a player is hit, it creates a ring. The other players must jump over it."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

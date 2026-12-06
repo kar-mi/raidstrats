@@ -12,8 +12,18 @@
   {#if actor.kind === 'boss'}
     <circle r={actor.small ? 10 : 14} fill={palette.boss.fill} stroke={palette.boss.stroke} stroke-width="1"/>
     <text y={actor.small ? 1.9 : 2.5} font-size={actor.small ? 5.2 : 7} fill={palette.boss.text}>{actor.label}</text>
+  {:else if actor.kind === 'orb'}
+    {@const orb = palette.orbs[state.color ?? 'white']}
+    {#if !dead}<circle r="3.2" fill={orb.fill} stroke={orb.stroke} stroke-width=".9"/>{/if}
+  {:else if actor.kind === 'blade' && dead}
+    <path d="M-9-5-3-7-5-1ZM4-8 9-3 3-2ZM-6 4-1 3-3 9ZM3 3 8 5 4 9Z" fill={palette.deadAdd.cross}/>
+  {:else if actor.kind === 'blade'}
+    <path d="M0-10 2.7-6.5 7.1-7.1 6.5-2.7 10 0 6.5 2.7 7.1 7.1 2.7 6.5 0 10-2.7 6.5-7.1 7.1-6.5 2.7-10 0-6.5-2.7-7.1-7.1-2.7-6.5ZM5.5 0A5.5 5.5 0 1 0-5.5 0A5.5 5.5 0 1 0 5.5 0Z" fill={palette.blade.fill} stroke={palette.blade.stroke} stroke-width="1" fill-rule="evenodd"/>
   {:else if actor.kind === 'crystal' && dead}
     <path d="m-3.5-3.5 7 7m0-7-7 7" stroke={palette.deadAdd.cross} stroke-width="1.2" stroke-linecap="round"/>
+  {:else if actor.kind === 'crystal' && actor.large}
+    <path d="M0-14 10.5 0 0 14-10.5 0Z" fill={palette.crystal.fill} fill-opacity=".4" stroke={palette.crystal.stroke} stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M0-14V14M-10.5 0H10.5" stroke={palette.crystal.stroke} stroke-opacity=".5" stroke-width=".6"/>
   {:else if actor.kind === 'crystal'}
     <circle r="9" fill={palette.crystal.fill} fill-opacity=".16" stroke={palette.crystal.fill} stroke-opacity=".7" stroke-width=".6"/>
     <path d="M0-4.8 3 0 0 4.8-3 0Z" fill={palette.crystal.fill} stroke={palette.crystal.stroke} stroke-width=".8"/>

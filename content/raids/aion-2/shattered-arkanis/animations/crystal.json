@@ -1,0 +1,320 @@
+{
+  "id": "crystal",
+  "title": "Crystal: step by step",
+  "caption": "Top-down view of the arena. The green diamond: the crystal trapping R2. Red strips: the line AoE coming out of each other player. Positions are an example.",
+  "actors": [
+    {
+      "id": "boss",
+      "kind": "boss",
+      "label": "Tal",
+      "small": true
+    },
+    {
+      "id": "tank",
+      "kind": "player",
+      "label": "T",
+      "role": "tank"
+    },
+    {
+      "id": "healer",
+      "kind": "player",
+      "label": "H",
+      "role": "healer"
+    },
+    {
+      "id": "melee",
+      "kind": "player",
+      "label": "M",
+      "role": "dps"
+    },
+    {
+      "id": "range1",
+      "kind": "player",
+      "label": "R1",
+      "role": "dps"
+    },
+    {
+      "id": "range2",
+      "kind": "player",
+      "label": "R2",
+      "role": "dps"
+    },
+    {
+      "id": "prison",
+      "kind": "crystal",
+      "label": "Crystal",
+      "large": true
+    },
+    {
+      "id": "aim-1",
+      "kind": "orb",
+      "label": "aim"
+    },
+    {
+      "id": "aim-2",
+      "kind": "orb",
+      "label": "aim"
+    },
+    {
+      "id": "aim-3",
+      "kind": "orb",
+      "label": "aim"
+    },
+    {
+      "id": "aim-4",
+      "kind": "orb",
+      "label": "aim"
+    }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Fighting",
+      "caption": "The party is fighting Talisra.",
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 0
+        },
+        "tank": {
+          "x": 0,
+          "y": 22
+        },
+        "healer": {
+          "x": -45,
+          "y": 20
+        },
+        "melee": {
+          "x": 24,
+          "y": 34
+        },
+        "range1": {
+          "x": 48,
+          "y": -8
+        },
+        "range2": {
+          "x": 0,
+          "y": -50
+        },
+        "prison": {
+          "x": 0,
+          "y": -50,
+          "hidden": true
+        },
+        "aim-1": {
+          "x": 141,
+          "y": -51.3,
+          "hidden": true
+        },
+        "aim-2": {
+          "x": 51.3,
+          "y": 141,
+          "hidden": true
+        },
+        "aim-3": {
+          "x": -129.9,
+          "y": -75,
+          "hidden": true
+        },
+        "aim-4": {
+          "x": -51.3,
+          "y": 141,
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "2",
+      "label": "Trapped",
+      "caption": "Talisra traps R2 in a crystal. Every other player gets a line AoE shooting out of them.",
+      "actors": {
+        "prison": {
+          "hidden": false
+        }
+      },
+      "effects": [
+        {
+          "kind": "lane",
+          "from": "tank",
+          "to": "aim-1",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "healer",
+          "to": "aim-2",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "melee",
+          "to": "aim-3",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "range1",
+          "to": "aim-4",
+          "width": 10,
+          "extend": true
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Aim",
+      "moveMs": 1800,
+      "caption": "Turn and move so your line points at the trapped player. The lines follow you.",
+      "actors": {
+        "tank": {
+          "x": 0,
+          "y": 35
+        },
+        "healer": {
+          "x": -60,
+          "y": 5
+        },
+        "melee": {
+          "x": 45,
+          "y": 40
+        },
+        "range1": {
+          "x": 65,
+          "y": -25
+        },
+        "range2": {
+          "x": 0,
+          "y": -50
+        },
+        "aim-1": {
+          "x": 0,
+          "y": -50
+        },
+        "aim-2": {
+          "x": 0,
+          "y": -50
+        },
+        "aim-3": {
+          "x": 0,
+          "y": -50
+        },
+        "aim-4": {
+          "x": 0,
+          "y": -50
+        }
+      },
+      "effects": [
+        {
+          "kind": "lane",
+          "from": "tank",
+          "to": "aim-1",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "healer",
+          "to": "aim-2",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "melee",
+          "to": "aim-3",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "range1",
+          "to": "aim-4",
+          "width": 10,
+          "extend": true
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Free",
+      "moveMs": 300,
+      "caption": "The lines hit the crystal and free R2.",
+      "effects": [
+        {
+          "kind": "lane",
+          "from": "tank",
+          "to": "aim-1",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "healer",
+          "to": "aim-2",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "melee",
+          "to": "aim-3",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "range1",
+          "to": "aim-4",
+          "width": 10,
+          "extend": true
+        },
+        {
+          "kind": "line",
+          "from": "tank",
+          "to": "range2",
+          "extend": true,
+          "castMs": 3000,
+          "result": "hit"
+        },
+        {
+          "kind": "line",
+          "from": "healer",
+          "to": "range2",
+          "extend": true,
+          "castMs": 3000,
+          "result": "hit"
+        },
+        {
+          "kind": "line",
+          "from": "melee",
+          "to": "range2",
+          "extend": true,
+          "castMs": 3000,
+          "result": "hit"
+        },
+        {
+          "kind": "line",
+          "from": "range1",
+          "to": "range2",
+          "extend": true,
+          "castMs": 3000,
+          "result": "hit"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Freed",
+      "moveMs": 500,
+      "caption": "The crystal breaks. R2 is free and the fight continues.",
+      "actors": {
+        "prison": {
+          "hidden": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "talisra",
+  "name": "Talisra of the Void",
+  "subtitle": "Boss 3",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Talisra of the Void is the third boss of Shattered Arkanis. The fight is built around collecting colored orbs and remembering the order of the boss's spear. Basic attacks are still to be written up.",
+      "updated": "2026-12-05",
+      "reminders": [],
+      "phases": [
+        {
+          "id": "colors",
+          "title": "Colors",
+          "summary": "Collect colored orbs over three rounds, drop a safe spot in your color, then follow the order shown by the boss's spear. Colors 1 has two hits, Colors 2 has three.",
+          "steps": [
+            "The boss jumps to the middle, and three rounds of eight very small orbs come in toward the boss from the outside. Four orbs come from the cardinals and four from the intercardinals. The two sets are opposite colors, for example dark on the cardinals and white on the intercardinals, and the colors swap every round.",
+            "The orbs keep moving toward the boss, so stand in their way to intercept them. Intercept orbs of one color only to get that color's buff. Taking another color stuns you and removes the buff. You can't collect every orb, so collect most of them.",
+            "After the third round, every player drops a yellow circle that turns into a safe spot in the color of their buff: a white spot if you took white, a dark spot if you took dark.",
+            "The two melee drop theirs near the boss, and one ranged player drops theirs far away. If a white spot and a dark spot overlap, both disappear, so keep them apart.",
+            "At the end, the boss raises his spear and shows an order of colors, one at a time. Colors 1 shows two, white then dark or dark then white. Colors 2 shows three, and it is random: white/white/dark, dark/dark/white or dark/white/white.",
+            "The boss then attacks in that order. For each hit, move into a safe spot of the matching color."
+          ],
+          "animations": ["colors"]
+        },
+        {
+          "id": "crystal",
+          "title": "Crystal",
+          "repeats": true,
+          "summary": "T3 and above. The boss traps a player in a crystal, and the others free them.",
+          "steps": [
+            "The boss traps one player in a crystal.",
+            "Every other player gets a line AoE shooting out from them.",
+            "Aim your line at the trapped player to free them."
+          ],
+          "animations": ["crystal"]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

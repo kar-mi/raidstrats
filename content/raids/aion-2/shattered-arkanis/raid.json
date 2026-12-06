@@ -1,0 +1,9 @@
+{
+  "id": "shattered-arkanis",
+  "gameId": "aion-2",
+  "name": "Transcendence: Shattered Arkanis",
+  "description": "The Transcendence dungeon Shattered Arkanis, with three boss fights.",
+  "sample": false,
+  "tags": ["transcendence", "t1", "t2", "t3", "t4"],
+  "encounters": ["siliator", "ruthilis", "talisra"]
+}

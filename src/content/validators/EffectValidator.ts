@@ -18,7 +18,7 @@ export class EffectValidator {
     puddle: (e, p) => {
       this.target(e.at, `${p}.at`);
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
-      if (e.tone !== undefined) this.v.oneOf(e.tone, ['bait', 'safe', 'yellow'], `${p}.tone`, 'expected bait, safe or yellow');
+      if (e.tone !== undefined) this.v.oneOf(e.tone, ['bait', 'safe', 'yellow', 'white', 'dark'], `${p}.tone`, 'expected bait, safe, yellow, white or dark');
       this.v.optionalBoolean(e.steady, `${p}.steady`);
     },
     arrow: (e, p) => {
@@ -35,7 +35,7 @@ export class EffectValidator {
     },
     orb: (e, p) => {
       this.target(e.at, `${p}.at`);
-      if (e.color !== undefined) this.v.oneOf(e.color, ['red', 'blue'], `${p}.color`, 'expected red or blue');
+      if (e.color !== undefined) this.v.oneOf(e.color, ['red', 'blue', 'white', 'dark'], `${p}.color`, 'expected red, blue, white or dark');
       this.v.optionalBoolean(e.eye, `${p}.eye`);
       if (e.order !== undefined) this.v.integer(e.order, `${p}.order`, 1, 9);
     },
@@ -43,6 +43,16 @@ export class EffectValidator {
       this.band(e, p);
       if (e.tone !== undefined) this.v.oneOf(e.tone, ['red', 'purple'], `${p}.tone`, 'expected red or purple');
       this.v.optionalBoolean(e.steady, `${p}.steady`);
+    },
+    lane: (e, p) => {
+      this.target(e.from, `${p}.from`);
+      this.target(e.to, `${p}.to`);
+      if (e.width !== undefined) this.v.positive(e.width, `${p}.width`);
+      this.v.optionalBoolean(e.extend, `${p}.extend`);
+    },
+    staff: (e, p) => {
+      this.target(e.at, `${p}.at`);
+      this.v.oneOf(e.color, ['red', 'blue', 'white', 'dark'], `${p}.color`, 'expected red, blue, white or dark');
     },
     lightning: (e, p) => {
       this.band(e, p);
