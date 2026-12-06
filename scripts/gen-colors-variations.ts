@@ -18,6 +18,13 @@ const LUDRA = { n: pt(0, -126), e: pt(126, 0), w: pt(-126, 0), s: pt(0, 126) };
 const CLUSTER = [pt(0, 0), pt(-10, -8), pt(10, -8), pt(-10, 8), pt(10, 8)];
 const group = (ids: string[], c: Point): Record<string, ActorState> =>
   Object.fromEntries(ids.map((id, i) => [id, pt(c.x + CLUSTER[i].x, c.y + CLUSTER[i].y)]));
+// Each color's tank and one DPS are melee, close to the boss; the other three stay at range.
+const MELEE = ['p1', 'p5', 'p7', 'p10'];
+const PAIR = [pt(0, -8), pt(6, 7)];
+const party = (ids: string[], ranged: Point, melee: Point): Record<string, ActorState> => ({
+  ...group(ids.filter(id => !MELEE.includes(id)), ranged),
+  ...Object.fromEntries(ids.filter(id => MELEE.includes(id)).map((id, i) => [id, pt(melee.x + PAIR[i].x, melee.y + PAIR[i].y)])),
+});
 const spots = (ids: string[], ps: Point[]): Record<string, ActorState> => Object.fromEntries(ids.map((id, i) => [id, ps[i]]));
 
 /** An arrow from a to b, trimmed at both ends so it clears the tokens. */
@@ -27,9 +34,11 @@ function arrow(a: Point, b: Point, trim = 14): AnimEffect {
   return { kind: 'arrow', from: pt(a.x + ux * trim, a.y + uy * trim), to: pt(b.x - ux * trim, b.y - uy * trim) };
 }
 
-const RED_HOME = pt(40, -55);
+const RED_HOME = pt(45, -55);
 const BLUE_HOME = mirror(RED_HOME);
-const home = { ...group(red, RED_HOME), ...group(blue, BLUE_HOME) };
+const RED_MELEE = pt(28, -100);
+const BLUE_MELEE = mirror(RED_MELEE);
+const home = { ...party(red, RED_HOME, RED_MELEE), ...party(blue, BLUE_HOME, BLUE_MELEE) };
 
 // Laser left to right (west to east, seen facing Ludra in the north): it turns about a point at the north wall, starting parallel
 // to the wall so no strip behind it stays safe, sweeps through south and stops at 125,
@@ -54,14 +63,14 @@ function jump(dir: 1 | -1) {
   const nearHand = dir === 1 ? 'right' : 'left';
   const nearFrom = dir === 1 ? RED_HOME : BLUE_HOME;
   const farFrom = dir === 1 ? BLUE_HOME : RED_HOME;
-  const nearTo = pt(90 * dir, 45);
-  const farVia = pt(10 * dir, -55);
-  const farTo = pt(90 * dir, -45);
+  const nearTo = pt(55 * dir, 45);
+  const farVia = pt(0, -45);
+  const farTo = pt(55 * dir, -45);
   return [
     c(v, `Ludra jumps ${side}. Blue still goes left and red right, facing Ludra.`, { ludra: boss }, [arrow(LUDRA.n, boss, 18)]),
     c(v, `${nearName} slides to the south-${side}, on your ${nearHand} facing Ludra. ${farName} follows across the north.`,
-      { ...group(near, nearTo), ...group(far, farVia) }, [arrow(nearFrom, nearTo), arrow(farFrom, farVia)]),
-    c(v, `${farName} settles in the north-${side}. Facing Ludra, blue is on your left and red on your right.`, group(far, farTo), [arrow(farVia, farTo)]),
+      { ...party(near, nearTo, pt(100 * dir, 28)), ...party(far, farVia, pt(35 * dir, -80)) }, [arrow(nearFrom, nearTo), arrow(farFrom, farVia)]),
+    c(v, `${farName} settles in the north-${side}. Facing Ludra, blue is on your left and red on your right.`, party(far, farTo, pt(100 * dir, -28)), [arrow(farVia, farTo)]),
   ];
 }
 
@@ -90,7 +99,7 @@ const jumpE = jump(1), jumpW = jump(-1), laserLR = laser(1), laserRL = laser(-1)
 const jumpS = [
   c('jump-s', 'Ludra jumps south.', { ludra: LUDRA.s }, [arrow(LUDRA.n, LUDRA.s, 18)]),
   c('jump-s', 'Each color walks straight down its own side: red stays east, blue stays west.',
-    { ...group(red, pt(45, 75)), ...group(blue, pt(-45, 75)) }, [arrow(RED_HOME, pt(45, 75)), arrow(BLUE_HOME, pt(-45, 75))]),
+    { ...party(red, pt(45, 55), pt(28, 100)), ...party(blue, pt(-45, 55), pt(-28, 100)) }, [arrow(RED_HOME, pt(45, 55)), arrow(BLUE_HOME, pt(-45, 55))]),
   c('jump-s', 'Facing Ludra, red is now on your left and blue on your right. That is fine.'),
 ];
 
