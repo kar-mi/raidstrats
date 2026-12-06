@@ -7,14 +7,14 @@
       "id": "standard",
       "name": "Standard",
       "overview": "Atiel is the final boss of Deus Research Base and the hardest fight. The platform breaks away during the fight, and anyone who falls can't be revived, so stay near the middle. Atiel tethers the group, calls shared hits and ends with a stagger check. Some guides mention an enrage after about 5 minutes; this is still to be confirmed, as are the HP triggers.",
-      "updated": "2026-12-05",
+      "updated": "2026-12-06",
       "reminders": [],
       "attacks": [
         {
           "id": "waves",
           "name": "Waves",
           "target": "Everyone",
-          "description": "Waves from the middle that knock you back and stun. Block them, and stay away from the edge."
+          "description": "Waves from the middle that knock you back and stun. They can't be blocked: dodge or jump them, and stay away from the edge."
         },
         {
           "id": "wind-streams",
@@ -36,27 +36,18 @@
       "phases": [
         {
           "id": "tether",
-          "title": "Tether",
+          "title": "Tether → shared hit",
           "repeats": true,
-          "summary": "Atiel pulls the group in and chains everyone to the tank. Run apart to break the chains.",
+          "summary": "Atiel pulls players in and chains them to the tank. They run north to break the chains, and the shared hit follows right after.",
           "steps": [
-            "Atiel pulls the group in and links every player to the tank.",
+            "Atiel pulls players in and chains them to the tank. On T3 and above every player is chained; below T3, only the tank and the melee.",
             "The chains drain health while they hold.",
-            "Run apart, away from the tank and from each other, until the chains break. One guide says to run away from the tank only."
-          ],
-          "animations": ["tether"]
-        },
-        {
-          "id": "shared-hit",
-          "title": "Shared hit",
-          "repeats": true,
-          "summary": "One player is marked with a circle and four arrows pointing inward. Everyone stacks on them to split the hit.",
-          "steps": [
-            "Atiel marks one player with a circle and four arrows pointing inward.",
-            "Everyone stacks inside the circle. The hit is split between the players in it.",
+            "Everyone chained runs north, away from the tank, until the chains break. The tank stays put.",
+            "Right after, Atiel marks one player with a circle and four arrows pointing inward.",
+            "Everyone stacks inside the circle, the tank included. The hit is split between the players in it.",
             "At least three players keep it small. Taken alone, it is the biggest hit of the fight and can kill."
           ],
-          "animations": ["shared-hit"]
+          "animations": ["tether-shared-hit"]
         },
         {
           "id": "shrinking-arena",
@@ -67,7 +58,7 @@
           "steps": [
             "Atiel jumps to the middle of the platform and slowly pushes everyone toward the edge, firing stunning projectiles.",
             "After about 5 seconds, the outer ring of the platform collapses. Anyone standing on it dies and can't be revived.",
-            "Stay as close to the middle as you can, and block or dodge the projectiles."
+            "Stay as close to the middle as you can. The projectiles can't be blocked: dodge or jump the waves."
           ]
         },
         {
@@ -92,7 +83,7 @@
             "Stand close to Atiel before 25%.",
             "The whole arena starts to collapse over about 10 seconds. Four red cones in a cross rotate counterclockwise and knock players back hard.",
             "Follow the rotation of the cones to stay in the gaps between them.",
-            "A long stagger bar appears. Break it to interrupt the cast. If it holds, the cast hits the whole group and the run fails."
+            "A long stagger bar appears. Break it to interrupt the cast. If it holds, the arena breaks and the fight resets."
           ]
         }
       ],

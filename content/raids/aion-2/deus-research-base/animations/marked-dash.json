@@ -1,7 +1,7 @@
 {
   "id": "marked-dash",
   "title": "Marked dash: step by step",
-  "caption": "Top-down view of the arena. Red strip: Gelcos's dash. Red line: the line he fires. Red circles: lightning puddles. Positions are an example.",
+  "caption": "Top-down view of the arena. Red strip: Gelcos's dash. Red line: the line he fires. Purple strips: the lightning puddles the dashes leave. Positions are an example.",
   "actors": [
     {
       "id": "boss",
@@ -54,40 +54,40 @@
     {
       "id": "1",
       "label": "Fighting",
-      "caption": "The party is fighting Gelcos.",
+      "caption": "The tank holds Gelcos near the wall.",
       "actors": {
         "boss": {
           "x": 0,
-          "y": 0
+          "y": -58
         },
         "tank": {
           "x": 0,
-          "y": 22
-        },
-        "healer": {
-          "x": -26,
-          "y": 22
-        },
-        "melee": {
-          "x": 20,
-          "y": 18
-        },
-        "range1": {
-          "x": -42,
           "y": -42
         },
+        "healer": {
+          "x": 8,
+          "y": -10
+        },
+        "melee": {
+          "x": 12.1,
+          "y": -48.5
+        },
+        "range1": {
+          "x": -10,
+          "y": 25
+        },
         "range2": {
-          "x": 40,
-          "y": 30
+          "x": 30,
+          "y": 0
         },
         "aim-1": {
-          "x": -65.9,
-          "y": -55.3,
+          "x": -77.9,
+          "y": -36.3,
           "hidden": true
         },
         "aim-2": {
-          "x": -83.1,
-          "y": -22.3,
+          "x": -80.8,
+          "y": 29.4,
           "hidden": true
         }
       }
@@ -114,11 +114,11 @@
       "id": "3",
       "label": "Kite",
       "moveMs": 1400,
-      "caption": "R1 runs straight to the wall, so the puddles will land at the edge.",
+      "caption": "R1 runs to the wall beside Gelcos, so his dash runs along the edge.",
       "actors": {
         "range1": {
-          "x": -65.9,
-          "y": -55.3
+          "x": -57.5,
+          "y": -63.9
         }
       },
       "effects": [
@@ -134,34 +134,68 @@
       "id": "4",
       "label": "Dash 1",
       "moveMs": 700,
-      "caption": "Gelcos dashes at R1. The dash knocks down anyone it hits. Tank and melee follow him.",
+      "caption": "Gelcos dashes at R1, and R1 moves on along the wall. The dash knocks down anyone it hits and leaves a lightning puddle along its whole path. Tank and melee follow him.",
       "actors": {
         "boss": {
-          "x": -52.1,
-          "y": -43.7
+          "x": -44.3,
+          "y": -56.7
         },
         "tank": {
-          "x": -41.4,
-          "y": -34.7
+          "x": -34.5,
+          "y": -44.1
         },
         "melee": {
-          "x": -38.9,
-          "y": -31.5
+          "x": -50.6,
+          "y": -42.4
+        },
+        "range1": {
+          "x": -77.9,
+          "y": -36.3
         }
-      }
+      },
+      "effects": [
+        {
+          "kind": "band",
+          "from": {
+            "x": 0,
+            "y": -58
+          },
+          "to": {
+            "x": -44.3,
+            "y": -56.7
+          },
+          "width": 12,
+          "tone": "purple",
+          "steady": true
+        }
+      ]
     },
     {
       "id": "5",
       "label": "Line 1",
       "moveMs": 1200,
-      "caption": "He fires a long line at R1, toward the wall. R1 steps aside along the wall.",
+      "caption": "He fires a long line at R1. R1 steps aside along the wall.",
       "actors": {
         "range1": {
-          "x": -83.1,
-          "y": -22.3
+          "x": -85.9,
+          "y": -3
         }
       },
       "effects": [
+        {
+          "kind": "band",
+          "from": {
+            "x": 0,
+            "y": -58
+          },
+          "to": {
+            "x": -44.3,
+            "y": -56.7
+          },
+          "width": 12,
+          "tone": "purple",
+          "steady": true
+        },
         {
           "kind": "line",
           "from": "boss",
@@ -174,71 +208,96 @@
     },
     {
       "id": "6",
-      "label": "Puddle 1",
-      "moveMs": 400,
-      "caption": "The line leaves a lightning puddle at the edge.",
+      "label": "Dash 2",
+      "moveMs": 700,
+      "caption": "Gelcos dashes at R1 a second time. The second puddle also runs along the edge.",
+      "actors": {
+        "boss": {
+          "x": -71.6,
+          "y": -7.5
+        },
+        "tank": {
+          "x": -55.7,
+          "y": -5.9
+        },
+        "melee": {
+          "x": -65.6,
+          "y": 6.9
+        },
+        "range1": {
+          "x": -80.8,
+          "y": 29.4
+        }
+      },
       "effects": [
         {
-          "kind": "puddle",
-          "at": {
-            "x": -65.9,
-            "y": -55.3
+          "kind": "band",
+          "from": {
+            "x": 0,
+            "y": -58
           },
-          "r": 13,
+          "to": {
+            "x": -44.3,
+            "y": -56.7
+          },
+          "width": 12,
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "band",
+          "from": {
+            "x": -44.3,
+            "y": -56.7
+          },
+          "to": {
+            "x": -71.6,
+            "y": -7.5
+          },
+          "width": 12,
+          "tone": "purple",
           "steady": true
         }
       ]
     },
     {
       "id": "7",
-      "label": "Dash 2",
-      "moveMs": 700,
-      "caption": "Gelcos dashes at R1 a second time.",
-      "actors": {
-        "boss": {
-          "x": -65.7,
-          "y": -17.6
-        },
-        "tank": {
-          "x": -52.2,
-          "y": -14
-        },
-        "melee": {
-          "x": -51.2,
-          "y": -8.6
-        }
-      },
-      "effects": [
-        {
-          "kind": "puddle",
-          "at": {
-            "x": -65.9,
-            "y": -55.3
-          },
-          "r": 13,
-          "steady": true
-        }
-      ]
-    },
-    {
-      "id": "8",
       "label": "Line 2",
       "moveMs": 1200,
-      "caption": "A second line toward the wall. R1 steps aside again.",
+      "caption": "A second line. R1 steps aside again.",
       "actors": {
         "range1": {
-          "x": -84.7,
-          "y": 14.9
+          "x": -63.9,
+          "y": 57.5
         }
       },
       "effects": [
         {
-          "kind": "puddle",
-          "at": {
-            "x": -65.9,
-            "y": -55.3
+          "kind": "band",
+          "from": {
+            "x": 0,
+            "y": -58
           },
-          "r": 13,
+          "to": {
+            "x": -44.3,
+            "y": -56.7
+          },
+          "width": 12,
+          "tone": "purple",
+          "steady": true
+        },
+        {
+          "kind": "band",
+          "from": {
+            "x": -44.3,
+            "y": -56.7
+          },
+          "to": {
+            "x": -71.6,
+            "y": -7.5
+          },
+          "width": 12,
+          "tone": "purple",
           "steady": true
         },
         {
@@ -252,41 +311,15 @@
       ]
     },
     {
-      "id": "9",
-      "label": "Puddle 2",
-      "moveMs": 400,
-      "caption": "A second puddle, also at the edge.",
-      "effects": [
-        {
-          "kind": "puddle",
-          "at": {
-            "x": -65.9,
-            "y": -55.3
-          },
-          "r": 13,
-          "steady": true
-        },
-        {
-          "kind": "puddle",
-          "at": {
-            "x": -83.1,
-            "y": -22.3
-          },
-          "r": 13,
-          "steady": true
-        }
-      ]
-    },
-    {
-      "id": "10",
+      "id": "8",
       "label": "Jump",
       "moveMs": 600,
       "holdMs": 900,
       "caption": "Gelcos jumps on R1 with an area hit. Stay out of it unless you are R1.",
       "actors": {
         "boss": {
-          "x": -78.8,
-          "y": 13.9
+          "x": -59.4,
+          "y": 53.5
         },
         "range1": {
           "marker": null
@@ -294,81 +327,101 @@
       },
       "effects": [
         {
-          "kind": "puddle",
-          "at": {
-            "x": -65.9,
-            "y": -55.3
+          "kind": "band",
+          "from": {
+            "x": 0,
+            "y": -58
           },
-          "r": 13,
+          "to": {
+            "x": -44.3,
+            "y": -56.7
+          },
+          "width": 12,
+          "tone": "purple",
           "steady": true
         },
         {
-          "kind": "puddle",
-          "at": {
-            "x": -83.1,
-            "y": -22.3
+          "kind": "band",
+          "from": {
+            "x": -44.3,
+            "y": -56.7
           },
-          "r": 13,
+          "to": {
+            "x": -71.6,
+            "y": -7.5
+          },
+          "width": 12,
+          "tone": "purple",
           "steady": true
         },
         {
           "kind": "ring",
           "at": {
-            "x": -84.7,
-            "y": 14.9
+            "x": -63.9,
+            "y": 57.5
           },
-          "r": 22
+          "r": 20
         }
       ]
     },
     {
-      "id": "11",
+      "id": "9",
       "label": "Done",
       "moveMs": 1400,
-      "caption": "The tank brings Gelcos back to the middle. Both puddles are at the edge, where they are out of the way. At 25% they stretch into lines across the arena.",
+      "caption": "The tank brings Gelcos back. Both puddles line the edge, out of the way. At 25% they stretch into lines across the arena.",
       "actors": {
         "boss": {
           "x": 0,
-          "y": 0
+          "y": -58
         },
         "tank": {
           "x": 0,
-          "y": 22
-        },
-        "healer": {
-          "x": -26,
-          "y": 22
-        },
-        "melee": {
-          "x": 20,
-          "y": 18
-        },
-        "range1": {
-          "x": -42,
           "y": -42
         },
+        "healer": {
+          "x": 8,
+          "y": -10
+        },
+        "melee": {
+          "x": 12.1,
+          "y": -48.5
+        },
+        "range1": {
+          "x": -10,
+          "y": 25
+        },
         "range2": {
-          "x": 40,
-          "y": 30
+          "x": 30,
+          "y": 0
         }
       },
       "effects": [
         {
-          "kind": "puddle",
-          "at": {
-            "x": -65.9,
-            "y": -55.3
+          "kind": "band",
+          "from": {
+            "x": 0,
+            "y": -58
           },
-          "r": 13,
+          "to": {
+            "x": -44.3,
+            "y": -56.7
+          },
+          "width": 12,
+          "tone": "purple",
           "steady": true
         },
         {
-          "kind": "puddle",
-          "at": {
-            "x": -83.1,
-            "y": -22.3
+          "kind": "band",
+          "from": {
+            "x": -44.3,
+            "y": -56.7
           },
-          "r": 13,
+          "to": {
+            "x": -71.6,
+            "y": -7.5
+          },
+          "width": 12,
+          "tone": "purple",
           "steady": true
         }
       ]

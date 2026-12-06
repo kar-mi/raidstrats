@@ -37,11 +37,12 @@ The production build writes frontend assets to `dist/`. The Bun server serves th
 
 ### Tags and filtering
 
-Each game can define `tagGroups` in `content/games.json`. Each group has an `id`, a `name`, and a non-empty list of `tags` (`id`, `name`). Tag IDs must be unique across all of a game's groups. Aion 2 defines **Type** (`transcendence`, `sanctuary`, `conquest`) and **Difficulty** (`normal`, `hard`, `t1`–`t4`).
+Each game can define `tagGroups` in `content/games.json`. Each group has an `id`, a `name`, and a non-empty list of `tags` (`id`, `name`). Tag IDs must be unique across all of a game's groups. Aion 2 defines **Type** (`sanctuary`, `transcendence`, `conquest`) and **Difficulty** (`normal`, `hard`, `t1`–`t4`).
 
 - A raid lists its tag IDs in `tags`, for example `["sanctuary", "normal", "hard"]`. Tag a raid with every difficulty it supports rather than creating one raid per difficulty.
 - A strategy can list `tags` when it applies to one difficulty only, for example `["hard"]`. Strategy tags must also appear on the raid. Tagged strategies show their tag names in the strategy picker.
 - The raid library shows one row of filter chips per group. Chips in the same group are combined with OR, and different groups with AND. Filters are kept in the URL, for example `/games/aion-2?type=sanctuary&difficulty=hard`. Once a filter is active, untagged raids are hidden.
+- Raids are listed in the tag order of the game's first group (for Aion 2, Type: Sanctuary, then Transcendence, then Conquest). Raids of the same type keep folder order, and untagged raids come last.
 
 Strategies have `id`, `name`, `overview`, `reminders`, `updated`, and ordered `phases`. Each phase has `id`, `title`, `summary`, and `steps`; optional `roleNotes` contain `role` and `text`. `diagrams` can belong to a phase or to the strategy overview. See `src/types/` for all interfaces.
 

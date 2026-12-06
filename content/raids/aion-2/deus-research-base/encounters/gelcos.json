@@ -7,7 +7,7 @@
       "id": "standard",
       "name": "Standard",
       "overview": "Gelcos is the first boss of Deus Research Base. The fight is built around his marked dash, which leaves lightning puddles that must be kept at the edge of the arena. His basic attacks and the mechanics are covered below. HP triggers are estimates and still to be confirmed.",
-      "updated": "2026-12-05",
+      "updated": "2026-12-06",
       "reminders": [],
       "attacks": [
         {
@@ -37,18 +37,18 @@
           "id": "marked-dash",
           "title": "Marked dash",
           "repeats": true,
-          "summary": "Gelcos marks the farthest player, dashes at them and fires a line that leaves a lightning puddle, twice, then jumps on them.",
+          "summary": "Gelcos marks the farthest player and dashes at them, leaving a lightning puddle along the dash, then fires a line at them. Twice, then he jumps on them.",
           "steps": [
             "Gelcos marks the farthest player with an eye.",
-            "He dashes at the marked player. The dash knocks you down if it hits.",
-            "He turns and fires a long line at the marked player, which leaves a lingering lightning puddle.",
+            "He dashes at the marked player. The dash knocks down anyone it hits, and leaves a lingering lightning puddle along its whole path.",
+            "He then fires a long line at the marked player. Step aside.",
             "The dash and the line happen twice. Then he jumps on the marked player with an area hit.",
-            "The marked player kites him to the wall and aims the line at it, so the puddles land at the edge instead of in the middle."
+            "The tank holds Gelcos near the wall, and the marked player runs to the wall beside him and moves along it. That way the dashes, and their puddles, run along the edge instead of across the middle."
           ],
           "animations": ["marked-dash"],
           "related": ["puddle-lines"],
           "roleNotes": [
-            { "role": "Eye marker", "text": "Run to the wall right away and keep the line pointing at it. Step aside as each line goes out, and move away from the group before the jump." }
+            { "role": "Eye marker", "text": "Run to the wall beside Gelcos right away, and keep moving along it so each dash follows the edge. Step aside as each line goes out, and move away from the group before the jump." }
           ]
         },
         {
@@ -70,7 +70,7 @@
           "hpApprox": true,
           "summary": "The old lightning puddles stretch into lines across the arena.",
           "steps": [
-            "Every lightning puddle left by the marked dash stretches into a line across the arena.",
+            "Every lightning puddle left by the dashes stretches into a line across the arena.",
             "This is why the puddles must stay at the edge. Puddles in the middle leave little room to stand."
           ],
           "related": ["marked-dash"]

@@ -11,8 +11,14 @@ export class CatalogIndex {
     return this.catalog.games.find(g => g.id === id);
   }
 
+  /** A game's raids, ordered by the tag order of its first tag group (e.g. Type); untagged raids last. */
   raidsFor(gameId: string): Raid[] {
-    return this.catalog.raids.filter(r => r.gameId === gameId);
+    const order = this.game(gameId)?.tagGroups?.[0]?.tags.map(t => t.id) ?? [];
+    const rank = (r: Raid) => {
+      const i = order.findIndex(id => r.tags?.includes(id));
+      return i < 0 ? order.length : i;
+    };
+    return this.catalog.raids.filter(r => r.gameId === gameId).sort((a, b) => rank(a) - rank(b));
   }
 
   raid(gameId: string | undefined, raidId: string | undefined): Raid | undefined {
