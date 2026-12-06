@@ -65,6 +65,7 @@
           "repeats": true,
           "summary": "Ludra raises a red and a blue orb, and every player gets a color. Pick a variant in the animation below.",
           "steps": [
+            "After a jump, keep blue left and red right facing Ludra. The exception is a jump straight across (north to south), where each color stays on its own side.",
             "During Zikel lines and orbs, stay on your own side. The rotating Zikel lines flip the sides, so you end opposite where you started."
           ],
           "related": ["zikel-lines"],

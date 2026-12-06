@@ -44,23 +44,24 @@ const BLUE_NEAR = [pt(32, -130), pt(44, -130), pt(56, -130), pt(50, -119), pt(62
 const c = (variant: string, caption: string, actors?: Record<string, ActorState>, effects?: AnimEffect[]): AnimCase =>
   ({ when: { variant }, caption, ...(actors && { actors }), ...(effects && { effects }) });
 
-/** A jump east (dir 1) or west (dir -1): the near color slides along the wall, the far color walks around the south. */
+/** A jump east (dir 1) or west (dir -1): blue stays left and red right facing Ludra, so the near color slides south and the far color crosses the north. */
 function jump(dir: 1 | -1) {
   const v = dir === 1 ? 'jump-e' : 'jump-w';
   const boss = dir === 1 ? LUDRA.e : LUDRA.w;
   const [near, far] = dir === 1 ? [red, blue] : [blue, red];
   const [nearName, farName] = dir === 1 ? ['Red', 'Blue'] : ['Blue', 'Red'];
   const side = dir === 1 ? 'east' : 'west';
+  const nearHand = dir === 1 ? 'right' : 'left';
   const nearFrom = dir === 1 ? RED_HOME : BLUE_HOME;
   const farFrom = dir === 1 ? BLUE_HOME : RED_HOME;
-  const nearTo = pt(90 * dir, -45);
-  const farVia = pt(-70 * dir, 60);
-  const farTo = pt(90 * dir, 45);
+  const nearTo = pt(90 * dir, 45);
+  const farVia = pt(10 * dir, -55);
+  const farTo = pt(90 * dir, -45);
   return [
-    c(v, `Ludra jumps ${side}. ${nearName} is already on the near side.`, { ludra: boss }, [arrow(LUDRA.n, boss, 18)]),
-    c(v, `${nearName} slides along the wall to just north of Ludra. ${farName} walks around the back, through the south-${dir === 1 ? 'west' : 'east'}, away from ${nearName.toLowerCase()}.`,
+    c(v, `Ludra jumps ${side}. Blue still goes left and red right, facing Ludra.`, { ludra: boss }, [arrow(LUDRA.n, boss, 18)]),
+    c(v, `${nearName} slides to the south-${side}, on your ${nearHand} facing Ludra. ${farName} follows across the north.`,
       { ...group(near, nearTo), ...group(far, farVia) }, [arrow(nearFrom, nearTo), arrow(farFrom, farVia)]),
-    c(v, `${farName} settles just south of Ludra.`, group(far, farTo), [arrow(farVia, farTo)]),
+    c(v, `${farName} settles in the north-${side}. Facing Ludra, blue is on your left and red on your right.`, group(far, farTo), [arrow(farVia, farTo)]),
   ];
 }
 

@@ -194,7 +194,7 @@
           "when": {
             "variant": "jump-e"
           },
-          "caption": "Ludra jumps east. Red is already on the near side.",
+          "caption": "Ludra jumps east. Blue still goes left and red right, facing Ludra.",
           "actors": {
             "ludra": {
               "x": 126,
@@ -219,7 +219,7 @@
           "when": {
             "variant": "jump-w"
           },
-          "caption": "Ludra jumps west. Blue is already on the near side.",
+          "caption": "Ludra jumps west. Blue still goes left and red right, facing Ludra.",
           "actors": {
             "ludra": {
               "x": -126,
@@ -432,70 +432,70 @@
           "when": {
             "variant": "jump-e"
           },
-          "caption": "Red slides along the wall to just north of Ludra. Blue walks around the back, through the south-west, away from red.",
+          "caption": "Red slides to the south-east, on your right facing Ludra. Blue follows across the north.",
           "actors": {
             "p1": {
               "x": 90,
-              "y": -45
+              "y": 45
             },
             "p2": {
               "x": 80,
-              "y": -53
+              "y": 37
             },
             "p3": {
               "x": 100,
-              "y": -53
+              "y": 37
             },
             "p4": {
               "x": 80,
-              "y": -37
+              "y": 53
             },
             "p5": {
               "x": 100,
-              "y": -37
+              "y": 53
             },
             "p6": {
-              "x": -70,
-              "y": 60
+              "x": 10,
+              "y": -55
             },
             "p7": {
-              "x": -80,
-              "y": 52
+              "x": 0,
+              "y": -63
             },
             "p8": {
-              "x": -60,
-              "y": 52
+              "x": 20,
+              "y": -63
             },
             "p9": {
-              "x": -80,
-              "y": 68
+              "x": 0,
+              "y": -47
             },
             "p10": {
-              "x": -60,
-              "y": 68
+              "x": 20,
+              "y": -47
             }
           },
           "effects": [
             {
               "kind": "arrow",
               "from": {
-                "x": 53.7,
-                "y": -52.3
+                "x": 46.3,
+                "y": -42.5
               },
               "to": {
-                "x": 76.3,
-                "y": -47.7
+                "x": 83.7,
+                "y": 32.5
               }
             },
             {
               "kind": "arrow",
               "from": {
-                "x": -43.5,
-                "y": -41.5
+                "x": -26,
+                "y": -55
               },
               "to": {
-                "x": -66.5,
-                "y": 46.5
+                "x": -4,
+                "y": -55
               }
             }
           ]
@@ -504,70 +504,70 @@
           "when": {
             "variant": "jump-w"
           },
-          "caption": "Blue slides along the wall to just north of Ludra. Red walks around the back, through the south-east, away from blue.",
+          "caption": "Blue slides to the south-west, on your left facing Ludra. Red follows across the north.",
           "actors": {
             "p6": {
               "x": -90,
-              "y": -45
+              "y": 45
             },
             "p7": {
               "x": -100,
-              "y": -53
+              "y": 37
             },
             "p8": {
               "x": -80,
-              "y": -53
+              "y": 37
             },
             "p9": {
               "x": -100,
-              "y": -37
+              "y": 53
             },
             "p10": {
               "x": -80,
-              "y": -37
+              "y": 53
             },
             "p1": {
-              "x": 70,
-              "y": 60
+              "x": -10,
+              "y": -55
             },
             "p2": {
-              "x": 60,
-              "y": 52
+              "x": -20,
+              "y": -63
             },
             "p3": {
-              "x": 80,
-              "y": 52
+              "x": 0,
+              "y": -63
             },
             "p4": {
-              "x": 60,
-              "y": 68
+              "x": -20,
+              "y": -47
             },
             "p5": {
-              "x": 80,
-              "y": 68
+              "x": 0,
+              "y": -47
             }
           },
           "effects": [
             {
               "kind": "arrow",
               "from": {
-                "x": -53.7,
-                "y": -52.3
+                "x": -46.3,
+                "y": -42.5
               },
               "to": {
-                "x": -76.3,
-                "y": -47.7
+                "x": -83.7,
+                "y": 32.5
               }
             },
             {
               "kind": "arrow",
               "from": {
-                "x": 43.5,
-                "y": -41.5
+                "x": 26,
+                "y": -55
               },
               "to": {
-                "x": 66.5,
-                "y": 46.5
+                "x": 4,
+                "y": -55
               }
             }
           ]
@@ -695,39 +695,39 @@
           "when": {
             "variant": "jump-e"
           },
-          "caption": "Blue settles just south of Ludra.",
+          "caption": "Blue settles in the north-east. Facing Ludra, blue is on your left and red on your right.",
           "actors": {
             "p6": {
               "x": 90,
-              "y": 45
+              "y": -45
             },
             "p7": {
               "x": 80,
-              "y": 37
+              "y": -53
             },
             "p8": {
               "x": 100,
-              "y": 37
+              "y": -53
             },
             "p9": {
               "x": 80,
-              "y": 53
+              "y": -37
             },
             "p10": {
               "x": 100,
-              "y": 53
+              "y": -37
             }
           },
           "effects": [
             {
               "kind": "arrow",
               "from": {
-                "x": -56.1,
-                "y": 58.7
+                "x": 23.9,
+                "y": -53.3
               },
               "to": {
                 "x": 76.1,
-                "y": 46.3
+                "y": -46.7
               }
             }
           ]
@@ -736,39 +736,39 @@
           "when": {
             "variant": "jump-w"
           },
-          "caption": "Red settles just south of Ludra.",
+          "caption": "Red settles in the north-west. Facing Ludra, blue is on your left and red on your right.",
           "actors": {
             "p1": {
               "x": -90,
-              "y": 45
+              "y": -45
             },
             "p2": {
               "x": -100,
-              "y": 37
+              "y": -53
             },
             "p3": {
               "x": -80,
-              "y": 37
+              "y": -53
             },
             "p4": {
               "x": -100,
-              "y": 53
+              "y": -37
             },
             "p5": {
               "x": -80,
-              "y": 53
+              "y": -37
             }
           },
           "effects": [
             {
               "kind": "arrow",
               "from": {
-                "x": 56.1,
-                "y": 58.7
+                "x": -23.9,
+                "y": -53.3
               },
               "to": {
                 "x": -76.1,
-                "y": 46.3
+                "y": -46.7
               }
             }
           ]
