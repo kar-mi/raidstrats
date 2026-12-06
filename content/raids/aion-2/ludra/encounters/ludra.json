@@ -118,17 +118,26 @@
           "title": "Bingo 1",
           "hp": [{ "from": 50 }],
           "hpApprox": true,
-          "summary": "Fill the 6 by 6 grid with baited AoEs to find the blue safe spot. Follow your path in the animation below.",
+          "summary": "Fill the 6 by 6 grid with baited AoEs to find the blue safe spot. Pick a strat (Rak v1, Rak v2, Daint or No BS) and follow your path in the animation below.",
           "steps": [
             "Bait 4 AoEs along your path.",
-            "Bait 3: Ludra breathes corner to corner. Use the square off that diagonal.",
-            "Orbs fall on the cardinals. DPS collect them, placing their last bait outside the grid.",
-            "Move into the blue safe spot. Keep collecting orbs."
+            "Bait 3: Ludra breathes corner to corner. Stay off that diagonal.",
+            "Orbs fall on the cardinals. The orb collectors place their last bait on their orb, outside the grid.",
+            "Move into the blue safe spot. Keep collecting orbs.",
+            "No BS leaves A2, A3, F4 and F5 unbaited, so the safe spot can't be found there."
           ],
           "roleNotes": [
             {
-              "role": "Orb collectors",
+              "role": "Orb collectors (Rak)",
               "text": "DPS orbs: 1 north, 3 west, 7 east, 9 south."
+            },
+            {
+              "role": "Orb collectors (Daint)",
+              "text": "Tanks and healers: 2 north, 6 west, 5 east, 10 south. Good for hard mode, where a block may be needed."
+            },
+            {
+              "role": "Orb collectors (No BS)",
+              "text": "D2s take north and south (7 north, 1 south). Healers bait 3 squares, then take the sides (4 west, 8 east)."
             }
           ],
           "animations": ["bingo-1-movement"]
