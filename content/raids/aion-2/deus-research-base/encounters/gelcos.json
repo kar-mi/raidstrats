@@ -6,7 +6,7 @@
     {
       "id": "standard",
       "name": "Standard",
-      "overview": "Gelcos is the first boss of Deus Research Base. The fight is built around his marked dash, which leaves lightning puddles that must be kept at the edge of the arena. His basic attacks and the mechanics are covered below. HP triggers are estimates and still to be confirmed.",
+      "overview": "Gelcos is the first boss of Deus Research Base. The fight is built around his marked dash, which leaves lightning puddles that must be kept at the edge of the arena.",
       "updated": "2026-12-06",
       "reminders": [],
       "attacks": [
@@ -30,6 +30,16 @@
           "id": "spark-field",
           "name": "Spark Field",
           "description": "While Gelcos channels, a zone spreads under him. Step out of it."
+        },
+        {
+          "id": "center-slam",
+          "name": "Center slam",
+          "description": "Gelcos jumps to the middle of the arena and knocks players down, then follows with a ring and lines in a star shape. Leave the zone or use an invulnerability skill. A block only survives a couple of hits."
+        },
+        {
+          "id": "puddle-lines",
+          "name": "Puddle lines",
+          "description": "Later in the fight, the lightning puddles left by his dashes stretch into lines across the arena. This is why the puddles must stay at the edge."
         }
       ],
       "phases": [
@@ -37,43 +47,12 @@
           "id": "marked-dash",
           "title": "Marked dash",
           "repeats": true,
-          "summary": "Gelcos marks the farthest player and dashes at them, leaving a lightning puddle along the dash, then fires a line at them. Twice, then he jumps on them.",
+          "summary": "Gelcos marks the farthest player with an eye, dashes at them and fires a line at them, twice, then jumps on them.",
           "steps": [
-            "Gelcos marks the farthest player with an eye.",
-            "He dashes at the marked player. The dash knocks down anyone it hits, and leaves a lingering lightning puddle along its whole path.",
-            "He then fires a long line at the marked player. Step aside.",
-            "The dash and the line happen twice. Then he jumps on the marked player with an area hit.",
-            "The tank holds Gelcos near the wall, and the marked player runs to the wall beside him and moves along it. That way the dashes, and their puddles, run along the edge instead of across the middle."
-          ],
-          "animations": ["marked-dash"],
-          "related": ["puddle-lines"],
-          "roleNotes": [
-            { "role": "Eye marker", "text": "Run to the wall beside Gelcos right away, and keep moving along it so each dash follows the edge. Step aside as each line goes out, and move away from the group before the jump." }
+            "Each dash knocks down anyone it hits and leaves a lightning puddle along its path.",
+            "The tank holds Gelcos near the wall. The marked player runs to the wall beside him and moves along it, so the puddles stay at the edge.",
+            "Step aside from each line, and stay out of the jump unless you are marked."
           ]
-        },
-        {
-          "id": "center-slam",
-          "title": "Center slam",
-          "hp": [{ "from": 50 }],
-          "hpApprox": true,
-          "summary": "Gelcos jumps to the middle and hits the whole arena.",
-          "steps": [
-            "Gelcos jumps to the middle of the arena and knocks players down.",
-            "He follows with an area hit, a ring and lines in a star shape.",
-            "Leave the zone or use an invulnerability skill. A block only survives a couple of hits."
-          ]
-        },
-        {
-          "id": "puddle-lines",
-          "title": "Puddle lines",
-          "hp": [{ "from": 25, "to": 0 }],
-          "hpApprox": true,
-          "summary": "The old lightning puddles stretch into lines across the arena.",
-          "steps": [
-            "Every lightning puddle left by the dashes stretches into a line across the arena.",
-            "This is why the puddles must stay at the edge. Puddles in the middle leave little room to stand."
-          ],
-          "related": ["marked-dash"]
         }
       ],
       "videos": [],

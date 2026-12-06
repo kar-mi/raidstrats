@@ -13,7 +13,9 @@ export class StrategyValidator {
     this.v.text(s.overview, `${path}.overview`);
     this.v.date(s.updated, `${path}.updated`);
     this.v.list(s.reminders, `${path}.reminders`).forEach((r, i) => this.v.text(r, `${path}.reminders[${i}]`));
-    const phases = this.v.entries(s.phases, `${path}.phases`, true);
+    /** A fight made only of basic attacks has no phases. */
+    const hasAttacks = Array.isArray(s.attacks) && s.attacks.length > 0;
+    const phases = this.v.entries(s.phases, `${path}.phases`, !hasAttacks);
     phases.forEach((phase, i) => this.phase(phase, `${path}.phases[${i}]`));
     this.v.optionalEntries(s.attacks, `${path}.attacks`).forEach((attack, i) => this.attack(attack, `${path}.attacks[${i}]`));
     this.v.diagrams(s.diagrams, `${path}.diagrams`);

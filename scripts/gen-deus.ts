@@ -7,11 +7,6 @@ import type { ActorState, AnimActor, AnimCase, AnimEffect, MechanicAnimation, Po
 const r1 = (v: number) => Math.round(v * 10) / 10 + 0;
 const pt = (x: number, y: number): Point => ({ x: r1(x), y: r1(y) });
 const polar = (deg: number, r: number) => pt(Math.sin((deg * Math.PI) / 180) * r, -Math.cos((deg * Math.PI) / 180) * r);
-/** The point `length` from `from` on the way to `to`. */
-const toward = (from: Point, to: Point, length: number) => {
-  const d = Math.hypot(to.x - from.x, to.y - from.y);
-  return pt(from.x + ((to.x - from.x) / d) * length, from.y + ((to.y - from.y) / d) * length);
-};
 const ORIGIN = pt(0, 0);
 
 const boss = (label: string): AnimActor => ({ id: 'boss', kind: 'boss', label, small: true });
@@ -30,76 +25,6 @@ function save(a: MechanicAnimation): void {
   const dir = resolve(contentDir, 'raids/aion-2/deus-research-base/animations');
   mkdirSync(dir, { recursive: true });
   writeFileSync(resolve(dir, `${a.id}.json`), `${JSON.stringify(a, null, 2)}\n`);
-}
-
-function markedDash(): MechanicAnimation {
-  /** The tank holds Gelcos near the north wall. The marked player runs to the wall beside him and moves along it, so every dash runs along the edge. */
-  const B0 = polar(0, 58);
-  const WALL = 86;
-  /** R1's spots along the wall, in order. */
-  const K = [318, 295, 272, 250, 228].map(deg => polar(deg, WALL));
-  /** Where Gelcos stops after each dash, just short of R1. */
-  const dash1 = polar(322, 72), dash2 = polar(276, 72);
-  /** Each dash leaves a lightning puddle along its whole path. */
-  const PATHS = [[B0, dash1], [dash1, dash2]];
-  const puddles = (n: number): AnimEffect[] => PATHS.slice(0, n).map(([from, to]) => ({ kind: 'band', from, to, width: 12, tone: 'purple', steady: true }));
-  /** Tank and melee follow Gelcos on the side toward the middle, away from the puddles. */
-  const follow = (deg: number, r: number) => ({ tank: polar(deg, r - 16), melee: polar(deg - 12, r - 6) });
-  const line = (aim: string): AnimEffect => ({ kind: 'line', from: 'boss', to: aim, extend: true, castMs: 1200, result: 'miss' });
-  const START = [polar(0, 42), pt(8, -10), polar(14, 50), pt(-10, 25), pt(30, 0)];
-
-  return {
-    id: 'marked-dash',
-    title: 'Marked dash: step by step',
-    caption: 'Top-down view of the arena. Red strip: Gelcos\'s dash. Red line: the line he fires. Purple strips: the lightning puddles the dashes leave. Positions are an example.',
-    actors: [boss('Gel'), ...PLAYERS, { id: 'aim-1', kind: 'orb', label: 'aim' }, { id: 'aim-2', kind: 'orb', label: 'aim' }],
-    stops: [
-      {
-        id: '1', label: 'Fighting', caption: 'The tank holds Gelcos near the wall.',
-        actors: { boss: B0, ...place(START), 'aim-1': { ...K[1], hidden: true }, 'aim-2': { ...K[3], hidden: true } },
-      },
-      {
-        id: '2', label: 'Mark', caption: 'Gelcos marks the farthest player, R1, with an eye.',
-        actors: { range1: { marker: 'eye' } },
-        effects: [{ kind: 'lane', from: 'boss', to: 'range1', width: 12 }],
-      },
-      {
-        id: '3', label: 'Kite', moveMs: 1400, caption: 'R1 runs to the wall beside Gelcos, so his dash runs along the edge.',
-        actors: { range1: K[0] },
-        effects: [{ kind: 'lane', from: 'boss', to: 'range1', width: 12 }],
-      },
-      {
-        id: '4', label: 'Dash 1', moveMs: 700, caption: 'Gelcos dashes at R1, and R1 moves on along the wall. The dash knocks down anyone it hits and leaves a lightning puddle along its whole path. Tank and melee follow him.',
-        actors: { boss: dash1, ...follow(322, 72), range1: K[1] },
-        effects: puddles(1),
-      },
-      {
-        id: '5', label: 'Line 1', moveMs: 1200, caption: 'He fires a long line at R1. R1 steps aside along the wall.',
-        actors: { range1: K[2] },
-        effects: [...puddles(1), line('aim-1')],
-      },
-      {
-        id: '6', label: 'Dash 2', moveMs: 700, caption: 'Gelcos dashes at R1 a second time. The second puddle also runs along the edge.',
-        actors: { boss: dash2, ...follow(276, 72), range1: K[3] },
-        effects: puddles(2),
-      },
-      {
-        id: '7', label: 'Line 2', moveMs: 1200, caption: 'A second line. R1 steps aside again.',
-        actors: { range1: K[4] },
-        effects: [...puddles(2), line('aim-2')],
-      },
-      {
-        id: '8', label: 'Jump', moveMs: 600, holdMs: 900, caption: 'Gelcos jumps on R1 with an area hit. Stay out of it unless you are R1.',
-        actors: { boss: toward(K[4], ORIGIN, 6), range1: { marker: null } },
-        effects: [...puddles(2), { kind: 'ring', at: K[4], r: 20 }],
-      },
-      {
-        id: '9', label: 'Done', moveMs: 1400, caption: 'The tank brings Gelcos back. Both puddles line the edge, out of the way. At 25% they stretch into lines across the arena.',
-        actors: { boss: B0, ...place(START) },
-        effects: puddles(2),
-      },
-    ],
-  };
 }
 
 /** Atiel faces the tank, with the group spread around. */
@@ -167,6 +92,5 @@ function tetherSharedHit(): MechanicAnimation {
   };
 }
 
-save(markedDash());
 save(tetherSharedHit());
 console.log('wrote the Deus Research Base animations');
