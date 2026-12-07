@@ -1,0 +1,24 @@
+{
+  "id": "red-spark-ignus",
+  "name": "Red Spark Ignus",
+  "subtitle": "Boss 2",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Red Spark Ignus's attacks are not documented yet.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "basic-attacks",
+          "name": "Basic attacks",
+          "description": "Not documented yet. Watch the telegraphs and dodge accordingly."
+        }
+      ],
+      "phases": [],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

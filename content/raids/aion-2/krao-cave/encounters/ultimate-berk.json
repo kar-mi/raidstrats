@@ -1,0 +1,80 @@
+{
+  "id": "ultimate-berk",
+  "name": "Ultimate Berk",
+  "subtitle": "Final boss",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Ultimate Berk hits hard with a wide set of basic attacks, and twice tests the group: once with a stone safe spot and once with a stagger check that wipes the group if it is not broken.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "double-stomp",
+          "name": "Double stomp",
+          "target": "Tank",
+          "description": "Berk stomps on the tank twice."
+        },
+        {
+          "id": "three-step-sweep",
+          "name": "3-step sweep",
+          "target": "Tank",
+          "description": "Berk aims at the tank and sweeps a line, then sweeps 240° to the right and then 320°. Only a cone behind him stays safe."
+        },
+        {
+          "id": "line-dash",
+          "name": "Line dash",
+          "target": "Random player",
+          "description": "Berk aims a line at a random player and dashes slowly along it toward them. Step out of the line."
+        },
+        {
+          "id": "adds",
+          "name": "Adds",
+          "description": "Berk spawns adds that fire line attacks at players. Dodge the lines and clean up the adds."
+        },
+        {
+          "id": "jump-attack",
+          "name": "Jump attack",
+          "target": "Random player",
+          "description": "Berk jumps at a random player and then hits everyone close to him. Move away from where he lands."
+        },
+        {
+          "id": "spin-attack",
+          "name": "Spin attack",
+          "target": "Random player",
+          "description": "Berk targets a player and raises his hands, then spins toward them, dealing high damage. Get out of his path."
+        }
+      ],
+      "phases": [
+        {
+          "id": "stone-safe-spot",
+          "title": "Stone safe spot",
+          "repeats": true,
+          "summary": "Berk jumps to the middle and four stones appear around the arena while he casts Wave of Fury.",
+          "steps": [
+            "Hide behind a stone so it sits between you and Berk.",
+            "Stay behind the stone until you see the green show up, then go back to attacking the boss."
+          ],
+          "variants": [
+            {
+              "tag": "hard",
+              "text": "Only one stone glows yellow, and only that stone is safe. Everyone hides behind it."
+            }
+          ]
+        },
+        {
+          "id": "stagger-check",
+          "title": "Stagger check",
+          "repeats": true,
+          "summary": "Berk starts casting Extinction for Eternity, which wipes the group if it finishes.",
+          "steps": [
+            "Use your stagger skills as soon as the cast starts, and keep going until he is staggered."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

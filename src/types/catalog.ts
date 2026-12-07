@@ -8,6 +8,8 @@ export interface Diagram { src: string; alt: string; caption: string }
 export interface Video { title: string; url: string; phaseId?: string }
 export interface Board { title: string; url: string }
 export interface RoleNote { role: string; text: string }
+/** How a shared mechanic changes in one difficulty, e.g. `{ tag: "hard", text: "Only the glowing stone is safe." }`. */
+export interface Variant { tag: string; text: string }
 
 /** A boss HP window in percent. `to` omitted means a single trigger point; `to: 0` means until the kill. */
 export interface HpWindow { from: number; to?: number }
@@ -27,10 +29,13 @@ export interface Phase {
   hp?: HpWindow[];
   hpApprox?: boolean;
   repeats?: boolean;
+  /** Difficulty tags when the mechanic only exists in those modes, e.g. `["hard"]`. */
+  tags?: string[];
+  variants?: Variant[];
 }
 
 /** A boss's basic attack. `unlocksAt` is the HP percent where it joins the rotation. */
-export interface Attack { id: string; name: string; description: string; target?: string; unlocksAt?: number; diagrams?: Diagram[] }
+export interface Attack { id: string; name: string; description: string; target?: string; unlocksAt?: number; diagrams?: Diagram[]; tags?: string[]; variants?: Variant[] }
 
 export interface Strategy {
   id: string;

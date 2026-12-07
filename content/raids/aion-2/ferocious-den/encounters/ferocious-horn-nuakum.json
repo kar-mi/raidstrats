@@ -1,0 +1,58 @@
+{
+  "id": "ferocious-horn-nuakum",
+  "name": "Ferocious Horn Nuakum",
+  "subtitle": "Final boss",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Ferocious Horn Nuakum roots players and charges at them, so the group spends the fight body-blocking charges and baiting attacks into a big orb.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "claw-attack",
+          "name": "Claw attack",
+          "target": "Tank or random player",
+          "description": "The boss scratches the floor, then cleaves in front of him. It is usually aimed at the tank, but he can also jump to a random player first."
+        }
+      ],
+      "phases": [
+        {
+          "id": "perching-attack",
+          "title": "Perching attack",
+          "repeats": true,
+          "summary": "The boss jumps onto a rock in the north and starts an attack. Blue claws mean a stack, red claws a solo. One player gets an eye marker and is rooted, and a clone of the boss appears and gets ready to charge at them.",
+          "steps": [
+            "One player blocks the clone's charge with their body.",
+            "Everyone else helps with the stack on blue claws, or stays away on red claws.",
+            "It happens twice the first time and three times the second.",
+            "Nobody can block two charges in a row, but the same player can take the first and the third."
+          ]
+        },
+        {
+          "id": "orb-break",
+          "title": "Orb break",
+          "repeats": true,
+          "summary": "The boss puts a big blue orb in the center. It must be hit by three of the boss's attacks, and you get four tries.",
+          "steps": [
+            "The boss jumps to a player and targets them. That player puts the orb between themselves and the boss, so the attack hits the orb.",
+            "At the same time, the boss uses a random attack that everyone must dodge."
+          ]
+        },
+        {
+          "id": "prey-attack",
+          "title": "Prey attack",
+          "repeats": true,
+          "summary": "The boss roots one player and starts charging an attack at them.",
+          "steps": [
+            "Two hits must be blocked by other players standing in the way.",
+            "Nobody can block two in a row, so swap blockers between hits."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

@@ -1,12 +1,14 @@
 <script lang="ts">
   import { attackAnchor, phaseAnchor, type StrategyView } from '../../lib/StrategyView';
+  import type { Game } from '../../types';
   import { pad } from '../../lib/format';
   import AnchorLink from '../ui/AnchorLink.svelte';
   import Glyph from '../ui/Glyph.svelte';
   import HpBar from '../ui/HpBar.svelte';
+  import MechanicTags from './MechanicTags.svelte';
   import PhaseBody from './PhaseBody.svelte';
 
-  let { view }: { view: StrategyView } = $props();
+  let { view, game }: { view: StrategyView; game: Game } = $props();
 </script>
 
 <section id="timeline" class="fight-group">
@@ -17,8 +19,8 @@
       <li id={phaseAnchor(p.id)} class="timeline-entry">
         <div class="timeline-marker">{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox}/>{:else}<span class="phase-number">{pad(i + 1)}</span>{/if}</div>
         <div class="timeline-body">
-          <h3>{p.title}<AnchorLink id={phaseAnchor(p.id)} label={p.title}/></h3>
-          <PhaseBody phase={p} all={view.strategy.phases}/>
+          <h3>{p.title}<AnchorLink id={phaseAnchor(p.id)} label={p.title}/><MechanicTags {game} tags={p.tags}/></h3>
+          <PhaseBody phase={p} all={view.strategy.phases} {game}/>
           {#if unlocked.length}
             <p class="unlocks"><Glyph name="check" size={16}/><span>New attacks from here: {#each unlocked as a, ai (a.id)}{ai ? ', ' : ''}<a href="#{attackAnchor(a.id)}">{a.name}</a>{/each}</span></p>
           {/if}

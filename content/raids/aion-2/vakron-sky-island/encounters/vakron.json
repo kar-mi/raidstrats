@@ -1,0 +1,46 @@
+{
+  "id": "vakron",
+  "name": "Vakron",
+  "subtitle": "Final boss",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Vakron traps the group in a circle of stones and then fires waves of rings and lines that must be jumped and dodged.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "basic-attacks",
+          "name": "Basic attacks",
+          "description": "Not documented yet. Watch the telegraphs and dodge accordingly."
+        }
+      ],
+      "phases": [
+        {
+          "id": "stone-prison",
+          "title": "Stone prison",
+          "repeats": true,
+          "summary": "The boss jumps to the middle and drags everyone to him, then puts a circle of stones around him with one glowing red. He starts casting an attack that kills everything inside the circle.",
+          "steps": [
+            "Break the red stone.",
+            "Get out of the circle through the gap before the cast finishes."
+          ]
+        },
+        {
+          "id": "jump-rings",
+          "title": "Jump rings",
+          "repeats": true,
+          "summary": "The boss starts casting and the floor glows red. Rings and line attacks come out from him in turn, then he raises his staff and slams.",
+          "steps": [
+            "The order is ring, line, ring, line, then the slam.",
+            "Jump each ring and step out of each line.",
+            "Jump the final slam as well."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

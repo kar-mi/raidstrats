@@ -1,0 +1,36 @@
+{
+  "id": "tiere",
+  "name": "Tiere",
+  "subtitle": "Boss 1",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Tiere poisons the arena and baits persistent puddles on every player.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "basic-attacks",
+          "name": "Basic attacks",
+          "description": "Not documented yet. Watch the telegraphs and dodge accordingly."
+        }
+      ],
+      "phases": [
+        {
+          "id": "poison-flower",
+          "title": "Poison flower",
+          "repeats": true,
+          "summary": "The boss jumps to the middle and covers the outside of the arena in poison. Everyone also takes poison damage. One flower spawns, and inside it the poison damage is cleansed.",
+          "steps": [
+            "Group on the flower. The outside stays unsafe.",
+            "The boss then targets each player with a poison attack that leaves a persistent purple puddle.",
+            "Move clockwise around the boss together, so each puddle is dropped behind the group."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

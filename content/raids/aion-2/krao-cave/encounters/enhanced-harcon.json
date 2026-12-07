@@ -1,0 +1,24 @@
+{
+  "id": "enhanced-harcon",
+  "name": "Enhanced Harcon",
+  "subtitle": "Mini boss",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Enhanced Harcon has no special mechanics, only basic attacks.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "basic-attacks",
+          "name": "Basic attacks",
+          "description": "Only basic attacks, with no special mechanics. Watch the telegraphs and dodge accordingly."
+        }
+      ],
+      "phases": [],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

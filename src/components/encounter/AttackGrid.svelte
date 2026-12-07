@@ -1,10 +1,12 @@
 <script lang="ts">
-  import type { Attack } from '../../types';
+  import type { Attack, Game } from '../../types';
   import { attackAnchor } from '../../lib/StrategyView';
   import AnchorLink from '../ui/AnchorLink.svelte';
   import DiagramFigure from './DiagramFigure.svelte';
+  import MechanicTags from './MechanicTags.svelte';
+  import VariantNotes from './VariantNotes.svelte';
 
-  let { attacks }: { attacks: Attack[] } = $props();
+  let { attacks, game }: { attacks: Attack[]; game: Game } = $props();
 </script>
 
 <section id="attacks" class="fight-group">
@@ -15,14 +17,16 @@
       <article id={attackAnchor(a.id)} class="attack-card">
         {#each a.diagrams ?? [] as d}<DiagramFigure diagram={d}/>{/each}
         <div class="attack-body">
-          {#if a.target || a.unlocksAt !== undefined}
+          {#if a.target || a.unlocksAt !== undefined || a.tags?.length}
             <div class="attack-meta">
               {#if a.target}<span class="pill">Targets {a.target}</span>{/if}
               {#if a.unlocksAt !== undefined}<span class="pill unlock">From {a.unlocksAt}% HP</span>{/if}
+              <MechanicTags {game} tags={a.tags}/>
             </div>
           {/if}
           <h3>{a.name}<AnchorLink id={attackAnchor(a.id)} label={a.name}/></h3>
           <p>{a.description}</p>
+          <VariantNotes {game} variants={a.variants}/>
         </div>
       </article>
     {/each}

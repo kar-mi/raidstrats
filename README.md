@@ -41,6 +41,7 @@ Each game can define `tagGroups` in `content/games.json`. Each group has an `id`
 
 - A raid lists its tag IDs in `tags`, for example `["sanctuary", "normal", "hard"]`. Tag a raid with every difficulty it supports rather than creating one raid per difficulty.
 - A strategy can list `tags` when it applies to one difficulty only, for example `["hard"]`. Strategy tags must also appear on the raid. Tagged strategies show their tag names in the strategy picker.
+- A phase or attack can carry its own difficulty tags. Use `tags` when the whole mechanic only exists in that mode, for example `"tags": ["hard"]`; it shows a "Hard only" pill. Use `variants` when a shared mechanic changes in a mode, for example `"variants": [{ "tag": "hard", "text": "Only the glowing stone is safe." }]`; each shows as a labelled note under the steps or description. Both must use tags on the raid. This lets one strategy cover normal and hard mode, as in the Conquest dungeons.
 - The raid library shows one row of filter chips per group. Chips in the same group are combined with OR, and different groups with AND. Filters are kept in the URL, for example `/games/aion-2?type=sanctuary&difficulty=hard`. Once a filter is active, untagged raids are hidden.
 - Raids are listed in the tag order of the game's first group (for Aion 2, Type: Sanctuary, then Transcendence, then Conquest). Raids of the same type keep folder order, and untagged raids come last.
 

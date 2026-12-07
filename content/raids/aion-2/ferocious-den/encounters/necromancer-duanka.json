@@ -1,0 +1,61 @@
+{
+  "id": "necromancer-duanka",
+  "name": "Necromancer Duanka",
+  "subtitle": "Boss 2",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Necromancer Duanka tethers to spirits that need an orb to kill, and ends with a pull while orbs rush in.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "baited-circles",
+          "name": "Baited circles",
+          "target": "Every player",
+          "description": "A circle attack baited on each player. Move out of yours, away from the group."
+        },
+        {
+          "id": "cone",
+          "name": "Cone",
+          "description": "A cone attack from the boss. Stay out of the front."
+        },
+        {
+          "id": "line",
+          "name": "Line",
+          "description": "A line attack. Step out of it."
+        },
+        {
+          "id": "stack",
+          "name": "Stack",
+          "target": "One player",
+          "description": "One player gets a stack marker, then a dark blue circle. Group on them to share the damage."
+        }
+      ],
+      "phases": [
+        {
+          "id": "spirit-orbs",
+          "title": "Spirit orbs",
+          "repeats": true,
+          "summary": "The boss tethers to four spirits. They can only be damaged by someone carrying the orb north.",
+          "steps": [
+            "One player takes the orb and kills the spirits."
+          ]
+        },
+        {
+          "id": "enrage",
+          "title": "Enrage",
+          "repeats": true,
+          "summary": "The boss jumps to the center and casts an attack that weakly pulls players in. Orbs come in from the outside toward the boss.",
+          "steps": [
+            "Dodge the orbs while fighting the pull.",
+            "Get out of the center before the attack goes off."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

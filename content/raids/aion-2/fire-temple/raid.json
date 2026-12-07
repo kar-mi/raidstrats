@@ -1,0 +1,17 @@
+{
+  "id": "fire-temple",
+  "gameId": "aion-2",
+  "name": "Conquest: Fire Temple",
+  "description": "The Conquest dungeon Fire Temple, with three boss fights in normal and hard mode.",
+  "sample": false,
+  "tags": [
+    "conquest",
+    "normal",
+    "hard"
+  ],
+  "encounters": [
+    "black-smoke-murute",
+    "red-spark-ignus",
+    "kromedes-desire"
+  ]
+}

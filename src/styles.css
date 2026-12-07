@@ -316,6 +316,20 @@ footer {
   font-size: .75rem;
   padding: 5px 9px;
 }
+/* A difficulty tag on a single mechanic, e.g. "Hard only". */
+:is(h2, h3) .pill.mode {
+  margin-left: 10px;
+  vertical-align: middle;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.pill.mode {
+  border-color: #806434;
+  color: #f0c97a;
+  font-size: .6875rem;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
 .sidebar-raid svg {
   color: var(--accent);
 }

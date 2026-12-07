@@ -1,0 +1,35 @@
+{
+  "id": "guardian-captain-raur",
+  "name": "Guardian Captain Raur",
+  "subtitle": "Boss 1",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Guardian Captain Raur uses basic attacks and has a damage reflect phase that punishes anyone who keeps attacking.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "basic-attacks",
+          "name": "Basic attacks",
+          "description": "Only basic attacks, with no special mechanics. Watch the telegraphs and dodge accordingly."
+        }
+      ],
+      "phases": [
+        {
+          "id": "damage-reflect",
+          "title": "Damage reflect",
+          "repeats": true,
+          "summary": "The boss enters a phase where he reflects damage.",
+          "steps": [
+            "Stop attacking as soon as the reflect starts.",
+            "If anyone deals damage during it, he follows up with a large area attack, so get away from him."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

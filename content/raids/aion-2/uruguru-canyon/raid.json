@@ -1,0 +1,17 @@
+{
+  "id": "uruguru-canyon",
+  "gameId": "aion-2",
+  "name": "Conquest: Uruguru Canyon",
+  "description": "The Conquest dungeon Uruguru Canyon, with three boss fights in normal and hard mode.",
+  "sample": false,
+  "tags": [
+    "conquest",
+    "normal",
+    "hard"
+  ],
+  "encounters": [
+    "guardian-captain-raur",
+    "judge-uranum",
+    "divine-auldor"
+  ]
+}

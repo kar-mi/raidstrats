@@ -1,12 +1,13 @@
 <script lang="ts">
-  import type { Phase } from '../../types';
+  import type { Game, Phase } from '../../types';
   import { phaseAnchor } from '../../lib/StrategyView';
   import AnchorLink from '../ui/AnchorLink.svelte';
   import HpBar from '../ui/HpBar.svelte';
+  import MechanicTags from './MechanicTags.svelte';
   import PhaseBody from './PhaseBody.svelte';
 
   /** `all`: every phase in the strategy, for links to related phases. */
-  let { phases, all }: { phases: Phase[]; all: Phase[] } = $props();
+  let { phases, all, game }: { phases: Phase[]; all: Phase[]; game: Game } = $props();
 </script>
 
 <section id="repeating" class="fight-group">
@@ -14,8 +15,8 @@
   <p class="group-intro">These come back during the fight, and can overlap with the timeline below.</p>
   {#each phases as p (p.id)}
     <section id={phaseAnchor(p.id)} class="mechanic">
-      <div class="mechanic-heading"><h3>{p.title}<AnchorLink id={phaseAnchor(p.id)} label={p.title}/></h3>{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox} inline/>{/if}</div>
-      <PhaseBody phase={p} {all}/>
+      <div class="mechanic-heading"><h3>{p.title}<AnchorLink id={phaseAnchor(p.id)} label={p.title}/><MechanicTags {game} tags={p.tags}/></h3>{#if p.hp}<HpBar windows={p.hp} approx={p.hpApprox} inline/>{/if}</div>
+      <PhaseBody phase={p} {all} {game}/>
     </section>
   {/each}
 </section>

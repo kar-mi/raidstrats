@@ -62,11 +62,11 @@
       <Overview {strategy}/>
 
       {#if view.fightLayout}
-        {#if view.attacks.length}<AttackGrid attacks={view.attacks}/>{/if}
-        {#if view.repeating.length}<RepeatingMechanics phases={view.repeating} all={strategy.phases}/>{/if}
-        {#if view.timeline.length}<FightTimeline {view}/>{/if}
+        {#if view.attacks.length}<AttackGrid attacks={view.attacks} {game}/>{/if}
+        {#if view.repeating.length}<RepeatingMechanics phases={view.repeating} all={strategy.phases} {game}/>{/if}
+        {#if view.timeline.length}<FightTimeline {view} {game}/>{/if}
       {:else}
-        <PhaseList phases={strategy.phases}/>
+        <PhaseList phases={strategy.phases} {game}/>
       {/if}
 
       <Resources {strategy} sample={raid.sample}/>

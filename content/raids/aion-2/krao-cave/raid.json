@@ -1,0 +1,17 @@
+{
+  "id": "krao-cave",
+  "gameId": "aion-2",
+  "name": "Conquest: Krao Cave",
+  "description": "The Conquest dungeon Krao Cave, with two mini bosses and a final boss in normal and hard mode.",
+  "sample": false,
+  "tags": [
+    "conquest",
+    "normal",
+    "hard"
+  ],
+  "encounters": [
+    "enhanced-harcon",
+    "neglected-gadioton",
+    "ultimate-berk"
+  ]
+}

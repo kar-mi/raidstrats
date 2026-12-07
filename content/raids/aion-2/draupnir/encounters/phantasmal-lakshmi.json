@@ -1,0 +1,34 @@
+{
+  "id": "phantasmal-lakshmi",
+  "name": "Phantasmal Lakshmi",
+  "subtitle": "Boss 2",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Phantasmal Lakshmi uses basic attacks and can reflect damage for a while.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "basic-attacks",
+          "name": "Basic attacks",
+          "description": "Only basic attacks, with no special mechanics. Watch the telegraphs and dodge accordingly."
+        }
+      ],
+      "phases": [
+        {
+          "id": "damage-reflect",
+          "title": "Damage reflect",
+          "repeats": true,
+          "summary": "The boss enters a phase where she reflects damage back at the group.",
+          "steps": [
+            "The reflected damage is usually low enough for the healer to heal through, so keep attacking unless it gets out of hand."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

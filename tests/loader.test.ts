@@ -44,6 +44,6 @@ describe('raid folders', () => {
   });
   test('reports validation errors with the raid folder', async () => {
     edit('encounters/ketu.json', e => { e.strategies[0].updated = 'soon'; });
-    await expect(load()).rejects.toThrow('raids/aion-2/ludra: raids[1].encounters[1].strategies[0].updated: expected a valid YYYY-MM-DD date');
+    await expect(load()).rejects.toThrow(/raids\/aion-2\/ludra: raids\[\d+\]\.encounters\[1\]\.strategies\[0\]\.updated: expected a valid YYYY-MM-DD date/);
   });
 });

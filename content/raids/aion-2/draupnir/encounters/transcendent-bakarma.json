@@ -1,0 +1,54 @@
+{
+  "id": "transcendent-bakarma",
+  "name": "Transcendent Bakarma",
+  "subtitle": "Final boss",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Transcendent Bakarma mixes tank cleaves with attacks on random players, and twice teleports the group away for a ring stagger check.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "front-cleave",
+          "name": "Front cleave",
+          "target": "Tank",
+          "description": "A cleave in front of the boss, aimed at the tank. Stay out of the front unless you are tanking."
+        },
+        {
+          "id": "random-cleave",
+          "name": "Random cleave",
+          "target": "Random player",
+          "description": "The boss targets a random player and cleaves them in three hits. Move out of each hit."
+        },
+        {
+          "id": "back-line",
+          "name": "Back line",
+          "target": "Player behind",
+          "description": "The boss targets a player behind it with a line attack. Step out of the line."
+        }
+      ],
+      "phases": [
+        {
+          "id": "ring-stagger-check",
+          "title": "Ring stagger check",
+          "repeats": true,
+          "summary": "The boss teleports everyone away and charges ring attacks that roll out toward the group. This happens twice in the fight.",
+          "steps": [
+            "Jump each ring as it reaches you.",
+            "Work your way back to the boss between rings and stagger it."
+          ],
+          "variants": [
+            {
+              "tag": "hard",
+              "text": "The second time, orbs also shoot at the group while the rings are coming. Dodge the orbs while jumping the rings."
+            }
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

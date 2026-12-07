@@ -1,0 +1,36 @@
+{
+  "id": "thamon",
+  "name": "Thamon",
+  "subtitle": "Boss 2",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Thamon can petrify players and switches between absorbing magic and physical damage.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "petrify-circle",
+          "name": "Petrify circle",
+          "description": "A circle attack that can petrify anyone it hits. The healer can cleanse it, or another player can break you out."
+        }
+      ],
+      "phases": [
+        {
+          "id": "color-heal",
+          "title": "Color heal",
+          "repeats": true,
+          "summary": "The boss glows red or purple. Purple absorbs magic damage and red absorbs physical damage.",
+          "steps": [
+            "On purple, magic damage dealers stop attacking.",
+            "On red, physical damage dealers stop attacking.",
+            "Anyone who keeps hitting with the wrong type heals the boss."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

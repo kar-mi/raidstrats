@@ -1,20 +1,22 @@
 <script lang="ts">
-  import type { Phase } from '../../types';
+  import type { Game, Phase } from '../../types';
   import { EncounterMedia, encounterMedia } from '../../lib/EncounterMedia.svelte';
   import { phaseAnchor } from '../../lib/StrategyView';
   import MechanicAnimation from '../animation/MechanicAnimation.svelte';
   import CopyLinkButton from '../ui/CopyLinkButton.svelte';
   import Glyph from '../ui/Glyph.svelte';
   import DiagramFigure from './DiagramFigure.svelte';
+  import VariantNotes from './VariantNotes.svelte';
 
   /** `all`: every phase in the strategy, to name related phases. */
-  let { phase, all }: { phase: Phase; all: Phase[] } = $props();
+  let { phase, all, game }: { phase: Phase; all: Phase[]; game: Game } = $props();
   const media = encounterMedia();
   const related = $derived((phase.related ?? []).flatMap(id => all.filter(p => p.id === id)));
 </script>
 
 <p class="phase-summary">{phase.summary}</p>
 {#if phase.steps}<ol class="steps">{#each phase.steps as step}<li>{step}</li>{/each}</ol>{/if}
+<VariantNotes {game} variants={phase.variants}/>
 {#if related.length}<p class="phase-related">See also: {#each related as r, i (r.id)}{i ? ', ' : ''}<a href="#{phaseAnchor(r.id)}">{r.title}</a>{/each}</p>{/if}
 {#if phase.roleNotes}
   <div class="role-notes">{#each phase.roleNotes as n}<div><span>{n.role}</span><p>{n.text}</p></div>{/each}</div>

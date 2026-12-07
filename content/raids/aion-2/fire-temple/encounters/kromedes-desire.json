@@ -1,0 +1,44 @@
+{
+  "id": "kromedes-desire",
+  "name": "Kromede's Desire",
+  "subtitle": "Final boss",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Kromede's Desire teleports away and sends waves of fire across the arena. The second wave is harder, and in hard mode ends in a lethal cast.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "basic-attacks",
+          "name": "Basic attacks",
+          "description": "Not documented yet. Watch the telegraphs and dodge accordingly."
+        }
+      ],
+      "phases": [
+        {
+          "id": "dodge-lines",
+          "title": "Dodge lines",
+          "repeats": true,
+          "summary": "The boss teleports away and a wave of fire attacks comes from north to south.",
+          "steps": [
+            "Dodge through the wave."
+          ],
+          "variants": [
+            {
+              "tag": "normal",
+              "text": "The second time, line attacks are also baited on players from the west and east. Dodge both."
+            },
+            {
+              "tag": "hard",
+              "text": "The second time, everyone is teleported to the south. Dodge the lines and make it north to the green circle. The boss then deals lethal damage to everyone outside it."
+            }
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

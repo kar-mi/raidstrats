@@ -1,0 +1,88 @@
+{
+  "id": "divine-auldor",
+  "name": "Divine Auldor",
+  "subtitle": "Final boss",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Divine Auldor fights with tornadoes and dashes, then adds a stack, a root on players and, in hard mode, puddles that must be cleansed.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "jump-attack",
+          "name": "Jump attack",
+          "target": "Tank or player",
+          "description": "The boss jumps to the tank or a player and hits a small circle around where he lands."
+        },
+        {
+          "id": "line-attack",
+          "name": "Line attack",
+          "target": "Tank",
+          "description": "A straight line toward the tank. Stay out of it unless you are tanking."
+        },
+        {
+          "id": "tornado-attack",
+          "name": "Tornado attack",
+          "target": "Random player",
+          "description": "The boss targets a random player with two sets of lines. Tornadoes follow along the lines after a delay. Dodge them: a tornado that hits you also tethers you.",
+          "variants": [
+            {
+              "tag": "hard",
+              "text": "He also sends tornadoes out from his cardinals and intercardinals. Stand between them."
+            }
+          ]
+        },
+        {
+          "id": "dash-attack",
+          "name": "Dash attack",
+          "description": "A thin line shows under the boss, then he dashes along it. If the tank is far away, he then jumps to the tank."
+        }
+      ],
+      "phases": [
+        {
+          "id": "stack",
+          "title": "Tornado stack",
+          "repeats": true,
+          "summary": "The boss jumps to the middle and flies up. Line attacks are baited on random players, then tornadoes travel along those paths. One player gets an eye that ends with a stack.",
+          "steps": [
+            "Dodge the tornadoes as they come along the baited lines.",
+            "When the tornadoes are done, group on the player with the eye to share the stack.",
+            "Melee can keep auto attacking while the boss is in the air."
+          ]
+        },
+        {
+          "id": "trap",
+          "title": "Root trap",
+          "repeats": true,
+          "summary": "The boss roots one player in place.",
+          "steps": [
+            "Attack the roots holding the player to free them."
+          ],
+          "variants": [
+            {
+              "tag": "hard",
+              "text": "Two players are rooted at once. Split up to free both."
+            }
+          ]
+        },
+        {
+          "id": "staff-puddles",
+          "title": "Staff puddles",
+          "repeats": true,
+          "summary": "The boss raises his staff and targets each player with an area attack that leaves a puddle.",
+          "steps": [
+            "Spread out so the puddles don't overlap.",
+            "Cleanse the puddles."
+          ],
+          "tags": [
+            "hard"
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

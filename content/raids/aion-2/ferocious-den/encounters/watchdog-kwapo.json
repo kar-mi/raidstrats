@@ -1,0 +1,35 @@
+{
+  "id": "watchdog-kwapo",
+  "name": "Watchdog Kwapo",
+  "subtitle": "Boss 1",
+  "strategies": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "overview": "Watchdog Kwapo leaves orbs behind that must all be collected before he comes back.",
+      "updated": "2026-12-07",
+      "reminders": [],
+      "attacks": [
+        {
+          "id": "basic-attacks",
+          "name": "Basic attacks",
+          "description": "Not documented yet. Watch the telegraphs and dodge accordingly."
+        }
+      ],
+      "phases": [
+        {
+          "id": "orbs",
+          "title": "Blue orbs",
+          "repeats": true,
+          "summary": "The boss jumps away and spawns blue orbs around the arena.",
+          "steps": [
+            "Collect every blue orb.",
+            "The boss comes back and after a while jumps to the middle. His purple ring detonates any blue orbs left behind."
+          ]
+        }
+      ],
+      "videos": [],
+      "boards": []
+    }
+  ]
+}

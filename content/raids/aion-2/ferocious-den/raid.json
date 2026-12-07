@@ -1,0 +1,17 @@
+{
+  "id": "ferocious-den",
+  "gameId": "aion-2",
+  "name": "Conquest: Ferocious Den",
+  "description": "The Conquest dungeon Ferocious Den, with three boss fights in normal and hard mode.",
+  "sample": false,
+  "tags": [
+    "conquest",
+    "normal",
+    "hard"
+  ],
+  "encounters": [
+    "watchdog-kwapo",
+    "necromancer-duanka",
+    "ferocious-horn-nuakum"
+  ]
+}

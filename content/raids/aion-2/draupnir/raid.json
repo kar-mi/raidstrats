@@ -1,0 +1,17 @@
+{
+  "id": "draupnir",
+  "gameId": "aion-2",
+  "name": "Conquest: Draupnir",
+  "description": "The Conquest dungeon Draupnir, with three boss fights in normal and hard mode.",
+  "sample": false,
+  "tags": [
+    "conquest",
+    "normal",
+    "hard"
+  ],
+  "encounters": [
+    "predator-saraswati",
+    "phantasmal-lakshmi",
+    "transcendent-bakarma"
+  ]
+}
