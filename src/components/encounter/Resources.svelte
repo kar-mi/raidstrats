@@ -3,7 +3,7 @@
   import Glyph from '../ui/Glyph.svelte';
   import VideoCard from './VideoCard.svelte';
 
-  let { strategy, sample }: { strategy: Strategy; sample: boolean } = $props();
+  let { strategy }: { strategy: Strategy } = $props();
   const empty = $derived(!strategy.videos?.length && !strategy.boards?.length);
 </script>
 
@@ -14,7 +14,7 @@
       <Glyph name="play" size={25}/>
       <div>
         <h3>No references added yet</h3>
-        <p>{sample ? 'Real video walkthroughs and planner links will accompany the finished guide.' : 'This strategy currently has no video or external board references.'}</p>
+        <p>This strategy currently has no video or external board references.</p>
       </div>
     </div>
   {:else}

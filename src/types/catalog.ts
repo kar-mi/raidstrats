@@ -60,7 +60,9 @@ export interface Raid {
   description: string;
   image?: string;
   difficulty?: string;
-  sample: boolean;
+  status: 'draft' | 'published';
+  /** First publish date, YYYY-MM-DD. Required once published. */
+  published?: string;
   tags?: string[];
   encounters: Encounter[];
 }

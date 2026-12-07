@@ -1,4 +1,5 @@
 import type { Attack, Game, MechanicAnimation, Phase, Strategy } from '../types';
+import { formatDate } from './format';
 import { tagNames } from './tags';
 
 /** DOM ids of a phase's and an attack's sections, and of an animation's figure, shared by the page, its TOC and in-page links. */
@@ -8,8 +9,6 @@ export const animationAnchor = (id: string) => `animation-${id}`;
 
 /** One entry in the encounter's table of contents. `id` is the DOM id the entry links to. */
 export interface TocEntry { id: string; label: string; children?: TocEntry[] }
-
-const DATE_FORMAT: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' };
 
 /**
  * How a strategy is laid out. Strategies with attacks, HP timings or repeating mechanics use the fight layout
@@ -65,7 +64,7 @@ export class StrategyView {
   }
 
   get updated(): string {
-    return new Date(`${this.strategy.updated}T00:00:00`).toLocaleDateString('en-US', DATE_FORMAT);
+    return formatDate(this.strategy.updated);
   }
 
   static label(strategy: Strategy, game: Game): string {

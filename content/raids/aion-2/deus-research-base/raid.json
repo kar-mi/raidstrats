@@ -3,7 +3,7 @@
   "gameId": "aion-2",
   "name": "Transcendence: Deus Research Base",
   "description": "The Transcendence dungeon Deus Research Base, with three boss fights.",
-  "sample": false,
+  "status": "draft",
   "tags": ["transcendence", "t1", "t2", "t3", "t4"],
   "encounters": ["gelcos", "nazmun", "atiel"]
 }

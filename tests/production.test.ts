@@ -21,7 +21,7 @@ test('production pages load scripts and styles from every route depth', async ()
     const pages: [string, number][] = [
       ['/', 200], ['/games/aion-2', 200], ['/games/aion-2/', 200], ['/games/aion-2/raids/ludra', 200], ['/games/aion-2/raids/ludra/encounters/rahu?strategy=standard', 200],
       // Unknown pages still serve the app (which renders its 404 page) but with a real 404 status.
-      ['/nope', 404], ['/games/nope', 404], ['/games/aion-2/raids/nope', 404], ['/games/aion-2/raids/ludra/encounters/nope', 404], ['/games/aion-2/extra/deep/path', 404],
+      ['/nope', 404], ['/games/nope', 404], ['/games/aion-2/raids/nope', 404], ['/games/aion-2/raids/ludra/encounters/nope', 404], ['/games/aion-2/raids/krao-cave', 404], ['/games/aion-2/extra/deep/path', 404],
     ];
     for (const [path, status] of pages) {
       const pageUrl = `${origin}${path}`;

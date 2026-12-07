@@ -3,7 +3,7 @@ import { loadCatalog } from '../src/content/ContentLoader';
 import { CatalogValidator } from '../src/content/CatalogValidator';
 import type { AssetCheck } from '../src/content/Validator';
 import { ApiRouter } from '../src/server/ApiRouter';
-import { CatalogIndex } from '../src/lib/CatalogIndex';
+import { CatalogIndex, publishedOnly } from '../src/lib/CatalogIndex';
 import type { AnimEffect, Catalog, MechanicAnimation } from '../src/types';
 
 const validateCatalog = (c: unknown, assetExists?: AssetCheck) => new CatalogValidator(assetExists).validate(c);
@@ -36,6 +36,9 @@ describe('content validation', () => {
     ['empty HP windows', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].phases[0].hp = []; }],
     ['duplicate attack', (c: Catalog) => { const a = { id: 'slash', name: 'Slash', description: 'Hits the tank.' }; c.raids[0].encounters[0].strategies[0].attacks = [a, a]; }],
     ['attack unlocking above 100%', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].attacks = [{ id: 'slash', name: 'Slash', description: 'Hits the tank.', unlocksAt: 101 }]; }],
+    ['unknown raid status', (c: Catalog) => { (c.raids[0] as { status: string }).status = 'live'; }],
+    ['published raid without a date', (c: Catalog) => { c.raids[0].status = 'published'; delete c.raids[0].published; }],
+    ['bad published date', (c: Catalog) => { c.raids[0].published = '2026-13-01'; }],
     ['tag group without tags', (c: Catalog) => { c.games[0].tagGroups![0].tags = []; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(c); expect(() => validateCatalog(c)).toThrow(); });
   test('accepts mechanic tags and variants on the raid', () => { const c = clone(); const p = c.raids[0].encounters[0].strategies[0].phases[0]; p.tags = ['t4']; p.variants = [{ tag: 't3', text: 'Two players are marked.' }]; expect(() => validateCatalog(c)).not.toThrow(); });
@@ -46,6 +49,15 @@ describe('read API', () => {
   const call = (path: string, method = 'GET') => new ApiRouter(new CatalogIndex(catalog)).handle(new Request(`http://localhost${path}`, { method }));
   test('returns library, raid, and encounter', async () => { expect((await call('/api/library').json()).games[0].id).toBe('aion-2'); expect((await call('/api/games/aion-2/raids/ludra').json()).id).toBe('ludra'); expect((await call('/api/games/aion-2/raids/ludra/encounters/rahu').json()).id).toBe('rahu'); });
   test('returns consistent errors for unknown resources', async () => { for (const path of ['/api/nope', '/api/games/nope/raids/ludra', '/api/games/aion-2/raids/ludra/encounters/nope']) { const r = call(path); expect(r.status).toBe(404); expect((await r.json()).error.code).toBe('NOT_FOUND'); } });
+  test('production serves only published raids', async () => {
+    const published = publishedOnly(catalog);
+    expect(published.raids.length).toBeGreaterThan(0);
+    expect(published.raids.every(r => r.status === 'published')).toBe(true);
+    const draft = catalog.raids.find(r => r.status === 'draft')!;
+    const prod = new ApiRouter(new CatalogIndex(published));
+    expect(prod.handle(new Request(`http://localhost/api/games/${draft.gameId}/raids/${draft.id}`)).status).toBe(404);
+    expect(prod.handle(new Request('http://localhost/api/games/aion-2/raids/ludra')).status).toBe(200);
+  });
   test('rejects writes', async () => { const r = call('/api/library', 'POST'); expect(r.status).toBe(405); expect(r.headers.get('Allow')).toBe('GET'); expect((await r.json()).error.code).toBe('METHOD_NOT_ALLOWED'); });
 });
 describe('mechanic animations', () => {

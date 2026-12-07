@@ -20,7 +20,9 @@ export class RaidValidator {
     this.seen.add(key);
     this.v.text(r.name, `${path}.name`);
     this.v.text(r.description, `${path}.description`);
-    this.v.boolean(r.sample, `${path}.sample`);
+    const status = this.v.oneOf(r.status, ['draft', 'published'] as const, `${path}.status`, 'expected "draft" or "published"');
+    if (r.published !== undefined) this.v.date(r.published, `${path}.published`);
+    else if (status === 'published') this.v.fail(`${path}.published`, 'a published raid needs its YYYY-MM-DD published date');
     if (r.image !== undefined) this.v.asset(r.image, `${path}.image`);
     this.v.optionalText(r.difficulty, `${path}.difficulty`);
     this.v.tags(r.tags, `${path}.tags`, gameTags, 'game');

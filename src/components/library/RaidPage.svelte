@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Game, Raid } from '../../types';
-  import { pad, plural } from '../../lib/format';
+  import { formatDate, pad, plural } from '../../lib/format';
   import { encounterPath } from '../../lib/routes';
   import { tagNames } from '../../lib/tags';
 
@@ -15,7 +15,7 @@
       <span class="eyebrow">{game.name} / RAID GUIDE</span>
       <h1>{raid.name}</h1>
       <p>{raid.description}</p>
-      <span class="pills">{#each tags.length ? tags : [raid.difficulty ?? 'Raid guide'] as t}<span class="pill">{t}</span>{/each}</span><span class="banner-count">{plural(raid.encounters.length, 'encounter')}</span>
+      <span class="pills">{#each tags.length ? tags : [raid.difficulty ?? 'Raid guide'] as t}<span class="pill">{t}</span>{/each}</span>{#if raid.status === 'draft'}<span class="pill">Draft</span>{/if}<span class="banner-count">{plural(raid.encounters.length, 'encounter')}{#if raid.published} · Published <time datetime={raid.published}>{formatDate(raid.published)}</time>{/if}</span>
     </div>
   </section>
   <div class="section-heading"><div><span class="eyebrow">ONE PULL AT A TIME</span><h2>Encounters</h2></div><p>Read the plan before you step inside.</p></div>

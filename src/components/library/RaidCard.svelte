@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Game, Raid } from '../../types';
-  import { pad, plural } from '../../lib/format';
+  import { formatDate, pad, plural } from '../../lib/format';
   import { raidPath } from '../../lib/routes';
   import { tagNames } from '../../lib/tags';
   import Glyph from '../ui/Glyph.svelte';
@@ -11,19 +11,20 @@
 <a class="raid-card" href={raidPath(raid)}>
   <div class="card-art">
     {#if raid.image}<img src={raid.image} alt="" loading="lazy"/>{:else}<div class="art-placeholder"><Glyph name="logo" size={80}/></div>{/if}
-    {#if raid.sample}<span class="sample-badge">SAMPLE RAID</span>{/if}
+    {#if raid.status === 'draft'}<span class="draft-badge">DRAFT</span>{/if}
     <span class="card-game">{game.name}</span>
   </div>
   <div class="card-content">
     <div class="card-meta"><span>{tagNames(game, raid.tags).join(' · ') || (raid.difficulty ?? 'Raid guide')}</span><span>{plural(raid.encounters.length, 'encounter')}</span></div>
     <h3>{raid.name}</h3>
     <p>{raid.description}</p>
+    {#if raid.published}<p class="card-published">Published <time datetime={raid.published}>{formatDate(raid.published)}</time></p>{/if}
     <div class="card-bottom"><span><Glyph name="book" size={16}/> Explore raid guide</span><span class="card-index">{pad(position)}</span></div>
   </div>
 </a>
 
 <style>
-  .sample-badge {
+  .draft-badge {
     position: absolute;
     top: 16px;
     left: 18px;
@@ -35,6 +36,10 @@
     font-size: .625rem;
     color: #ccdbdf;
     z-index: 1;
+  }
+  .card-published {
+    font-size: .75rem;
+    color: #8da3b2;
   }
   .card-meta {
     display: flex;

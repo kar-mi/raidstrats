@@ -32,7 +32,7 @@ The production build writes frontend assets to `dist/`. The Bun server serves th
    - `animations/<id>.json`: one file per mechanic animation. A phase lists the animations it shows by id, for example `"animations": ["bingo-1-movement"]`. Each animation's `id` must match its file name, and every file must be used.
 3. Change the raid `id`, `gameId`, name, description, and encounters. IDs use lowercase letters, numbers, and hyphens. Raid IDs are unique within a game; encounter IDs within a raid; strategy IDs within an encounter; phase IDs within a strategy.
 4. Store images in `public/assets/` and reference them as `/assets/filename.svg` (PNG, JPEG, and WebP also work). Add descriptive alternative text and a caption to every diagram.
-5. Write reviewed strategies. Set `sample: true` on placeholder content so it is labelled as such, and `false` only when the content is real. Update the strategy's `updated` date in `YYYY-MM-DD` format.
+5. Write reviewed strategies. Set the raid's `status` to `"draft"` while it is in progress: drafts show in development with a Draft badge but are left out of production (`bun start`), where their pages and API routes return 404. Set `"status": "published"` along with a `published` date in `YYYY-MM-DD` format when the guide goes live. Update each strategy's `updated` date in `YYYY-MM-DD` format when you change it.
 6. Run `bun run validate`, then restart development or rebuild and restart production. Invalid files report their filename and field path.
 
 ### Tags and filtering

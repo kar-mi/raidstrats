@@ -1,5 +1,8 @@
 import type { Catalog, Encounter, Game, Raid } from '../types';
 
+/** The catalog without draft raids, as production serves it. */
+export const publishedOnly = (catalog: Catalog): Catalog => ({ ...catalog, raids: catalog.raids.filter(r => r.status === 'published') });
+
 export class CatalogIndex {
   constructor(readonly catalog: Catalog) {}
 

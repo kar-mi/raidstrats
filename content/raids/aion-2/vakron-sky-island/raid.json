@@ -3,7 +3,7 @@
   "gameId": "aion-2",
   "name": "Conquest: Vakron Sky Island",
   "description": "The Conquest dungeon Vakron Sky Island, with three boss fights in normal and hard mode.",
-  "sample": false,
+  "status": "draft",
   "tags": [
     "conquest",
     "normal",

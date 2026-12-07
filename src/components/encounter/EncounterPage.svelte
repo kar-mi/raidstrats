@@ -6,7 +6,6 @@
   import { StrategyView } from '../../lib/StrategyView';
   import { encounterPath, raidPath } from '../../lib/routes';
   import { resolveTags } from '../../lib/tags';
-  import SampleNotice from '../ui/SampleNotice.svelte';
   import AttackGrid from './AttackGrid.svelte';
   import EncounterSidebar from './EncounterSidebar.svelte';
   import FightTimeline from './FightTimeline.svelte';
@@ -57,7 +56,6 @@
       <h1>{encounter.name}</h1>
       <p class="encounter-subtitle">{encounter.subtitle}</p>
       <StrategyBar {encounter} {game} {view} onselect={selectStrategy}/>
-      {#if raid.sample}<SampleNotice/>{/if}
 
       <Overview {strategy}/>
 
@@ -69,7 +67,7 @@
         <PhaseList phases={strategy.phases} {game}/>
       {/if}
 
-      <Resources {strategy} sample={raid.sample}/>
+      <Resources {strategy}/>
       <a class="back-library" href={raidPath(raid)}>Back to {raid.name}</a>
     </article>
   </div>
