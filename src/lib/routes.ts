@@ -1,6 +1,11 @@
 import type { Encounter, Game, Raid } from '../types';
 import type { CatalogIndex } from './CatalogIndex';
 
+/** The game the site's root (`/` and `/games`) sends visitors to, while the game list is closed. */
+export const HOME_GAME_ID = 'aion-2';
+/** Where Bun serves the app's HTML in development; the server reads it from here to answer page requests. */
+export const DEV_APP_PATH = '/_app';
+
 /** A game's home page. The one place to change when each game moves to its own subdomain. */
 export const gamePath = (gameId: string) => `/games/${gameId}`;
 /** The game a URL belongs to. Available before the catalog has loaded. */

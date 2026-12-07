@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { loadCatalog } from '../content/ContentLoader';
 import { CatalogIndex, publishedOnly } from '../lib/CatalogIndex';
+import { DEV_APP_PATH } from '../lib/routes';
 import { distDir, publicDir } from '../paths';
 import { Site } from './Site';
 
@@ -16,7 +17,7 @@ const server = Bun.serve({
   hostname: process.env.HOST ?? '127.0.0.1',
   port: Number(process.env.PORT ?? 3000),
   development: production ? false : { hmr: true, console: true },
-  routes: frontend ? { '/': frontend } : undefined,
+  routes: frontend ? { [DEV_APP_PATH]: frontend } : undefined,
   fetch: (req, srv) => site.handle(req, srv.url),
 });
 console.log(`RaidStrats running at ${server.url}`);

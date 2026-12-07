@@ -19,7 +19,7 @@ test('production pages load scripts and styles from every route depth', async ()
     const origin = output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
     expect(origin).toBeDefined();
     const pages: [string, number][] = [
-      ['/', 200], ['/games/aion-2', 200], ['/games/aion-2/', 200], ['/games/aion-2/raids/ludra', 200], ['/games/aion-2/raids/ludra/encounters/rahu?strategy=standard', 200],
+      ['/games/aion-2', 200], ['/games/aion-2/', 200], ['/games/aion-2/raids/ludra', 200], ['/games/aion-2/raids/ludra/encounters/rahu?strategy=standard', 200],
       // Unknown pages still serve the app (which renders its 404 page) but with a real 404 status.
       ['/nope', 404], ['/games/nope', 404], ['/games/aion-2/raids/nope', 404], ['/games/aion-2/raids/ludra/encounters/nope', 404], ['/games/aion-2/raids/krao-cave', 404], ['/games/aion-2/extra/deep/path', 404],
     ];
@@ -37,7 +37,12 @@ test('production pages load scripts and styles from every route depth', async ()
         expect(response.headers.get('Content-Type')).toContain(asset.endsWith('.css') ? 'text/css' : 'javascript');
       }
     }
-    const home = await (await fetch(`${origin}/`)).text();
+    // The game list is closed: the root and /games redirect to the home game.
+    for (const path of ['/', '/games', '/games/']) {
+      const response = await fetch(`${origin}${path}`, { redirect: 'manual' });
+      expect({ path, status: response.status, location: response.headers.get('Location') }).toEqual({ path, status: 302, location: '/games/aion-2' });
+    }
+    const home = await (await fetch(`${origin}/games/aion-2`)).text();
     const icons = [...home.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)].map(m => m[1]);
     expect(icons.length).toBe(2);
     for (const icon of [...icons, '/favicon.ico']) {

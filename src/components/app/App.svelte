@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Catalog } from '../../types';
   import { CatalogIndex } from '../../lib/CatalogIndex';
-  import { gameIdFromPath, gamePath, parseRoute } from '../../lib/routes';
+  import { gameIdFromPath, gamePath, HOME_GAME_ID, parseRoute } from '../../lib/routes';
   import EncounterPage from '../encounter/EncounterPage.svelte';
   import GameLanding from '../library/GameLanding.svelte';
   import Library from '../library/Library.svelte';
@@ -29,7 +29,7 @@
 
   // Inside a game, every "home" link stays within that game; other games are never linked from it.
   const pathGameId = gameIdFromPath(location.pathname);
-  const home = $derived(route?.game ? gamePath(route.game.id) : pathGameId && !index ? gamePath(pathGameId) : '/');
+  const home = $derived(route?.game ? gamePath(route.game.id) : pathGameId && !index ? gamePath(pathGameId) : gamePath(HOME_GAME_ID));
 
   $effect(() => {
     if (!route) return;

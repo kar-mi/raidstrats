@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import type { CatalogIndex } from '../lib/CatalogIndex';
-import { parseRoute } from '../lib/routes';
+import { DEV_APP_PATH, gamePath, HOME_GAME_ID, parseRoute } from '../lib/routes';
 import { SafeDirectory } from '../fs';
 import { ApiRouter } from './ApiRouter';
 
@@ -29,6 +29,8 @@ export class Site {
     const path = new URL(req.url).pathname;
     if (ApiRouter.handles(path)) return this.api.handle(req);
     if (req.method !== 'GET' && req.method !== 'HEAD') return text(405, 'Method not allowed', { Allow: 'GET, HEAD' });
+    // The game list is closed for now: the root and /games send visitors to the home game. 302 so browsers don't cache it.
+    if (/^\/(games\/?)?$/.test(path)) return new Response(null, { status: 302, headers: { Location: gamePath(HOME_GAME_ID) } });
     // Pages declare their icons in index.html; this covers crawlers and tools that only try the conventional path.
     if (path === '/favicon.ico') return new Response(body(req, Bun.file(this.favicon)), { headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' } });
 
@@ -55,8 +57,8 @@ export class Site {
   private async page(req: Request, status: number, origin: URL): Promise<Response> {
     const html = this.options.production
       ? Bun.file(resolve(this.options.distDir, 'index.html'))
-      // In development Bun bundles the HTML import on the fly, so fetch it from our own `/` route.
-      : await (await fetch(new URL('/', origin))).text();
+      // In development Bun bundles the HTML import on the fly, so fetch it from our own dev route.
+      : await (await fetch(new URL(DEV_APP_PATH, origin))).text();
     return new Response(body(req, html), { status, headers: { 'Content-Type': 'text/html;charset=utf-8' } });
   }
 

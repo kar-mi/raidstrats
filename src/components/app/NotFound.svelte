@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { Game, Raid } from '../../types';
   import type { CatalogIndex } from '../../lib/CatalogIndex';
-  import { gamePath, raidPath } from '../../lib/routes';
-  import Glyph from '../ui/Glyph.svelte';
+  import { gamePath, HOME_GAME_ID, raidPath } from '../../lib/routes';
 
   // `game` / `raid` are the deepest valid parts of the requested URL, if any.
-  // Inside a game the page only links within that game; the game list shows only outside one.
+  // The page only links within a game: its own, or the home game while the game list is closed.
   let { index, game, raid }: { index: CatalogIndex; game?: Game; raid?: Raid } = $props();
 
+  const homeGame = $derived(index.game(HOME_GAME_ID));
   const path = decodeURIComponentSafe(location.pathname);
 
   function decodeURIComponentSafe(value: string) { try { return decodeURIComponent(value); } catch { return value; } }
@@ -27,20 +27,9 @@
     {#if game}
       <a class="button {raid ? 'secondary' : ''}" href={gamePath(game.id)}>{raid ? `All ${game.name} raids` : `Back to ${game.name} raids`}</a>
     {:else}
-      <a class="button" href="/">Return to games</a>
+      <a class="button" href={gamePath(HOME_GAME_ID)}>Back to {homeGame?.name ?? 'the'} raids</a>
     {/if}
   </div>
-
-  {#if !game && index.games.length}
-    <nav class="not-found-games" aria-labelledby="not-found-games-heading">
-      <span class="eyebrow" id="not-found-games-heading">OR PICK A FIELD GUIDE</span>
-      <ul>
-        {#each index.games as g (g.id)}
-          <li><a href={gamePath(g.id)}><Glyph name="book" size={17}/><span>{g.name}{#if g.tagline}<small>{g.tagline}</small>{/if}</span></a></li>
-        {/each}
-      </ul>
-    </nav>
-  {/if}
 </main>
 
 <style>
@@ -83,38 +72,6 @@
   }
   .status-page .not-found-actions .button {
     margin-top: 0;
-  }
-  .not-found-games {
-    margin-top: 56px;
-    max-width: 560px;
-  }
-  .not-found-games ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 10px;
-  }
-  .not-found-games a {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--panel);
-    color: #d4e3e7;
-    font-size: .9375rem;
-  }
-  .not-found-games a:hover {
-    border-color: #3a4a57;
-    background: #17232b;
-  }
-  .not-found-games small {
-    display: block;
-    color: var(--muted);
-    font-size: .75rem;
-    margin-top: 2px;
   }
   @media (max-width: 760px) {
     .status-page.not-found {
