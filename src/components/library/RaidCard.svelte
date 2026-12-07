@@ -10,7 +10,7 @@
 
 <a class="raid-card" href={raidPath(raid)}>
   <div class="card-art">
-    {#if raid.image}<img src={raid.image} alt="" loading="lazy"/>{:else}<div class="art-placeholder"><Glyph name="logo" size={80}/></div>{/if}
+    {#if raid.image}<img src={raid.image} alt="" loading="lazy"/>{:else}<div class="art-placeholder"></div>{/if}
     {#if raid.status === 'draft'}<span class="draft-badge">DRAFT</span>{/if}
     <span class="card-game">{game.name}</span>
   </div>

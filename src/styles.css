@@ -330,9 +330,6 @@ footer {
   padding: 3px 8px;
   white-space: nowrap;
 }
-.sidebar-raid svg {
-  color: var(--accent);
-}
 .guide-content > h1 {
   font-size: 2.7rem;
   margin: 19px 0 13px;

@@ -20,7 +20,7 @@
 </script>
 
 <aside class="guide-sidebar" bind:this={aside}>
-  <a class="sidebar-raid" href={raidPath(raid)}><Glyph name="logo" size={23}/>{raid.name}</a>
+  <a class="sidebar-raid" href={raidPath(raid)}>{raid.name}</a>
   <span class="eyebrow">ENCOUNTERS</span>
   <nav aria-label="Encounters">
     {#each raid.encounters as e, i (e.id)}

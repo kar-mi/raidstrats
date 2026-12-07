@@ -30,7 +30,7 @@
       <div class="hero-stats">
         <span><strong>{pad(allRaids.length)}</strong> Raids</span>
         <span><strong>{pad(encounterCount)}</strong> Encounters</span>
-        <span><Glyph name="book" size={16}/> A growing field guide</span>
+        <span><Glyph name="book" size={16}/> In progress</span>
       </div>
     </div>
   </section>
@@ -65,7 +65,6 @@
   </section>
 
   <section class="library-note">
-    <Glyph name="logo" size={32}/>
     <p>Encounter notes, strategy boards, and video references.</p>
   </section>
 </main>

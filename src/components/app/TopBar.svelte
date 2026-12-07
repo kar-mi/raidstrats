@@ -1,13 +1,12 @@
 <script lang="ts">
   import type { Game } from '../../types';
-  import Glyph from '../ui/Glyph.svelte';
 
   let { home, game }: { home: string; game?: Game } = $props();
 </script>
 
 <header class="topbar">
   <a class="brand" href={home} aria-label={game ? `RaidStrats ${game.name} home` : 'RaidStrats home'}>
-    <span class="brand-mark"><Glyph name="logo" size={29}/></span><span>raid<span class="brand-light">strats</span></span>
+    <span>raid<span class="brand-light">strats</span></span>
     {#if game}<span class="brand-sep" aria-hidden="true">—</span><span class="brand-game">{game.name}</span>{/if}
   </a>
 </header>
@@ -30,10 +29,6 @@
     font-weight: 700;
     letter-spacing: -.055em;
     white-space: nowrap;
-  }
-  .brand-mark {
-    color: var(--accent);
-    display: flex;
   }
   .brand-light {
     font-weight: 400;

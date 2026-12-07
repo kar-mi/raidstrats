@@ -16,7 +16,7 @@
         {@const artwork = raids.find(r => r.image)?.image}
         <a class="raid-card game-card" href={gamePath(game.id)}>
           <div class="card-art">
-            {#if artwork}<img src={artwork} alt=""/>{:else}<div class="art-placeholder"><Glyph name="logo" size={80}/></div>{/if}
+            {#if artwork}<img src={artwork} alt=""/>{:else}<div class="art-placeholder"></div>{/if}
             <span class="card-game">RAID FIELD GUIDE</span>
           </div>
           <div class="card-content">

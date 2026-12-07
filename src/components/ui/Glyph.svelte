@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export type GlyphName = 'logo' | 'search' | 'grid' | 'book' | 'play' | 'close' | 'expand' | 'check' | 'link' | 'anchor' | 'chevron';
+  export type GlyphName = 'search' | 'grid' | 'book' | 'play' | 'close' | 'expand' | 'check' | 'link' | 'anchor' | 'chevron';
 </script>
 
 <script lang="ts">
@@ -7,8 +7,7 @@
 </script>
 
 <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  {#if name === 'logo'}<path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m7 16 5-9 5 9M9 13h6"/>
-  {:else if name === 'search'}<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+  {#if name === 'search'}<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
   {:else if name === 'grid'}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
   {:else if name === 'book'}<path d="M12 5v16M12 5C8 2 4 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-2-1-6-2-10 1Z"/>
   {:else if name === 'play'}<path d="m9 5 11 7-11 7Z"/>
