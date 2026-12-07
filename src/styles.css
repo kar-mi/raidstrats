@@ -345,7 +345,8 @@ footer {
   font-size: 1.6rem;
   margin: 10px 0 15px;
 }
-.guide-content section {
+.guide-content section,
+.anim-figure {
   scroll-margin-top: 25px;
 }
 .overview > p {

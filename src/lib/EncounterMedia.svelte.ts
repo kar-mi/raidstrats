@@ -75,6 +75,12 @@ export class EncounterMedia {
     this.media = animation ? { kind: 'animation', animation } : undefined;
   }
 
+  /** The absolute link to this page (keeping `?strategy=`, not the dialog) scrolled to the element with this id. */
+  static pageHref(anchor: string): string {
+    const page = urlWith(undefined);
+    return `${location.origin}${page.slice(0, page.length - location.hash.length)}#${anchor}`;
+  }
+
   /** The absolute link that opens this animation enlarged, with its current choices. */
   href(animation: MechanicAnimation): string {
     return `${location.origin}${this.#url(animation)}`;

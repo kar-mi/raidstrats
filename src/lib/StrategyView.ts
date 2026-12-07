@@ -1,9 +1,10 @@
 import type { Attack, Game, MechanicAnimation, Phase, Strategy } from '../types';
 import { tagNames } from './tags';
 
-/** DOM ids of a phase's and an attack's sections, shared by the page, its TOC and in-page links. */
+/** DOM ids of a phase's and an attack's sections, and of an animation's figure, shared by the page, its TOC and in-page links. */
 export const phaseAnchor = (id: string) => `phase-${id}`;
 export const attackAnchor = (id: string) => `attack-${id}`;
+export const animationAnchor = (id: string) => `animation-${id}`;
 
 /** One entry in the encounter's table of contents. `id` is the DOM id the entry links to. */
 export interface TocEntry { id: string; label: string; children?: TocEntry[] }
