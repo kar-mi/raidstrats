@@ -28,6 +28,12 @@
             "Everyone else helps with the stack on blue claws, or stays away on red claws.",
             "It happens twice the first time and three times the second.",
             "Nobody can block two charges in a row, but the same player can take the first and the third."
+          ],
+          "variants": [
+            {
+              "tag": "hard",
+              "text": "Each time a player blocks the clone, an area attack goes off around the clone 2 seconds later and fears everyone in it. Move away from the clone right after the block."
+            }
           ]
         },
         {

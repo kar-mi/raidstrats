@@ -21,9 +21,9 @@
           "id": "dodge-lines",
           "title": "Dodge lines",
           "repeats": true,
-          "summary": "The boss teleports away and a wave of fire attacks comes from north to south.",
+          "summary": "The boss teleports away and walls of fire sweep across the arena from north to south. Each wall has gaps in it.",
           "steps": [
-            "Dodge through the wave."
+            "Find the gap in each wall and stand in it as the wall passes."
           ],
           "variants": [
             {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Game, Phase } from '../../types';
-  import { EncounterMedia, encounterMedia } from '../../lib/EncounterMedia.svelte';
+  import { encounterMedia } from '../../lib/EncounterMedia.svelte';
   import { phaseAnchor } from '../../lib/StrategyView';
   import MechanicAnimation from '../animation/MechanicAnimation.svelte';
   import CopyLinkButton from '../ui/CopyLinkButton.svelte';
@@ -24,7 +24,7 @@
 {#each phase.animations ?? [] as a (a.id)}
   <figure class="diagram anim-figure">
     <MechanicAnimation animation={a} paused={media.paused} bind:currentKey={media.keys[a.id]} bind:choices={media.choices[a.id]}/>
-    <figcaption>{a.caption}<span class="anim-actions"><CopyLinkButton class="anim-action" href={() => EncounterMedia.href(a.id)} label={a.title}/><button class="anim-action" onclick={() => media.enlarge({ kind: 'animation', animation: a, startKey: media.keys[a.id] })} aria-label="Enlarge animation: {a.title}" title="Enlarge"><Glyph name="expand" size={16}/></button></span></figcaption>
+    <figcaption>{a.caption}<span class="anim-actions"><CopyLinkButton class="anim-action" href={() => media.href(a)} label={a.title}/><button class="anim-action" onclick={() => media.enlarge({ kind: 'animation', animation: a, startKey: media.keys[a.id] })} aria-label="Enlarge animation: {a.title}" title="Enlarge"><Glyph name="expand" size={16}/></button></span></figcaption>
   </figure>
 {/each}
 {#each phase.diagrams ?? [] as d}<DiagramFigure diagram={d}/>{/each}

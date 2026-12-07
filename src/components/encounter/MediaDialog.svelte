@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { EncounterMedia, encounterMedia } from '../../lib/EncounterMedia.svelte';
+  import { encounterMedia } from '../../lib/EncounterMedia.svelte';
   import MechanicAnimation from '../animation/MechanicAnimation.svelte';
   import CopyLinkButton from '../ui/CopyLinkButton.svelte';
   import Glyph from '../ui/Glyph.svelte';
@@ -17,13 +17,20 @@
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = previous; };
   });
+
+  $effect(() => {
+    // Mirror the enlarged animation's choices in ?variation=, so the address bar links to what is shown.
+    if (media?.kind !== 'animation') return;
+    shared.choices[media.animation.id];
+    shared.replaceVariation(media.animation);
+  });
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <dialog bind:this={dialog} class="image-dialog" aria-label="Enlarged strategy diagram" onclose={() => shared.close()} onclick={e => { if (e.target === e.currentTarget) dialog.close(); }}>
   {#if media}
     <!-- svelte-ignore a11y_autofocus (focus the close button when the modal opens) -->
-    <div class="dialog-toolbar"><span>{title}</span><div class="dialog-actions">{#if media.kind === 'animation'}{@const id = media.animation.id}<CopyLinkButton class="copy-link" href={() => EncounterMedia.href(id)} label={media.animation.title}/>{/if}<button autofocus onclick={() => dialog.close()} aria-label="Close enlarged {media.kind === 'image' ? 'diagram' : 'animation'}"><Glyph name="close"/></button></div></div>
+    <div class="dialog-toolbar"><span>{title}</span><div class="dialog-actions">{#if media.kind === 'animation'}{@const animation = media.animation}<CopyLinkButton class="copy-link" href={() => shared.href(animation)} label={media.animation.title}/>{/if}<button autofocus onclick={() => dialog.close()} aria-label="Close enlarged {media.kind === 'image' ? 'diagram' : 'animation'}"><Glyph name="close"/></button></div></div>
     {#if media.kind === 'image'}
       <img src={media.src} alt={media.alt}/>
     {:else}
