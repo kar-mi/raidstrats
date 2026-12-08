@@ -95,7 +95,7 @@
         {
           "id": "uruguru",
           "title": "Uruguru",
-          "hp": [{ "from": 80 }, { "from": 60 }],
+          "hp": [{ "from": 80 }, { "from": 65 }],
           "hpApprox": true,
           "summary": "Ludra seals the arena with a red donut around the edge, then uses a fixed sequence of attacks. Follow the animation below.",
           "steps": [
@@ -116,7 +116,7 @@
         {
           "id": "bingo-1",
           "title": "Bingo 1",
-          "hp": [{ "from": 50 }],
+          "hp": [{ "from": 60 }],
           "hpApprox": true,
           "summary": "Fill the 6 by 6 grid with baited AoEs to find the blue safe spot. Pick a strat (Daint, No BS or Rak) and follow your path in the animation below.",
           "steps": [
