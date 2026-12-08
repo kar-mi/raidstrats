@@ -56,4 +56,23 @@ describe('options', () => {
   test('the selected choice applies and carries over', () => { const f = resolveFrames(opt, { dir: 'right' }); expect(f[1].actors.p.x).toBe(10); expect(f[1].effects.map(e => e.kind)).toEqual(['orb']); expect(f[2].actors.p).toMatchObject({ x: 10, y: 5 }); });
   test('unknown choices fall back to the default', () => { expect(new FrameResolver(opt).choices({ dir: 'up' })).toEqual({ dir: 'left' }); });
   test('frame count does not change with the choice', () => { expect(resolveFrames(opt, { dir: 'right' }).map(f => f.key)).toEqual(resolveFrames(opt).map(f => f.key)); });
+  test('a stop with `when` shows only for its choice, and state carries past it', () => {
+    const gated: MechanicAnimation = { ...opt, stops: [opt.stops[0], { id: '1d', label: 'Dodge', caption: 'Dodge.', when: { dir: 'right' }, actors: { p: { x: 7 } } }, opt.stops[2]] };
+    const r = new FrameResolver(gated);
+    expect(resolveFrames(gated).map(f => f.key)).toEqual(['1', '3']);
+    expect(resolveFrames(gated)[1].actors.p.x).toBe(0);
+    const right = resolveFrames(gated, { dir: 'right' });
+    expect(right.map(f => [f.key, f.stopIndex])).toEqual([['1', 0], ['1d', 1], ['3', 2]]);
+    expect(right[2].actors.p.x).toBe(7);
+    expect(r.title(right[1])).toBe('1d. Dodge');
+    expect(r.stops({ dir: 'right' }).map(s => s.id)).toEqual(['1', '1d', '3']);
+  });
+  test('an option with `when` is hidden and on its first choice unless it matches', () => {
+    const two: MechanicAnimation = { ...opt, options: [...opt.options!, { id: 'strat', label: 'Strat', when: { dir: 'left' }, choices: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }] }] };
+    const r = new FrameResolver(two);
+    expect(r.choices({ strat: 'b' })).toEqual({ dir: 'left', strat: 'b' });
+    expect(r.choices({ dir: 'right', strat: 'b' })).toEqual({ dir: 'right', strat: 'a' });
+    expect(r.options({ dir: 'right' }).map(o => o.id)).toEqual(['dir']);
+    expect(r.options().map(o => o.id)).toEqual(['dir', 'strat']);
+  });
 });

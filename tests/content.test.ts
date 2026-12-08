@@ -102,5 +102,9 @@ describe('mechanic animations', () => {
     ['a lane with no width', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'lane', from: 'rahu', to: { x: 0, y: 0 }, width: 0 }]; }],
     ['a bad band tone', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'band', from: { x: 0, y: 0 }, to: { x: 0, y: 50 }, tone: 'green' as 'red' }]; }],
     ['an unknown player color',(a: MechanicAnimation) => { a.stops[0].actors = { rahu: { color: 'green' as 'red' } }; }],
+    ['a stop shown for an unknown option', (a: MechanicAnimation) => { a.stops[1].when = { nope: 'x' }; }],
+    ['a first stop with when', (a: MechanicAnimation) => { a.options = [{ id: 'dir', label: 'Direction', choices: [{ id: 'l', label: 'L' }, { id: 'r', label: 'R' }] }]; a.stops[0].when = { dir: 'r' }; }],
+    ['an option shown for a later option', (a: MechanicAnimation) => { a.options = [{ id: 'x', label: 'X', when: { y: 'b' }, choices: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }] }, { id: 'y', label: 'Y', choices: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }] }]; }],
+    ['a bad puddle tone', (a: MechanicAnimation) => { a.stops[0].effects = [{ kind: 'puddle', at: 'rahu', tone: 'glow' as 'aura' }]; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(find(c).animations![0]); expect(() => validateCatalog(c)).toThrow(); });
 });

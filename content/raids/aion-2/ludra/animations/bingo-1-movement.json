@@ -4,10 +4,12 @@
   "grid": 6,
   "caption": "Ludra is north. Yellow: baiting now. Red: used. Blue square: safe spot. Blue circles: orb spots.",
   "options": [
+    { "id": "mode", "label": "Mode", "shared": true, "choices": [{ "id": "normal", "label": "Normal" }, { "id": "hard", "label": "Hard" }] },
     { "id": "breath", "label": "Breath direction", "choices": [{ "id": "ne-sw", "label": "NE → SW" }, { "id": "nw-se", "label": "NW → SE" }] },
     {
       "id": "tanks",
       "label": "Strat",
+      "when": { "mode": "normal" },
       "choices": [
         { "id": "daint", "label": "Daint" },
         { "id": "no-bs", "label": "No BS" },
@@ -32,13 +34,37 @@
       "id": "1",
       "label": "Bait 1",
       "caption": "Start on your first square.",
-      "effects": [
-        { "kind": "orb", "at": { "x": 0, "y": -98 } },
-        { "kind": "orb", "at": { "x": 98, "y": 0 } },
-        { "kind": "orb", "at": { "x": 0, "y": 98 } },
-        { "kind": "orb", "at": { "x": -98, "y": 0 } }
-      ],
       "cases": [
+        {
+          "when": { "mode": "hard" },
+          "caption": "Hard mode: 5 players get a red ring at the start that damages anyone near them. Keep away from others while baiting, and don't overlap before going into the safe spot.",
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+          ]
+        },
+        {
+          "when": { "mode": "normal" },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 } },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 } },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
+        {
+          "when": { "mode": "hard" },
+          "caption": "Hard mode: 2 of the orbs are red and 2 are blue, here red north and south. Their spots are semi-random, so the orb collectors need a block: hard mode uses Daint, where tanks and chanters take the orbs.",
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
         {
           "when": { "breath": "ne-sw", "tanks": "rak" },
           "actors": {
@@ -73,7 +99,7 @@
         },
         {
           "when": { "breath": "ne-sw", "tanks": "daint" },
-          "caption": "Daint: tanks and healers take the orbs. Good for hard mode, where a block may be needed.",
+          "caption": "Daint: tanks and healers take the orbs. This is the strat for hard mode.",
           "actors": {
             "p2": { "x": -70, "y": -70 },
             "p1": { "x": -70, "y": -42 },
@@ -90,7 +116,7 @@
         },
         {
           "when": { "breath": "nw-se", "tanks": "daint" },
-          "caption": "Daint: tanks and healers take the orbs. Good for hard mode, where a block may be needed.",
+          "caption": "Daint: tanks and healers take the orbs. This is the strat for hard mode.",
           "actors": {
             "p2": { "x": -70, "y": -70 },
             "p1": { "x": -70, "y": -42 },
@@ -145,13 +171,35 @@
       "id": "2",
       "label": "Bait 2",
       "caption": "Move to your second square.",
-      "effects": [
-        { "kind": "orb", "at": { "x": 0, "y": -98 } },
-        { "kind": "orb", "at": { "x": 98, "y": 0 } },
-        { "kind": "orb", "at": { "x": 0, "y": 98 } },
-        { "kind": "orb", "at": { "x": -98, "y": 0 } }
-      ],
       "cases": [
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+          ]
+        },
+        {
+          "when": { "mode": "normal" },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 } },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 } },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
         {
           "when": { "breath": "ne-sw", "tanks": "rak" },
           "actors": {
@@ -332,13 +380,35 @@
       "id": "3",
       "label": "Bait 3 + breath",
       "caption": "Ludra breathes corner to corner.",
-      "effects": [
-        { "kind": "orb", "at": { "x": 0, "y": -98 } },
-        { "kind": "orb", "at": { "x": 98, "y": 0 } },
-        { "kind": "orb", "at": { "x": 0, "y": 98 } },
-        { "kind": "orb", "at": { "x": -98, "y": 0 } }
-      ],
       "cases": [
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+          ]
+        },
+        {
+          "when": { "mode": "normal" },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 } },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 } },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
         {
           "when": { "breath": "ne-sw", "tanks": "rak" },
           "actors": {
@@ -555,13 +625,35 @@
       "id": "4",
       "label": "Bait 4",
       "caption": "Last bait. Orb collectors bait at their cardinal orb.",
-      "effects": [
-        { "kind": "orb", "at": { "x": 0, "y": -98 } },
-        { "kind": "orb", "at": { "x": 98, "y": 0 } },
-        { "kind": "orb", "at": { "x": 0, "y": 98 } },
-        { "kind": "orb", "at": { "x": -98, "y": 0 } }
-      ],
       "cases": [
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+          ]
+        },
+        {
+          "when": { "mode": "normal" },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 } },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 } },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
         {
           "when": { "breath": "ne-sw", "tanks": "rak" },
           "actors": {
@@ -958,13 +1050,25 @@
       "id": "5",
       "label": "Safe spot",
       "caption": "The blue square is safe from everything except orbs. It can appear on any bait.",
-      "effects": [
-        { "kind": "orb", "at": { "x": 0, "y": -98 } },
-        { "kind": "orb", "at": { "x": 98, "y": 0 } },
-        { "kind": "orb", "at": { "x": 0, "y": 98 } },
-        { "kind": "orb", "at": { "x": -98, "y": 0 } }
-      ],
       "cases": [
+        {
+          "when": { "mode": "normal" },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 } },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 } },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": -98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 98, "y": 0 } },
+            { "kind": "orb", "at": { "x": 0, "y": 98 }, "color": "red" },
+            { "kind": "orb", "at": { "x": -98, "y": 0 } }
+          ]
+        },
         {
           "when": { "breath": "ne-sw", "tanks": "rak" },
           "effects": [

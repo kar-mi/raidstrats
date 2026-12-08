@@ -23,7 +23,7 @@
 {/if}
 {#each phase.animations ?? [] as a (a.id)}
   <figure class="diagram anim-figure" id={animationAnchor(a.id)}>
-    <MechanicAnimation animation={a} paused={media.paused} bind:currentKey={media.keys[a.id]} bind:choices={media.choices[a.id]}/>
+    <MechanicAnimation animation={a} paused={media.paused} bind:currentKey={media.keys[a.id]} bind:choices={() => media.choicesFor(a), c => media.setChoices(a, c ?? {})}/>
     <figcaption>{a.caption}<span class="anim-actions"><CopyLinkButton class="anim-action" href={() => EncounterMedia.pageHref(animationAnchor(a.id))} label={a.title}/><button class="anim-action" onclick={() => media.enlarge({ kind: 'animation', animation: a, startKey: media.keys[a.id] })} aria-label="Enlarge animation: {a.title}" title="Enlarge"><Glyph name="expand" size={16}/></button></span></figcaption>
   </figure>
 {/each}

@@ -15,8 +15,8 @@ export interface AnimActor { id: string; kind: ActorKind; label: string; role?: 
 export interface ActorState { x?: number; y?: number; hidden?: boolean; dead?: boolean; marker?: 'eye' | null; color?: PlayerColor | null; cracked?: boolean; invuln?: boolean; facing?: number | null }
 
 export interface LineEffect { kind: 'line'; from: string; to: string; extend?: boolean; castMs?: number; result?: 'hit' | 'miss' }
-/** Red by default; `tone: 'bait'` is yellow `'safe'` green, and `'white'` or `'dark'` a safe area of that color. `steady` keeps it at full strength instead of fading in each step. */
-export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number; tone?: 'bait' | 'safe' | 'yellow' | 'white' | 'dark'; steady?: boolean }
+/** Red by default; `tone: 'bait'` is yellow `'safe'` green, and `'white'` or `'dark'` a safe area of that color. `'aura'` is a red outlined ring, e.g. one carried by a player that hurts others nearby. `steady` keeps it at full strength instead of fading in each step. */
+export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number; tone?: 'bait' | 'safe' | 'yellow' | 'white' | 'dark' | 'aura'; steady?: boolean }
 export interface ArrowEffect { kind: 'arrow'; from: Point | string; to: Point | string }
 /** Cells like "A1": column letter west→east, row number north→south. Grid arenas only. */
 export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: 'miss' | 'bait' | 'safe' }
@@ -73,8 +73,9 @@ export type EffectKind = AnimEffect['kind'];
 
 export interface AnimVariant { id: string; label: string; caption: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }
 
-/** A viewer-facing toggle, e.g. which way a breath goes. The first choice is the default. */
-export interface AnimOption { id: string; label: string; choices: { id: string; label: string }[] }
+/** A viewer-facing toggle, e.g. which way a breath goes. The first choice is the default. With `when`, the toggle shows only while the earlier options it names have those choices; otherwise it stays on its first choice.
+ * `shared`: a two-choice switch whose setting is shared by every animation on the page with an option of the same id, e.g. Normal/Hard mode. */
+export interface AnimOption { id: string; label: string; choices: { id: string; label: string }[]; when?: Record<string, string>; shared?: boolean }
 
 /** Applied on top of its stop when every option in `when` has the given choice selected. Its caption is appended to the stop's. */
 export interface AnimCase { when: Record<string, string>; caption?: string; actors?: Record<string, ActorState>; effects?: AnimEffect[] }
@@ -82,10 +83,12 @@ export interface AnimCase { when: Record<string, string>; caption?: string; acto
 /** A small countdown bar beneath the actor `under` (or over it, with `above`) that runs from `fromS` to `toS` seconds left, out of `totalS`, while actors move. */
 export interface AnimCast { label: string; fromS: number; toS: number; totalS: number; under: string; above?: boolean }
 
+/** `when`: the stop is shown only when every option in it has the given choice selected. Not allowed on the first stop. */
 export interface AnimStop {
   id: string;
   label: string;
   caption: string;
+  when?: Record<string, string>;
   moveMs?: number;
   holdMs?: number;
   cast?: AnimCast;

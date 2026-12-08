@@ -21,7 +21,7 @@
   $effect(() => {
     // Mirror the enlarged animation's choices in ?variation=, so the address bar links to what is shown.
     if (media?.kind !== 'animation') return;
-    shared.choices[media.animation.id];
+    shared.choicesFor(media.animation);
     shared.replaceVariation(media.animation);
   });
 </script>
@@ -34,7 +34,8 @@
     {#if media.kind === 'image'}
       <img src={media.src} alt={media.alt}/>
     {:else}
-      <div class="anim-dialog-body"><MechanicAnimation animation={media.animation} startKey={media.startKey} bind:choices={shared.choices[media.animation.id]} large/></div>
+      {@const animation = media.animation}
+      <div class="anim-dialog-body"><MechanicAnimation animation={media.animation} startKey={media.startKey} bind:choices={() => shared.choicesFor(animation), c => shared.setChoices(animation, c ?? {})} large/></div>
     {/if}
   {/if}
 </dialog>

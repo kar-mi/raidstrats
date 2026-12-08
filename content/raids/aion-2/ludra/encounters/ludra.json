@@ -7,7 +7,7 @@
       "id": "standard",
       "name": "Standard",
       "overview": "Ludra is the raid's final boss. His basic attacks and recurring mechanics are covered below.",
-      "updated": "2026-11-28",
+      "updated": "2026-12-08",
       "reminders": [],
       "attacks": [
         {
@@ -90,6 +90,7 @@
             { "role": "Main tank", "text": "Take the red orb with a block." },
             { "role": "Everyone else", "text": "Each blue orb needs a player to soak it." }
           ],
+          "variants": [{ "tag": "hard", "text": "Eight orbs: a second red orb behind Ludra, plus blue orbs to his left and right. The main tank blocks the front red orb and the off-tank blocks the back one. Pick Hard in the animation." }],
           "animations": ["orbs-1-flow"]
         },
         {
@@ -111,6 +112,7 @@
             { "role": "Eye marker", "text": "Bait both cone breaths in the same spot, away from the party." },
             { "role": "Healers", "text": "Heal the party grouped south through the damage over time at the end." }
           ],
+          "variants": [{ "tag": "hard", "text": "The orbs are fixed, and the same 6 both times: red north and south, blue on the four intercardinals. The red orbs need a block from a tank or chanter. Pick Hard in the animation." }],
           "animations": ["uruguru-flow"]
         },
         {
@@ -129,7 +131,7 @@
           "roleNotes": [
             {
               "role": "Orb collectors (Daint)",
-              "text": "Tanks and healers: 2 north, 6 west, 5 east, 10 south. Good for hard mode, where a block may be needed."
+              "text": "Tanks and healers: 2 north, 6 west, 5 east, 10 south. Use this strat in hard mode."
             },
             {
               "role": "Orb collectors (No BS)",
@@ -140,6 +142,7 @@
               "text": "DPS orbs: 1 north, 3 west, 7 east, 9 south."
             }
           ],
+          "variants": [{ "tag": "hard", "text": "2 red and 2 blue orbs, at semi-random spots, so the orb collectors need a block: use Daint, where tanks and chanters take the orbs. 5 players get a ring at the start that damages anyone near them: don't overlap with others while baiting or before going into the safe spot. Pick Hard in the animation." }],
           "animations": ["bingo-1-movement"]
         },
         {
@@ -151,8 +154,9 @@
           "steps": [
             "Stay out of the yellow line. Once it strikes purple, step into it before everything outside it is hit.",
             "The line rotates 45 degrees counter-clockwise each set: 4 sets, 8 hits.",
-            "A laser wall sweeps with each outside hit. Line up with a gap."
+            "A laser wall sweeps with each outside hit. Stand in a gap with your group, about two to a gap, keeping red and blue on opposite sides."
           ],
+          "variants": [{ "tag": "hard", "text": "Every player also gets a baited AoE, which lands right after each outside hit. Step into the safe line as usual, then dodge out of it as soon as the outside hit lands. Pick Hard in the animation." }],
           "animations": ["zikel-lines-movement"]
         },
         {
@@ -185,7 +189,7 @@
           "roleNotes": [
             {
               "role": "Orb collectors (Daint)",
-              "text": "Tanks and healers: 2 north-west, 5 north-east, 10 south-east, 6 south-west. Good for hard mode, where a block may be needed."
+              "text": "Tanks and healers: 2 north-west, 5 north-east, 10 south-east, 6 south-west. Use this strat in hard mode."
             },
             {
               "role": "Orb collectors (No BS)",
@@ -196,6 +200,7 @@
               "text": "DPS orbs: 1 north-west, 7 north-east, 9 south-east, 3 south-west."
             }
           ],
+          "variants": [{ "tag": "hard", "text": "Use Daint. Everyone gets a ring at the start that damages anyone near them: don't overlap with others while baiting or before going into the safe spot. Everything else is the same. Pick Hard in the animation." }],
           "animations": ["bingo-2-movement"]
         },
         {

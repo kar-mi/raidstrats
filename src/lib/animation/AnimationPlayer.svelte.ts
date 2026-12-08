@@ -25,9 +25,12 @@ export class AnimationPlayer {
 
   readonly resolver = $derived.by(() => new FrameResolver(this.#source.animation()));
   readonly selected = $derived.by(() => this.resolver.choices(this.#source.choices()));
+  readonly options = $derived.by(() => this.resolver.options(this.selected));
+  readonly stops = $derived.by(() => this.resolver.stops(this.selected));
   readonly frames = $derived.by(() => this.resolver.frames(this.selected));
   readonly mainFrames = $derived.by(() => this.frames.filter(f => f.main));
-  readonly frame = $derived.by(() => this.frames[this.index]);
+  /** Clamped, since a choice made in another animation (a shared option) can drop frames before `restart` runs. */
+  readonly frame = $derived.by(() => this.frames[Math.min(this.index, this.frames.length - 1)]);
   readonly previousMain = $derived.by(() => this.mainFrames[this.frame.stopIndex - 1]);
   readonly timeline = $derived.by(() => new FrameTimeline(this.frame, this.#reduced));
   readonly moment = $derived.by(() => this.timeline.at(this.t));

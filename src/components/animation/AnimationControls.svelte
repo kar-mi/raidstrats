@@ -29,7 +29,7 @@
     </button>
   </div>
   <ol class="anim-stops">
-    {#each animation.stops as stop, si (stop.id)}
+    {#each player.stops as stop, si (stop.id)}
       {@const current = player.frame.stopIndex === si}
       <li>
         <button type="button" class="anim-chip" class:current aria-current={current ? 'step' : undefined} aria-label="Stop {stop.id}: {stop.label}" onclick={() => player.gotoStop(si)}>{stop.id}</button>

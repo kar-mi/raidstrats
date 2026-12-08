@@ -2,6 +2,7 @@
   "id": "orbs-1-flow",
   "title": "Orbs (phase 1): step by step",
   "caption": "Top-down view with Ludra in the middle. He picks which way to face; north here is only an example. Red: the orb the tank blocks. Blue: orbs a player must soak. Soakers here are examples.",
+  "options": [{ "id": "mode", "label": "Mode", "shared": true, "choices": [{ "id": "normal", "label": "Normal" }, { "id": "hard", "label": "Hard" }] }],
   "actors": [
     { "id": "ludra", "kind": "boss", "label": "Ludra" },
     { "id": "p1", "kind": "player", "label": "1", "role": "dps" },
@@ -49,6 +50,20 @@
         { "kind": "arrow", "from": { "x": -22, "y": -16 }, "to": { "x": -37.9, "y": -43.1 } },
         { "kind": "arrow", "from": { "x": 24, "y": 10 }, "to": { "x": 38.7, "y": 42.7 } },
         { "kind": "arrow", "from": { "x": -24, "y": 10 }, "to": { "x": -38.7, "y": 42.7 } }
+      ],
+      "cases": [
+        {
+          "when": { "mode": "hard" },
+          "caption": "Hard mode adds three orbs: a second red orb behind Ludra for the off-tank, and blue orbs to his left and right.",
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": 45 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 60, "y": 0 } },
+            { "kind": "orb", "at": { "x": -60, "y": 0 } },
+            { "kind": "arrow", "from": { "x": -12, "y": -26 }, "to": { "x": -1.5, "y": 36.1 } },
+            { "kind": "arrow", "from": { "x": -10, "y": 30 }, "to": { "x": -52.3, "y": 4.6 } },
+            { "kind": "arrow", "from": { "x": 10, "y": 30 }, "to": { "x": 52.3, "y": 4.6 } }
+          ]
+        }
       ]
     },
     {
@@ -68,6 +83,22 @@
         { "kind": "orb", "at": { "x": -42, "y": -50 } },
         { "kind": "orb", "at": { "x": 42, "y": 50 } },
         { "kind": "orb", "at": { "x": -42, "y": 50 } }
+      ],
+      "cases": [
+        {
+          "when": { "mode": "hard" },
+          "caption": "The off-tank blocks the red orb behind Ludra, and two more players soak the side orbs.",
+          "actors": {
+            "p10": { "x": 0, "y": 45 },
+            "p2": { "x": -60, "y": 0 },
+            "p4": { "x": 60, "y": 0 }
+          },
+          "effects": [
+            { "kind": "orb", "at": { "x": 0, "y": 45 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 60, "y": 0 } },
+            { "kind": "orb", "at": { "x": -60, "y": 0 } }
+          ]
+        }
       ]
     },
     {
@@ -80,7 +111,17 @@
         "p8": { "x": -22, "y": -16 },
         "p3": { "x": 24, "y": 10 },
         "p7": { "x": -24, "y": 10 }
-      }
+      },
+      "cases": [
+        {
+          "when": { "mode": "hard" },
+          "actors": {
+            "p10": { "x": -12, "y": -26 },
+            "p2": { "x": -10, "y": 30 },
+            "p4": { "x": 10, "y": 30 }
+          }
+        }
+      ]
     }
   ]
 }

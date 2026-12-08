@@ -4,9 +4,11 @@
   "grid": 6,
   "caption": "Ludra is north. Yellow: baiting now. Red: used. Blue square: safe spot. Blue circles: orbs. Red circles: jump rings.",
   "options": [
+    { "id": "mode", "label": "Mode", "shared": true, "choices": [{ "id": "normal", "label": "Normal" }, { "id": "hard", "label": "Hard" }] },
     {
       "id": "tanks",
       "label": "Strat",
+      "when": { "mode": "normal" },
       "choices": [
         { "id": "daint", "label": "Daint" },
         { "id": "no-bs", "label": "No BS" },
@@ -33,6 +35,22 @@
       "caption": "Start on your first square.",
       "cases": [
         {
+          "when": { "mode": "hard" },
+          "caption": "Hard mode: everyone gets a red ring at the start that damages anyone near them. Keep away from others while baiting, and don't overlap before going into the safe spot.",
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+          ]
+        },
+        {
           "when": { "tanks": "rak" },
           "actors": {
             "p1": { "x": -70, "y": -70 },
@@ -50,7 +68,7 @@
         },
         {
           "when": { "tanks": "daint" },
-          "caption": "Daint: tanks and healers take the corner orbs (2 NW, 5 NE, 6 SW, 10 SE). Good for hard mode, where a block may be needed.",
+          "caption": "Daint: tanks and healers take the corner orbs (2 NW, 5 NE, 6 SW, 10 SE). This is the strat for hard mode.",
           "actors": {
             "p2": { "x": -70, "y": -70 },
             "p1": { "x": -70, "y": -42 },
@@ -84,7 +102,7 @@
         },
         {
           "when": { "tanks": "daint" },
-          "caption": "Daint: tanks and healers take the corner orbs (2 NW, 5 NE, 6 SW, 10 SE). Good for hard mode, where a block may be needed.",
+          "caption": "Daint: tanks and healers take the corner orbs (2 NW, 5 NE, 6 SW, 10 SE). This is the strat for hard mode.",
           "actors": {
             "p2": { "x": -70, "y": -70 },
             "p1": { "x": -70, "y": -42 },
@@ -129,6 +147,21 @@
         { "kind": "orb", "at": { "x": -97, "y": 97 } }
       ],
       "cases": [
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+          ]
+        },
         {
           "when": { "tanks": "rak" },
           "actors": {
@@ -287,6 +320,21 @@
       ],
       "cases": [
         {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+          ]
+        },
+        {
           "when": { "tanks": "rak" },
           "effects": [
             { "kind": "tiles", "tone": "miss", "cells": ["A1", "A2", "A6", "B6", "C4", "E1", "F1", "F6", "F5", "D3", "B2", "B5", "C3", "E2", "E5", "D4"] }
@@ -323,6 +371,21 @@
       "label": "Bait 3",
       "caption": "Move to your third square. Orb collectors leave the orb and continue their path.",
       "cases": [
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+          ]
+        },
         {
           "when": { "tanks": "rak" },
           "actors": {
@@ -475,6 +538,21 @@
       "label": "Bait 4",
       "caption": "Move to your last square.",
       "cases": [
+        {
+          "when": { "mode": "hard" },
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+          ]
+        },
         {
           "when": { "tanks": "rak" },
           "actors": {

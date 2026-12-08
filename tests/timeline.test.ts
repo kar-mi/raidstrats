@@ -5,7 +5,7 @@ import { BEAM_MS, CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS
 import { Grid } from '../src/lib/animation/Grid';
 import { bandPoints, bandStrip, bearing, conePath, donutPath, lineEnd, outsideBandPath, sweepSegments } from '../src/lib/animation/geometry';
 
-const frame = (effects: AnimEffect[], moveMs = 1000, holdMs = 2000): Frame => ({ key: '1', stopIndex: 0, main: true, actors: {}, effects, caption: '', moveMs, holdMs });
+const frame = (effects: AnimEffect[], moveMs = 1000, holdMs = 2000): Frame => ({ key: '1', stopIndex: 0, label: 'Stop', main: true, actors: {}, effects, caption: '', moveMs, holdMs });
 const line: AnimEffect = { kind: 'line', from: 'a', to: 'b', castMs: 2000 };
 const arrow: AnimEffect = { kind: 'arrow', from: 'a', to: { x: 0, y: 0 } };
 

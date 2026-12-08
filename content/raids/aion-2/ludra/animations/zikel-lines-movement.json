@@ -2,8 +2,11 @@
   "id": "zikel-lines-movement",
   "title": "Zikel lines: movement",
   "grid": 6,
-  "caption": "The square phase 2 arena, with Ludra north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand with your group in one gap. In the fight, the laser walls are thinner than drawn here.",
-  "options": [{ "id": "colors", "label": "Colors", "choices": [{ "id": "off", "label": "No colors" }, { "id": "on", "label": "Red and blue" }] }],
+  "caption": "The square phase 2 arena, with Ludra north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand two to a gap, with red and blue on opposite sides. In the fight, the laser walls are thinner than drawn here.",
+  "options": [
+    { "id": "mode", "label": "Mode", "shared": true, "choices": [{ "id": "normal", "label": "Normal" }, { "id": "hard", "label": "Hard" }] },
+    { "id": "colors", "label": "Colors", "choices": [{ "id": "off", "label": "No colors" }, { "id": "on", "label": "Red and blue" }] }
+  ],
   "actors": [
     { "id": "ludra", "kind": "boss", "label": "Ludra" },
     { "id": "p1", "kind": "player", "label": "1", "role": "dps" },
@@ -60,51 +63,96 @@
       "caption": "A yellow line appears across the arena. While it fills in, move to your side and wait just north of it. It then strikes purple. Stay out of it.",
       "moveMs": 1200,
       "actors": {
-        "p1": { "x": 87.5, "y": -32 },
-        "p2": { "x": 94, "y": -23.5 },
-        "p3": { "x": 94, "y": -40.5 },
-        "p4": { "x": 81, "y": -23.5 },
-        "p5": { "x": 81, "y": -40.5 },
-        "p6": { "x": -87.5, "y": -32 },
-        "p7": { "x": -94, "y": -23.5 },
-        "p8": { "x": -94, "y": -40.5 },
-        "p9": { "x": -81, "y": -23.5 },
-        "p10": { "x": -81, "y": -40.5 }
+        "p1": { "x": 87.5, "y": -31 },
+        "p2": { "x": 87.5, "y": -19 },
+        "p3": { "x": 122.5, "y": -25 },
+        "p4": { "x": 52.5, "y": -31 },
+        "p5": { "x": 52.5, "y": -19 },
+        "p6": { "x": -87.5, "y": -31 },
+        "p7": { "x": -122.5, "y": -25 },
+        "p8": { "x": -87.5, "y": -19 },
+        "p9": { "x": -52.5, "y": -19 },
+        "p10": { "x": -52.5, "y": -31 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": -140, "y": 0 }, "to": { "x": 140, "y": 0 }, "width": 30, "hit": "line", "chargeMs": 2400 },
-        { "kind": "arrow", "from": { "x": 52.7, "y": -67.2 }, "to": { "x": 79.8, "y": -39.8 } },
-        { "kind": "arrow", "from": { "x": -52.7, "y": -67.2 }, "to": { "x": -79.8, "y": -39.8 } }
+        { "kind": "lightning", "from": { "x": -140, "y": 0 }, "to": { "x": 140, "y": 0 }, "width": 24, "hit": "line", "chargeMs": 2400 },
+        { "kind": "arrow", "from": { "x": 47.3, "y": -71.7 }, "to": { "x": 77, "y": -29.9 } },
+        { "kind": "arrow", "from": { "x": -47.3, "y": -71.7 }, "to": { "x": -77, "y": -29.9 } }
       ]
     },
     {
       "id": "3",
       "label": "Outside 1",
-      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your whole group in one gap of the laser wall. Then everything outside the line is hit, as the wall sweeps south to north.",
+      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your group in a gap of the laser wall, red and blue on opposite sides. Then everything outside the line is hit, as the wall sweeps south to north.",
       "moveMs": 2000,
       "actors": {
-        "p1": { "x": 87.5, "y": 0 },
-        "p2": { "x": 94, "y": 8.5 },
-        "p3": { "x": 94, "y": -8.5 },
-        "p4": { "x": 81, "y": 8.5 },
-        "p5": { "x": 81, "y": -8.5 },
-        "p6": { "x": -87.5, "y": 0 },
-        "p7": { "x": -94, "y": 8.5 },
-        "p8": { "x": -94, "y": -8.5 },
-        "p9": { "x": -81, "y": 8.5 },
-        "p10": { "x": -81, "y": -8.5 }
+        "p1": { "x": 87.5, "y": -6 },
+        "p2": { "x": 87.5, "y": 6 },
+        "p3": { "x": 122.5, "y": 0 },
+        "p4": { "x": 52.5, "y": -6 },
+        "p5": { "x": 52.5, "y": 6 },
+        "p6": { "x": -87.5, "y": -6 },
+        "p7": { "x": -122.5, "y": 0 },
+        "p8": { "x": -87.5, "y": 6 },
+        "p9": { "x": -52.5, "y": 6 },
+        "p10": { "x": -52.5, "y": -6 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": -140, "y": 0 }, "to": { "x": 140, "y": 0 }, "width": 30, "hit": "outside" },
-        { "kind": "arrow", "from": { "x": 87.5, "y": -21 }, "to": { "x": 87.5, "y": -11 } },
-        { "kind": "arrow", "from": { "x": -87.5, "y": -21 }, "to": { "x": -87.5, "y": -11 } },
+        { "kind": "lightning", "from": { "x": -140, "y": 0 }, "to": { "x": 140, "y": 0 }, "width": 24, "hit": "outside" },
+        { "kind": "arrow", "from": { "x": 80.5, "y": -23 }, "to": { "x": 80.5, "y": -7 } },
+        { "kind": "arrow", "from": { "x": -80.5, "y": -23 }, "to": { "x": -80.5, "y": -7 } },
+        { "kind": "sweep", "from": { "x": 0, "y": 140 }, "to": { "x": 0, "y": -140 }, "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5], "gapWidth": 26 }
+      ],
+      "cases": [
         {
-          "kind": "sweep",
-          "from": { "x": 0, "y": 140 },
-          "to": { "x": 0, "y": -140 },
-          "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5],
-          "gapWidth": 26
+          "when": { "mode": "hard" },
+          "caption": "Hard mode: a yellow AoE is baited on every player while you stand in the line.",
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p2", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p3", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p4", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p5", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p6", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p7", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p8", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p9", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p10", "r": 9, "tone": "bait" }
+          ]
         }
+      ]
+    },
+    {
+      "id": "3d",
+      "label": "Dodge",
+      "caption": "Hard mode only. Right after the outside hit, the baited AoEs land where you stood. Step out of the line, toward the next one.",
+      "when": { "mode": "hard" },
+      "moveMs": 900,
+      "actors": {
+        "p1": { "x": 87.5, "y": -34 },
+        "p2": { "x": 87.5, "y": -22 },
+        "p3": { "x": 122.5, "y": -28 },
+        "p4": { "x": 52.5, "y": -34 },
+        "p5": { "x": 52.5, "y": -22 },
+        "p6": { "x": -87.5, "y": 22 },
+        "p7": { "x": -122.5, "y": 28 },
+        "p8": { "x": -87.5, "y": 34 },
+        "p9": { "x": -52.5, "y": 34 },
+        "p10": { "x": -52.5, "y": 22 }
+      },
+      "effects": [
+        { "kind": "puddle", "at": { "x": 87.5, "y": -6 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 87.5, "y": 6 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 122.5, "y": 0 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 52.5, "y": -6 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 52.5, "y": 6 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -87.5, "y": -6 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -122.5, "y": 0 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -87.5, "y": 6 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -52.5, "y": 6 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -52.5, "y": -6 }, "r": 9 },
+        { "kind": "arrow", "from": { "x": 80.5, "y": -2 }, "to": { "x": 80.5, "y": -23 } },
+        { "kind": "arrow", "from": { "x": -80.5, "y": 2 }, "to": { "x": -80.5, "y": 23 } }
       ]
     },
     {
@@ -113,51 +161,96 @@
       "caption": "The next yellow line appears, 45 degrees counter-clockwise. While it fills in, move up and wait right beside it. It then strikes purple. Stay out of it.",
       "moveMs": 1200,
       "actors": {
-        "p1": { "x": 75.1, "y": -29.9 },
-        "p2": { "x": 85.4, "y": -28.1 },
-        "p3": { "x": 93.5, "y": -36.3 },
-        "p4": { "x": 56.7, "y": -23.5 },
-        "p5": { "x": 64.8, "y": -31.7 },
-        "p6": { "x": -75.1, "y": 29.9 },
-        "p7": { "x": -93.5, "y": 36.3 },
-        "p8": { "x": -85.4, "y": 28.1 },
-        "p9": { "x": -64.8, "y": 31.7 },
-        "p10": { "x": -56.7, "y": 23.5 }
+        "p1": { "x": 100.9, "y": -74.1 },
+        "p2": { "x": 109.4, "y": -65.6 },
+        "p3": { "x": 132, "y": -104.8 },
+        "p4": { "x": 65.9, "y": -39.1 },
+        "p5": { "x": 74.4, "y": -30.6 },
+        "p6": { "x": -109.4, "y": 65.6 },
+        "p7": { "x": -132, "y": 104.8 },
+        "p8": { "x": -100.9, "y": 74.1 },
+        "p9": { "x": -65.9, "y": 39.1 },
+        "p10": { "x": -74.4, "y": 30.6 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": -140, "y": 140 }, "to": { "x": 140, "y": -140 }, "width": 30, "hit": "line", "chargeMs": 2400 },
-        { "kind": "arrow", "from": { "x": 83.3, "y": -10.2 }, "to": { "x": 79.3, "y": -19.7 } },
-        { "kind": "arrow", "from": { "x": -83.3, "y": 10.2 }, "to": { "x": -79.3, "y": 19.7 } }
+        { "kind": "lightning", "from": { "x": -140, "y": 140 }, "to": { "x": 140, "y": -140 }, "width": 24, "hit": "line", "chargeMs": 2400 },
+        { "kind": "arrow", "from": { "x": 81.5, "y": -3.9 }, "to": { "x": 95, "y": -57 } },
+        { "kind": "arrow", "from": { "x": -81.5, "y": 3.9 }, "to": { "x": -95, "y": 57 } }
       ]
     },
     {
       "id": "5",
       "label": "Outside 2",
-      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your whole group in one gap of the laser wall. Then everything outside the line is hit, as the wall sweeps east to west.",
+      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your group in a gap of the laser wall, red and blue on opposite sides. Then everything outside the line is hit, as the wall sweeps east to west.",
       "moveMs": 2000,
       "actors": {
-        "p1": { "x": 52.5, "y": -52.5 },
-        "p2": { "x": 62.8, "y": -50.7 },
-        "p3": { "x": 70.9, "y": -58.9 },
-        "p4": { "x": 34.1, "y": -46.1 },
-        "p5": { "x": 42.2, "y": -54.3 },
-        "p6": { "x": -52.5, "y": 52.5 },
-        "p7": { "x": -70.9, "y": 58.9 },
-        "p8": { "x": -62.8, "y": 50.7 },
-        "p9": { "x": -42.2, "y": 54.3 },
-        "p10": { "x": -34.1, "y": 46.1 }
+        "p1": { "x": 83.3, "y": -91.7 },
+        "p2": { "x": 91.7, "y": -83.3 },
+        "p3": { "x": 122.5, "y": -122.5 },
+        "p4": { "x": 48.3, "y": -56.7 },
+        "p5": { "x": 56.7, "y": -48.3 },
+        "p6": { "x": -91.7, "y": 83.3 },
+        "p7": { "x": -122.5, "y": 122.5 },
+        "p8": { "x": -83.3, "y": 91.7 },
+        "p9": { "x": -48.3, "y": 56.7 },
+        "p10": { "x": -56.7, "y": 48.3 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": -140, "y": 140 }, "to": { "x": 140, "y": -140 }, "width": 30, "hit": "outside" },
-        { "kind": "arrow", "from": { "x": 67.3, "y": -37.7 }, "to": { "x": 60.3, "y": -44.7 } },
-        { "kind": "arrow", "from": { "x": -67.3, "y": 37.7 }, "to": { "x": -60.3, "y": 44.7 } },
+        { "kind": "lightning", "from": { "x": -140, "y": 140 }, "to": { "x": 140, "y": -140 }, "width": 24, "hit": "outside" },
+        { "kind": "arrow", "from": { "x": 95.2, "y": -64.3 }, "to": { "x": 85.2, "y": -75.3 } },
+        { "kind": "arrow", "from": { "x": -95.2, "y": 64.3 }, "to": { "x": -85.2, "y": 75.3 } },
+        { "kind": "sweep", "from": { "x": 140, "y": 0 }, "to": { "x": -140, "y": 0 }, "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5], "gapWidth": 26 }
+      ],
+      "cases": [
         {
-          "kind": "sweep",
-          "from": { "x": 140, "y": 0 },
-          "to": { "x": -140, "y": 0 },
-          "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5],
-          "gapWidth": 26
+          "when": { "mode": "hard" },
+          "caption": "Hard mode: a yellow AoE is baited on every player while you stand in the line.",
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p2", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p3", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p4", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p5", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p6", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p7", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p8", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p9", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p10", "r": 9, "tone": "bait" }
+          ]
         }
+      ]
+    },
+    {
+      "id": "5d",
+      "label": "Dodge",
+      "caption": "Hard mode only. Right after the outside hit, the baited AoEs land where you stood. Step out of the line, toward the next one.",
+      "when": { "mode": "hard" },
+      "moveMs": 900,
+      "actors": {
+        "p1": { "x": 63.5, "y": -111.5 },
+        "p2": { "x": 71.9, "y": -103.1 },
+        "p3": { "x": 102.7, "y": -132 },
+        "p4": { "x": 28.5, "y": -76.5 },
+        "p5": { "x": 36.9, "y": -68.1 },
+        "p6": { "x": -71.9, "y": 103.1 },
+        "p7": { "x": -102.7, "y": 132 },
+        "p8": { "x": -63.5, "y": 111.5 },
+        "p9": { "x": -28.5, "y": 76.5 },
+        "p10": { "x": -36.9, "y": 68.1 }
+      },
+      "effects": [
+        { "kind": "puddle", "at": { "x": 83.3, "y": -91.7 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 91.7, "y": -83.3 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 122.5, "y": -122.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 48.3, "y": -56.7 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 56.7, "y": -48.3 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -91.7, "y": 83.3 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -122.5, "y": 122.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -83.3, "y": 91.7 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -48.3, "y": 56.7 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -56.7, "y": 48.3 }, "r": 9 },
+        { "kind": "arrow", "from": { "x": 79.1, "y": -81.9 }, "to": { "x": 64.2, "y": -96.8 } },
+        { "kind": "arrow", "from": { "x": -79.1, "y": 81.9 }, "to": { "x": -64.2, "y": 96.8 } }
       ]
     },
     {
@@ -166,51 +259,96 @@
       "caption": "The next yellow line appears, 45 degrees counter-clockwise. While it fills in, move up and wait right beside it. It then strikes purple. Stay out of it.",
       "moveMs": 1200,
       "actors": {
-        "p1": { "x": 32, "y": -87.5 },
-        "p2": { "x": 23.5, "y": -94 },
-        "p3": { "x": 40.5, "y": -94 },
-        "p4": { "x": 23.5, "y": -81 },
-        "p5": { "x": 40.5, "y": -81 },
-        "p6": { "x": -32, "y": 87.5 },
-        "p7": { "x": -40.5, "y": 94 },
-        "p8": { "x": -23.5, "y": 94 },
-        "p9": { "x": -40.5, "y": 81 },
-        "p10": { "x": -23.5, "y": 81 }
+        "p1": { "x": 19, "y": -87.5 },
+        "p2": { "x": 31, "y": -87.5 },
+        "p3": { "x": 25, "y": -122.5 },
+        "p4": { "x": 19, "y": -52.5 },
+        "p5": { "x": 31, "y": -52.5 },
+        "p6": { "x": -31, "y": 87.5 },
+        "p7": { "x": -25, "y": 122.5 },
+        "p8": { "x": -19, "y": 87.5 },
+        "p9": { "x": -19, "y": 52.5 },
+        "p10": { "x": -31, "y": 52.5 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": 0, "y": 140 }, "to": { "x": 0, "y": -140 }, "width": 30, "hit": "line", "chargeMs": 2400 },
-        { "kind": "arrow", "from": { "x": 46.9, "y": -62 }, "to": { "x": 37.6, "y": -78 } },
-        { "kind": "arrow", "from": { "x": -46.9, "y": 62 }, "to": { "x": -37.6, "y": 78 } }
+        { "kind": "lightning", "from": { "x": 0, "y": 140 }, "to": { "x": 0, "y": -140 }, "width": 24, "hit": "line", "chargeMs": 2400 },
+        { "kind": "arrow", "from": { "x": 76.5, "y": -80.5 }, "to": { "x": 31, "y": -80.5 } },
+        { "kind": "arrow", "from": { "x": -76.5, "y": 80.5 }, "to": { "x": -31, "y": 80.5 } }
       ]
     },
     {
       "id": "7",
       "label": "Outside 3",
-      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your whole group in one gap of the laser wall. Then everything outside the line is hit, as the wall sweeps west to east.",
+      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your group in a gap of the laser wall, red and blue on opposite sides. Then everything outside the line is hit, as the wall sweeps west to east.",
       "moveMs": 2000,
       "actors": {
-        "p1": { "x": 0, "y": -87.5 },
-        "p2": { "x": -8.5, "y": -94 },
-        "p3": { "x": 8.5, "y": -94 },
-        "p4": { "x": -8.5, "y": -81 },
-        "p5": { "x": 8.5, "y": -81 },
-        "p6": { "x": 0, "y": 87.5 },
-        "p7": { "x": -8.5, "y": 94 },
-        "p8": { "x": 8.5, "y": 94 },
-        "p9": { "x": -8.5, "y": 81 },
-        "p10": { "x": 8.5, "y": 81 }
+        "p1": { "x": -6, "y": -87.5 },
+        "p2": { "x": 6, "y": -87.5 },
+        "p3": { "x": 0, "y": -122.5 },
+        "p4": { "x": -6, "y": -52.5 },
+        "p5": { "x": 6, "y": -52.5 },
+        "p6": { "x": -6, "y": 87.5 },
+        "p7": { "x": 0, "y": 122.5 },
+        "p8": { "x": 6, "y": 87.5 },
+        "p9": { "x": 6, "y": 52.5 },
+        "p10": { "x": -6, "y": 52.5 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": 0, "y": 140 }, "to": { "x": 0, "y": -140 }, "width": 30, "hit": "outside" },
-        { "kind": "arrow", "from": { "x": 21, "y": -87.5 }, "to": { "x": 11, "y": -87.5 } },
-        { "kind": "arrow", "from": { "x": -21, "y": 87.5 }, "to": { "x": -11, "y": 87.5 } },
+        { "kind": "lightning", "from": { "x": 0, "y": 140 }, "to": { "x": 0, "y": -140 }, "width": 24, "hit": "outside" },
+        { "kind": "arrow", "from": { "x": 23, "y": -80.5 }, "to": { "x": 7, "y": -80.5 } },
+        { "kind": "arrow", "from": { "x": -23, "y": 80.5 }, "to": { "x": -7, "y": 80.5 } },
+        { "kind": "sweep", "from": { "x": -140, "y": 0 }, "to": { "x": 140, "y": 0 }, "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5], "gapWidth": 26 }
+      ],
+      "cases": [
         {
-          "kind": "sweep",
-          "from": { "x": -140, "y": 0 },
-          "to": { "x": 140, "y": 0 },
-          "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5],
-          "gapWidth": 26
+          "when": { "mode": "hard" },
+          "caption": "Hard mode: a yellow AoE is baited on every player while you stand in the line.",
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p2", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p3", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p4", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p5", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p6", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p7", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p8", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p9", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p10", "r": 9, "tone": "bait" }
+          ]
         }
+      ]
+    },
+    {
+      "id": "7d",
+      "label": "Dodge",
+      "caption": "Hard mode only. Right after the outside hit, the baited AoEs land where you stood. Step out of the line, toward the next one.",
+      "when": { "mode": "hard" },
+      "moveMs": 900,
+      "actors": {
+        "p1": { "x": -34, "y": -87.5 },
+        "p2": { "x": -22, "y": -87.5 },
+        "p3": { "x": -28, "y": -122.5 },
+        "p4": { "x": -34, "y": -52.5 },
+        "p5": { "x": -22, "y": -52.5 },
+        "p6": { "x": 22, "y": 87.5 },
+        "p7": { "x": 28, "y": 122.5 },
+        "p8": { "x": 34, "y": 87.5 },
+        "p9": { "x": 34, "y": 52.5 },
+        "p10": { "x": 22, "y": 52.5 }
+      },
+      "effects": [
+        { "kind": "puddle", "at": { "x": -6, "y": -87.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 6, "y": -87.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 0, "y": -122.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -6, "y": -52.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 6, "y": -52.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -6, "y": 87.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 0, "y": 122.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 6, "y": 87.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 6, "y": 52.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -6, "y": 52.5 }, "r": 9 },
+        { "kind": "arrow", "from": { "x": -2, "y": -80.5 }, "to": { "x": -23, "y": -80.5 } },
+        { "kind": "arrow", "from": { "x": 2, "y": 80.5 }, "to": { "x": 23, "y": 80.5 } }
       ]
     },
     {
@@ -219,51 +357,96 @@
       "caption": "The next yellow line appears, 45 degrees counter-clockwise. While it fills in, move up and wait right beside it. It then strikes purple. Stay out of it.",
       "moveMs": 1200,
       "actors": {
-        "p1": { "x": -29.9, "y": -75.1 },
-        "p2": { "x": -36.3, "y": -93.5 },
-        "p3": { "x": -28.1, "y": -85.4 },
-        "p4": { "x": -31.7, "y": -64.8 },
-        "p5": { "x": -23.5, "y": -56.7 },
-        "p6": { "x": 29.9, "y": 75.1 },
-        "p7": { "x": 28.1, "y": 85.4 },
-        "p8": { "x": 36.3, "y": 93.5 },
-        "p9": { "x": 23.5, "y": 56.7 },
-        "p10": { "x": 31.7, "y": 64.8 }
+        "p1": { "x": -74.1, "y": -100.9 },
+        "p2": { "x": -65.6, "y": -109.4 },
+        "p3": { "x": -104.8, "y": -132 },
+        "p4": { "x": -39.1, "y": -65.9 },
+        "p5": { "x": -30.6, "y": -74.4 },
+        "p6": { "x": 65.6, "y": 109.4 },
+        "p7": { "x": 104.8, "y": 132 },
+        "p8": { "x": 74.1, "y": 100.9 },
+        "p9": { "x": 39.1, "y": 65.9 },
+        "p10": { "x": 30.6, "y": 74.4 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": 140, "y": 140 }, "to": { "x": -140, "y": -140 }, "width": 30, "hit": "line", "chargeMs": 2400 },
-        { "kind": "arrow", "from": { "x": -10.2, "y": -83.3 }, "to": { "x": -19.7, "y": -79.3 } },
-        { "kind": "arrow", "from": { "x": 10.2, "y": 83.3 }, "to": { "x": 19.7, "y": 79.3 } }
+        { "kind": "lightning", "from": { "x": 140, "y": 140 }, "to": { "x": -140, "y": -140 }, "width": 24, "hit": "line", "chargeMs": 2400 },
+        { "kind": "arrow", "from": { "x": -3.9, "y": -81.5 }, "to": { "x": -57, "y": -95 } },
+        { "kind": "arrow", "from": { "x": 3.9, "y": 81.5 }, "to": { "x": 57, "y": 95 } }
       ]
     },
     {
       "id": "9",
       "label": "Outside 4",
-      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your whole group in one gap of the laser wall. Then everything outside the line is hit, as the wall sweeps north to south.",
+      "caption": "The purple line stays on the ground for 2 seconds: step into it, with your group in a gap of the laser wall, red and blue on opposite sides. Then everything outside the line is hit, as the wall sweeps north to south.",
       "moveMs": 2000,
       "actors": {
-        "p1": { "x": -52.5, "y": -52.5 },
-        "p2": { "x": -58.9, "y": -70.9 },
-        "p3": { "x": -50.7, "y": -62.8 },
-        "p4": { "x": -54.3, "y": -42.2 },
-        "p5": { "x": -46.1, "y": -34.1 },
-        "p6": { "x": 52.5, "y": 52.5 },
-        "p7": { "x": 50.7, "y": 62.8 },
-        "p8": { "x": 58.9, "y": 70.9 },
-        "p9": { "x": 46.1, "y": 34.1 },
-        "p10": { "x": 54.3, "y": 42.2 }
+        "p1": { "x": -91.7, "y": -83.3 },
+        "p2": { "x": -83.3, "y": -91.7 },
+        "p3": { "x": -122.5, "y": -122.5 },
+        "p4": { "x": -56.7, "y": -48.3 },
+        "p5": { "x": -48.3, "y": -56.7 },
+        "p6": { "x": 83.3, "y": 91.7 },
+        "p7": { "x": 122.5, "y": 122.5 },
+        "p8": { "x": 91.7, "y": 83.3 },
+        "p9": { "x": 56.7, "y": 48.3 },
+        "p10": { "x": 48.3, "y": 56.7 }
       },
       "effects": [
-        { "kind": "lightning", "from": { "x": 140, "y": 140 }, "to": { "x": -140, "y": -140 }, "width": 30, "hit": "outside" },
-        { "kind": "arrow", "from": { "x": -37.7, "y": -67.3 }, "to": { "x": -44.7, "y": -60.3 } },
-        { "kind": "arrow", "from": { "x": 37.7, "y": 67.3 }, "to": { "x": 44.7, "y": 60.3 } },
+        { "kind": "lightning", "from": { "x": 140, "y": 140 }, "to": { "x": -140, "y": -140 }, "width": 24, "hit": "outside" },
+        { "kind": "arrow", "from": { "x": -64.3, "y": -95.2 }, "to": { "x": -75.3, "y": -85.2 } },
+        { "kind": "arrow", "from": { "x": 64.3, "y": 95.2 }, "to": { "x": 75.3, "y": 85.2 } },
+        { "kind": "sweep", "from": { "x": 0, "y": -140 }, "to": { "x": 0, "y": 140 }, "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5], "gapWidth": 26 }
+      ],
+      "cases": [
         {
-          "kind": "sweep",
-          "from": { "x": 0, "y": -140 },
-          "to": { "x": 0, "y": 140 },
-          "gaps": [-122.5, -87.5, -52.5, -17.5, 17.5, 52.5, 87.5, 122.5],
-          "gapWidth": 26
+          "when": { "mode": "hard" },
+          "caption": "Hard mode: a yellow AoE is baited on every player while you stand in the line.",
+          "effects": [
+            { "kind": "puddle", "at": "p1", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p2", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p3", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p4", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p5", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p6", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p7", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p8", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p9", "r": 9, "tone": "bait" },
+            { "kind": "puddle", "at": "p10", "r": 9, "tone": "bait" }
+          ]
         }
+      ]
+    },
+    {
+      "id": "9d",
+      "label": "Dodge",
+      "caption": "Hard mode only. Right after the last outside hit, the baited AoEs land where you stood. Step out of the line.",
+      "when": { "mode": "hard" },
+      "moveMs": 900,
+      "actors": {
+        "p1": { "x": -71.9, "y": -103.1 },
+        "p2": { "x": -63.5, "y": -111.5 },
+        "p3": { "x": -102.7, "y": -132 },
+        "p4": { "x": -36.9, "y": -68.1 },
+        "p5": { "x": -28.5, "y": -76.5 },
+        "p6": { "x": 63.5, "y": 111.5 },
+        "p7": { "x": 102.7, "y": 132 },
+        "p8": { "x": 71.9, "y": 103.1 },
+        "p9": { "x": 36.9, "y": 68.1 },
+        "p10": { "x": 28.5, "y": 76.5 }
+      },
+      "effects": [
+        { "kind": "puddle", "at": { "x": -91.7, "y": -83.3 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -83.3, "y": -91.7 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -122.5, "y": -122.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -56.7, "y": -48.3 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": -48.3, "y": -56.7 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 83.3, "y": 91.7 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 122.5, "y": 122.5 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 91.7, "y": 83.3 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 56.7, "y": 48.3 }, "r": 9 },
+        { "kind": "puddle", "at": { "x": 48.3, "y": 56.7 }, "r": 9 },
+        { "kind": "arrow", "from": { "x": -79.1, "y": -81.9 }, "to": { "x": -64.2, "y": -96.8 } },
+        { "kind": "arrow", "from": { "x": 79.1, "y": 81.9 }, "to": { "x": 64.2, "y": 96.8 } }
       ]
     }
   ]

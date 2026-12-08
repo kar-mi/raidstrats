@@ -2,6 +2,7 @@
   "id": "uruguru-flow",
   "title": "Uruguru: step by step",
   "caption": "Top-down view of the arena with Ludra in the middle. Red ring: the seal around the edge. Pale swirls: tornadoes. Orb and bait spots are examples from one pull.",
+  "options": [{ "id": "mode", "label": "Mode", "shared": true, "choices": [{ "id": "normal", "label": "Normal" }, { "id": "hard", "label": "Hard" }] }],
   "actors": [
     { "id": "ludra", "kind": "boss", "label": "Ludra" },
     { "id": "p1", "kind": "player", "label": "1", "role": "dps" },
@@ -65,20 +66,56 @@
     },
     {
       "id": "3",
-      "label": "Orbs (2)",
-      "caption": "Blue orbs appear, here north and east. One player soaks each. One set has 2 orbs and the other has 3, in either order, and they land on random cardinals. Meanwhile the eye player gets into their bait spot close to Ludra.",
+      "label": "Orbs",
+      "caption": "Orbs appear and one player soaks each. Meanwhile the eye player gets into their bait spot close to Ludra.",
       "actors": {
-        "p3": { "x": 0, "y": -65 },
-        "p1": { "x": 65, "y": 0 },
         "p7": { "x": 0, "y": 30 }
       },
       "effects": [
         { "kind": "donut", "inner": 88 },
-        { "kind": "arrow", "from": { "x": -46.2, "y": -19.1 }, "to": { "x": -3, "y": 27 } },
-        { "kind": "arrow", "from": { "x": 19.1, "y": -46.2 }, "to": { "x": 3, "y": -61 } },
-        { "kind": "arrow", "from": { "x": 46.2, "y": -19.1 }, "to": { "x": 61, "y": -3 } },
-        { "kind": "orb", "at": { "x": 0, "y": -65 } },
-        { "kind": "orb", "at": { "x": 65, "y": 0 } }
+        { "kind": "arrow", "from": { "x": -46.2, "y": -19.1 }, "to": { "x": -3, "y": 27 } }
+      ],
+      "cases": [
+        {
+          "when": { "mode": "normal" },
+          "caption": "Blue orbs, here north and east. One set has 2 orbs and the other has 3, in either order, and they land on random cardinals.",
+          "actors": {
+            "p3": { "x": 0, "y": -65 },
+            "p1": { "x": 65, "y": 0 }
+          },
+          "effects": [
+            { "kind": "arrow", "from": { "x": 19.1, "y": -46.2 }, "to": { "x": 3, "y": -61 } },
+            { "kind": "arrow", "from": { "x": 46.2, "y": -19.1 }, "to": { "x": 61, "y": -3 } },
+            { "kind": "orb", "at": { "x": 0, "y": -65 } },
+            { "kind": "orb", "at": { "x": 65, "y": 0 } }
+          ]
+        },
+        {
+          "when": { "mode": "hard" },
+          "caption": "Hard mode: the orbs are fixed, the same 6 both times. Red north and south, each blocked by a tank or chanter. Blue on the four intercardinals, one soaker each.",
+          "actors": {
+            "p10": { "x": 0, "y": 65 },
+            "p2": { "x": 0, "y": -65 },
+            "p1": { "x": 46, "y": -46 },
+            "p8": { "x": -46, "y": -46 },
+            "p4": { "x": 46, "y": 46 },
+            "p6": { "x": -46, "y": 46 }
+          },
+          "effects": [
+            { "kind": "arrow", "from": { "x": 26.8, "y": 64.7 }, "to": { "x": 4.0, "y": 65.0 } },
+            { "kind": "arrow", "from": { "x": 46.2, "y": 19.1 }, "to": { "x": 1.9, "y": -61.5 } },
+            { "kind": "arrow", "from": { "x": 46.2, "y": -19.1 }, "to": { "x": 46.0, "y": -42.0 } },
+            { "kind": "arrow", "from": { "x": -19.1, "y": -46.2 }, "to": { "x": -42.0, "y": -46.0 } },
+            { "kind": "arrow", "from": { "x": 19.1, "y": 46.2 }, "to": { "x": 42.0, "y": 46.0 } },
+            { "kind": "arrow", "from": { "x": -46.2, "y": 19.1 }, "to": { "x": -46.0, "y": 42.0 } },
+            { "kind": "orb", "at": { "x": 0, "y": -65 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 0, "y": 65 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 46, "y": -46 } },
+            { "kind": "orb", "at": { "x": -46, "y": -46 } },
+            { "kind": "orb", "at": { "x": 46, "y": 46 } },
+            { "kind": "orb", "at": { "x": -46, "y": 46 } }
+          ]
+        }
       ]
     },
     {
@@ -173,23 +210,59 @@
     },
     {
       "id": "8",
-      "label": "Orbs (3)",
-      "caption": "The second set of orbs, here 3 of them: south, east and west. One player soaks each. The eye player goes back to the same bait spot.",
+      "label": "Orbs again",
+      "caption": "The second set of orbs. One player soaks each. The eye player goes back to the same bait spot.",
       "actors": {
-        "p4": { "x": 0, "y": 65 },
-        "p1": { "x": 65, "y": 0 },
-        "p6": { "x": -65, "y": 0 },
         "p7": { "x": 0, "y": 30 }
       },
       "effects": [
         { "kind": "donut", "inner": 88 },
-        { "kind": "arrow", "from": { "x": -46.2, "y": -19.1 }, "to": { "x": -3, "y": 27 } },
-        { "kind": "arrow", "from": { "x": 19.1, "y": 46.2 }, "to": { "x": 3, "y": 61 } },
-        { "kind": "arrow", "from": { "x": 46.2, "y": -19.1 }, "to": { "x": 61, "y": -3 } },
-        { "kind": "arrow", "from": { "x": -46.2, "y": 19.1 }, "to": { "x": -61, "y": 3 } },
-        { "kind": "orb", "at": { "x": 0, "y": 65 } },
-        { "kind": "orb", "at": { "x": 65, "y": 0 } },
-        { "kind": "orb", "at": { "x": -65, "y": 0 } }
+        { "kind": "arrow", "from": { "x": -46.2, "y": -19.1 }, "to": { "x": -3, "y": 27 } }
+      ],
+      "cases": [
+        {
+          "when": { "mode": "normal" },
+          "caption": "Here 3 of them: south, east and west.",
+          "actors": {
+            "p4": { "x": 0, "y": 65 },
+            "p1": { "x": 65, "y": 0 },
+            "p6": { "x": -65, "y": 0 }
+          },
+          "effects": [
+            { "kind": "arrow", "from": { "x": 19.1, "y": 46.2 }, "to": { "x": 3, "y": 61 } },
+            { "kind": "arrow", "from": { "x": 46.2, "y": -19.1 }, "to": { "x": 61, "y": -3 } },
+            { "kind": "arrow", "from": { "x": -46.2, "y": 19.1 }, "to": { "x": -61, "y": 3 } },
+            { "kind": "orb", "at": { "x": 0, "y": 65 } },
+            { "kind": "orb", "at": { "x": 65, "y": 0 } },
+            { "kind": "orb", "at": { "x": -65, "y": 0 } }
+          ]
+        },
+        {
+          "when": { "mode": "hard" },
+          "caption": "The same 6 orbs as the first set.",
+          "actors": {
+            "p10": { "x": 0, "y": 65 },
+            "p2": { "x": 0, "y": -65 },
+            "p1": { "x": 46, "y": -46 },
+            "p8": { "x": -46, "y": -46 },
+            "p4": { "x": 46, "y": 46 },
+            "p6": { "x": -46, "y": 46 }
+          },
+          "effects": [
+            { "kind": "arrow", "from": { "x": 28.7, "y": 69.3 }, "to": { "x": 4.0, "y": 65.6 } },
+            { "kind": "arrow", "from": { "x": 46.2, "y": 19.1 }, "to": { "x": 1.9, "y": -61.5 } },
+            { "kind": "arrow", "from": { "x": 46.2, "y": -19.1 }, "to": { "x": 46.0, "y": -42.0 } },
+            { "kind": "arrow", "from": { "x": -19.1, "y": -46.2 }, "to": { "x": -42.0, "y": -46.0 } },
+            { "kind": "arrow", "from": { "x": 19.1, "y": 46.2 }, "to": { "x": 42.0, "y": 46.0 } },
+            { "kind": "arrow", "from": { "x": -46.2, "y": 19.1 }, "to": { "x": -46.0, "y": 42.0 } },
+            { "kind": "orb", "at": { "x": 0, "y": -65 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 0, "y": 65 }, "color": "red" },
+            { "kind": "orb", "at": { "x": 46, "y": -46 } },
+            { "kind": "orb", "at": { "x": -46, "y": -46 } },
+            { "kind": "orb", "at": { "x": 46, "y": 46 } },
+            { "kind": "orb", "at": { "x": -46, "y": 46 } }
+          ]
+        }
       ]
     },
     {

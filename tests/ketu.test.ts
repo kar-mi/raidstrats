@@ -139,7 +139,7 @@ test('everyone reaches the donut safe spot', () => {
 });
 
 describe('timeline', () => {
-  const frame = (effects: AnimEffect[]): Frame => ({ key: '1', stopIndex: 0, main: true, actors: {}, effects, caption: '', moveMs: 1000, holdMs: 0, cast: { label: 'C', fromS: 8, toS: 4, totalS: 8, under: 'ketu' } });
+  const frame = (effects: AnimEffect[]): Frame => ({ key: '1', stopIndex: 0, label: 'Stop', main: true, actors: {}, effects, caption: '', moveMs: 1000, holdMs: 0, cast: { label: 'C', fromS: 8, toS: 4, totalS: 8, under: 'ketu' } });
   test('the cast bar counts down while actors move', () => {
     const tl = new FrameTimeline(frame([]), false);
     expect([0, 500, 1000, 5000].map(t => tl.at(t).castLeft)).toEqual([8, 6, 4, 4]);

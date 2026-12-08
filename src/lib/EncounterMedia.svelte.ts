@@ -31,7 +31,10 @@ function urlWith(id: string | undefined, variation = ''): string {
  */
 export class EncounterMedia {
   keys = $state<Record<string, string | undefined>>({});
+  /** Each animation's own choices, without its shared options. */
   choices = $state<Record<string, Choices | undefined>>({});
+  /** Shared options' choices (e.g. Normal/Hard), by option id, for every animation on the page. */
+  shared = $state<Choices>({});
   media = $state.raw<Media>();
   /** Whether `enlarge` pushed the current history entry, so closing can step back instead of leaving a duplicate. */
   private pushed = false;
@@ -57,6 +60,24 @@ export class EncounterMedia {
     this.pushed = false;
   }
 
+  /** An animation's choices: its own, plus the page's shared ones. */
+  choicesFor(animation: MechanicAnimation): Choices {
+    const out: Choices = { ...this.choices[animation.id] };
+    for (const o of animation.options ?? []) if (o.shared && this.shared[o.id]) out[o.id] = this.shared[o.id];
+    return out;
+  }
+
+  /** Stores an animation's choices, sending its shared options to every animation on the page. */
+  setChoices(animation: MechanicAnimation, choices: Choices): void {
+    const own: Choices = { ...choices };
+    for (const o of animation.options ?? []) {
+      if (!o.shared) continue;
+      if (this.shared[o.id] !== choices[o.id]) this.shared[o.id] = choices[o.id] ?? o.choices[0].id;
+      delete own[o.id];
+    }
+    this.choices[animation.id] = own;
+  }
+
   /** Keeps `?variation=` in step with the open animation's choices, without adding a history entry. */
   replaceVariation(animation: MechanicAnimation): void {
     if (new URLSearchParams(location.search).get(PARAM) !== animation.id) return;
@@ -70,7 +91,7 @@ export class EncounterMedia {
     const id = params.get(PARAM);
     const animation = id ? view.animation(id) : undefined;
     const variation = params.get(VARIATION);
-    if (animation && variation !== null) this.choices[animation.id] = parseVariation(variation);
+    if (animation && variation !== null) this.setChoices(animation, parseVariation(variation));
     this.pushed = false;
     this.media = animation ? { kind: 'animation', animation } : undefined;
   }
@@ -87,7 +108,7 @@ export class EncounterMedia {
   }
 
   #url(animation: MechanicAnimation): string {
-    return urlWith(animation.id, formatVariation(animation, this.choices[animation.id]));
+    return urlWith(animation.id, formatVariation(animation, this.choicesFor(animation)));
   }
 
   provide(): this {

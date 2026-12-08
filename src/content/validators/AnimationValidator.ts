@@ -18,7 +18,10 @@ export class AnimationValidator {
     const choices = this.options(a.options, `${path}.options`);
     const actorIds = this.actors(a.actors, `${path}.actors`);
     const stop = new StopValidator(this.v, new EffectValidator(this.v, { actorIds, grid: a.grid as number | undefined }), choices);
-    this.v.entries(a.stops, `${path}.stops`, true).forEach((s, i) => stop.validate(s, `${path}.stops[${i}]`));
+    this.v.entries(a.stops, `${path}.stops`, true).forEach((s, i) => {
+      if (i === 0 && s.when !== undefined) this.v.fail(`${path}.stops[0].when`, 'the first stop is always shown');
+      stop.validate(s, `${path}.stops[${i}]`);
+    });
   }
 
   private options(value: unknown, path: string): Map<string, Set<string>> {
@@ -28,7 +31,16 @@ export class AnimationValidator {
       this.v.text(option.label, `${p}.label`);
       const list = this.v.entries(option.choices, `${p}.choices`, true);
       if (list.length < 2) this.v.fail(`${p}.choices`, 'expected at least 2 choices');
+      this.v.optionalBoolean(option.shared, `${p}.shared`);
+      if (option.shared && list.length !== 2) this.v.fail(`${p}.choices`, 'a shared switch has exactly 2 choices');
       list.forEach((c, ci) => this.v.text(c.label, `${p}.choices[${ci}].label`));
+      if (option.when !== undefined) {
+        const when = this.v.object(option.when, `${p}.when`);
+        if (!Object.keys(when).length) this.v.fail(`${p}.when`, 'expected at least one option');
+        for (const [id, choice] of Object.entries(when)) {
+          if (!choices.get(id)?.has(choice as string)) this.v.fail(`${p}.when.${id}`, 'expected an earlier option and one of its choices');
+        }
+      }
       choices.set(option.id as string, new Set(list.map(c => c.id as string)));
     });
     return choices;
@@ -55,6 +67,7 @@ class StopValidator {
     this.v.shortId(stop.id, `${path}.id`);
     this.v.text(stop.label, `${path}.label`);
     this.v.text(stop.caption, `${path}.caption`);
+    if (stop.when !== undefined) this.when(stop.when, `${path}.when`);
     this.v.optionalDuration(stop.moveMs, `${path}.moveMs`);
     this.v.optionalDuration(stop.holdMs, `${path}.holdMs`);
     if (stop.cast !== undefined) this.cast(stop.cast, `${path}.cast`);
@@ -82,13 +95,18 @@ class StopValidator {
 
   private case(value: unknown, path: string): void {
     const c = this.v.object(value, path);
-    const when = this.v.object(c.when, `${path}.when`);
-    if (!Object.keys(when).length) this.v.fail(`${path}.when`, 'expected at least one option');
-    for (const [option, choice] of Object.entries(when)) {
-      if (!this.choices.get(option)?.has(choice as string)) this.v.fail(`${path}.when.${option}`, 'unknown option or choice');
-    }
+    this.when(c.when, `${path}.when`);
     this.v.optionalText(c.caption, `${path}.caption`);
     this.layer(c, path);
+  }
+
+  /** A `when` names at least one option, each with one of its choices. */
+  private when(value: unknown, path: string): void {
+    const when = this.v.object(value, path);
+    if (!Object.keys(when).length) this.v.fail(path, 'expected at least one option');
+    for (const [option, choice] of Object.entries(when)) {
+      if (!this.choices.get(option)?.has(choice as string)) this.v.fail(`${path}.${option}`, 'unknown option or choice');
+    }
   }
 
   private variants(value: unknown, path: string): void {

@@ -47,6 +47,14 @@
   const frame = $derived(player.frame);
   const moment = $derived(player.moment);
 
+  // A shared option (e.g. Normal/Hard) can be switched from another animation: start over when the choices change.
+  let lastChoices = untrack(() => JSON.stringify(player.selected));
+  $effect(() => {
+    const now = JSON.stringify(player.selected);
+    if (now === lastChoices) return;
+    lastChoices = now;
+    untrack(() => player.restart(player.playing));
+  });
   $effect(() => { currentKey = frame.key; });
   $effect(() => { if (paused) player.pause(); });
   $effect(() => player.run());
