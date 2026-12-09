@@ -38,16 +38,16 @@
           "when": { "mode": "hard" },
           "caption": "Hard mode: everyone gets a red ring at the start that damages anyone near them. Keep away from others while baiting, and don't overlap before going into the safe spot.",
           "effects": [
-            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+            { "kind": "puddle", "at": "p1", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 14, "tone": "aura", "steady": true }
           ]
         },
         {
@@ -150,16 +150,16 @@
         {
           "when": { "mode": "hard" },
           "effects": [
-            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+            { "kind": "puddle", "at": "p1", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 14, "tone": "aura", "steady": true }
           ]
         },
         {
@@ -322,16 +322,16 @@
         {
           "when": { "mode": "hard" },
           "effects": [
-            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+            { "kind": "puddle", "at": "p1", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 14, "tone": "aura", "steady": true }
           ]
         },
         {
@@ -374,16 +374,16 @@
         {
           "when": { "mode": "hard" },
           "effects": [
-            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+            { "kind": "puddle", "at": "p1", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 14, "tone": "aura", "steady": true }
           ]
         },
         {
@@ -541,16 +541,16 @@
         {
           "when": { "mode": "hard" },
           "effects": [
-            { "kind": "puddle", "at": "p1", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p2", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p3", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p4", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p5", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p6", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p7", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p8", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p9", "r": 11, "tone": "aura", "steady": true },
-            { "kind": "puddle", "at": "p10", "r": 11, "tone": "aura", "steady": true }
+            { "kind": "puddle", "at": "p1", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p2", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p3", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p4", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p5", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p6", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p7", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p8", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p9", "r": 14, "tone": "aura", "steady": true },
+            { "kind": "puddle", "at": "p10", "r": 14, "tone": "aura", "steady": true }
           ]
         },
         {
