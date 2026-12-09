@@ -1,7 +1,7 @@
 {
   "id": "uruguru-flow",
   "title": "Uruguru: step by step",
-  "caption": "Top-down view of the arena with Ludra in the middle. Red ring: the seal around the edge. Pale swirls: tornadoes. Orb and bait spots are examples from one pull.",
+  "caption": "Top-down view of the arena with Ludra in the middle. Red: the seal outside the arena. Pale swirls: tornadoes. Orb and bait spots are examples from one pull.",
   "options": [{ "id": "mode", "label": "Mode", "shared": true, "choices": [{ "id": "normal", "label": "Normal" }, { "id": "hard", "label": "Hard" }] }],
   "actors": [
     { "id": "ludra", "kind": "boss", "label": "Ludra" },
@@ -20,7 +20,7 @@
     {
       "id": "1",
       "label": "Seal",
-      "caption": "Ludra seals the arena with a red donut around the edge. One player is marked with an eye for the breath later; here it is player 7.",
+      "caption": "Ludra seals off everything outside the arena in red. One player is marked with an eye for the breath later; here it is player 7.",
       "actors": {
         "ludra": { "x": 0, "y": 0 },
         "p1": { "x": 12, "y": 26 },
@@ -34,7 +34,7 @@
         "p9": { "x": -30, "y": 50 },
         "p10": { "x": 0, "y": 56 }
       },
-      "effects": [{ "kind": "donut", "inner": 88 }]
+      "effects": [{ "kind": "donut", "inner": 88, "outer": 170 }]
     },
     {
       "id": "2",
@@ -53,7 +53,7 @@
         "p10": { "x": 26.8, "y": 64.7 }
       },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "tornado", "from": { "x": 0, "y": -14 }, "to": { "x": 0, "y": -86 } },
         { "kind": "tornado", "from": { "x": 9.9, "y": -9.9 }, "to": { "x": 60.8, "y": -60.8 } },
         { "kind": "tornado", "from": { "x": 14, "y": 0 }, "to": { "x": 86, "y": 0 } },
@@ -72,7 +72,7 @@
         "p7": { "x": 0, "y": 30 }
       },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "arrow", "from": { "x": -46.2, "y": -19.1 }, "to": { "x": -3, "y": 27 } }
       ],
       "cases": [
@@ -135,7 +135,7 @@
         "p10": { "x": -30, "y": -30 }
       },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "cone", "from": "ludra", "to": "p7", "stage": "telegraph", "angle": 120, "fill": 0.4 }
       ]
     },
@@ -145,7 +145,7 @@
       "caption": "While the cone is still expanding, the eye player steps out of it to the side. The breath strikes where it was aimed.",
       "actors": { "p7": { "x": -32, "y": -4 } },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "arrow", "from": { "x": 0, "y": 30 }, "to": { "x": -29, "y": -2 } },
         { "kind": "cone", "from": "ludra", "to": { "x": 0, "y": 30 }, "stage": "strike", "angle": 120, "fill": 0.4 }
       ]
@@ -167,7 +167,7 @@
         "p10": { "x": 21, "y": 50.8 }
       },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "puddle", "at": "p1", "r": 11, "tone": "bait" },
         { "kind": "puddle", "at": "p2", "r": 11, "tone": "bait" },
         { "kind": "puddle", "at": "p3", "r": 11, "tone": "bait" },
@@ -197,7 +197,7 @@
         "p10": { "x": 28.7, "y": 69.3 }
       },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "tornado", "from": { "x": 0, "y": -14 }, "to": { "x": 0, "y": -86 } },
         { "kind": "tornado", "from": { "x": 9.9, "y": -9.9 }, "to": { "x": 60.8, "y": -60.8 } },
         { "kind": "tornado", "from": { "x": 14, "y": 0 }, "to": { "x": 86, "y": 0 } },
@@ -216,7 +216,7 @@
         "p7": { "x": 0, "y": 30 }
       },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "arrow", "from": { "x": -46.2, "y": -19.1 }, "to": { "x": -3, "y": 27 } }
       ],
       "cases": [
@@ -282,7 +282,7 @@
         "p10": { "x": -30, "y": -30 }
       },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "cone", "from": "ludra", "to": "p7", "stage": "telegraph", "angle": 120, "fill": 0.4 }
       ]
     },
@@ -292,7 +292,7 @@
       "caption": "Step out of the cone to the side again while it is still expanding.",
       "actors": { "p7": { "x": -32, "y": -4 } },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "arrow", "from": { "x": 0, "y": 30 }, "to": { "x": -29, "y": -2 } },
         { "kind": "cone", "from": "ludra", "to": { "x": 0, "y": 30 }, "stage": "strike", "angle": 120, "fill": 0.4 }
       ]
@@ -315,7 +315,7 @@
         "p10": { "x": 10, "y": -68 }
       },
       "effects": [
-        { "kind": "donut", "inner": 88 },
+        { "kind": "donut", "inner": 88, "outer": 170 },
         { "kind": "puddle", "at": { "x": 0, "y": 0 }, "r": 55 }
       ]
     }

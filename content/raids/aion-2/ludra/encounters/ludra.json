@@ -50,12 +50,14 @@
         {
           "id": "double-lines",
           "name": "Double lines",
-          "description": "Phase 2: Ludra twists his head and a line AoE is baited on a player. This happens twice."
+          "phase": 2,
+          "description": "Ludra twists his head and a line AoE is baited on a player. This happens twice."
         },
         {
           "id": "pizza-cones",
           "name": "Pizza cones",
-          "description": "Phase 2: Ludra cleaves with two pizza-cone AoEs, with a safe spot between them. This happens twice."
+          "phase": 2,
+          "description": "Ludra cleaves with two pizza-cone AoEs, with a safe spot between them. This happens twice."
         }
       ],
       "phases": [
@@ -120,7 +122,7 @@
           "title": "Bingo 1",
           "hp": [{ "from": 60 }],
           "hpApprox": true,
-          "summary": "Fill the 6 by 6 grid with baited AoEs to find the blue safe spot. Pick a strat (Daint, No BS or Rak) and follow your path in the animation below.",
+          "summary": "Fill the 6 by 6 grid with baited AoEs to find the blue safe spot. Pick a strat (Daint's or No BS) and follow your path in the animation below.",
           "steps": [
             "Bait 4 AoEs along your path.",
             "Bait 3: Ludra breathes corner to corner. Stay off that diagonal.",
@@ -130,19 +132,15 @@
           ],
           "roleNotes": [
             {
-              "role": "Orb collectors (Daint)",
-              "text": "Tanks and healers: 2 north, 6 west, 5 east, 10 south. Use this strat in hard mode."
+              "role": "Orb collectors (Daint's strat)",
+              "text": "Tanks and healers: 2 north, 6 west, 5 east, 10 south. Use in hard mode."
             },
             {
               "role": "Orb collectors (No BS)",
               "text": "D2s take north and south (7 north, 1 south). Healers bait 3 squares, then take the sides (4 west, 8 east)."
-            },
-            {
-              "role": "Orb collectors (Rak)",
-              "text": "DPS orbs: 1 north, 3 west, 7 east, 9 south."
             }
           ],
-          "variants": [{ "tag": "hard", "text": "2 red and 2 blue orbs, at semi-random spots, so the orb collectors need a block: use Daint, where tanks and chanters take the orbs. 5 players get a ring at the start that damages anyone near them: don't overlap with others while baiting or before going into the safe spot. Pick Hard in the animation." }],
+          "variants": [{ "tag": "hard", "text": "Red and blue orbs at semi-random spots: use Daint's strat so tanks and chanters can block them. 5 players get a ring that damages anyone near them, so keep apart while baiting and moving into the safe spot. Pick Hard in the animation." }],
           "animations": ["bingo-1-movement"]
         },
         {
@@ -178,7 +176,7 @@
           "title": "Bingo 2",
           "hp": [{ "from": 33 }],
           "hpApprox": true,
-          "summary": "Bingo again, with corner orbs and jump rings. Pick a strat (Daint, No BS or Rak) and follow your path in the animation below.",
+          "summary": "Bingo again, with corner orbs and jump rings. Pick a strat (Daint's or No BS) and follow your path in the animation below.",
           "steps": [
             "Bait 4 AoEs along your path.",
             "After bait 1, one set of four orbs falls on the corners. Orb collectors take their second bait on their corner orb, then continue their path for baits 3 and 4.",
@@ -188,19 +186,15 @@
           ],
           "roleNotes": [
             {
-              "role": "Orb collectors (Daint)",
-              "text": "Tanks and healers: 2 north-west, 5 north-east, 10 south-east, 6 south-west. Use this strat in hard mode."
+              "role": "Orb collectors (Daint's strat)",
+              "text": "Tanks and healers: 2 north-west, 5 north-east, 10 south-east, 6 south-west. Use in hard mode."
             },
             {
               "role": "Orb collectors (No BS)",
               "text": "D4s and healers start in the corners: 3 north-west, 8 north-east, 9 south-east, 4 south-west."
-            },
-            {
-              "role": "Orb collectors (Rak)",
-              "text": "DPS orbs: 1 north-west, 7 north-east, 9 south-east, 3 south-west."
             }
           ],
-          "variants": [{ "tag": "hard", "text": "Use Daint. Everyone gets a ring at the start that damages anyone near them: don't overlap with others while baiting or before going into the safe spot. Everything else is the same. Pick Hard in the animation." }],
+          "variants": [{ "tag": "hard", "text": "Use Daint's strat. Everyone gets a ring that damages anyone near them, so keep apart while baiting and moving into the safe spot. Pick Hard in the animation." }],
           "animations": ["bingo-2-movement"]
         },
         {

@@ -56,6 +56,7 @@ export class StrategyValidator {
     this.v.text(a.description, `${path}.description`);
     this.v.optionalText(a.target, `${path}.target`);
     if (a.unlocksAt !== undefined) this.v.percent(a.unlocksAt, `${path}.unlocksAt`);
+    if (a.phase !== undefined && !Number.isInteger(this.v.positive(a.phase, `${path}.phase`))) this.v.fail(`${path}.phase`, 'expected a whole number');
     this.v.diagrams(a.diagrams, `${path}.diagrams`);
     this.tagged(a, path, raidTags);
   }

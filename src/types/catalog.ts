@@ -34,8 +34,8 @@ export interface Phase {
   variants?: Variant[];
 }
 
-/** A boss's basic attack. `unlocksAt` is the HP percent where it joins the rotation. */
-export interface Attack { id: string; name: string; description: string; target?: string; unlocksAt?: number; diagrams?: Diagram[]; tags?: string[]; variants?: Variant[] }
+/** A boss's basic attack. `unlocksAt` is the HP percent where it joins the rotation; `phase` is the fight phase it only appears in. */
+export interface Attack { id: string; name: string; description: string; target?: string; unlocksAt?: number; phase?: number; diagrams?: Diagram[]; tags?: string[]; variants?: Variant[] }
 
 export interface Strategy {
   id: string;

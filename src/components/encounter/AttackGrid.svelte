@@ -17,9 +17,10 @@
       <article id={attackAnchor(a.id)} class="attack-card">
         {#each a.diagrams ?? [] as d}<DiagramFigure diagram={d}/>{/each}
         <div class="attack-body">
-          {#if a.target || a.unlocksAt !== undefined || a.tags?.length}
+          {#if a.target || a.unlocksAt !== undefined || a.phase !== undefined || a.tags?.length}
             <div class="attack-meta">
               {#if a.target}<span class="pill">Targets {a.target}</span>{/if}
+              {#if a.phase !== undefined}<span class="pill unlock">Phase {a.phase}</span>{/if}
               {#if a.unlocksAt !== undefined}<span class="pill unlock">From {a.unlocksAt}% HP</span>{/if}
               <MechanicTags {game} tags={a.tags}/>
             </div>
