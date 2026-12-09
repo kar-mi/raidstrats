@@ -99,4 +99,5 @@ export interface AnimStop {
 }
 
 /** `grid` swaps the round arena for an N×N square grid. */
-export interface MechanicAnimation { id: string; title: string; caption: string; grid?: number; options?: AnimOption[]; actors: AnimActor[]; stops: AnimStop[] }
+/** `radius` sizes a round arena (default 100) without changing the view, e.g. to leave room outside it. */
+export interface MechanicAnimation { id: string; title: string; caption: string; grid?: number; radius?: number; options?: AnimOption[]; actors: AnimActor[]; stops: AnimStop[] }

@@ -15,6 +15,10 @@ export class AnimationValidator {
     this.v.text(a.title, `${path}.title`);
     this.v.text(a.caption, `${path}.caption`);
     if (a.grid !== undefined) this.v.integer(a.grid, `${path}.grid`, 2, 10);
+    if (a.radius !== undefined) {
+      if (a.grid !== undefined) this.v.fail(`${path}.radius`, 'only a round arena takes a radius');
+      else if (this.v.positive(a.radius, `${path}.radius`) > 100) this.v.fail(`${path}.radius`, 'expected at most 100');
+    }
     const choices = this.options(a.options, `${path}.options`);
     const actorIds = this.actors(a.actors, `${path}.actors`);
     const stop = new StopValidator(this.v, new EffectValidator(this.v, { actorIds, grid: a.grid as number | undefined }), choices);
