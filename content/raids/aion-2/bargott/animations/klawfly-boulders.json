@@ -1,0 +1,443 @@
+{
+  "id": "klawfly-boulders",
+  "title": "Boulders: destroy four, preserve cover",
+  "caption": "Example RNG layout: two outer pairs and two separated inner boulders. Gold overhead numbers mark the four baiters; the numbers inside tokens identify players.",
+  "actors": [
+    {
+      "id": "boss",
+      "kind": "boss",
+      "label": "Boss",
+      "small": true
+    },
+    {
+      "id": "p1",
+      "kind": "player",
+      "label": "1",
+      "role": "tank"
+    },
+    {
+      "id": "p2",
+      "kind": "player",
+      "label": "2",
+      "role": "healer"
+    },
+    {
+      "id": "p3",
+      "kind": "player",
+      "label": "3",
+      "role": "dps"
+    },
+    {
+      "id": "p4",
+      "kind": "player",
+      "label": "4",
+      "role": "dps"
+    },
+    {
+      "id": "p5",
+      "kind": "player",
+      "label": "5",
+      "role": "dps"
+    },
+    {
+      "id": "p6",
+      "kind": "player",
+      "label": "6",
+      "role": "dps"
+    },
+    {
+      "id": "p7",
+      "kind": "player",
+      "label": "7",
+      "role": "dps"
+    },
+    {
+      "id": "p8",
+      "kind": "player",
+      "label": "8",
+      "role": "dps"
+    },
+    {
+      "id": "p9",
+      "kind": "player",
+      "label": "9",
+      "role": "dps"
+    },
+    {
+      "id": "p10",
+      "kind": "player",
+      "label": "10",
+      "role": "dps"
+    },
+    {
+      "id": "b0",
+      "kind": "boulder",
+      "label": "Boulder"
+    },
+    {
+      "id": "b1",
+      "kind": "boulder",
+      "label": "Boulder"
+    },
+    {
+      "id": "b2",
+      "kind": "boulder",
+      "label": "Boulder"
+    },
+    {
+      "id": "b3",
+      "kind": "boulder",
+      "label": "Boulder"
+    },
+    {
+      "id": "b4",
+      "kind": "boulder",
+      "label": "Boulder"
+    },
+    {
+      "id": "b5",
+      "kind": "boulder",
+      "label": "Boulder"
+    }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Marked players ready",
+      "caption": "Marked players 1–4 pre-position beside the outer boulders. Everyone else stays clear of the jumps.",
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": -58,
+          "facing": 180
+        },
+        "p1": {
+          "x": -50.7,
+          "y": -37.4,
+          "marker": 1
+        },
+        "p2": {
+          "x": -57.7,
+          "y": -9.4,
+          "marker": 2
+        },
+        "p3": {
+          "x": 53.8,
+          "y": 21.8,
+          "marker": 3
+        },
+        "p4": {
+          "x": 34.3,
+          "y": 50.7,
+          "marker": 4
+        },
+        "p5": {
+          "x": -10,
+          "y": 42
+        },
+        "p6": {
+          "x": 6,
+          "y": 44
+        },
+        "p7": {
+          "x": -9,
+          "y": 59
+        },
+        "p8": {
+          "x": 8,
+          "y": 61
+        },
+        "p9": {
+          "x": -24,
+          "y": 52
+        },
+        "p10": {
+          "x": 22,
+          "y": 52
+        },
+        "b0": {
+          "x": -65,
+          "y": -48
+        },
+        "b1": {
+          "x": -74,
+          "y": -12
+        },
+        "b2": {
+          "x": 69,
+          "y": 28
+        },
+        "b3": {
+          "x": 44,
+          "y": 65
+        },
+        "b4": {
+          "x": -30,
+          "y": 12
+        },
+        "b5": {
+          "x": 24,
+          "y": -30
+        }
+      }
+    },
+    {
+      "id": "2",
+      "label": "Bait 1",
+      "caption": "Overhead marker 1 is next. Hold beside the chosen outer boulder.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": "p1"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Jump 1",
+      "caption": "Klawfly jumps to baiter 1 and breaks the boulder.",
+      "moveMs": 900,
+      "actors": {
+        "boss": {
+          "x": -50.7,
+          "y": -37.4
+        },
+        "b0": {
+          "dead": true
+        },
+        "p1": {
+          "marker": null
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -65,
+            "y": -48
+          },
+          "r": 20,
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Bait 2",
+      "caption": "Overhead marker 2 is next. Hold beside the chosen outer boulder.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": "p2"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Jump 2",
+      "caption": "Klawfly jumps to baiter 2 and breaks the boulder.",
+      "moveMs": 900,
+      "actors": {
+        "boss": {
+          "x": -57.7,
+          "y": -9.4
+        },
+        "b1": {
+          "dead": true
+        },
+        "p2": {
+          "marker": null
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -74,
+            "y": -12
+          },
+          "r": 20,
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": "Bait 3",
+      "caption": "Overhead marker 3 is next. Hold beside the chosen outer boulder.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": "p3"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": "Jump 3",
+      "caption": "Klawfly jumps to baiter 3 and breaks the boulder.",
+      "moveMs": 900,
+      "actors": {
+        "boss": {
+          "x": 53.8,
+          "y": 21.8
+        },
+        "b2": {
+          "dead": true
+        },
+        "p3": {
+          "marker": null
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 69,
+            "y": 28
+          },
+          "r": 20,
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": "Bait 4",
+      "caption": "Overhead marker 4 is next. Hold beside the chosen outer boulder.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": "p4"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": "Jump 4",
+      "caption": "Klawfly jumps to baiter 4 and breaks the boulder.",
+      "moveMs": 900,
+      "actors": {
+        "boss": {
+          "x": 34.3,
+          "y": 50.7
+        },
+        "b3": {
+          "dead": true
+        },
+        "p4": {
+          "marker": null
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 44,
+            "y": 65
+          },
+          "r": 20,
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": "Klawfly returns to center",
+      "caption": "After the fourth jump, Klawfly jumps back to the middle before charging the lethal attack.",
+      "moveMs": 900,
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "11",
+      "label": "Hide behind the boulder",
+      "caption": "Everyone except player 8 hides behind the inner boulder, with it between them and Klawfly. Player 8 stays exposed as a failure example.",
+      "actors": {
+        "p1": {
+          "x": -77,
+          "y": 22.5
+        },
+        "p2": {
+          "x": -71.5,
+          "y": 22.5
+        },
+        "p3": {
+          "x": -66,
+          "y": 22.5
+        },
+        "p4": {
+          "x": -60.5,
+          "y": 22.5
+        },
+        "p5": {
+          "x": -55,
+          "y": 22.5
+        },
+        "p6": {
+          "x": -77,
+          "y": 29.5
+        },
+        "p7": {
+          "x": -71.5,
+          "y": 29.5
+        },
+        "p8": {
+          "x": 40,
+          "y": 48
+        },
+        "p9": {
+          "x": -60.5,
+          "y": 29.5
+        },
+        "p10": {
+          "x": -55,
+          "y": 29.5
+        }
+      }
+    },
+    {
+      "id": "12",
+      "label": "Lethal attack breaks the boulders",
+      "caption": "The final hit breaks both remaining boulders. The sheltered players survive behind cover; exposed player 8 dies.",
+      "moveMs": 0,
+      "holdMs": 1500,
+      "actors": {
+        "b4": {
+          "dead": true
+        },
+        "b5": {
+          "dead": true
+        },
+        "p8": {
+          "dead": true
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 0,
+            "y": 0
+          },
+          "r": 100,
+          "tone": "red",
+          "pulse": true
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "label": "Cover saves the party",
+      "caption": "Both remaining boulders are broken. The nine sheltered players survived; player 8 died outside cover."
+    }
+  ]
+}

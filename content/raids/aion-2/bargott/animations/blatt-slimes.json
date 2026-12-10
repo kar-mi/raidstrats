@@ -1,0 +1,2222 @@
+{
+  "id": "blatt-slimes",
+  "title": "Slimes: dodge lines, block heals, kill late",
+  "caption": "Thin blue circles show each group’s confinement area; filled blue barriers protect against the final attack. Players 9 and 10 join the southern slimes. In this example, both southern groups survive, the northeast pair kills too early, and the northwest pair fails to kill its slime.",
+  "actors": [
+    {
+      "id": "boss",
+      "kind": "boss",
+      "label": "Boss",
+      "small": true
+    },
+    {
+      "id": "p1",
+      "kind": "player",
+      "label": "1",
+      "role": "tank"
+    },
+    {
+      "id": "p2",
+      "kind": "player",
+      "label": "2",
+      "role": "healer"
+    },
+    {
+      "id": "p3",
+      "kind": "player",
+      "label": "3",
+      "role": "dps"
+    },
+    {
+      "id": "p4",
+      "kind": "player",
+      "label": "4",
+      "role": "dps"
+    },
+    {
+      "id": "p5",
+      "kind": "player",
+      "label": "5",
+      "role": "dps"
+    },
+    {
+      "id": "p6",
+      "kind": "player",
+      "label": "6",
+      "role": "dps"
+    },
+    {
+      "id": "p7",
+      "kind": "player",
+      "label": "7",
+      "role": "dps"
+    },
+    {
+      "id": "p8",
+      "kind": "player",
+      "label": "8",
+      "role": "dps"
+    },
+    {
+      "id": "p9",
+      "kind": "player",
+      "label": "9",
+      "role": "dps"
+    },
+    {
+      "id": "p10",
+      "kind": "player",
+      "label": "10",
+      "role": "dps"
+    },
+    {
+      "id": "s0",
+      "kind": "add",
+      "label": "S"
+    },
+    {
+      "id": "s1",
+      "kind": "add",
+      "label": "S"
+    },
+    {
+      "id": "s2",
+      "kind": "add",
+      "label": "S"
+    },
+    {
+      "id": "s3",
+      "kind": "add",
+      "label": "S"
+    },
+    {
+      "id": "target0",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target1",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target2",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target3",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target4",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target5",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target6",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target7",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target8",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target9",
+      "kind": "orb",
+      "label": "Locked attack position"
+    }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Four confined groups",
+      "caption": "At about 40%, Blatt becomes untargetable. Two or three players approach each slime and stay inside its blue circle.",
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 0
+        },
+        "p1": {
+          "x": 25.4,
+          "y": -54.4
+        },
+        "p2": {
+          "x": 54.4,
+          "y": -25.4
+        },
+        "p3": {
+          "x": 54.4,
+          "y": 25.4
+        },
+        "p4": {
+          "x": 25.4,
+          "y": 54.4
+        },
+        "p5": {
+          "x": -25.4,
+          "y": 54.4
+        },
+        "p6": {
+          "x": -54.4,
+          "y": 25.4
+        },
+        "p7": {
+          "x": -54.4,
+          "y": -25.4
+        },
+        "p8": {
+          "x": -25.4,
+          "y": -54.4
+        },
+        "p9": {
+          "x": 39.4,
+          "y": 23.7
+        },
+        "p10": {
+          "x": -23.7,
+          "y": 39.4
+        },
+        "target0": {
+          "x": 25.4,
+          "y": -54.4,
+          "hidden": true
+        },
+        "target1": {
+          "x": 54.4,
+          "y": -25.4,
+          "hidden": true
+        },
+        "target2": {
+          "x": 54.4,
+          "y": 25.4,
+          "hidden": true
+        },
+        "target3": {
+          "x": 25.4,
+          "y": 54.4,
+          "hidden": true
+        },
+        "target4": {
+          "x": -25.4,
+          "y": 54.4,
+          "hidden": true
+        },
+        "target5": {
+          "x": -54.4,
+          "y": 25.4,
+          "hidden": true
+        },
+        "target6": {
+          "x": -54.4,
+          "y": -25.4,
+          "hidden": true
+        },
+        "target7": {
+          "x": -25.4,
+          "y": -54.4,
+          "hidden": true
+        },
+        "target8": {
+          "x": 39.4,
+          "y": 23.7,
+          "hidden": true
+        },
+        "target9": {
+          "x": -23.7,
+          "y": 39.4,
+          "hidden": true
+        },
+        "s0": {
+          "x": 41,
+          "y": -41
+        },
+        "s1": {
+          "x": 41,
+          "y": 41
+        },
+        "s2": {
+          "x": -41,
+          "y": 41
+        },
+        "s3": {
+          "x": -41,
+          "y": -41
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "lane",
+          "from": "p1",
+          "to": "s0",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p2",
+          "to": "s0",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p3",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p4",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p5",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p6",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p7",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p8",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p9",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p10",
+          "to": "s2",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": "Red 1: bait lines",
+      "caption": "Bait the red line attacks to either side of your slime while remaining inside your blue circle.",
+      "actors": {
+        "p1": {
+          "x": 25.4,
+          "y": -54.4
+        },
+        "p2": {
+          "x": 54.4,
+          "y": -25.4
+        },
+        "p3": {
+          "x": 54.4,
+          "y": 25.4
+        },
+        "p4": {
+          "x": 25.4,
+          "y": 54.4
+        },
+        "p5": {
+          "x": -25.4,
+          "y": 54.4
+        },
+        "p6": {
+          "x": -54.4,
+          "y": 25.4
+        },
+        "p7": {
+          "x": -54.4,
+          "y": -25.4
+        },
+        "p8": {
+          "x": -25.4,
+          "y": -54.4
+        },
+        "p9": {
+          "x": 39.4,
+          "y": 23.7
+        },
+        "p10": {
+          "x": -23.7,
+          "y": 39.4
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "lane",
+          "from": "p1",
+          "to": "s0",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p2",
+          "to": "s0",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p3",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p4",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p5",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p6",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p7",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p8",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p9",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p10",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 25.4,
+            "y": -54.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 54.4,
+            "y": -25.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 54.4,
+            "y": 25.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 25.4,
+            "y": 54.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -25.4,
+            "y": 54.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -54.4,
+            "y": 25.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -54.4,
+            "y": -25.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -25.4,
+            "y": -54.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 39.4,
+            "y": 23.7
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -23.7,
+            "y": 39.4
+          },
+          "width": 6,
+          "extend": true
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Red 1: dodge",
+      "caption": "Move off the locked lanes. Small red projectiles travel from Blatt and miss both players and slimes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 41.1,
+          "y": -56.6
+        },
+        "p2": {
+          "x": 56.6,
+          "y": -41.1
+        },
+        "p3": {
+          "x": 56.6,
+          "y": 41.1
+        },
+        "p4": {
+          "x": 41.1,
+          "y": 56.6
+        },
+        "p5": {
+          "x": -41.1,
+          "y": 56.6
+        },
+        "p6": {
+          "x": -56.6,
+          "y": 41.1
+        },
+        "p7": {
+          "x": -56.6,
+          "y": -41.1
+        },
+        "p8": {
+          "x": -41.1,
+          "y": -56.6
+        },
+        "p9": {
+          "x": 31.7,
+          "y": 27.6
+        },
+        "p10": {
+          "x": -27.6,
+          "y": 31.7
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "lane",
+          "from": "p1",
+          "to": "s0",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p2",
+          "to": "s0",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p3",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p4",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p5",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p6",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p7",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p8",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p9",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p10",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target0",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target1",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target2",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target3",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target4",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target5",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target6",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target7",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target8",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target9",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Green 1: intercept",
+      "caption": "The green heal always targets the slime. Players can help by stepping onto the boss-to-slime line; the first player in its path intercepts the projectile. The pair swaps who stands in front for the second heal.",
+      "actors": {
+        "p1": {
+          "x": 28.3,
+          "y": -28.3
+        },
+        "p2": {
+          "x": 38.2,
+          "y": -38.2
+        },
+        "p3": {
+          "x": 28.3,
+          "y": 28.3
+        },
+        "p4": {
+          "x": 38.2,
+          "y": 38.2
+        },
+        "p5": {
+          "x": -28.3,
+          "y": 28.3
+        },
+        "p6": {
+          "x": -38.2,
+          "y": 38.2
+        },
+        "p7": {
+          "x": -28.3,
+          "y": -28.3
+        },
+        "p8": {
+          "x": -38.2,
+          "y": -38.2
+        },
+        "p9": {
+          "x": 26.4,
+          "y": 37.7
+        },
+        "p10": {
+          "x": -37.7,
+          "y": 26.4
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "lane",
+          "from": "p1",
+          "to": "s0",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p2",
+          "to": "s0",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p3",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p4",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p5",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p6",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p7",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p8",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p9",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p10",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "s0",
+          "interceptedBy": "p1",
+          "tone": "green",
+          "projectile": true,
+          "castMs": 3000
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "s1",
+          "interceptedBy": "p3",
+          "tone": "green",
+          "projectile": true,
+          "castMs": 3000
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "s2",
+          "interceptedBy": "p5",
+          "tone": "green",
+          "projectile": true,
+          "castMs": 3000
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "s3",
+          "interceptedBy": "p7",
+          "tone": "green",
+          "projectile": true,
+          "castMs": 3000
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Mistake: northeast kills early",
+      "caption": "Players 1 and 2 kill their slime too early. Its blue barrier appears now, before the lethal attack.",
+      "actors": {
+        "s0": {
+          "dead": true
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "lane",
+          "from": "p3",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p4",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p5",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p6",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p7",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p8",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p9",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p10",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": "Red 2: bait lines",
+      "caption": "Bait the red line attacks to either side of your slime while remaining inside your blue circle.",
+      "actors": {
+        "p1": {
+          "x": 25.4,
+          "y": -54.4
+        },
+        "p2": {
+          "x": 54.4,
+          "y": -25.4
+        },
+        "p3": {
+          "x": 54.4,
+          "y": 25.4
+        },
+        "p4": {
+          "x": 25.4,
+          "y": 54.4
+        },
+        "p5": {
+          "x": -25.4,
+          "y": 54.4
+        },
+        "p6": {
+          "x": -54.4,
+          "y": 25.4
+        },
+        "p7": {
+          "x": -54.4,
+          "y": -25.4
+        },
+        "p8": {
+          "x": -25.4,
+          "y": -54.4
+        },
+        "p9": {
+          "x": 39.4,
+          "y": 23.7
+        },
+        "p10": {
+          "x": -23.7,
+          "y": 39.4
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "lane",
+          "from": "p3",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p4",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p5",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p6",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p7",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p8",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p9",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p10",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 25.4,
+            "y": -54.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 54.4,
+            "y": -25.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 54.4,
+            "y": 25.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 25.4,
+            "y": 54.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -25.4,
+            "y": 54.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -54.4,
+            "y": 25.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -54.4,
+            "y": -25.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -25.4,
+            "y": -54.4
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": 39.4,
+            "y": 23.7
+          },
+          "width": 6,
+          "extend": true
+        },
+        {
+          "kind": "lane",
+          "from": "boss",
+          "to": {
+            "x": -23.7,
+            "y": 39.4
+          },
+          "width": 6,
+          "extend": true
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": "Red 2: dodge",
+      "caption": "Move off the locked lanes. Small red projectiles travel from Blatt and miss both players and slimes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 41.1,
+          "y": -56.6
+        },
+        "p2": {
+          "x": 56.6,
+          "y": -41.1
+        },
+        "p3": {
+          "x": 56.6,
+          "y": 41.1
+        },
+        "p4": {
+          "x": 41.1,
+          "y": 56.6
+        },
+        "p5": {
+          "x": -41.1,
+          "y": 56.6
+        },
+        "p6": {
+          "x": -56.6,
+          "y": 41.1
+        },
+        "p7": {
+          "x": -56.6,
+          "y": -41.1
+        },
+        "p8": {
+          "x": -41.1,
+          "y": -56.6
+        },
+        "p9": {
+          "x": 31.7,
+          "y": 27.6
+        },
+        "p10": {
+          "x": -27.6,
+          "y": 31.7
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "lane",
+          "from": "p3",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p4",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p5",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p6",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p7",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p8",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p9",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p10",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target0",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target1",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target2",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target3",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target4",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target5",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target6",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target7",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target8",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target9",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": "Green 2: intercept",
+      "caption": "The green heal always targets the slime. Players can help by stepping onto the boss-to-slime line; the first player in its path intercepts the projectile. The pair swaps who stands in front for the second heal.",
+      "actors": {
+        "p1": {
+          "x": 38.2,
+          "y": -38.2
+        },
+        "p2": {
+          "x": 28.3,
+          "y": -28.3
+        },
+        "p3": {
+          "x": 38.2,
+          "y": 38.2
+        },
+        "p4": {
+          "x": 28.3,
+          "y": 28.3
+        },
+        "p5": {
+          "x": -38.2,
+          "y": 38.2
+        },
+        "p6": {
+          "x": -28.3,
+          "y": 28.3
+        },
+        "p7": {
+          "x": -38.2,
+          "y": -38.2
+        },
+        "p8": {
+          "x": -28.3,
+          "y": -28.3
+        },
+        "p9": {
+          "x": 26.4,
+          "y": 37.7
+        },
+        "p10": {
+          "x": -37.7,
+          "y": 26.4
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "lane",
+          "from": "p3",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p4",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p5",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p6",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p7",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p8",
+          "to": "s3",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p9",
+          "to": "s1",
+          "width": 1
+        },
+        {
+          "kind": "lane",
+          "from": "p10",
+          "to": "s2",
+          "width": 1
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "s1",
+          "interceptedBy": "p4",
+          "tone": "green",
+          "projectile": true,
+          "castMs": 3000
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "s2",
+          "interceptedBy": "p6",
+          "tone": "green",
+          "projectile": true,
+          "castMs": 3000
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "s3",
+          "interceptedBy": "p8",
+          "tone": "green",
+          "projectile": true,
+          "castMs": 3000
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": "Early barrier expires",
+      "caption": "The northeast barrier expires before the final attack. Players 1 and 2 have no protection.",
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": "Final lethal attack charges",
+      "caption": "Blatt prepares the lethal arena-wide attack. Now finish your slime to create a fresh blue barrier.",
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "ring",
+          "at": {
+            "x": 0,
+            "y": 0
+          },
+          "r": 20,
+          "durMs": 1000
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "label": "Two groups kill on time",
+      "caption": "Southeast players 3, 4 and 9 and southwest players 5, 6 and 10 kill on time and shelter in fresh blue barriers. Northwest players 7–8 fail to kill their slime, so no barrier appears there.",
+      "actors": {
+        "p1": {
+          "x": 33,
+          "y": -41
+        },
+        "p2": {
+          "x": 49,
+          "y": -41
+        },
+        "p3": {
+          "x": 33,
+          "y": 41
+        },
+        "p4": {
+          "x": 49,
+          "y": 41
+        },
+        "p5": {
+          "x": -49,
+          "y": 41
+        },
+        "p6": {
+          "x": -33,
+          "y": 41
+        },
+        "p7": {
+          "x": -49,
+          "y": -41
+        },
+        "p8": {
+          "x": -33,
+          "y": -41
+        },
+        "p9": {
+          "x": 41,
+          "y": 49
+        },
+        "p10": {
+          "x": -41,
+          "y": 49
+        },
+        "s1": {
+          "dead": true
+        },
+        "s2": {
+          "dead": true
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "label": "Lethal attack lands",
+      "caption": "Blatt’s attack flashes across the arena. The two southern groups survive inside their blue barriers; both northern pairs die without protection.",
+      "moveMs": 0,
+      "holdMs": 1500,
+      "actors": {
+        "p1": {
+          "dead": true,
+          "invuln": false
+        },
+        "p2": {
+          "dead": true,
+          "invuln": false
+        },
+        "p3": {
+          "dead": false,
+          "invuln": true
+        },
+        "p4": {
+          "dead": false,
+          "invuln": true
+        },
+        "p5": {
+          "dead": false,
+          "invuln": true
+        },
+        "p6": {
+          "dead": false,
+          "invuln": true
+        },
+        "p7": {
+          "dead": true,
+          "invuln": false
+        },
+        "p8": {
+          "dead": true,
+          "invuln": false
+        },
+        "p9": {
+          "dead": false,
+          "invuln": true
+        },
+        "p10": {
+          "dead": false,
+          "invuln": true
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 0,
+            "y": 0
+          },
+          "r": 100,
+          "tone": "red",
+          "pulse": true
+        },
+        {
+          "kind": "ring",
+          "at": {
+            "x": 0,
+            "y": 0
+          },
+          "r": 100,
+          "durMs": 700
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "label": "Two groups live, two pairs die",
+      "caption": "Northeast died after killing too early; northwest died because its slime was still alive. Southeast and southwest survived by killing at the final cast.",
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": -41
+          },
+          "r": 28,
+          "tone": "boundary",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -41,
+            "y": 41
+          },
+          "r": 28,
+          "tone": "blue",
+          "steady": true
+        }
+      ]
+    }
+  ]
+}

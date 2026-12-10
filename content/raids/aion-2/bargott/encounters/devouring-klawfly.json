@@ -1,0 +1,53 @@
+{
+  "id": "devouring-klawfly",
+  "name": "Devouring Klawfly",
+  "subtitle": "Boss 1",
+  "strategies": [
+    {
+      "id": "event",
+      "name": "Event",
+      "tags": [
+        "event"
+      ],
+      "updated": "2026-12-10",
+      "overview": "Devouring Klawfly is the first boss of the Bargott event raid. His mechanics are covered below.",
+      "reminders": [],
+      "phases": [
+        {
+          "id": "boulders",
+          "title": "Limit Cut Boulders",
+          "summary": "Use the four numbered jumps to break outer boulders, then hide behind surviving cover.",
+          "steps": [
+            "Six boulders spawn at random positions, and four players receive numbered markers. Check the layout before moving; the illustrated layout is only an example.",
+            "Klawfly jumps to marked players in order, 1 through 4. Each marked player baits their jump beside an outer boulder to destroy it.",
+            "Preserve at least one boulder. Boulders left behind leave puddles, so prioritize removing the outer ones without losing all cover.",
+            "After the fourth jump, Klawfly jumps back to the middle and charges the final lethal attack. Everyone hides behind a surviving boulder, with the boulder between them and the boss in the center. The final hit breaks the remaining boulders; sheltered players survive, while exposed players die."
+          ],
+          "animations": [
+            "klawfly-boulders"
+          ]
+        },
+        {
+          "id": "eight-orbs",
+          "title": "Eight orbs",
+          "hp": [
+            {
+              "from": 50
+            }
+          ],
+          "summary": "Collect eight outward-moving orbs in clockwise order, waiting for purple between pickups.",
+          "steps": [
+            "Klawfly jumps to the center. Eight orbs spawn inside his hitbox and travel toward the cardinal and intercardinal directions.",
+            "Assign each player a number from 1 to 8, starting at the boss's facing and continuing clockwise. Each player covers that direction's orb. With ten players, the two spares wait near the wall between orb lanes.",
+            "Player 1 takes a purple orb. Every pickup turns all remaining orbs orange; watch for them to turn purple before the next player collects.",
+            "Move outward beside your orb as it travels, staying out of its path until your turn. Then step into the purple orb to intercept it. Continue in order and collect all eight before they reach the arena edge.",
+            "Event-only shortcut: player 1 takes purple and player 2 immediately takes orange, accepting high party damage to save time. Players 3–8 resume collecting on purple. Select this alternative in the animation; it is not the default sequence."
+          ],
+          "animations": [
+            "klawfly-orbs"
+          ]
+        }
+      ]
+    }
+  ]
+}

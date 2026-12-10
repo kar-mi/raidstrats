@@ -7,8 +7,8 @@
 
   let { effect, moment }: { effect: RingEffect; moment: Moment } = $props();
   const ring = $derived(moment.ring(effect.r, effect.durMs, effect.delayMs));
-  const outer = $derived(effect.tone === 'purple' ? palette.lightning.fill : palette.danger);
-  const inner = $derived(effect.tone === 'purple' ? palette.lightning.bolt : palette.dangerPale);
+  const outer = $derived(effect.tone === 'purple' ? palette.lightning.fill : effect.tone === 'yellow' ? palette.bait : palette.danger);
+  const inner = $derived(effect.tone === 'purple' ? palette.lightning.bolt : effect.tone === 'yellow' ? palette.baitPale : palette.dangerPale);
 </script>
 
 {#if ring.alpha > 0}

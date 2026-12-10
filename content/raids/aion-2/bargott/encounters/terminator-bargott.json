@@ -1,0 +1,94 @@
+{
+  "id": "terminator-bargott",
+  "name": "Terminator Bargott",
+  "subtitle": "Final boss",
+  "strategies": [
+    {
+      "id": "event",
+      "name": "Event",
+      "tags": [
+        "event"
+      ],
+      "updated": "2026-12-10",
+      "overview": "Terminator Bargott is the event raid's final boss. His recurring mechanics and the one-time bomb-throwing phase are covered below.",
+      "reminders": [],
+      "phases": [
+        {
+          "id": "ring-puddles-stacks",
+          "title": "Jump ring → puddle bait → three stacks",
+          "repeats": true,
+          "summary": "Jump the ring, place puddles on the edge, then stack together for three slams.",
+          "steps": [
+            "Bargott jumps to the middle and sends out a slow expanding ring. Jump over it.",
+            "Old puddles last until this pattern returns, then explode for large damage. Wait for those explosions before moving out to place the new puddles.",
+            "Every player baits three persistent puddles. Stand directly against the arena wall and slide along it between drops, leaving direct north and south clear.",
+            "Bargott rolls to a random player and traps them. Prepare to share three red-circle stack hits.",
+            "Take each hit together: northeast of Bargott, then northwest, then north, all relative to his facing. The northeast and northwest circles sit close to him; the northwest circle is slightly farther north and overlaps the final north circle."
+          ],
+          "animations": [
+            "bargott-stacks"
+          ]
+        },
+        {
+          "id": "chains",
+          "title": "Chain throwing time",
+          "repeats": true,
+          "summary": "Four chained players break bombs while keeping their knockback circles away from teammates.",
+          "steps": [
+            "Four players receive red circles followed by chains. Spread away from teammates so the chains do not knock anyone off the arena.",
+            "Bombs appear and can only be broken by chains. Chained players move onto the bombs to destroy them while keeping their routes clear of other players.",
+            "Later occurrences also include a purple bomb. Leave it alone: hitting it blinds everyone."
+          ]
+        },
+        {
+          "id": "blinding-bomb",
+          "title": "Blinding bomb",
+          "repeats": true,
+          "summary": "Turn your character away when Bargott announces the flash.",
+          "steps": [
+            "Listen for ‘With a flash, it will dazzle your eyes!’ as Bargott charges a purple bomb.",
+            "Turn your character away from him before the flash. His jump drops targeting, so dashing away can help turn your character."
+          ]
+        },
+        {
+          "id": "limit-cut",
+          "title": "Limit Cut Bombs",
+          "repeats": true,
+          "summary": "Use numbered rolls 1–8 to steer Bargott through the bombs.",
+          "steps": [
+            "Bargott jumps to the middle, assigns overhead numbers 1–8, and spawns bombs. He rolls to players in numerical order. The two unnumbered players wait away from every roll path.",
+            "Use the illustrated player positions: 1 southwest, 2 northwest, 3 center, 4 south, 5 east, 6 north, 7 northeast, 8 southeast. The supplied diagram is the positioning reference.",
+            "Bait each roll through bombs. One example layout has cardinal bombs near the edge and intercardinal bombs closer to the center, making a diamond-like shape; other layouts are possible.",
+            "Adjust your exact position to line up the roll with the bomb. The animation illustrates this example rather than claiming every layout uses identical coordinates.",
+            "Event-only tolerance: missing one or two bombs is survivable, but aim to break them all."
+          ],
+          "animations": [
+            "bargott-limit-cut"
+          ],
+          "diagrams": [
+            {
+              "caption": "Reference positions for numbered rolls. Adjust the exact bait to line up with the bombs.",
+              "src": "/assets/bargott-limit-cut.png",
+              "alt": "Numbered player positions: 1 southwest, 2 northwest, 3 center, 4 south, 5 east, 6 north, 7 northeast, 8 southeast."
+            }
+          ]
+        },
+        {
+          "id": "throwing-bombs",
+          "title": "Throwing bombs",
+          "summary": "This happens once: everyone picks up a bomb and carries it north; eight throws at Bargott finish the mechanic.",
+          "steps": [
+            "Bargott leaves the main arena and jumps north. Bombs spawn around the arena and players are teleported away.",
+            "All ten players walk back to a bomb and press interact to pick it up.",
+            "Everyone carries their bomb north. Press interact again to throw it at Bargott; throws don't need to wait for each other, so groups of four can throw at the same time.",
+            "Each hit takes a chunk of his HP bar; eight hits finish the mechanic. Leftover bombs are cleared.",
+            "Once the mechanic resolves, Bargott jumps back to the middle of the arena."
+          ],
+          "animations": [
+            "bargott-throwing"
+          ]
+        }
+      ]
+    }
+  ]
+}

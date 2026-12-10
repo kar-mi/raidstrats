@@ -1,4 +1,4 @@
-import { ACTOR_KINDS, PLAYER_COLORS, ROLES } from '../../types';
+import { ACTOR_KINDS, CAST_UNITS, PLAYER_COLORS, ROLES } from '../../types';
 import type { Obj, Validator } from '../Validator';
 import { EffectValidator } from './EffectValidator';
 
@@ -83,6 +83,7 @@ class StopValidator {
     this.v.text(c.label, `${path}.label`);
     this.effects.actor(c.under, `${path}.under`);
     this.v.optionalBoolean(c.above, `${path}.above`);
+    if (c.unit !== undefined) this.v.oneOf(c.unit, CAST_UNITS, `${path}.unit`);
     const total = this.v.positive(c.totalS, `${path}.totalS`);
     for (const key of ['fromS', 'toS']) {
       const s = this.v.number(c[key], `${path}.${key}`);
@@ -132,7 +133,7 @@ class StopValidator {
       for (const axis of ['x', 'y']) if (s[axis] !== undefined) this.v.number(s[axis], `${p}.${axis}`);
       for (const flag of ['hidden', 'dead', 'cracked', 'invuln']) this.v.optionalBoolean(s[flag], `${p}.${flag}`);
       if (s.facing !== undefined && s.facing !== null) this.v.number(s.facing, `${p}.facing`);
-      if (s.marker !== undefined && s.marker !== null && s.marker !== 'eye') this.v.fail(`${p}.marker`, 'expected eye or null');
+      if (s.marker !== undefined && s.marker !== null && s.marker !== 'eye') this.v.integer(s.marker, `${p}.marker`, 1, 8);
       if (s.color !== undefined && s.color !== null) this.v.oneOf(s.color, PLAYER_COLORS, `${p}.color`);
     }
   }
