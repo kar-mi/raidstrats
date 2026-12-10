@@ -1,7 +1,7 @@
-/** Generates content/raids/aion-2/ludra/animations/zikel-lines-movement.json. Run: bun scripts/gen-zikel-lines.ts */
+/** Generates content/raids/aion-2/ludra/animations/zikel-lines-movement.json. Run: bun scripts/gen/ludra-zikel-lines.ts */
 import { writeFileSync } from 'node:fs';
-import { Grid } from '../src/lib/animation/Grid';
-import { animationFile, pt } from './lib/anim';
+import { Grid } from '../../src/lib/animation/Grid';
+import { animationFile, pt } from './anim';
 
 type P = { x: number; y: number };
 const rad = (deg: number) => (deg * Math.PI) / 180;

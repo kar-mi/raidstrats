@@ -1,6 +1,6 @@
-/** Generates content/raids/aion-2/ludra/animations/colors-variations.json. Run: bun scripts/gen-colors-variations.ts */
-import type { ActorState, AnimCase, AnimEffect, AnimStop, MechanicAnimation, Point } from '../src/types';
-import { pt, r1, saveAnimations } from './lib/anim';
+/** Generates content/raids/aion-2/ludra/animations/colors-variations.json. Run: bun scripts/gen/ludra-colors.ts */
+import type { ActorState, AnimCase, AnimEffect, AnimStop, MechanicAnimation, Point } from '../../src/types';
+import { pt, r1, saveAnimations } from './anim';
 
 const mirror = (p: Point): Point => pt(-p.x, p.y);
 

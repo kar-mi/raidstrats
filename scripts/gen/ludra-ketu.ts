@@ -1,6 +1,6 @@
-/** Generates the ketu-*.json files in content/raids/aion-2/ludra/animations. Run: bun scripts/gen-ketu.ts */
-import type { ActorState, AnimActor, AnimCase, AnimEffect, AnimOption, AnimStop, MechanicAnimation, PlayerColor, Point } from '../src/types';
-import { bearingTo as bearing, place, PLAYER_IDS as ids, PLAYERS, pt, r1, saveAnimations } from './lib/anim';
+/** Generates the ketu-*.json files in content/raids/aion-2/ludra/animations. Run: bun scripts/gen/ludra-ketu.ts */
+import type { ActorState, AnimActor, AnimCase, AnimEffect, AnimOption, AnimStop, MechanicAnimation, PlayerColor, Point } from '../../src/types';
+import { bearingTo as bearing, place, PLAYER_IDS as ids, PLAYERS, pt, r1, saveAnimations } from './anim';
 
 const KETU: AnimActor = { id: 'ketu', kind: 'boss', label: 'Ketu', small: true };
 type Spots = [number, number][];

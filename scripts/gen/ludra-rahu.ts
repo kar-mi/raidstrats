@@ -1,6 +1,6 @@
-/** Generates the rahu-*.json files in content/raids/aion-2/ludra/animations. Run: bun scripts/gen-rahu.ts */
-import type { ActorState, AnimActor, AnimCast, AnimEffect, AnimStop, MechanicAnimation, Point } from '../src/types';
-import { bearingTo, offset, place, PLAYER_IDS as ids, PLAYERS, polar, pt, r1, saveAnimations } from './lib/anim';
+/** Generates the rahu-*.json files in content/raids/aion-2/ludra/animations. Run: bun scripts/gen/ludra-rahu.ts */
+import type { ActorState, AnimActor, AnimCast, AnimEffect, AnimStop, MechanicAnimation, Point } from '../../src/types';
+import { bearingTo, offset, place, PLAYER_IDS as ids, PLAYERS, polar, pt, r1, saveAnimations } from './anim';
 
 const RAHU: AnimActor = { id: 'rahu', kind: 'boss', label: 'Rahu', small: true };
 type Spots = [number, number][];

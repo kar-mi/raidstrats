@@ -1,4 +1,4 @@
-/** Shared helpers for the animation generators in scripts/gen-*.ts. Arena coordinates: x east, y south, compass bearings with 0 north and 90 east. */
+/** Shared helpers for the animation generators in this folder. Arena coordinates: x east, y south, compass bearings with 0 north and 90 east. */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { contentDir } from '../../src/paths';

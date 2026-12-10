@@ -9,7 +9,7 @@
     "build": "bun scripts/build.ts",
     "preview": "bun src/server/main.ts --dist",
     "validate": "bun scripts/validate.ts",
-    "gen": "bun scripts/gen.ts",
+    "gen": "bun scripts/gen/index.ts",
     "typecheck": "tsc --noEmit && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "test": "bun test",
     "check": "bun run validate && bun run typecheck && bun test"
