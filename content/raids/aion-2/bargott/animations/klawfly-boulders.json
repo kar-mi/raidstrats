@@ -6,8 +6,7 @@
     {
       "id": "boss",
       "kind": "boss",
-      "label": "Boss",
-      "small": true
+      "label": "Boss"
     },
     {
       "id": "p1",
