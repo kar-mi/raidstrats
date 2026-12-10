@@ -24,7 +24,6 @@
 <main id="main" class="library">
   <section class="library-hero">
     <div class="hero-copy">
-      <div class="eyebrow"><span class="small-rule"></span> YOUR RAID FIELD GUIDE</div>
       <h1>{game.name}<br/><span>Raid guides</span></h1>
       <p>{#if game.tagline}{game.tagline}<br/>{/if}Mechanics and strategies for each encounter.</p>
       <div class="hero-stats">
@@ -36,7 +35,7 @@
   </section>
 
   <section aria-labelledby="library-heading">
-    <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDE</span><h2 id="library-heading">{game.name} raids</h2></div></div>
+    <div class="section-heading"><div><h2 id="library-heading">{game.name} raids</h2></div></div>
     <div class="library-toolbar">
       <label class="search"><Glyph name="search" size={19}/><span class="sr-only">Search raids or encounters</span><input type="search" placeholder="Search raids or encounters…" bind:value={search.text}/></label>
     </div>
