@@ -1,14 +1,14 @@
 <script lang="ts">
   import type { Game, Raid } from '../../types';
   import { formatDate, pad, plural } from '../../lib/format';
-  import { raidPath } from '../../lib/routes';
+  import { raidEntryPath } from '../../lib/routes';
   import { tagNames } from '../../lib/tags';
   import Glyph from '../ui/Glyph.svelte';
 
   let { raid, game, position }: { raid: Raid; game: Game; position: number } = $props();
 </script>
 
-<a class="raid-card" href={raidPath(raid)}>
+<a class="raid-card" href={raidEntryPath(raid)}>
   <div class="card-art">
     {#if raid.image}<img src={raid.image} alt="" loading="lazy"/>{:else}<div class="art-placeholder"></div>{/if}
     {#if raid.status === 'draft'}<span class="draft-badge">DRAFT</span>{/if}

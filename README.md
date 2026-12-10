@@ -93,7 +93,7 @@ Replace these placeholder URLs before publishing. `phaseId` is optional and must
 
 - `/` and `/games` — redirect to the home game (`HOME_GAME_ID` in `src/lib/routes.ts`) while the game list is closed.
 - `/games/:game` — searchable raid library for one game, with no game dropdown.
-- `/games/:game/raids/:raid` — raid overview.
+- `/games/:game/raids/:raid` — opens the raid's first encounter (raids have no page of their own).
 - `/games/:game/raids/:raid/encounters/:encounter` — encounter; `?strategy=<id>` selects a strategy; `#phase-<id>` links to a phase.
 - `/library.json` — the full catalog (`games`, `raids`) the app loads.
 

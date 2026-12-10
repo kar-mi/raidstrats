@@ -1,11 +1,10 @@
 <script lang="ts">
   import type { Catalog } from '../../types';
   import { CatalogIndex } from '../../lib/CatalogIndex';
-  import { gameIdFromPath, gamePath, HOME_GAME_ID, isHomeRedirect, LIBRARY_PATH, parseRoute } from '../../lib/routes';
+  import { gameIdFromPath, gamePath, HOME_GAME_ID, isHomeRedirect, LIBRARY_PATH, parseRoute, raidEntryPath } from '../../lib/routes';
   import EncounterPage from '../encounter/EncounterPage.svelte';
   import GameLanding from '../library/GameLanding.svelte';
   import Library from '../library/Library.svelte';
-  import RaidPage from '../library/RaidPage.svelte';
   import NotFound from './NotFound.svelte';
   import StatusPage from './StatusPage.svelte';
   import TopBar from './TopBar.svelte';
@@ -28,7 +27,15 @@
     return () => controller.abort();
   });
 
-  const route = $derived(index ? parseRoute(location.pathname, index) : undefined);
+  const route = $derived.by(() => {
+    if (!index) return undefined;
+    const r = parseRoute(location.pathname, index);
+    if (!r.valid || !r.raid || r.encounter) return r;
+    // A bare raid URL (old links, bookmarks) opens the raid's first encounter.
+    const to = raidEntryPath(r.raid);
+    history.replaceState(history.state, '', to + location.search + location.hash);
+    return parseRoute(to, index);
+  });
 
   // Inside a game, every "home" link stays within that game; other games are never linked from it.
   const pathGameId = gameIdFromPath(location.pathname);
@@ -52,8 +59,6 @@
   {#key route.encounter.id}
     <EncounterPage raid={route.raid} encounter={route.encounter} game={route.game}/>
   {/key}
-{:else if route.raid && route.game}
-  <RaidPage raid={route.raid} game={route.game}/>
 {:else if route.game}
   <Library {index} game={route.game}/>
 {:else}

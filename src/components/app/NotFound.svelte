@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Game, Raid } from '../../types';
   import type { CatalogIndex } from '../../lib/CatalogIndex';
-  import { gamePath, HOME_GAME_ID, raidPath } from '../../lib/routes';
+  import { gamePath, HOME_GAME_ID, raidEntryPath } from '../../lib/routes';
 
   // `game` / `raid` are the deepest valid parts of the requested URL, if any.
   // The page only links within a game: its own, or the home game while the game list is closed.
@@ -22,7 +22,7 @@
 
   <div class="not-found-actions">
     {#if raid}
-      <a class="button" href={raidPath(raid)}>Back to {raid.name}</a>
+      <a class="button" href={raidEntryPath(raid)}>Back to {raid.name}</a>
     {/if}
     {#if game}
       <a class="button {raid ? 'secondary' : ''}" href={gamePath(game.id)}>{raid ? `All ${game.name} raids` : `Back to ${game.name} raids`}</a>
@@ -73,7 +73,7 @@
   .status-page .not-found-actions .button {
     margin-top: 0;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .status-page.not-found {
       padding: 64px 16px;
     }

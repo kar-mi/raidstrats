@@ -30,7 +30,7 @@
     border-radius: 5px;
     background: #15241f60;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .reminders {
       padding: 20px;
     }

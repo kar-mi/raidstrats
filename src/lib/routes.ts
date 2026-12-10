@@ -14,6 +14,8 @@ export const gamePath = (gameId: string) => `/games/${gameId}`;
 export const gameIdFromPath = (pathname: string) => pathname.match(/^\/games\/([^/]+)/)?.[1];
 export const raidPath = (r: Raid) => `${gamePath(r.gameId)}/raids/${r.id}`;
 export const encounterPath = (r: Raid, e: Encounter) => `${raidPath(r)}/encounters/${e.id}`;
+/** Where a raid link goes: its first encounter. Raids have no page of their own; the encounter rail lists the rest. */
+export const raidEntryPath = (r: Raid) => encounterPath(r, r.encounters[0]);
 
 export interface Route { game?: Game; raid?: Raid; encounter?: Encounter; valid: boolean }
 

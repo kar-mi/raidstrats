@@ -39,9 +39,14 @@
   }
   .role-notes {
     display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(auto-fit,minmax(min(280px,100%),1fr));
     gap: 14px;
     margin: 24px 0;
+  }
+  .phase-summary,
+  .steps,
+  .phase-related {
+    max-width: var(--measure);
   }
   .phase-related {
     font-size: .875rem;
@@ -50,11 +55,6 @@
   .phase-summary {
     font-size: .9375rem;
     margin: 14px 0 6px;
-  }
-  @media (max-width: 760px) {
-    .role-notes {
-      grid-template-columns: 1fr;
-    }
   }
   .anim-actions {
     display: flex;

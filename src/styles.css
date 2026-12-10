@@ -8,6 +8,14 @@
   --line: #26313c;
   --muted: #95a3b1;
   --accent: #87ddc7;
+  /* Layout: desktop is the primary target; narrower screens fall back to one column below 900px. */
+  --page-max: 1760px;
+  --gutter: clamp(24px, 3vw, 56px);
+  --page-pad: max(var(--gutter), calc((100vw - var(--page-max)) / 2));
+  --rail-left: 260px;
+  --rail-right: 240px;
+  --measure: 760px;
+  --anim-max: 600px;
   color-scheme: dark;
 }
 * {
@@ -97,11 +105,8 @@ svg {
   border: 0;
 }
 .library,
-.raid-page,
 .encounter-page {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--page-pad);
 }
 .eyebrow {
   font-size: .75rem;
@@ -187,7 +192,7 @@ svg {
 }
 .raid-grid {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(auto-fill,minmax(min(420px,100%),1fr));
   gap: 24px;
 }
 .raid-card {
@@ -240,14 +245,25 @@ svg {
   letter-spacing: -.035em;
   margin-bottom: 12px;
 }
+.raid-card {
+  display: flex;
+  flex-direction: column;
+}
+.card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
 .card-content p {
   font-size: .875rem;
   line-height: 1.75;
-  min-height: 74px;
+}
+.card-content > p:last-of-type {
+  margin-bottom: 22px;
 }
 .card-bottom {
   border-top: 1px solid var(--line);
-  margin-top: 22px;
+  margin-top: auto; /* pin to the card bottom so cards in a row line up */
   padding-top: 18px;
   display: flex;
   justify-content: space-between;
@@ -305,7 +321,7 @@ footer {
   align-items: center;
   gap: 24px;
   border-top: 1px solid var(--line);
-  padding: 25px max(5%,calc((100vw - 1256px)/2));
+  padding: 25px var(--page-pad);
   font-size: .75rem;
   color: #708493;
 }
@@ -334,10 +350,6 @@ footer {
   font-size: 2.7rem;
   margin: 19px 0 13px;
 }
-.strategy-bar > span {
-  font-size: .75rem;
-  color: #8298a7;
-}
 .guide-content h2 {
   font-size: 1.6rem;
   margin: 10px 0 15px;
@@ -348,6 +360,12 @@ footer {
 }
 .overview > p {
   font-size: .9375rem;
+}
+/* Prose keeps a readable line length; grids, figures and animations use the full column. */
+.overview > p,
+.group-intro,
+.phase > p {
+  max-width: var(--measure);
 }
 .reminders h3 {
   color: #bce5d8;
@@ -509,34 +527,10 @@ footer {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-@media (min-width: 1500px) {
-  .card-art {
-    aspect-ratio: 2.05;
-  }
-}
-@media (max-width: 1050px) {
-  .hero-copy h1 {
-    font-size: 3rem;
-  }
-  .hero-stats > span + span {
-    padding-left: 14px;
-  }
-  .card-content p {
-    min-height: 100px;
-  }
-}
-@media (max-width: 760px) {
-  .library,
-  .raid-page,
-  .encounter-page {
-    padding-left: 22px;
-    padding-right: 22px;
-  }
+/* Narrow-screen fallback: one column, smaller headings. Desktop is the design target. */
+@media (max-width: 899px) {
   .hero-copy h1 {
     font-size: clamp(2.2rem,7vw,3rem);
-  }
-  .hero-stats > span:last-child {
-    display: none;
   }
   .hero-stats > span + span {
     padding-left: 16px;
@@ -544,48 +538,16 @@ footer {
   .section-heading {
     margin-top: 32px;
     align-items: start;
-  }
-  .section-heading p {
-    display: none;
-  }
-  .raid-grid {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-  .card-content p {
-    min-height: 0;
-  }
-  .card-content {
-    padding: 22px;
-  }
-  .card-art {
-    aspect-ratio: 2;
-  }
-  .library-note > svg {
-    display: none;
-  }
-  footer {
-    padding: 23px 22px;
-    gap: 17px;
-    flex-wrap: wrap;
+    flex-direction: column;
   }
   .guide-content > h1 {
     font-size: 2.2rem;
   }
-  .strategy-picker .select {
-    max-width: 100%;
+  .encounter-page {
+    padding-top: 24px;
   }
-  .phase-heading h2 {
-    font-size: 1.25rem;
-  }
-  .diagram figcaption > span {
-    display: none;
-  }
-  .resource-empty > svg {
-    display: none;
-  }
-  .eyebrow {
-    font-size: .625rem;
+  footer {
+    flex-wrap: wrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -603,19 +565,12 @@ footer {
   color: var(--accent);
   flex: none;
 }
-.raid-page,
 .encounter-page {
   padding-top: 40px;
 }
-@media (max-width: 760px) {
-  .raid-page,
-  .encounter-page {
-    padding-top: 24px;
-  }
-}
 .anim > svg {
   width: 100%;
-  max-width: 520px;
+  max-width: var(--anim-max);
   height: auto;
   aspect-ratio: 1;
   border-radius: 6px;
@@ -655,7 +610,7 @@ footer {
 .anim-figure > figcaption {
   align-items: center;
 }
-@media (max-width: 560px) {
+@media (max-width: 899px) {
   .anim-figure > figcaption {
     flex-wrap: wrap;
   }

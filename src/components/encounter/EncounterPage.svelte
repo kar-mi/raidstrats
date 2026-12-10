@@ -4,10 +4,13 @@
   import { EncounterMedia } from '../../lib/EncounterMedia.svelte';
   import { ScrollSpy } from '../../lib/ScrollSpy.svelte';
   import { StrategyView } from '../../lib/StrategyView';
-  import { encounterPath, raidPath } from '../../lib/routes';
+  import { encounterPath, gamePath } from '../../lib/routes';
   import { resolveTags } from '../../lib/tags';
   import AttackGrid from './AttackGrid.svelte';
+  import { MediaQuery } from 'svelte/reactivity';
+  import EncounterPager from './EncounterPager.svelte';
   import EncounterSidebar from './EncounterSidebar.svelte';
+  import EncounterToc from './EncounterToc.svelte';
   import FightTimeline from './FightTimeline.svelte';
   import MediaDialog from './MediaDialog.svelte';
   import Overview from './Overview.svelte';
@@ -28,6 +31,10 @@
   media.syncFromUrl(untrack(() => view)); // ?mechanic= deep link
   // The first tag group (e.g. Type) labels the raid in the eyebrow.
   const raidType = $derived(resolveTags(game, raid.tags)[0]?.tag.name);
+  // Desktop: the strategy picker and TOC get their own right rail. Narrower: both fold into the left rail / inline bar.
+  const wide = new MediaQuery('min-width: 1280px');
+  let leftRail = $state<HTMLElement>();
+  let rightScroll = $state<HTMLElement>();
 
   $effect(() => {
     const pop = () => { strategy = fromUrl(); media.syncFromUrl(new StrategyView(strategy)); };
@@ -48,14 +55,20 @@
 </script>
 
 <main id="main" class="encounter-page">
-  <div class="guide-layout">
-    <EncounterSidebar {raid} {encounter} {view} activeId={spy.active}/>
+  <div class="guide-layout" class:wide={wide.current}>
+    <aside class="guide-rail rail-left" bind:this={leftRail}>
+      <EncounterSidebar {raid} {encounter}/>
+      {#if !wide.current}<EncounterToc {view} activeId={spy.active} scroller={leftRail}/>{/if}
+    </aside>
 
     <article class="guide-content">
-      <div class="eyebrow">ENCOUNTER GUIDE <span class="eyebrow-divider">/</span> {raidType ?? raid.difficulty ?? 'Raid'}</div>
+      <div class="guide-top">
+        <div class="eyebrow">ENCOUNTER GUIDE <span class="eyebrow-divider">/</span> {raidType ?? raid.difficulty ?? 'Raid'}</div>
+        <EncounterPager {raid} {encounter} compact/>
+      </div>
       <h1>{encounter.name}</h1>
       <p class="encounter-subtitle">{encounter.subtitle}</p>
-      <StrategyBar {encounter} {game} {view} onselect={selectStrategy}/>
+      {#if !wide.current}<StrategyBar {encounter} {game} {view} onselect={selectStrategy}/>{/if}
 
       <Overview {strategy}/>
 
@@ -68,8 +81,18 @@
       {/if}
 
       <Resources {strategy}/>
-      <a class="back-library" href={raidPath(raid)}>Back to {raid.name}</a>
+      <EncounterPager {raid} {encounter}/>
+      <a class="back-library" href={gamePath(raid.gameId)}>Back to all raids</a>
     </article>
+
+    {#if wide.current}
+      <aside class="guide-rail rail-right" aria-label="Strategy">
+        <StrategyBar {encounter} {game} {view} onselect={selectStrategy} rail/>
+        <div class="rail-scroll" bind:this={rightScroll}>
+          <EncounterToc {view} activeId={spy.active} scroller={rightScroll}/>
+        </div>
+      </aside>
+    {/if}
   </div>
 
   <MediaDialog/>
@@ -78,16 +101,56 @@
 <style>
   .guide-layout {
     display: grid;
-    grid-template-columns: 245px minmax(0,1fr);
-    gap: 52px;
+    grid-template-columns: var(--rail-left) minmax(0,1fr);
+    gap: 48px;
     align-items: start;
   }
+  .guide-layout.wide {
+    grid-template-columns: var(--rail-left) minmax(0,1fr) var(--rail-right);
+  }
+  .guide-rail {
+    position: sticky;
+    top: 28px;
+    max-height: calc(100vh - 56px);
+    scrollbar-width: thin;
+    scrollbar-color: #2c3a46 transparent;
+  }
+  .rail-left {
+    padding-right: 23px;
+    border-right: 1px solid var(--line);
+    min-height: min(650px, calc(100vh - 56px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .rail-right {
+    display: flex;
+    flex-direction: column;
+    padding-left: 23px;
+    border-left: 1px solid var(--line);
+  }
+  .rail-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: inherit;
+    scrollbar-color: inherit;
+  }
   .guide-content {
-    max-width: 900px;
     padding: 8px 0 60px;
+  }
+  .guide-content > h1,
+  .encounter-subtitle {
+    max-width: var(--measure);
   }
   .encounter-subtitle {
     font-size: .9375rem;
+  }
+  .guide-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 32px;
   }
   .eyebrow-divider {
     color: #526779;
@@ -98,24 +161,31 @@
     color: var(--accent);
     margin-top: 35px;
   }
-  @media (max-width: 1050px) {
+  @media (max-width: 1100px) {
     .guide-layout {
-      grid-template-columns: 205px minmax(0,1fr);
-      gap: 30px;
+      grid-template-columns: 220px minmax(0,1fr);
+      gap: 32px;
     }
   }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .guide-layout {
       display: flex;
       flex-direction: column;
       gap: 22px;
     }
+    .rail-left {
+      position: static;
+      min-height: 0;
+      max-height: none;
+      overflow-y: visible;
+      padding: 0 0 16px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      width: 100%;
+    }
     .guide-content {
       width: 100%;
       padding-top: 0;
-    }
-    .guide-content > .eyebrow {
-      font-size: .625rem;
     }
   }
 </style>

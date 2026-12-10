@@ -13,19 +13,19 @@
 
 <style>
   .topbar {
-    height: 88px;
+    height: 64px;
     border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
-    gap: 70px;
-    padding: 0 max(5%,calc((100vw - 1320px)/2));
+    gap: 40px;
+    padding: 0 var(--page-pad);
     background: #0e141a;
   }
   .brand {
     display: flex;
     align-items: center;
     gap: 11px;
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     font-weight: 700;
     letter-spacing: -.055em;
     white-space: nowrap;
@@ -34,18 +34,7 @@
     font-weight: 400;
     color: #b6c3cd;
   }
-  @media (max-width: 1050px) {
-    .topbar {
-      gap: 35px;
-    }
-  }
-  @media (max-width: 760px) {
-    .topbar {
-      height: 72px;
-      padding: 0 22px;
-      gap: 20px;
-      justify-content: space-between;
-    }
+  @media (max-width: 899px) {
     .brand {
       font-size: 1.25rem;
     }

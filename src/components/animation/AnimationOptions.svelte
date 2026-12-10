@@ -31,7 +31,7 @@
 <style>
   .anim-options {
     width: 100%;
-    max-width: 520px;
+    max-width: var(--anim-max);
     display: flex;
     flex-wrap: wrap;
     gap: 8px 18px;
