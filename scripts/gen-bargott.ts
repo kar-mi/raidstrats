@@ -28,7 +28,7 @@ const TARGETS: AnimActor[] = PLAYERS.map((_, i) => ({ id: `target${i}`, kind: 'o
 const locked = (spots: Point[]) => Object.fromEntries(spots.map((p, i) => [`target${i}`, { ...p, hidden: true }]));
 /** Small red projectiles from the boss along every locked lane. They miss. */
 const strikes = (): AnimEffect[] => PLAYERS.map((_, i) => ({ kind: 'line', from: 'boss', to: `target${i}`, extend: true, castMs: 3000, result: 'miss', projectile: true }));
-const lanes = (spots: Point[]): AnimEffect[] => spots.map(to => ({ kind: 'lane', from: 'boss', to, width: 6, extend: true }));
+const lanes = (spots: Point[], width = 6): AnimEffect[] => spots.map(to => ({ kind: 'lane', from: 'boss', to, width, extend: true }));
 
 type Layout = Partial<Pick<MechanicAnimation, 'grid' | 'gridLines' | 'options'>>;
 const animation = (id: string, title: string, caption: string, extra: AnimActor[] = [], layout: Layout = {}): MechanicAnimation =>
@@ -156,7 +156,7 @@ function colors(): MechanicAnimation {
   const a = animation(
     'blatt-colors',
     'Color order: bait, dodge, collect',
-    'Eight shared puddles alternate violet and red. Everyone baits a line between two puddles, dodges the locked attacks, and collects the announced color before the arena-wide hit. Puddle positions are illustrative.',
+    'Sixteen small puddles alternate violet and red, almost touching. Everyone baits a line through the narrow gap between two puddles, sidesteps the locked attack, and collects the announced color before the arena-wide hit. Puddle positions are illustrative.',
     TARGETS,
     { options: [{ id: 'order', label: 'Spoken order', choices: [{ id: 'violet', label: 'Violet → red' }, { id: 'red', label: 'Red → violet' }] }] },
   );
@@ -164,25 +164,30 @@ function colors(): MechanicAnimation {
   /** The color that protects against hit `round` (0 or 1) for a spoken order. */
   const chosen = (order: string, round: number): Tone => ((order === 'violet') === (round === 0) ? 'dark' : 'red');
 
-  // Eight puddles at the cardinals and intercardinals; bait lanes run midway between them.
+  // Sixteen small puddles alternate violet and red around a ring, nearly touching; lanes run through the narrow gaps.
+  const COUNT = 16, STEP = 360 / COUNT, RING = 60, R = 10;
   const puddleColor = (k: number): Tone => (k % 2 === 0 ? 'dark' : 'red');
-  const puddleSpots = Array.from({ length: 8 }, (_, k) => polar(k * 45, 48));
-  const disks = (colors: Tone[]): AnimEffect[] => puddleSpots.flatMap((p, k) => (colors.includes(puddleColor(k)) ? [puddle(p, 13, puddleColor(k))] : []));
+  const puddleSpots = Array.from({ length: COUNT }, (_, k) => polar(k * STEP, RING));
+  const disks = (colors: Tone[]): AnimEffect[] => puddleSpots.flatMap((p, k) => (colors.includes(puddleColor(k)) ? [puddle(p, R, puddleColor(k))] : []));
   /** Before the first hit both colors are down; before the second only its color is left. */
   const disksFor = (order: string, round: number) => disks(round === 0 ? ['dark', 'red'] : [chosen(order, round)]);
-  // Players 1–8 each own a lane; 9 and 10 bait farther out on the lanes of 1 and 5.
-  const lane = (i: number) => (i < 8 ? i : (i - 8) * 4);
-  const outer = (i: number) => i >= 8;
-  const bait = PLAYERS.map((_, i) => polar(lane(i) * 45 + 22.5, outer(i) ? 64 : 34));
-  /** Toward whichever neighbouring puddle has the called color, approaching from the lane's side. */
-  const into = (i: number, color: Tone, r: number) => {
-    const l = lane(i), k = puddleColor(l) === color ? l : (l + 1) % 8;
-    return polar(k * 45 + (k === l ? 8 : -8), r);
+  // Each player baits in their own gap; these ten gaps reach every puddle of both colors.
+  const GAPS = [0, 1, 3, 4, 6, 8, 9, 11, 12, 14];
+  const bait = GAPS.map(g => polar(g * STEP + STEP / 2, RING));
+  /** Sideways from the gap toward whichever neighbouring puddle has the called color, `deg` degrees off the lane (negative is away). */
+  const into = (i: number, color: Tone, deg: number, r = RING) => {
+    const g = GAPS[i], toward = puddleColor(g) === color ? -1 : 1;
+    return polar(g * STEP + STEP / 2 + toward * deg, r);
   };
+  /**
+   * Dodge off the lane without touching a puddle. First round the ring is full, so step inward off it, angled toward the called color.
+   * Second round the other color is gone, so step sideways along the ring into the space it left.
+   */
+  const dodge = (i: number, color: Tone, round: number) => (round === 0 ? into(i, color, 6, RING - 16) : into(i, color, -5));
 
   add(a, {
     label: 'Listen',
-    caption: 'Read the spoken colors in order. Every bait lane sits between one violet and one red puddle; two or three players share each puddle.',
+    caption: 'Read the spoken colors in order. Each player stands in their own narrow gap between a violet and a red puddle.',
     actors: { boss: ORIGIN, ...positions(bait), ...locked(bait) },
     effects: disks(['dark', 'red']),
     cases: [
@@ -193,23 +198,25 @@ function colors(): MechanicAnimation {
   for (let i = 0; i < 2; i++) {
     add(a, {
       label: 'Bait lines between puddles',
-      caption: 'Everyone baits a line between two puddles. Players 9 and 10 stand farther out on the lanes of 1 and 5. These lanes lock before you dodge.',
+      caption: 'Stand right in the small gap between two puddles so your line runs between them. These lanes lock before you dodge.',
       actors: Object.fromEntries(bait.map((p, j) => [`p${j + 1}`, { ...p, color: null }])),
-      cases: perOrder(order => ({ effects: [...disksFor(order, i), ...lanes(bait)] })),
+      cases: perOrder(order => ({ effects: [...disksFor(order, i), ...lanes(bait, 2.5)] })),
     });
     add(a, {
       label: 'Dodge the line attacks',
-      caption: 'Step sideways toward the called color as small red projectiles travel from Blatt along the locked lanes. They miss the players and the puddles.',
+      caption: i === 0
+        ? 'The puddles leave no room to sidestep, so step inward off the ring, angled toward the called color, as small red projectiles travel from Blatt through the gaps. Do not touch a puddle yet.'
+        : 'The first color is gone, so there is room: sidestep along the ring into the empty space, away from the remaining puddle, as the projectiles travel through the gaps.',
       moveMs: 650,
       effects: strikes(),
-      cases: perOrder(order => ({ actors: positions(PLAYERS.map((_, j) => into(j, chosen(order, i), outer(j) ? 64 : 38))), effects: disksFor(order, i) })),
+      cases: perOrder(order => ({ actors: positions(PLAYERS.map((_, j) => dodge(j, chosen(order, i), i))), effects: disksFor(order, i) })),
     });
     add(a, {
       label: `Take color ${i + 1}`,
-      caption: 'Move into the announced puddle color before the arena-wide attack. Puddles are shared, so two or three players stand in each.',
+      caption: 'Move into the announced puddle color before the arena-wide attack. Every puddle is taken; two of each color are shared by neighbours.',
       moveMs: 600,
       cases: perOrder(order => ({
-        actors: Object.fromEntries(PLAYERS.map((p, j) => [p.id, { ...into(j, chosen(order, i), outer(j) ? 54 : 44), color: chosen(order, i) }])),
+        actors: Object.fromEntries(PLAYERS.map((p, j) => [p.id, { ...into(j, chosen(order, i), 8), color: chosen(order, i) }])),
         effects: disksFor(order, i),
       })),
     });
