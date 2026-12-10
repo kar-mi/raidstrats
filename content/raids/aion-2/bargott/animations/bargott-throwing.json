@@ -125,99 +125,201 @@
   "stops": [
     {
       "id": "1",
-      "label": "Bargott leaps north",
-      "caption": "Bargott leaves the arena, bombs spawn, and players are teleported away.",
+      "label": "Fighting in the middle",
+      "caption": "The party is spread around Bargott in the middle of the arena.",
       "actors": {
         "boss": {
           "x": 0,
-          "y": -156
+          "y": 0
         },
         "p1": {
-          "x": -104,
-          "y": 126.4
+          "x": 0,
+          "y": -56
         },
         "p2": {
-          "x": -32,
-          "y": 126.4
+          "x": 32.9,
+          "y": -45.3
         },
         "p3": {
-          "x": 40,
-          "y": 126.4
+          "x": 53.3,
+          "y": -17.3
         },
         "p4": {
-          "x": 104,
-          "y": 126.4
+          "x": 53.3,
+          "y": 17.3
         },
         "p5": {
-          "x": -104,
-          "y": 30.4
+          "x": 32.9,
+          "y": 45.3
         },
         "p6": {
-          "x": -40,
-          "y": 30.4
+          "x": 0,
+          "y": 56
         },
         "p7": {
-          "x": 40,
-          "y": 30.4
+          "x": -32.9,
+          "y": 45.3
         },
         "p8": {
-          "x": 104,
-          "y": 30.4
+          "x": -53.3,
+          "y": 17.3
         },
         "p9": {
-          "x": -96,
-          "y": -49.6
+          "x": -53.3,
+          "y": -17.3
         },
         "p10": {
-          "x": 96,
-          "y": -49.6
+          "x": -32.9,
+          "y": -45.3
         },
         "b0": {
           "x": -104,
-          "y": 104
+          "y": 104,
+          "hidden": true
         },
         "b1": {
           "x": -32,
-          "y": 104
+          "y": 104,
+          "hidden": true
         },
         "b2": {
           "x": 40,
-          "y": 104
+          "y": 104,
+          "hidden": true
         },
         "b3": {
           "x": 104,
-          "y": 104
+          "y": 104,
+          "hidden": true
         },
         "b4": {
           "x": -104,
-          "y": 8
+          "y": 8,
+          "hidden": true
         },
         "b5": {
           "x": -40,
-          "y": 8
+          "y": 8,
+          "hidden": true
         },
         "b6": {
           "x": 40,
-          "y": 8
+          "y": 8,
+          "hidden": true
         },
         "b7": {
           "x": 104,
-          "y": 8
+          "y": 8,
+          "hidden": true
         },
         "b8": {
           "x": -96,
-          "y": -72
+          "y": -72,
+          "hidden": true
         },
         "b9": {
           "x": 96,
-          "y": -72
+          "y": -72,
+          "hidden": true
         }
       }
     },
     {
       "id": "2",
-      "label": "Interact: pick up",
-      "caption": "All ten players approach a bomb and press interact to carry it.",
+      "label": "Bargott leaps north",
+      "caption": "Bargott leaves the arena and jumps north. Ten bombs spawn around the arena.",
+      "moveMs": 900,
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": -156
+        },
+        "b0": {
+          "hidden": false
+        },
+        "b1": {
+          "hidden": false
+        },
+        "b2": {
+          "hidden": false
+        },
+        "b3": {
+          "hidden": false
+        },
+        "b4": {
+          "hidden": false
+        },
+        "b5": {
+          "hidden": false
+        },
+        "b6": {
+          "hidden": false
+        },
+        "b7": {
+          "hidden": false
+        },
+        "b8": {
+          "hidden": false
+        },
+        "b9": {
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "3",
+      "label": "Teleported north",
+      "caption": "Everyone is teleported to the north end of the arena, away from the bombs.",
+      "moveMs": 0,
+      "holdMs": 1000,
+      "actors": {
+        "p1": {
+          "x": -11,
+          "y": -115.5
+        },
+        "p2": {
+          "x": -5.5,
+          "y": -115.5
+        },
+        "p3": {
+          "x": 0,
+          "y": -115.5
+        },
+        "p4": {
+          "x": 5.5,
+          "y": -115.5
+        },
+        "p5": {
+          "x": 11,
+          "y": -115.5
+        },
+        "p6": {
+          "x": -11,
+          "y": -108.5
+        },
+        "p7": {
+          "x": -5.5,
+          "y": -108.5
+        },
+        "p8": {
+          "x": 0,
+          "y": -108.5
+        },
+        "p9": {
+          "x": 5.5,
+          "y": -108.5
+        },
+        "p10": {
+          "x": 11,
+          "y": -108.5
+        }
+      }
+    },
+    {
+      "id": "4",
+      "label": "Walk to a bomb",
+      "caption": "Each player walks back south to a bomb and presses interact to pick it up.",
+      "moveMs": 1800,
       "actors": {
         "p1": {
           "x": -104,
@@ -302,7 +404,7 @@
       }
     },
     {
-      "id": "3",
+      "id": "5",
       "label": "Carry north",
       "caption": "Everyone carries their bomb north toward Bargott.",
       "actors": {
@@ -389,7 +491,7 @@
       }
     },
     {
-      "id": "4",
+      "id": "6",
       "label": "4/8 hits",
       "caption": "Players 1–4 press interact again and throw together. Each hit takes a chunk of Bargott’s HP bar.",
       "moveMs": 600,
@@ -452,7 +554,7 @@
       ]
     },
     {
-      "id": "5",
+      "id": "7",
       "label": "8/8 hits",
       "caption": "Players 5–8 throw the next four at the same time. Eight hits finish the mechanic.",
       "moveMs": 600,
@@ -515,14 +617,54 @@
       ]
     },
     {
-      "id": "6",
+      "id": "8",
       "label": "Bargott returns",
-      "caption": "With eight hits landed, the mechanic resolves and Bargott jumps back to the middle of the arena. Leftover bombs are cleared.",
+      "caption": "With eight hits landed, the mechanic resolves and Bargott jumps back to the middle of the arena. Leftover bombs are cleared and the party groups up north of center.",
       "moveMs": 1000,
       "actors": {
         "boss": {
           "x": 0,
           "y": 0
+        },
+        "p1": {
+          "x": -11,
+          "y": -67.5
+        },
+        "p2": {
+          "x": -5.5,
+          "y": -67.5
+        },
+        "p3": {
+          "x": 0,
+          "y": -67.5
+        },
+        "p4": {
+          "x": 5.5,
+          "y": -67.5
+        },
+        "p5": {
+          "x": 11,
+          "y": -67.5
+        },
+        "p6": {
+          "x": -11,
+          "y": -60.5
+        },
+        "p7": {
+          "x": -5.5,
+          "y": -60.5
+        },
+        "p8": {
+          "x": 0,
+          "y": -60.5
+        },
+        "p9": {
+          "x": 5.5,
+          "y": -60.5
+        },
+        "p10": {
+          "x": 11,
+          "y": -60.5
         },
         "b8": {
           "hidden": true

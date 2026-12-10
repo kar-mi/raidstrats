@@ -79,7 +79,7 @@
           "summary": "This happens once: everyone picks up a bomb and carries it north; eight throws at Bargott finish the mechanic.",
           "steps": [
             "Bargott leaves the main arena and jumps north. Bombs spawn around the arena and players are teleported away.",
-            "All ten players move to a bomb and press interact to pick it up.",
+            "All ten players walk back to a bomb and press interact to pick it up.",
             "Everyone carries their bomb north. Press interact again to throw it at Bargott; throws don't need to wait for each other, so groups of four can throw at the same time.",
             "Each hit takes a chunk of his HP bar; eight hits finish the mechanic. Leftover bombs are cleared.",
             "Once the mechanic resolves, Bargott jumps back to the middle of the arena."

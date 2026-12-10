@@ -442,13 +442,27 @@ function throwing(): MechanicAnimation {
     SQUARE,
   );
   add(a, {
-    label: 'Bargott leaps north',
-    caption: 'Bargott leaves the arena, bombs spawn, and players are teleported away.',
-    actors: { boss: north, ...positions(spots.map(p => pt(p.x, p.y + 22.4))), ...Object.fromEntries(spots.map((p, i) => [`b${i}`, p])) },
+    label: 'Fighting in the middle',
+    caption: 'The party is spread around Bargott in the middle of the arena.',
+    actors: { boss: ORIGIN, ...spread(56), ...Object.fromEntries(spots.map((p, i) => [`b${i}`, { ...p, hidden: true }])) },
   });
   add(a, {
-    label: 'Interact: pick up',
-    caption: 'All ten players approach a bomb and press interact to carry it.',
+    label: 'Bargott leaps north',
+    caption: 'Bargott leaves the arena and jumps north. Ten bombs spawn around the arena.',
+    moveMs: 900,
+    actors: { boss: north, ...Object.fromEntries(spots.map((_, i) => [`b${i}`, { hidden: false }])) },
+  });
+  add(a, {
+    label: 'Teleported north',
+    caption: 'Everyone is teleported to the north end of the arena, away from the bombs.',
+    moveMs: 0,
+    holdMs: 1000,
+    actors: cluster(pt(0, -112)),
+  });
+  add(a, {
+    label: 'Walk to a bomb',
+    caption: 'Each player walks back south to a bomb and presses interact to pick it up.',
+    moveMs: 1800,
     actors: { ...positions(spots), ...Object.fromEntries(spots.map((p, i) => [`b${i}`, carry(p)])) },
   });
   add(a, {
@@ -467,9 +481,9 @@ function throwing(): MechanicAnimation {
   }));
   add(a, {
     label: 'Bargott returns',
-    caption: 'With eight hits landed, the mechanic resolves and Bargott jumps back to the middle of the arena. Leftover bombs are cleared.',
+    caption: 'With eight hits landed, the mechanic resolves and Bargott jumps back to the middle of the arena. Leftover bombs are cleared and the party groups up north of center.',
     moveMs: 1000,
-    actors: { boss: ORIGIN, b8: { hidden: true }, b9: { hidden: true } },
+    actors: { boss: ORIGIN, ...cluster(pt(0, -64)), b8: { hidden: true }, b9: { hidden: true } },
   });
   return a;
 }
