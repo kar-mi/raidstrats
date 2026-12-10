@@ -1,14 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import { loadCatalog } from '../src/content/ContentLoader';
 import { FrameResolver, type Choices } from '../src/lib/animation/FrameResolver';
 import type { Point, PuddleEffect } from '../src/types';
+import { animation, dist as gap, PLAYERS } from './helpers';
 
-const catalog = await loadCatalog();
-const raid = catalog.raids.find(r => r.id === 'deus-research-base')!;
-const animation = (id: string) => raid.encounters.flatMap(e => e.strategies).flatMap(s => s.phases).flatMap(p => p.animations ?? []).find(a => a.id === id)!;
-const frames = (id: string, choices: Choices = {}) => { const r = new FrameResolver(animation(id)); return r.frames(choices).map(f => ({ ...f, title: r.title(f) })); };
-const PLAYERS = ['tank', 'healer', 'melee', 'range1', 'range2'];
-const gap = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+const frames = (id: string, choices: Choices = {}) => { const r = new FrameResolver(animation('deus-research-base', id)); return r.frames(choices).map(f => ({ ...f, title: r.title(f) })); };
 
 describe('Deus Research Base', () => {
   const tethered: [string, string[]][] = [['all', PLAYERS.slice(1)], ['melee', ['melee']]];

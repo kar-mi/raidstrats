@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import type { BeamEffect, Point } from '../../../types';
-  import type { Moment } from '../../../lib/animation/Timeline';
+  import type { Moment } from '../../../lib/animation/FrameTimeline';
   import { bearing, sectorPath } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 

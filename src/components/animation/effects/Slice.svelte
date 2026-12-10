@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import type { Point, SliceEffect } from '../../../types';
-  import type { Moment } from '../../../lib/animation/Timeline';
+  import type { Moment } from '../../../lib/animation/FrameTimeline';
   import { sectorPath } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 

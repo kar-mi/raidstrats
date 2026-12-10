@@ -1,4 +1,4 @@
-import type { EffectKind } from '../../types';
+import { BAND_TONES, CONE_STAGES, CONE_TONES, DONUT_TONES, type EffectKind, LIGHTNING_HITS, LINE_RESULTS, PLAYER_COLORS, PUDDLE_TONES, RING_TONES, TILE_TONES } from '../../types';
 import { Grid } from '../../lib/animation/Grid';
 import type { Obj, Validator } from '../Validator';
 
@@ -13,12 +13,12 @@ export class EffectValidator {
       this.actor(e.to, `${p}.to`);
       this.v.optionalDuration(e.castMs, `${p}.castMs`);
       this.v.optionalBoolean(e.extend, `${p}.extend`);
-      if (e.result !== undefined) this.v.oneOf(e.result, ['hit', 'miss'], `${p}.result`, 'expected hit or miss');
+      if (e.result !== undefined) this.v.oneOf(e.result, LINE_RESULTS, `${p}.result`);
     },
     puddle: (e, p) => {
       this.target(e.at, `${p}.at`);
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
-      if (e.tone !== undefined) this.v.oneOf(e.tone, ['bait', 'safe', 'yellow', 'white', 'dark', 'aura'], `${p}.tone`, 'expected bait, safe, yellow, white, dark or aura');
+      if (e.tone !== undefined) this.v.oneOf(e.tone, PUDDLE_TONES, `${p}.tone`);
       this.v.optionalBoolean(e.steady, `${p}.steady`);
     },
     arrow: (e, p) => {
@@ -28,20 +28,20 @@ export class EffectValidator {
     tiles: (e, p) => {
       const grid = this.arena.grid;
       if (grid === undefined) return this.v.fail(`${p}.kind`, 'tiles need a grid arena');
-      this.v.oneOf(e.tone, ['miss', 'bait', 'safe'], `${p}.tone`, 'expected miss, bait or safe');
+      this.v.oneOf(e.tone, TILE_TONES, `${p}.tone`);
       this.v.list(e.cells, `${p}.cells`, true).forEach((cell, i) => {
         if (typeof cell !== 'string' || !new Grid(grid).cellCenter(cell)) this.v.fail(`${p}.cells[${i}]`, 'expected a cell on the grid, like A1');
       });
     },
     orb: (e, p) => {
       this.target(e.at, `${p}.at`);
-      if (e.color !== undefined) this.v.oneOf(e.color, ['red', 'blue', 'white', 'dark'], `${p}.color`, 'expected red, blue, white or dark');
+      if (e.color !== undefined) this.v.oneOf(e.color, PLAYER_COLORS, `${p}.color`);
       this.v.optionalBoolean(e.eye, `${p}.eye`);
       if (e.order !== undefined) this.v.integer(e.order, `${p}.order`, 1, 9);
     },
     band: (e, p) => {
       this.band(e, p);
-      if (e.tone !== undefined) this.v.oneOf(e.tone, ['red', 'purple'], `${p}.tone`, 'expected red or purple');
+      if (e.tone !== undefined) this.v.oneOf(e.tone, BAND_TONES, `${p}.tone`);
       this.v.optionalBoolean(e.steady, `${p}.steady`);
     },
     lane: (e, p) => {
@@ -52,7 +52,7 @@ export class EffectValidator {
     },
     lightning: (e, p) => {
       this.band(e, p);
-      this.v.oneOf(e.hit, ['line', 'outside'], `${p}.hit`, 'expected line or outside');
+      this.v.oneOf(e.hit, LIGHTNING_HITS, `${p}.hit`);
       this.v.optionalDuration(e.chargeMs, `${p}.chargeMs`);
     },
     ring: (e, p) => {
@@ -80,7 +80,7 @@ export class EffectValidator {
       const inner = this.v.positive(e.inner, `${p}.inner`);
       if (e.outer !== undefined && this.v.number(e.outer, `${p}.outer`) <= inner) this.v.fail(`${p}.outer`, 'expected more than inner');
       if (e.at !== undefined) this.point(e.at, `${p}.at`);
-      if (e.tone !== undefined) this.v.oneOf(e.tone, ['purple', 'yellow'], `${p}.tone`, 'expected purple or yellow');
+      if (e.tone !== undefined) this.v.oneOf(e.tone, DONUT_TONES, `${p}.tone`);
     },
     tornado: (e, p) => {
       this.point(e.from, `${p}.from`);
@@ -90,8 +90,8 @@ export class EffectValidator {
     cone: (e, p) => {
       this.target(e.from, `${p}.from`);
       this.target(e.to, `${p}.to`);
-      this.v.oneOf(e.stage, ['telegraph', 'strike', 'follow'], `${p}.stage`, 'expected telegraph, strike or follow');
-      if (e.tone !== undefined) this.v.oneOf(e.tone, ['red', 'yellow'], `${p}.tone`, 'expected red or yellow');
+      this.v.oneOf(e.stage, CONE_STAGES, `${p}.stage`);
+      if (e.tone !== undefined) this.v.oneOf(e.tone, CONE_TONES, `${p}.tone`);
       if (e.angle !== undefined && this.v.positive(e.angle, `${p}.angle`) > 360) this.v.fail(`${p}.angle`, 'expected at most 360');
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
       if (e.fill !== undefined) {
@@ -129,7 +129,7 @@ export class EffectValidator {
   }
 
   private purple(value: unknown, path: string): void {
-    if (value !== undefined) this.v.oneOf(value, ['purple'], path, 'expected purple');
+    if (value !== undefined) this.v.oneOf(value, RING_TONES, path);
   }
 
   private point(value: unknown, path: string): void {

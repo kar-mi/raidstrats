@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import type { ConeEffect, Point } from '../../../types';
-  import type { Moment } from '../../../lib/animation/Timeline';
+  import type { Moment } from '../../../lib/animation/FrameTimeline';
   import { conePath, lineEnd } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 

@@ -3,8 +3,10 @@ import type { CatalogIndex } from './CatalogIndex';
 
 /** The game the site's root (`/` and `/games`) sends visitors to, while the game list is closed. */
 export const HOME_GAME_ID = 'aion-2';
-/** Where Bun serves the app's HTML in development; the server reads it from here to answer page requests. */
-export const DEV_APP_PATH = '/_app';
+/** The catalog JSON the app loads: written by `bun run build`, served live by the dev server. */
+export const LIBRARY_PATH = '/library.json';
+/** Paths that send visitors to the home game while the game list is closed. */
+export const isHomeRedirect = (pathname: string) => /^\/(games\/?)?$/.test(pathname);
 
 /** A game's home page. The one place to change when each game moves to its own subdomain. */
 export const gamePath = (gameId: string) => `/games/${gameId}`;

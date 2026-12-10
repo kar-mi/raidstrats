@@ -1,12 +1,10 @@
 import { describe, expect, test } from 'bun:test';
-import { loadCatalog } from '../src/content/ContentLoader';
 import { FrameResolver } from '../src/lib/animation/FrameResolver';
 import type { Point } from '../src/types';
+import { animation as raidAnimation, PLAYERS } from './helpers';
 
-const catalog = await loadCatalog();
-const raid = catalog.raids.find(r => r.id === 'shattered-arkanis')!;
-const animation = (id: string) => raid.encounters.flatMap(e => e.strategies).flatMap(s => s.phases).flatMap(p => p.animations ?? []).find(a => a.id === id)!;
-const PLAYERS = ['tank', 'healer', 'melee', 'range1', 'range2'];
+const animation = (id: string) => raidAnimation('shattered-arkanis', id);
+/** Distance from `p` to the segment `a`–`b`. */
 const dist = (p: Point, a: Point, b: Point) => {
   const len2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2 || 1;
   const t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / len2));

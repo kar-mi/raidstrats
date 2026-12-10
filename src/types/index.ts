@@ -1,3 +1,2 @@
-export type * from './animation';
-export type * from './catalog';
-export type * from './api';
+export * from './animation';
+export * from './catalog';

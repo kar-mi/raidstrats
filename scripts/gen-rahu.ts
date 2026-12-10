@@ -1,46 +1,17 @@
 /** Generates the rahu-*.json files in content/raids/aion-2/ludra/animations. Run: bun scripts/gen-rahu.ts */
-import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { contentDir } from '../src/paths';
 import type { ActorState, AnimActor, AnimCast, AnimEffect, AnimStop, MechanicAnimation, Point } from '../src/types';
-
-const pt = (x: number, y: number): Point => ({ x, y });
-const r1 = (v: number) => Math.round(v * 10) / 10 + 0;
-/** The point `len` away from `from` along compass bearing `deg` (0 north, 90 east). */
-const toward = (from: Point, deg: number, len: number): Point => {
-  const t = (deg * Math.PI) / 180;
-  return pt(r1(from.x + Math.sin(t) * len), r1(from.y - Math.cos(t) * len));
-};
-/** A point at compass bearing `deg`, `r` from the arena centre. */
-const polar = (deg: number, r: number): Point => toward(pt(0, 0), deg, r);
+import { bearingTo, offset, place, PLAYER_IDS as ids, PLAYERS, polar, pt, r1, saveAnimations } from './lib/anim';
 
 const RAHU: AnimActor = { id: 'rahu', kind: 'boss', label: 'Rahu', small: true };
-const PLAYERS: AnimActor[] = [
-  { id: 'tank', kind: 'player', label: 'T', role: 'tank' },
-  { id: 'healer', kind: 'player', label: 'H', role: 'healer' },
-  { id: 'melee', kind: 'player', label: 'M', role: 'dps' },
-  { id: 'range1', kind: 'player', label: 'R1', role: 'dps' },
-  { id: 'range2', kind: 'player', label: 'R2', role: 'dps' },
-];
-const ids = PLAYERS.map(p => p.id);
 type Spots = [number, number][];
-/** Positions in the order tank, healer, melee, range1, range2. */
-const place = (spots: Spots): Record<string, ActorState> => Object.fromEntries(ids.map((id, i) => [id, pt(...spots[i])]));
 const atSpots = (spots: Spots): Point[] => spots.map(([x, y]) => pt(x, y));
 
-function save(a: MechanicAnimation): void {
-  writeFileSync(resolve(contentDir, `raids/aion-2/ludra/animations/${a.id}.json`), `${JSON.stringify(a, null, 2)}\n`);
-}
-
 /** Positions `d` from `from` at each compass bearing in `degs`. */
-const around = (from: Point, degs: number[], d: number): Spots => degs.map(deg => { const p = toward(from, deg, d); return [p.x, p.y]; });
+const around = (from: Point, degs: number[], d: number): Spots => degs.map(deg => { const p = offset(from, deg, d); return [p.x, p.y]; });
 /** Purple donuts under each player, then the purple rings that expand from them. */
 const RING_DONUT = { inner: 14, outer: 18 };
 const donutsAt = (spots: Spots): AnimEffect[] => atSpots(spots).map(at => ({ kind: 'donut', at, ...RING_DONUT, tone: 'purple' }));
 const ringsAt = (spots: Spots, r: number, durMs: number): AnimEffect[] => atSpots(spots).map(at => ({ kind: 'ring', at, r, durMs, tone: 'purple' }));
-
-/** Compass bearing from one point to another (0 north, 90 east). */
-const bearingTo = (from: Point, to: Point) => Math.round((Math.atan2(to.x - from.x, from.y - to.y) * 180) / Math.PI + 360) % 360;
 
 /** How wide the eye line is, in degrees. */
 const LINE = 20;
@@ -203,7 +174,7 @@ function arenaSplit(): MechanicAnimation {
   // The tank holds Rahu in the top right of the north area, as far right as still leaves room all around him.
   // The tank stands south-west of him looking out, so his back is to the wall and his attacks point into the open.
   const R = pt(16, -70);
-  const cross = (degs: number[]): AnimEffect[] => degs.map(d => ({ kind: 'band', from: R, to: toward(R, d, 40), width: 16 }));
+  const cross = (degs: number[]): AnimEffect[] => degs.map(d => ({ kind: 'band', from: R, to: offset(R, d, 40), width: 16 }));
   /** Each player's three puddles, packed into the top-left corner. They stay for the whole split. */
   const PUDDLES: Spots[] = [
     [[-16, -62], [-24, -70], [-24, -54], [-24, -78], [-16, -86]],
@@ -215,7 +186,7 @@ function arenaSplit(): MechanicAnimation {
     atSpots(spots).map(at => ({ kind: 'puddle', at, r: PUDDLE_R, ...(steady || i < n - 1 ? { steady: true } : {}) })));
   // While the tank drops its puddles, Rahu follows it towards the corner.
   const chase = pt(4, -66);
-  const tankBack = toward(R, 225, 20);
+  const tankBack = offset(R, 225, 20);
   const FACING = 225;
   /** The line cleave ends inside the far (north-west to south-east) strip. */
   const LINE_CLEAVE = 66;
@@ -284,7 +255,7 @@ function arenaSplit(): MechanicAnimation {
       stop({
         id: '11', label: '5. Line cleave', moveMs: 400,
         caption: 'The last slash is a line through the tank. The tank stays put, so the line runs into the far purple strip and Rahu keeps his back to the wall. The party stays off the line.',
-        effects: [{ kind: 'band', from: R, to: toward(R, FACING, LINE_CLEAVE), width: 14, tone: 'red' }],
+        effects: [{ kind: 'band', from: R, to: offset(R, FACING, LINE_CLEAVE), width: 14, tone: 'red' }],
       }),
       stop({
         id: '12', label: '6. Lasers', moveMs: 1600,
@@ -321,4 +292,4 @@ function arenaSplit(): MechanicAnimation {
   };
 }
 
-for (const a of [eye(), donutRings(), wheel(), arenaSplit()]) save(a);
+saveAnimations('aion-2/ludra', eye(), donutRings(), wheel(), arenaSplit());

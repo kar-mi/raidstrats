@@ -1,8 +1,6 @@
+import { ACTOR_KINDS, PLAYER_COLORS, ROLES } from '../../types';
 import type { Obj, Validator } from '../Validator';
 import { EffectValidator } from './EffectValidator';
-
-const ACTOR_KINDS = ['boss', 'player', 'add', 'crystal', 'orb', 'blade', 'spear'] as const;
-const ROLES = ['tank', 'healer', 'dps'] as const;
 
 export class AnimationValidator {
   constructor(private readonly v: Validator) {}
@@ -55,8 +53,8 @@ export class AnimationValidator {
     actors.forEach((actor, i) => {
       const p = `${path}[${i}]`;
       this.v.text(actor.label, `${p}.label`);
-      this.v.oneOf(actor.kind, ACTOR_KINDS, `${p}.kind`, 'expected boss, player, add, crystal, orb, blade or spear');
-      if (actor.role !== undefined) this.v.oneOf(actor.role, ROLES, `${p}.role`, 'expected tank, healer or dps');
+      this.v.oneOf(actor.kind, ACTOR_KINDS, `${p}.kind`);
+      if (actor.role !== undefined) this.v.oneOf(actor.role, ROLES, `${p}.role`);
       this.v.optionalBoolean(actor.small, `${p}.small`);
       this.v.optionalBoolean(actor.large, `${p}.large`);
     });
@@ -135,7 +133,7 @@ class StopValidator {
       for (const flag of ['hidden', 'dead', 'cracked', 'invuln']) this.v.optionalBoolean(s[flag], `${p}.${flag}`);
       if (s.facing !== undefined && s.facing !== null) this.v.number(s.facing, `${p}.facing`);
       if (s.marker !== undefined && s.marker !== null && s.marker !== 'eye') this.v.fail(`${p}.marker`, 'expected eye or null');
-      if (s.color !== undefined && s.color !== null) this.v.oneOf(s.color, ['red', 'blue', 'white', 'dark'], `${p}.color`, 'expected red, blue, white, dark or null');
+      if (s.color !== undefined && s.color !== null) this.v.oneOf(s.color, PLAYER_COLORS, `${p}.color`);
     }
   }
 }

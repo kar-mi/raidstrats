@@ -1,5 +1,7 @@
 import type { MechanicAnimation } from './animation';
 
+export const RAID_STATUSES = ['draft', 'published'] as const;
+
 export interface Tag { id: string; name: string }
 export interface TagGroup { id: string; name: string; tags: Tag[] }
 export interface Game { id: string; name: string; tagline?: string; tagGroups?: TagGroup[] }
@@ -60,7 +62,7 @@ export interface Raid {
   description: string;
   image?: string;
   difficulty?: string;
-  status: 'draft' | 'published';
+  status: typeof RAID_STATUSES[number];
   /** First publish date, YYYY-MM-DD. Required once published. */
   published?: string;
   tags?: string[];

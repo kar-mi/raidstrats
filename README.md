@@ -1,6 +1,6 @@
 # RaidStrats
 
-A local-first raid strategy library built with Svelte 5, TypeScript, and a Bun backend. Aion 2 is the initial game; the content model supports more games without changing the UI.
+A static raid strategy library built with Svelte 5, TypeScript, and Bun. Aion 2 is the initial game; the content model supports more games without changing the UI.
 
 ## Run locally
 
@@ -11,17 +11,23 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open http://localhost:3000. The server binds to localhost by default. Set `PORT` or `HOST` to change the listener. Restart after editing JSON content. Frontend edits use Bun's hot reload. Svelte components live in `src/components/` and are compiled by `bun-plugin-svelte`, registered in `bunfig.toml` for the dev server and in `scripts/build.ts` for production builds.
+Open http://localhost:3000. The server binds to localhost by default. Set `PORT` or `HOST` to change the listener. Restart after editing JSON content. Frontend edits use Bun's hot reload. Svelte components live in `src/components/` and are compiled by `bun-plugin-svelte`, registered in `bunfig.toml` for the dev server and in `scripts/build.ts` for the static build.
 
 ```sh
-bun run validate
-bun run typecheck
-bun test
-bun run build
-bun start
+bun run check     # validate + typecheck + tests (what CI runs)
+bun run build     # static site in dist/
+bun run preview   # serve dist/ locally, as a static host would
 ```
 
-The production build writes frontend assets to `dist/`. The Bun server serves them alongside the API and local images. Keep `content/`, `public/`, `src/`, dependencies, and `dist/` together; this is not a standalone static deployment.
+## Deploy
+
+`bun run build` validates the content and writes a fully static site to `dist/`: the bundled app, `public/` (images and icons), `library.json` (the published catalog; drafts are left out), and a `_redirects` file that sends `/` and `/games` to the home game. Upload `dist/` to any static host. No server process is needed.
+
+- **Cloudflare Pages** (recommended: free, unlimited bandwidth): build command `bun run build`, output directory `dist`. It serves `index.html` for unknown paths and reads `_redirects`.
+- **Netlify**: same settings. Also add `/* /index.html 200` to `_redirects` so deep links load the app.
+- **GitHub Pages**: copy `dist/index.html` to `dist/404.html` so deep links load the app. The app redirects `/` itself.
+
+The app decides which pages exist, so unknown URLs return status 200 and render the app's not-found page.
 
 ## Author a guide
 
@@ -32,8 +38,8 @@ The production build writes frontend assets to `dist/`. The Bun server serves th
    - `animations/<id>.json`: one file per mechanic animation. A phase lists the animations it shows by id, for example `"animations": ["bingo-1-movement"]`. Each animation's `id` must match its file name, and every file must be used.
 3. Change the raid `id`, `gameId`, name, description, and encounters. IDs use lowercase letters, numbers, and hyphens. Raid IDs are unique within a game; encounter IDs within a raid; strategy IDs within an encounter; phase IDs within a strategy.
 4. Store images in `public/assets/` and reference them as `/assets/filename.svg` (PNG, JPEG, and WebP also work). Add descriptive alternative text and a caption to every diagram.
-5. Write reviewed strategies. Set the raid's `status` to `"draft"` while it is in progress: drafts show in development with a Draft badge but are left out of production (`bun start`), where their pages and API routes return 404. Set `"status": "published"` along with a `published` date in `YYYY-MM-DD` format when the guide goes live. Update each strategy's `updated` date in `YYYY-MM-DD` format when you change it.
-6. Run `bun run validate`, then restart development or rebuild and restart production. Invalid files report their filename and field path.
+5. Write reviewed strategies. Set the raid's `status` to `"draft"` while it is in progress: drafts show in development with a Draft badge but are left out of the production build (`bun run build`), where their pages show as not found. Set `"status": "published"` along with a `published` date in `YYYY-MM-DD` format when the guide goes live. Update each strategy's `updated` date in `YYYY-MM-DD` format when you change it.
+6. Run `bun run validate`, then restart development, or rebuild and redeploy `dist/`. Invalid files report their filename and field path.
 
 ### Tags and filtering
 
@@ -73,26 +79,24 @@ Replace these placeholder URLs before publishing. `phaseId` is optional and must
 
 ## Code layout
 
-- `src/types/`: content and API types.
+- `src/types/`: content types. String enums such as effect tones are `as const` lists that the validators check against too.
 - `src/content/`: `ContentLoader` reads raid folders, and `CatalogValidator`, using the classes in `validators/`, checks them.
-- `src/server/`: `main.ts` starts Bun. `Site` sends each request to `ApiRouter`, a static file, or the app's HTML.
+- `src/server/main.ts`: the local server only. In development it serves the app with hot reload, `/library.json` built live from `content/` (drafts included), and `/assets/`. With `--dist` (`bun run preview`) it serves the static build.
 - `src/fs.ts`: `SafeDirectory` (paths that can't escape a folder) and the JSON/glob helpers the loader uses.
-- `src/lib/`: logic shared by the server and the app, such as routes, tags, formatting, `CatalogIndex`, and `StrategyView`. `EncounterMedia` is the encounter page's shared state (enlarged media, animation positions and choices), provided to its components through Svelte context; it mirrors an enlarged animation in the URL as `?mechanic=<id>&variation=<option>.<choice>,…` (non-default choices only). The enlarged dialog's link button copies that URL; an inline animation's copies the page URL with `#animation-<id>`. In `lib/animation/`, `FrameResolver` turns an animation into frames, `FrameTimeline` times each frame, and `AnimationPlayer` plays them.
-- `scripts/`: `build`, `validate`, and generators for animation JSON: `gen-zikel-lines.ts` (Zikel lines), `gen-ketu.ts` (Ketu) `gen-rahu.ts` (Rahu, except Feeding Time) `gen-arkanis.ts` (Shattered Arkanis) and `gen-deus.ts` (Deus Research Base). Edit the generator and rerun it rather than editing its JSON files by hand.
-- `docs/`: raw strategy notes.
+- `src/lib/`: logic shared by the build and the app, such as routes, tags, formatting, `CatalogIndex`, and `StrategyView`. `EncounterMedia` is the encounter page's shared state (enlarged media, animation positions and choices), provided to its components through Svelte context; it mirrors an enlarged animation in the URL as `?mechanic=<id>&variation=<option>.<choice>,…` (non-default choices only). The enlarged dialog's link button copies that URL; an inline animation's copies the page URL with `#animation-<id>`. In `lib/animation/`, `FrameResolver` turns an animation into frames, `FrameTimeline` times each frame, and `AnimationPlayer` plays them.
+- `scripts/`: `build`, `validate`, and generators for animation JSON: `gen-ketu.ts` (Ketu), `gen-rahu.ts` (Rahu, except Feeding Time), `gen-colors-variations.ts` (Ludra colors), `gen-arkanis.ts` (Shattered Arkanis), `gen-deus.ts` (Deus Research Base) and `gen-zikel-lines.ts` (Zikel lines, normal and hard mode). They share helpers in `scripts/lib/anim.ts`. Edit the generator and rerun it (`bun run gen` runs them all) rather than editing its JSON files by hand.
+- `tests/`: `bun test` suites; `helpers.ts` holds the shared catalog fixture and geometry.
+- `notes/`: raw strategy notes.
 - `src/components/`: `app/`, `library/`, `encounter/`, `animation/`, and shared `ui/` components. Each component has its own scoped styles. `src/styles.css` holds the theme, the reset, and classes shared across components.
 
-## Routes and API
+## Routes
 
-- `/` — game selection landing page. Return here to switch games.
+- `/` and `/games` — redirect to the home game (`HOME_GAME_ID` in `src/lib/routes.ts`) while the game list is closed.
 - `/games/:game` — searchable raid library for one game, with no game dropdown.
 - `/games/:game/raids/:raid` — raid overview.
 - `/games/:game/raids/:raid/encounters/:encounter` — encounter; `?strategy=<id>` selects a strategy; `#phase-<id>` links to a phase.
-- `GET /api/library` — full catalog (`games`, `raids`).
-- `GET /api/games/:game/raids/:raid` — one raid.
-- `GET /api/games/:game/raids/:raid/encounters/:encounter` — one encounter.
-- `GET /api/health` — local health check.
+- `/library.json` — the full catalog (`games`, `raids`) the app loads.
 
-Unknown API paths return `404` with `{ "error": { "code": "NOT_FOUND", "message": "..." } }`. Writes return `405`. Unknown strategy query values fall back to the first strategy. Missing optional media produces a text-only layout.
+Unknown strategy query values fall back to the first strategy. Missing optional media produces a text-only layout.
 
-Production hosting, inline third-party board embeds, authentication, editing, and collaboration are deferred.
+Inline third-party board embeds, authentication, editing, and collaboration are deferred.

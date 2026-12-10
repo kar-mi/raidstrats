@@ -1,25 +1,9 @@
 /** Generates the ketu-*.json files in content/raids/aion-2/ludra/animations. Run: bun scripts/gen-ketu.ts */
-import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { contentDir } from '../src/paths';
 import type { ActorState, AnimActor, AnimCase, AnimEffect, AnimOption, AnimStop, MechanicAnimation, PlayerColor, Point } from '../src/types';
-
-const pt = (x: number, y: number): Point => ({ x, y });
-const r1 = (v: number) => Math.round(v * 10) / 10 + 0;
-const bearing = (from: Point, to: Point) => Math.round((Math.atan2(to.x - from.x, from.y - to.y) * 180) / Math.PI + 360) % 360;
+import { bearingTo as bearing, place, PLAYER_IDS as ids, PLAYERS, pt, r1, saveAnimations } from './lib/anim';
 
 const KETU: AnimActor = { id: 'ketu', kind: 'boss', label: 'Ketu', small: true };
-const PLAYERS: AnimActor[] = [
-  { id: 'tank', kind: 'player', label: 'T', role: 'tank' },
-  { id: 'healer', kind: 'player', label: 'H', role: 'healer' },
-  { id: 'melee', kind: 'player', label: 'M', role: 'dps' },
-  { id: 'range1', kind: 'player', label: 'R1', role: 'dps' },
-  { id: 'range2', kind: 'player', label: 'R2', role: 'dps' },
-];
-const ids = PLAYERS.map(p => p.id);
 type Spots = [number, number][];
-/** Positions in the order tank, healer, melee, range1, range2. */
-const place = (spots: Spots): Record<string, ActorState> => Object.fromEntries(ids.map((id, i) => [id, pt(...spots[i])]));
 const each = (state: ActorState): Record<string, ActorState> => Object.fromEntries(ids.map(id => [id, { ...state }]));
 /** The first choice is the default. */
 const colorOption = (id: string, label: string, first: PlayerColor): AnimOption => {
@@ -43,10 +27,6 @@ const lookCases = (orbs: Point[], n: number, spots: Spots, nudge: number): AnimC
     return [id, { x: r1(x + Math.sin(t) * nudge), y: r1(y - Math.cos(t) * nudge), facing }];
   })),
 }));
-
-function save(a: MechanicAnimation): void {
-  writeFileSync(resolve(contentDir, `raids/aion-2/ludra/animations/${a.id}.json`), `${JSON.stringify(a, null, 2)}\n`);
-}
 
 function crystals(): MechanicAnimation {
   // All near the edge. The first four are inside the stacked red slices. The next ten are used in pairs, two per player; the rest are spare.
@@ -359,4 +339,4 @@ function fallingOrbs(): MechanicAnimation {
   };
 }
 
-[crystals(), gaze(false), gaze(true), orbs(), fallingOrbs()].forEach(save);
+saveAnimations('aion-2/ludra', crystals(), gaze(false), gaze(true), orbs(), fallingOrbs());

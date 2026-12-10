@@ -1,3 +1,4 @@
+import { RAID_STATUSES } from '../../types';
 import type { Validator } from '../Validator';
 import type { GameRules } from './GameValidator';
 import { StrategyValidator } from './StrategyValidator';
@@ -20,7 +21,7 @@ export class RaidValidator {
     this.seen.add(key);
     this.v.text(r.name, `${path}.name`);
     this.v.text(r.description, `${path}.description`);
-    const status = this.v.oneOf(r.status, ['draft', 'published'] as const, `${path}.status`, 'expected "draft" or "published"');
+    const status = this.v.oneOf(r.status, RAID_STATUSES, `${path}.status`);
     if (r.published !== undefined) this.v.date(r.published, `${path}.published`);
     else if (status === 'published') this.v.fail(`${path}.published`, 'a published raid needs its YYYY-MM-DD published date');
     if (r.image !== undefined) this.v.asset(r.image, `${path}.image`);

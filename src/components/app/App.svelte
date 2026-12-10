@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Catalog } from '../../types';
   import { CatalogIndex } from '../../lib/CatalogIndex';
-  import { gameIdFromPath, gamePath, HOME_GAME_ID, parseRoute } from '../../lib/routes';
+  import { gameIdFromPath, gamePath, HOME_GAME_ID, isHomeRedirect, LIBRARY_PATH, parseRoute } from '../../lib/routes';
   import EncounterPage from '../encounter/EncounterPage.svelte';
   import GameLanding from '../library/GameLanding.svelte';
   import Library from '../library/Library.svelte';
@@ -9,6 +9,9 @@
   import NotFound from './NotFound.svelte';
   import StatusPage from './StatusPage.svelte';
   import TopBar from './TopBar.svelte';
+
+  // The game list is closed for now: the root and /games show the home game. Static hosts may not apply dist/_redirects.
+  if (isHomeRedirect(location.pathname)) history.replaceState(history.state, '', gamePath(HOME_GAME_ID) + location.search + location.hash);
 
   let index = $state.raw<CatalogIndex>();
   let error = $state('');
@@ -18,7 +21,7 @@
     retry; // re-run when the user asks to try again
     const controller = new AbortController();
     error = '';
-    fetch('/api/library', { signal: controller.signal })
+    fetch(LIBRARY_PATH, { signal: controller.signal })
       .then(async r => { if (!r.ok) throw new Error('The library could not be loaded.'); return r.json() as Promise<Catalog>; })
       .then(c => { index = new CatalogIndex(c); })
       .catch(e => { if (e.name !== 'AbortError') error = e.message; });
