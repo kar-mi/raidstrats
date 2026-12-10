@@ -1,0 +1,417 @@
+{
+  "id": "bargott-throwing",
+  "title": "One-time phase: throw eight bombs north",
+  "caption": "B tokens represent ten available bombs in illustrative positions. Pick up and throw with interact. This mechanic happens once.",
+  "actors": [
+    {
+      "id": "boss",
+      "kind": "boss",
+      "label": "Boss",
+      "small": true
+    },
+    {
+      "id": "p1",
+      "kind": "player",
+      "label": "1",
+      "role": "tank"
+    },
+    {
+      "id": "p2",
+      "kind": "player",
+      "label": "2",
+      "role": "healer"
+    },
+    {
+      "id": "p3",
+      "kind": "player",
+      "label": "3",
+      "role": "dps"
+    },
+    {
+      "id": "p4",
+      "kind": "player",
+      "label": "4",
+      "role": "dps"
+    },
+    {
+      "id": "p5",
+      "kind": "player",
+      "label": "5",
+      "role": "dps"
+    },
+    {
+      "id": "p6",
+      "kind": "player",
+      "label": "6",
+      "role": "dps"
+    },
+    {
+      "id": "p7",
+      "kind": "player",
+      "label": "7",
+      "role": "dps"
+    },
+    {
+      "id": "p8",
+      "kind": "player",
+      "label": "8",
+      "role": "dps"
+    },
+    {
+      "id": "b0",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b1",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b2",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b3",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b4",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b5",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b6",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b7",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b8",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b9",
+      "kind": "add",
+      "label": "B"
+    }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Bargott leaps north",
+      "caption": "Bargott leaves the arena, bombs spawn, and players are teleported away.",
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": -156
+        },
+        "p1": {
+          "x": -104,
+          "y": 126.4
+        },
+        "p2": {
+          "x": -32,
+          "y": 126.4
+        },
+        "p3": {
+          "x": 40,
+          "y": 126.4
+        },
+        "p4": {
+          "x": 104,
+          "y": 126.4
+        },
+        "p5": {
+          "x": -104,
+          "y": 30.4
+        },
+        "p6": {
+          "x": -40,
+          "y": 30.4
+        },
+        "p7": {
+          "x": 40,
+          "y": 30.4
+        },
+        "p8": {
+          "x": 104,
+          "y": 30.4
+        },
+        "b0": {
+          "x": -104,
+          "y": 104
+        },
+        "b1": {
+          "x": -32,
+          "y": 104
+        },
+        "b2": {
+          "x": 40,
+          "y": 104
+        },
+        "b3": {
+          "x": 104,
+          "y": 104
+        },
+        "b4": {
+          "x": -104,
+          "y": 8
+        },
+        "b5": {
+          "x": -40,
+          "y": 8
+        },
+        "b6": {
+          "x": 40,
+          "y": 8
+        },
+        "b7": {
+          "x": 104,
+          "y": 8
+        },
+        "b8": {
+          "x": -96,
+          "y": -72
+        },
+        "b9": {
+          "x": 96,
+          "y": -72
+        }
+      }
+    },
+    {
+      "id": "2",
+      "label": "Interact: pick up",
+      "caption": "Each player approaches a bomb and presses interact to carry it.",
+      "actors": {
+        "p1": {
+          "x": -104,
+          "y": 104
+        },
+        "p2": {
+          "x": -32,
+          "y": 104
+        },
+        "p3": {
+          "x": 40,
+          "y": 104
+        },
+        "p4": {
+          "x": 104,
+          "y": 104
+        },
+        "p5": {
+          "x": -104,
+          "y": 8
+        },
+        "p6": {
+          "x": -40,
+          "y": 8
+        },
+        "p7": {
+          "x": 40,
+          "y": 8
+        },
+        "p8": {
+          "x": 104,
+          "y": 8
+        },
+        "b0": {
+          "hidden": true
+        },
+        "b1": {
+          "hidden": true
+        },
+        "b2": {
+          "hidden": true
+        },
+        "b3": {
+          "hidden": true
+        },
+        "b4": {
+          "hidden": true
+        },
+        "b5": {
+          "hidden": true
+        },
+        "b6": {
+          "hidden": true
+        },
+        "b7": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "3",
+      "label": "Carry north",
+      "caption": "Carry the bombs north toward Bargott.",
+      "actors": {
+        "p1": {
+          "x": -100.8,
+          "y": -115.2
+        },
+        "p2": {
+          "x": -72,
+          "y": -115.2
+        },
+        "p3": {
+          "x": -43.2,
+          "y": -115.2
+        },
+        "p4": {
+          "x": -14.4,
+          "y": -115.2
+        },
+        "p5": {
+          "x": 14.4,
+          "y": -115.2
+        },
+        "p6": {
+          "x": 43.2,
+          "y": -115.2
+        },
+        "p7": {
+          "x": 72,
+          "y": -115.2
+        },
+        "p8": {
+          "x": 100.8,
+          "y": -115.2
+        }
+      }
+    },
+    {
+      "id": "4",
+      "label": "1/8 hits",
+      "caption": "Player 1 presses interact again to throw. Land eight hits in total.",
+      "effects": [
+        {
+          "kind": "shot",
+          "from": "p1",
+          "to": "boss"
+        }
+      ],
+      "moveMs": 300,
+      "holdMs": 500
+    },
+    {
+      "id": "5",
+      "label": "2/8 hits",
+      "caption": "Player 2 presses interact again to throw. Land eight hits in total.",
+      "effects": [
+        {
+          "kind": "shot",
+          "from": "p2",
+          "to": "boss"
+        }
+      ],
+      "moveMs": 300,
+      "holdMs": 500
+    },
+    {
+      "id": "6",
+      "label": "3/8 hits",
+      "caption": "Player 3 presses interact again to throw. Land eight hits in total.",
+      "effects": [
+        {
+          "kind": "shot",
+          "from": "p3",
+          "to": "boss"
+        }
+      ],
+      "moveMs": 300,
+      "holdMs": 500
+    },
+    {
+      "id": "7",
+      "label": "4/8 hits",
+      "caption": "Player 4 presses interact again to throw. Land eight hits in total.",
+      "effects": [
+        {
+          "kind": "shot",
+          "from": "p4",
+          "to": "boss"
+        }
+      ],
+      "moveMs": 300,
+      "holdMs": 500
+    },
+    {
+      "id": "8",
+      "label": "5/8 hits",
+      "caption": "Player 5 presses interact again to throw. Land eight hits in total.",
+      "effects": [
+        {
+          "kind": "shot",
+          "from": "p5",
+          "to": "boss"
+        }
+      ],
+      "moveMs": 300,
+      "holdMs": 500
+    },
+    {
+      "id": "9",
+      "label": "6/8 hits",
+      "caption": "Player 6 presses interact again to throw. Land eight hits in total.",
+      "effects": [
+        {
+          "kind": "shot",
+          "from": "p6",
+          "to": "boss"
+        }
+      ],
+      "moveMs": 300,
+      "holdMs": 500
+    },
+    {
+      "id": "10",
+      "label": "7/8 hits",
+      "caption": "Player 7 presses interact again to throw. Land eight hits in total.",
+      "effects": [
+        {
+          "kind": "shot",
+          "from": "p7",
+          "to": "boss"
+        }
+      ],
+      "moveMs": 300,
+      "holdMs": 500
+    },
+    {
+      "id": "11",
+      "label": "8/8 hits",
+      "caption": "Player 8 presses interact again to throw. Land eight hits in total.",
+      "effects": [
+        {
+          "kind": "shot",
+          "from": "p8",
+          "to": "boss"
+        }
+      ],
+      "moveMs": 300,
+      "holdMs": 500
+    },
+    {
+      "id": "12",
+      "label": "Eight hits",
+      "caption": "Eight bomb hits finish the mechanic. Event only: two bombs can be missed; two spare bombs remain in this example."
+    }
+  ],
+  "grid": 5,
+  "gridLines": false
+}

@@ -1,0 +1,1437 @@
+{
+  "id": "klawfly-orbs",
+  "title": "Eight orbs: wait for purple",
+  "caption": "Assign 1–8 clockwise from the boss’s facing (south in this example). Purple is safe; orange deals high party damage. Orb speed and travel distances are schematic.",
+  "actors": [
+    {
+      "id": "boss",
+      "kind": "boss",
+      "label": "Boss",
+      "small": true
+    },
+    {
+      "id": "p1",
+      "kind": "player",
+      "label": "1",
+      "role": "tank"
+    },
+    {
+      "id": "p2",
+      "kind": "player",
+      "label": "2",
+      "role": "healer"
+    },
+    {
+      "id": "p3",
+      "kind": "player",
+      "label": "3",
+      "role": "dps"
+    },
+    {
+      "id": "p4",
+      "kind": "player",
+      "label": "4",
+      "role": "dps"
+    },
+    {
+      "id": "p5",
+      "kind": "player",
+      "label": "5",
+      "role": "dps"
+    },
+    {
+      "id": "p6",
+      "kind": "player",
+      "label": "6",
+      "role": "dps"
+    },
+    {
+      "id": "p7",
+      "kind": "player",
+      "label": "7",
+      "role": "dps"
+    },
+    {
+      "id": "p8",
+      "kind": "player",
+      "label": "8",
+      "role": "dps"
+    },
+    {
+      "id": "o0",
+      "kind": "orb",
+      "label": "Orb 1"
+    },
+    {
+      "id": "o1",
+      "kind": "orb",
+      "label": "Orb 2"
+    },
+    {
+      "id": "o2",
+      "kind": "orb",
+      "label": "Orb 3"
+    },
+    {
+      "id": "o3",
+      "kind": "orb",
+      "label": "Orb 4"
+    },
+    {
+      "id": "o4",
+      "kind": "orb",
+      "label": "Orb 5"
+    },
+    {
+      "id": "o5",
+      "kind": "orb",
+      "label": "Orb 6"
+    },
+    {
+      "id": "o6",
+      "kind": "orb",
+      "label": "Orb 7"
+    },
+    {
+      "id": "o7",
+      "kind": "orb",
+      "label": "Orb 8"
+    }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Orbs spawn",
+      "caption": "At 50%, eight orbs emerge from the boss. Stay beside your orb’s lane and move outward with it; do not stand in its path before your turn.",
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 0,
+          "facing": 180
+        },
+        "p1": {
+          "x": -5.8,
+          "y": 23.3
+        },
+        "p2": {
+          "x": -20.6,
+          "y": 12.4
+        },
+        "p3": {
+          "x": -23.3,
+          "y": -5.8
+        },
+        "p4": {
+          "x": -12.4,
+          "y": -20.6
+        },
+        "p5": {
+          "x": 5.8,
+          "y": -23.3
+        },
+        "p6": {
+          "x": 20.6,
+          "y": -12.4
+        },
+        "p7": {
+          "x": 23.3,
+          "y": 5.8
+        },
+        "p8": {
+          "x": 12.4,
+          "y": 20.6
+        },
+        "o0": {
+          "x": 0,
+          "y": 12,
+          "color": "dark"
+        },
+        "o1": {
+          "x": -8.5,
+          "y": 8.5,
+          "color": "dark"
+        },
+        "o2": {
+          "x": -12,
+          "y": 0,
+          "color": "dark"
+        },
+        "o3": {
+          "x": -8.5,
+          "y": -8.5,
+          "color": "dark"
+        },
+        "o4": {
+          "x": 0,
+          "y": -12,
+          "color": "dark"
+        },
+        "o5": {
+          "x": 8.5,
+          "y": -8.5,
+          "color": "dark"
+        },
+        "o6": {
+          "x": 12,
+          "y": 0,
+          "color": "dark"
+        },
+        "o7": {
+          "x": 8.5,
+          "y": 8.5,
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "id": "2",
+      "label": "1: intercept purple",
+      "caption": "Player 1 steps sideways into their purple orb. The other players continue moving outward beside their own lanes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 20
+        },
+        "p2": {
+          "x": -27.4,
+          "y": 16.5
+        },
+        "p3": {
+          "x": -31,
+          "y": -7.7
+        },
+        "p4": {
+          "x": -16.5,
+          "y": -27.4
+        },
+        "p5": {
+          "x": 7.7,
+          "y": -31
+        },
+        "p6": {
+          "x": 27.4,
+          "y": -16.5
+        },
+        "p7": {
+          "x": 31,
+          "y": 7.7
+        },
+        "p8": {
+          "x": 16.5,
+          "y": 27.4
+        },
+        "o0": {
+          "x": 0,
+          "y": 20,
+          "dead": true
+        },
+        "o1": {
+          "x": -14.1,
+          "y": 14.1,
+          "color": "orange"
+        },
+        "o2": {
+          "x": -20,
+          "y": 0,
+          "color": "orange"
+        },
+        "o3": {
+          "x": -14.1,
+          "y": -14.1,
+          "color": "orange"
+        },
+        "o4": {
+          "x": 0,
+          "y": -20,
+          "color": "orange"
+        },
+        "o5": {
+          "x": 14.1,
+          "y": -14.1,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 20,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 14.1,
+          "y": 14.1,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "3",
+      "label": "Track orange orbs",
+      "when": {
+        "collection": "safe"
+      },
+      "caption": "Keep moving outward beside the orange orbs. Watch their color; only step into your lane when it is your turn and the orb is purple.",
+      "moveMs": 2000,
+      "holdMs": 0,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 20
+        },
+        "p2": {
+          "x": -30.9,
+          "y": 18.5
+        },
+        "p3": {
+          "x": -34.9,
+          "y": -8.7
+        },
+        "p4": {
+          "x": -18.5,
+          "y": -30.9
+        },
+        "p5": {
+          "x": 8.7,
+          "y": -34.9
+        },
+        "p6": {
+          "x": 30.9,
+          "y": -18.5
+        },
+        "p7": {
+          "x": 34.9,
+          "y": 8.7
+        },
+        "p8": {
+          "x": 18.5,
+          "y": 30.9
+        },
+        "o1": {
+          "x": -17,
+          "y": 17,
+          "color": "orange"
+        },
+        "o2": {
+          "x": -24,
+          "y": 0,
+          "color": "orange"
+        },
+        "o3": {
+          "x": -17,
+          "y": -17,
+          "color": "orange"
+        },
+        "o4": {
+          "x": 0,
+          "y": -24,
+          "color": "orange"
+        },
+        "o5": {
+          "x": 17,
+          "y": -17,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 24,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 17,
+          "y": 17,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "4",
+      "label": "Purple again",
+      "when": {
+        "collection": "safe"
+      },
+      "caption": "The remaining orbs are safe to collect again.",
+      "moveMs": 0,
+      "holdMs": 200,
+      "actors": {
+        "o1": {
+          "x": -17,
+          "y": 17,
+          "color": "dark"
+        },
+        "o2": {
+          "x": -24,
+          "y": 0,
+          "color": "dark"
+        },
+        "o3": {
+          "x": -17,
+          "y": -17,
+          "color": "dark"
+        },
+        "o4": {
+          "x": 0,
+          "y": -24,
+          "color": "dark"
+        },
+        "o5": {
+          "x": 17,
+          "y": -17,
+          "color": "dark"
+        },
+        "o6": {
+          "x": 24,
+          "y": 0,
+          "color": "dark"
+        },
+        "o7": {
+          "x": 17,
+          "y": 17,
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "id": "5",
+      "label": "2 takes orange",
+      "when": {
+        "collection": "shortcut"
+      },
+      "caption": "Event only: player 2 immediately steps into orange. The party takes high damage. Everyone else keeps moving beside the remaining orbs and waits for purple.",
+      "moveMs": 200,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 20
+        },
+        "p2": {
+          "x": -15.6,
+          "y": 15.6
+        },
+        "p3": {
+          "x": -33,
+          "y": -8.2
+        },
+        "p4": {
+          "x": -17.5,
+          "y": -29.1
+        },
+        "p5": {
+          "x": 8.2,
+          "y": -33
+        },
+        "p6": {
+          "x": 29.1,
+          "y": -17.5
+        },
+        "p7": {
+          "x": 33,
+          "y": 8.2
+        },
+        "p8": {
+          "x": 17.5,
+          "y": 29.1
+        },
+        "o1": {
+          "x": -15.6,
+          "y": 15.6,
+          "dead": true
+        },
+        "o2": {
+          "x": -22,
+          "y": 0,
+          "color": "orange"
+        },
+        "o3": {
+          "x": -15.6,
+          "y": -15.6,
+          "color": "orange"
+        },
+        "o4": {
+          "x": 0,
+          "y": -22,
+          "color": "orange"
+        },
+        "o5": {
+          "x": 15.6,
+          "y": -15.6,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 22,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 15.6,
+          "y": 15.6,
+          "color": "orange"
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 0,
+            "y": 0
+          },
+          "r": 100,
+          "tone": "red",
+          "pulse": true
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": "2: intercept purple",
+      "when": {
+        "collection": "safe"
+      },
+      "caption": "Player 2 steps sideways into their purple orb. The other players continue moving outward beside their own lanes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 20
+        },
+        "p2": {
+          "x": -19.8,
+          "y": 19.8
+        },
+        "p3": {
+          "x": -38.8,
+          "y": -9.7
+        },
+        "p4": {
+          "x": -20.6,
+          "y": -34.3
+        },
+        "p5": {
+          "x": 9.7,
+          "y": -38.8
+        },
+        "p6": {
+          "x": 34.3,
+          "y": -20.6
+        },
+        "p7": {
+          "x": 38.8,
+          "y": 9.7
+        },
+        "p8": {
+          "x": 20.6,
+          "y": 34.3
+        },
+        "o1": {
+          "x": -19.8,
+          "y": 19.8,
+          "dead": true
+        },
+        "o2": {
+          "x": -28,
+          "y": 0,
+          "color": "orange"
+        },
+        "o3": {
+          "x": -19.8,
+          "y": -19.8,
+          "color": "orange"
+        },
+        "o4": {
+          "x": 0,
+          "y": -28,
+          "color": "orange"
+        },
+        "o5": {
+          "x": 19.8,
+          "y": -19.8,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 28,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 19.8,
+          "y": 19.8,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "7",
+      "label": "Track orange orbs",
+      "caption": "Keep moving outward beside the orange orbs. Watch their color; only step into your lane when it is your turn and the orb is purple.",
+      "moveMs": 2000,
+      "holdMs": 0,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 20
+        },
+        "p2": {
+          "x": -14.1,
+          "y": 14.1
+        },
+        "p3": {
+          "x": -42.7,
+          "y": -10.6
+        },
+        "p4": {
+          "x": -22.7,
+          "y": -37.7
+        },
+        "p5": {
+          "x": 10.6,
+          "y": -42.7
+        },
+        "p6": {
+          "x": 37.7,
+          "y": -22.7
+        },
+        "p7": {
+          "x": 42.7,
+          "y": 10.6
+        },
+        "p8": {
+          "x": 22.7,
+          "y": 37.7
+        },
+        "o2": {
+          "x": -32,
+          "y": 0,
+          "color": "orange"
+        },
+        "o3": {
+          "x": -22.6,
+          "y": -22.6,
+          "color": "orange"
+        },
+        "o4": {
+          "x": 0,
+          "y": -32,
+          "color": "orange"
+        },
+        "o5": {
+          "x": 22.6,
+          "y": -22.6,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 32,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 22.6,
+          "y": 22.6,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "8",
+      "label": "Purple again",
+      "caption": "The remaining orbs are safe to collect again.",
+      "moveMs": 0,
+      "holdMs": 200,
+      "actors": {
+        "o2": {
+          "x": -32,
+          "y": 0,
+          "color": "dark"
+        },
+        "o3": {
+          "x": -22.6,
+          "y": -22.6,
+          "color": "dark"
+        },
+        "o4": {
+          "x": 0,
+          "y": -32,
+          "color": "dark"
+        },
+        "o5": {
+          "x": 22.6,
+          "y": -22.6,
+          "color": "dark"
+        },
+        "o6": {
+          "x": 32,
+          "y": 0,
+          "color": "dark"
+        },
+        "o7": {
+          "x": 22.6,
+          "y": 22.6,
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "id": "9",
+      "label": "3: intercept purple",
+      "caption": "Player 3 steps sideways into their purple orb. The other players continue moving outward beside their own lanes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 20
+        },
+        "p2": {
+          "x": -14.1,
+          "y": 14.1
+        },
+        "p3": {
+          "x": -36,
+          "y": 0
+        },
+        "p4": {
+          "x": -24.7,
+          "y": -41.1
+        },
+        "p5": {
+          "x": 11.6,
+          "y": -46.6
+        },
+        "p6": {
+          "x": 41.1,
+          "y": -24.7
+        },
+        "p7": {
+          "x": 46.6,
+          "y": 11.6
+        },
+        "p8": {
+          "x": 24.7,
+          "y": 41.1
+        },
+        "o2": {
+          "x": -36,
+          "y": 0,
+          "dead": true
+        },
+        "o3": {
+          "x": -25.5,
+          "y": -25.5,
+          "color": "orange"
+        },
+        "o4": {
+          "x": 0,
+          "y": -36,
+          "color": "orange"
+        },
+        "o5": {
+          "x": 25.5,
+          "y": -25.5,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 36,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 25.5,
+          "y": 25.5,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "10",
+      "label": "Track orange orbs",
+      "caption": "Keep moving outward beside the orange orbs. Watch their color; only step into your lane when it is your turn and the orb is purple.",
+      "moveMs": 2000,
+      "holdMs": 0,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 22
+        },
+        "p2": {
+          "x": -15.6,
+          "y": 15.6
+        },
+        "p3": {
+          "x": -22,
+          "y": 0
+        },
+        "p4": {
+          "x": -26.8,
+          "y": -44.6
+        },
+        "p5": {
+          "x": 12.6,
+          "y": -50.5
+        },
+        "p6": {
+          "x": 44.6,
+          "y": -26.8
+        },
+        "p7": {
+          "x": 50.5,
+          "y": 12.6
+        },
+        "p8": {
+          "x": 26.8,
+          "y": 44.6
+        },
+        "o3": {
+          "x": -28.3,
+          "y": -28.3,
+          "color": "orange"
+        },
+        "o4": {
+          "x": 0,
+          "y": -40,
+          "color": "orange"
+        },
+        "o5": {
+          "x": 28.3,
+          "y": -28.3,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 40,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 28.3,
+          "y": 28.3,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "11",
+      "label": "Purple again",
+      "caption": "The remaining orbs are safe to collect again.",
+      "moveMs": 0,
+      "holdMs": 200,
+      "actors": {
+        "o3": {
+          "x": -28.3,
+          "y": -28.3,
+          "color": "dark"
+        },
+        "o4": {
+          "x": 0,
+          "y": -40,
+          "color": "dark"
+        },
+        "o5": {
+          "x": 28.3,
+          "y": -28.3,
+          "color": "dark"
+        },
+        "o6": {
+          "x": 40,
+          "y": 0,
+          "color": "dark"
+        },
+        "o7": {
+          "x": 28.3,
+          "y": 28.3,
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "id": "12",
+      "label": "4: intercept purple",
+      "caption": "Player 4 steps sideways into their purple orb. The other players continue moving outward beside their own lanes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 26
+        },
+        "p2": {
+          "x": -18.4,
+          "y": 18.4
+        },
+        "p3": {
+          "x": -26,
+          "y": 0
+        },
+        "p4": {
+          "x": -31.1,
+          "y": -31.1
+        },
+        "p5": {
+          "x": 13.5,
+          "y": -54.3
+        },
+        "p6": {
+          "x": 48,
+          "y": -28.8
+        },
+        "p7": {
+          "x": 54.3,
+          "y": 13.5
+        },
+        "p8": {
+          "x": 28.8,
+          "y": 48
+        },
+        "o3": {
+          "x": -31.1,
+          "y": -31.1,
+          "dead": true
+        },
+        "o4": {
+          "x": 0,
+          "y": -44,
+          "color": "orange"
+        },
+        "o5": {
+          "x": 31.1,
+          "y": -31.1,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 44,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 31.1,
+          "y": 31.1,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "13",
+      "label": "Track orange orbs",
+      "caption": "Keep moving outward beside the orange orbs. Watch their color; only step into your lane when it is your turn and the orb is purple.",
+      "moveMs": 2000,
+      "holdMs": 0,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 30
+        },
+        "p2": {
+          "x": -21.2,
+          "y": 21.2
+        },
+        "p3": {
+          "x": -30,
+          "y": 0
+        },
+        "p4": {
+          "x": -21.2,
+          "y": -21.2
+        },
+        "p5": {
+          "x": 14.5,
+          "y": -58.2
+        },
+        "p6": {
+          "x": 51.4,
+          "y": -30.9
+        },
+        "p7": {
+          "x": 58.2,
+          "y": 14.5
+        },
+        "p8": {
+          "x": 30.9,
+          "y": 51.4
+        },
+        "o4": {
+          "x": 0,
+          "y": -48,
+          "color": "orange"
+        },
+        "o5": {
+          "x": 33.9,
+          "y": -33.9,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 48,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 33.9,
+          "y": 33.9,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "14",
+      "label": "Purple again",
+      "caption": "The remaining orbs are safe to collect again.",
+      "moveMs": 0,
+      "holdMs": 200,
+      "actors": {
+        "o4": {
+          "x": 0,
+          "y": -48,
+          "color": "dark"
+        },
+        "o5": {
+          "x": 33.9,
+          "y": -33.9,
+          "color": "dark"
+        },
+        "o6": {
+          "x": 48,
+          "y": 0,
+          "color": "dark"
+        },
+        "o7": {
+          "x": 33.9,
+          "y": 33.9,
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "id": "15",
+      "label": "5: intercept purple",
+      "caption": "Player 5 steps sideways into their purple orb. The other players continue moving outward beside their own lanes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 34
+        },
+        "p2": {
+          "x": -24,
+          "y": 24
+        },
+        "p3": {
+          "x": -34,
+          "y": 0
+        },
+        "p4": {
+          "x": -24,
+          "y": -24
+        },
+        "p5": {
+          "x": 0,
+          "y": -52
+        },
+        "p6": {
+          "x": 54.9,
+          "y": -33
+        },
+        "p7": {
+          "x": 62.1,
+          "y": 15.5
+        },
+        "p8": {
+          "x": 33,
+          "y": 54.9
+        },
+        "o4": {
+          "x": 0,
+          "y": -52,
+          "dead": true
+        },
+        "o5": {
+          "x": 36.8,
+          "y": -36.8,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 52,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 36.8,
+          "y": 36.8,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "16",
+      "label": "Track orange orbs",
+      "caption": "Keep moving outward beside the orange orbs. Watch their color; only step into your lane when it is your turn and the orb is purple.",
+      "moveMs": 2000,
+      "holdMs": 0,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 38
+        },
+        "p2": {
+          "x": -26.9,
+          "y": 26.9
+        },
+        "p3": {
+          "x": -38,
+          "y": 0
+        },
+        "p4": {
+          "x": -26.9,
+          "y": -26.9
+        },
+        "p5": {
+          "x": 0,
+          "y": -38
+        },
+        "p6": {
+          "x": 58.3,
+          "y": -35
+        },
+        "p7": {
+          "x": 66,
+          "y": 16.5
+        },
+        "p8": {
+          "x": 35,
+          "y": 58.3
+        },
+        "o5": {
+          "x": 39.6,
+          "y": -39.6,
+          "color": "orange"
+        },
+        "o6": {
+          "x": 56,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 39.6,
+          "y": 39.6,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "17",
+      "label": "Purple again",
+      "caption": "The remaining orbs are safe to collect again.",
+      "moveMs": 0,
+      "holdMs": 200,
+      "actors": {
+        "o5": {
+          "x": 39.6,
+          "y": -39.6,
+          "color": "dark"
+        },
+        "o6": {
+          "x": 56,
+          "y": 0,
+          "color": "dark"
+        },
+        "o7": {
+          "x": 39.6,
+          "y": 39.6,
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "id": "18",
+      "label": "6: intercept purple",
+      "caption": "Player 6 steps sideways into their purple orb. The other players continue moving outward beside their own lanes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 42
+        },
+        "p2": {
+          "x": -29.7,
+          "y": 29.7
+        },
+        "p3": {
+          "x": -42,
+          "y": 0
+        },
+        "p4": {
+          "x": -29.7,
+          "y": -29.7
+        },
+        "p5": {
+          "x": 0,
+          "y": -42
+        },
+        "p6": {
+          "x": 42.4,
+          "y": -42.4
+        },
+        "p7": {
+          "x": 69.9,
+          "y": 17.4
+        },
+        "p8": {
+          "x": 37.1,
+          "y": 61.7
+        },
+        "o5": {
+          "x": 42.4,
+          "y": -42.4,
+          "dead": true
+        },
+        "o6": {
+          "x": 60,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 42.4,
+          "y": 42.4,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "19",
+      "label": "Track orange orbs",
+      "caption": "Keep moving outward beside the orange orbs. Watch their color; only step into your lane when it is your turn and the orb is purple.",
+      "moveMs": 2000,
+      "holdMs": 0,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 46
+        },
+        "p2": {
+          "x": -32.5,
+          "y": 32.5
+        },
+        "p3": {
+          "x": -46,
+          "y": 0
+        },
+        "p4": {
+          "x": -32.5,
+          "y": -32.5
+        },
+        "p5": {
+          "x": 0,
+          "y": -46
+        },
+        "p6": {
+          "x": 32.5,
+          "y": -32.5
+        },
+        "p7": {
+          "x": 73.7,
+          "y": 18.4
+        },
+        "p8": {
+          "x": 39.1,
+          "y": 65.1
+        },
+        "o6": {
+          "x": 64,
+          "y": 0,
+          "color": "orange"
+        },
+        "o7": {
+          "x": 45.3,
+          "y": 45.3,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "20",
+      "label": "Purple again",
+      "caption": "The remaining orbs are safe to collect again.",
+      "moveMs": 0,
+      "holdMs": 200,
+      "actors": {
+        "o6": {
+          "x": 64,
+          "y": 0,
+          "color": "dark"
+        },
+        "o7": {
+          "x": 45.3,
+          "y": 45.3,
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "id": "21",
+      "label": "7: intercept purple",
+      "caption": "Player 7 steps sideways into their purple orb. The other players continue moving outward beside their own lanes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 50
+        },
+        "p2": {
+          "x": -35.4,
+          "y": 35.4
+        },
+        "p3": {
+          "x": -50,
+          "y": 0
+        },
+        "p4": {
+          "x": -35.4,
+          "y": -35.4
+        },
+        "p5": {
+          "x": 0,
+          "y": -50
+        },
+        "p6": {
+          "x": 35.4,
+          "y": -35.4
+        },
+        "p7": {
+          "x": 68,
+          "y": 0
+        },
+        "p8": {
+          "x": 41.2,
+          "y": 68.6
+        },
+        "o6": {
+          "x": 68,
+          "y": 0,
+          "dead": true
+        },
+        "o7": {
+          "x": 48.1,
+          "y": 48.1,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "22",
+      "label": "Track orange orbs",
+      "caption": "Keep moving outward beside the orange orbs. Watch their color; only step into your lane when it is your turn and the orb is purple.",
+      "moveMs": 2000,
+      "holdMs": 0,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 54
+        },
+        "p2": {
+          "x": -38.2,
+          "y": 38.2
+        },
+        "p3": {
+          "x": -54,
+          "y": 0
+        },
+        "p4": {
+          "x": -38.2,
+          "y": -38.2
+        },
+        "p5": {
+          "x": 0,
+          "y": -54
+        },
+        "p6": {
+          "x": 38.2,
+          "y": -38.2
+        },
+        "p7": {
+          "x": 54,
+          "y": 0
+        },
+        "p8": {
+          "x": 43.3,
+          "y": 72
+        },
+        "o7": {
+          "x": 50.9,
+          "y": 50.9,
+          "color": "orange"
+        }
+      }
+    },
+    {
+      "id": "23",
+      "label": "Purple again",
+      "caption": "The remaining orbs are safe to collect again.",
+      "moveMs": 0,
+      "holdMs": 200,
+      "actors": {
+        "o7": {
+          "x": 50.9,
+          "y": 50.9,
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "id": "24",
+      "label": "8: intercept purple",
+      "caption": "Player 8 steps sideways into their purple orb. The other players continue moving outward beside their own lanes.",
+      "moveMs": 650,
+      "actors": {
+        "p1": {
+          "x": 0,
+          "y": 58
+        },
+        "p2": {
+          "x": -41,
+          "y": 41
+        },
+        "p3": {
+          "x": -58,
+          "y": 0
+        },
+        "p4": {
+          "x": -41,
+          "y": -41
+        },
+        "p5": {
+          "x": 0,
+          "y": -58
+        },
+        "p6": {
+          "x": 41,
+          "y": -41
+        },
+        "p7": {
+          "x": 58,
+          "y": 0
+        },
+        "p8": {
+          "x": 53.7,
+          "y": 53.7
+        },
+        "o7": {
+          "x": 53.7,
+          "y": 53.7,
+          "dead": true
+        }
+      }
+    },
+    {
+      "id": "25",
+      "label": "All collected",
+      "caption": "All eight orbs are collected before reaching the edge."
+    }
+  ],
+  "options": [
+    {
+      "id": "collection",
+      "label": "Collection",
+      "choices": [
+        {
+          "id": "safe",
+          "label": "Wait for purple"
+        },
+        {
+          "id": "shortcut",
+          "label": "Event: player 2 takes orange"
+        }
+      ]
+    }
+  ]
+}

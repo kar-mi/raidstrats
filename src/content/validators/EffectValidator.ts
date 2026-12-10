@@ -1,4 +1,4 @@
-import { BAND_TONES, CONE_STAGES, CONE_TONES, DONUT_TONES, type EffectKind, LIGHTNING_HITS, LINE_RESULTS, PLAYER_COLORS, PUDDLE_TONES, RING_TONES, TILE_TONES } from '../../types';
+import { BAND_TONES, CONE_STAGES, CONE_TONES, DONUT_TONES, type EffectKind, LIGHTNING_HITS, LINE_RESULTS, LINE_TONES, PLAYER_COLORS, PUDDLE_TONES, RING_TONES, TILE_TONES } from '../../types';
 import { Grid } from '../../lib/animation/Grid';
 import type { Obj, Validator } from '../Validator';
 
@@ -13,6 +13,9 @@ export class EffectValidator {
       this.actor(e.to, `${p}.to`);
       this.v.optionalDuration(e.castMs, `${p}.castMs`);
       this.v.optionalBoolean(e.extend, `${p}.extend`);
+      this.v.optionalBoolean(e.projectile, `${p}.projectile`);
+      if (e.tone !== undefined) this.v.oneOf(e.tone, LINE_TONES, `${p}.tone`);
+      if (e.interceptedBy !== undefined) this.actor(e.interceptedBy, `${p}.interceptedBy`);
       if (e.result !== undefined) this.v.oneOf(e.result, LINE_RESULTS, `${p}.result`);
     },
     puddle: (e, p) => {
@@ -20,6 +23,7 @@ export class EffectValidator {
       if (e.r !== undefined) this.v.positive(e.r, `${p}.r`);
       if (e.tone !== undefined) this.v.oneOf(e.tone, PUDDLE_TONES, `${p}.tone`);
       this.v.optionalBoolean(e.steady, `${p}.steady`);
+      this.v.optionalBoolean(e.pulse, `${p}.pulse`);
     },
     arrow: (e, p) => {
       this.target(e.from, `${p}.from`);

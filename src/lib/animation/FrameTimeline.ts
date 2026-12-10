@@ -51,7 +51,7 @@ export class FrameTimeline {
     const plays = frame.effects.flatMap(e => (e.kind === 'ring' ? [(e.delayMs ?? 0) + (e.durMs ?? RING_MS)] : e.kind === 'sweep' ? [e.durMs ?? SWEEP_MS]
       : e.kind === 'beam' ? [e.durMs ?? BEAM_MS]
       : e.kind === 'tornado' ? [TORNADO_WARN_MS + (e.durMs ?? TORNADO_MS)]
-      : e.kind === 'shot' || ((e.kind === 'puddle' || e.kind === 'donut') && e.tone === 'yellow') ? [FLASH_MS]
+      : e.kind === 'shot' || (e.kind === 'puddle' && e.pulse) || ((e.kind === 'puddle' || e.kind === 'donut') && e.tone === 'yellow') ? [FLASH_MS]
       : e.kind === 'burst' ? [BURST_MS]
       : e.kind === 'cone' && e.stage === 'follow' ? []
       : e.kind === 'cone' ? [e.stage === 'telegraph' ? FADE_MS + (e.chargeMs ?? CHARGE_MS) : FLASH_MS]

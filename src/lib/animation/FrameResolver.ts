@@ -1,6 +1,6 @@
 import type { ActorState, AnimCast, AnimEffect, AnimOption, AnimStop, MechanicAnimation, PlayerColor } from '../../types';
 
-export interface FullState { x: number; y: number; hidden: boolean; dead: boolean; marker?: 'eye'; color?: PlayerColor; cracked?: boolean; invuln?: boolean; facing?: number }
+export interface FullState { x: number; y: number; hidden: boolean; dead: boolean; marker?: 'eye' | number; color?: PlayerColor; cracked?: boolean; invuln?: boolean; facing?: number }
 export type ActorStates = Record<string, FullState>;
 export type Choices = Record<string, string>;
 

@@ -12,8 +12,15 @@
   {#if actor.kind === 'boss'}
     <circle r={actor.small ? 10 : 14} fill={palette.boss.fill} stroke={palette.boss.stroke} stroke-width="1"/>
     <text y={actor.small ? 1.9 : 2.5} font-size={actor.small ? 5.2 : 7} fill={palette.boss.text}>{actor.label}</text>
+  {:else if actor.kind === 'boulder'}
+    {#if dead}
+      <path d="M-12-5-3-10-5 0ZM4-9 13-3 4 2ZM-9 5-1 3-3 12ZM4 5 12 7 5 13Z" fill="#69747a" stroke="#9ba6ab" stroke-width=".8"/>
+    {:else}
+      <path d="M-14-6-7-14 7-13 15-4 12 10 1 15-12 9Z" fill="#657179" stroke="#c0c9cd" stroke-width="1.4"/>
+      <path d="M-7-14-3-3 7-13M-3-3 12 10M-3-3-12 9" fill="none" stroke="#929fa7" stroke-width="1"/>
+    {/if}
   {:else if actor.kind === 'orb'}
-    {@const orb = palette.orbs[state.color ?? 'white']}
+    {@const orb = palette.orbs[color ?? 'white']}
     {#if !dead}<circle r="3.2" fill={orb.fill} stroke={orb.stroke} stroke-width=".9"/>{/if}
   {:else if actor.kind === 'spear'}
     {@const glow = color ? palette.orbs[color] : undefined}
@@ -55,6 +62,12 @@
         <circle r="5.5" fill={palette.outline} stroke={palette.danger} stroke-width=".8"/>
         <path d="M-4 0Q0-3.8 4 0Q0 3.8-4 0Z" fill="#fff"/>
         <circle r="1.6" fill={palette.danger}/>
+      </g>
+    {:else if typeof state.marker === 'number'}
+      <g transform="translate(0 -17)">
+        <path d="M0 9-4 4H4Z" fill="#ffd66b"/>
+        <circle r="7" fill="#352c18" stroke="#ffd66b" stroke-width="1.3"/>
+        <text y="2.8" font-size="8" font-weight="800" fill="#fff1ba">{state.marker}</text>
       </g>
     {/if}
   {/if}

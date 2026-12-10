@@ -5,3 +5,4 @@ import './gen-colors-variations';
 import './gen-zikel-lines';
 import './gen-arkanis';
 import './gen-deus';
+import './gen-bargott';

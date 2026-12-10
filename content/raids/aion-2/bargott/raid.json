@@ -1,0 +1,10 @@
+{
+  "id": "bargott",
+  "gameId": "aion-2",
+  "name": "Sanctuary: Bargott — Event",
+  "description": "An eight-player event raid featuring Devouring Klawfly, Black Blood Blatt, and Terminator Bargott. These strategies and damage allowances apply to the event version.",
+  "image": "/assets/bargott.png",
+  "status": "draft",
+  "tags": ["sanctuary", "event"],
+  "encounters": ["devouring-klawfly", "black-blood-blatt", "terminator-bargott"]
+}

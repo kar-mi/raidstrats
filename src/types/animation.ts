@@ -2,11 +2,12 @@
 export interface Point { x: number; y: number }
 
 // Each string enum is a const list, so the content validator checks against the same values the types allow.
-export const ACTOR_KINDS = ['boss', 'player', 'add', 'crystal', 'orb', 'blade', 'spear'] as const;
+export const ACTOR_KINDS = ['boss', 'player', 'add', 'crystal', 'orb', 'blade', 'spear', 'boulder'] as const;
 export const ROLES = ['tank', 'healer', 'dps'] as const;
-export const PLAYER_COLORS = ['red', 'blue', 'white', 'dark'] as const;
+export const PLAYER_COLORS = ['red', 'blue', 'white', 'dark', 'orange'] as const;
 export const LINE_RESULTS = ['hit', 'miss'] as const;
-export const PUDDLE_TONES = ['bait', 'safe', 'yellow', 'white', 'dark', 'aura'] as const;
+export const LINE_TONES = ['red', 'green'] as const;
+export const PUDDLE_TONES = ['bait', 'safe', 'yellow', 'white', 'dark', 'aura', 'blue', 'boundary', 'red'] as const;
 export const TILE_TONES = ['miss', 'bait', 'safe'] as const;
 export const BAND_TONES = ['red', 'purple'] as const;
 export const LIGHTNING_HITS = ['line', 'outside'] as const;
@@ -24,13 +25,13 @@ export interface AnimActor { id: string; kind: ActorKind; label: string; role?: 
 
 /**
  * Per-stop actor state. Anything left out keeps its state from the previous stop.
- * `cracked`: a crystal hit once. `dead`: a killed add or broken crystal. `invuln`: a green glow. `facing`: a compass bearing (0 north, 90 east).
+ * `cracked`: a crystal hit once. `dead`: a killed add or broken object. `invuln`: a blue protective glow. `facing`: a compass bearing (0 north, 90 east). `marker`: an overhead eye or numbered bait marker (1–8).
  */
-export interface ActorState { x?: number; y?: number; hidden?: boolean; dead?: boolean; marker?: 'eye' | null; color?: PlayerColor | null; cracked?: boolean; invuln?: boolean; facing?: number | null }
+export interface ActorState { x?: number; y?: number; hidden?: boolean; dead?: boolean; marker?: 'eye' | number | null; color?: PlayerColor | null; cracked?: boolean; invuln?: boolean; facing?: number | null }
 
-export interface LineEffect { kind: 'line'; from: string; to: string; extend?: boolean; castMs?: number; result?: typeof LINE_RESULTS[number] }
-/** Red by default; `tone: 'bait'` is yellow `'safe'` green, and `'white'` or `'dark'` a safe area of that color. `'aura'` is a red outlined ring, e.g. one carried by a player that hurts others nearby. `steady` keeps it at full strength instead of fading in each step. */
-export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number; tone?: typeof PUDDLE_TONES[number]; steady?: boolean }
+export interface LineEffect { kind: 'line'; from: string; to: string; extend?: boolean; castMs?: number; result?: typeof LINE_RESULTS[number]; projectile?: boolean; tone?: typeof LINE_TONES[number]; interceptedBy?: string }
+/** Red by default; `bait` is yellow, `safe` green, `blue` a protective barrier, `boundary` a faint blue confinement circle. `white` and `dark` use their named colors. `aura` is a red outlined ring. `steady` skips the fade-in; `pulse` flashes the area in its own color on impact. */
+export interface PuddleEffect { kind: 'puddle'; at: Point | string; r?: number; tone?: typeof PUDDLE_TONES[number]; steady?: boolean; pulse?: boolean }
 export interface ArrowEffect { kind: 'arrow'; from: Point | string; to: Point | string }
 /** Cells like "A1": column letter west→east, row number north→south. Grid arenas only. */
 export interface TilesEffect { kind: 'tiles'; cells: string[]; tone: typeof TILE_TONES[number] }

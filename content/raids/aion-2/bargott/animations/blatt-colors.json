@@ -1,0 +1,3088 @@
+{
+  "id": "blatt-colors",
+  "title": "Color order: bait, dodge, collect",
+  "caption": "All eight players bait lines between their puddles, dodge the locked attacks, and collect the announced color before the arena-wide hit. Puddle positions are illustrative.",
+  "actors": [
+    {
+      "id": "boss",
+      "kind": "boss",
+      "label": "Boss",
+      "small": true
+    },
+    {
+      "id": "p1",
+      "kind": "player",
+      "label": "1",
+      "role": "tank"
+    },
+    {
+      "id": "p2",
+      "kind": "player",
+      "label": "2",
+      "role": "healer"
+    },
+    {
+      "id": "p3",
+      "kind": "player",
+      "label": "3",
+      "role": "dps"
+    },
+    {
+      "id": "p4",
+      "kind": "player",
+      "label": "4",
+      "role": "dps"
+    },
+    {
+      "id": "p5",
+      "kind": "player",
+      "label": "5",
+      "role": "dps"
+    },
+    {
+      "id": "p6",
+      "kind": "player",
+      "label": "6",
+      "role": "dps"
+    },
+    {
+      "id": "p7",
+      "kind": "player",
+      "label": "7",
+      "role": "dps"
+    },
+    {
+      "id": "p8",
+      "kind": "player",
+      "label": "8",
+      "role": "dps"
+    },
+    {
+      "id": "target0",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target1",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target2",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target3",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target4",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target5",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target6",
+      "kind": "orb",
+      "label": "Locked attack position"
+    },
+    {
+      "id": "target7",
+      "kind": "orb",
+      "label": "Locked attack position"
+    }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Listen",
+      "caption": "Read the spoken colors in order. Each player has red and violet puddles beside their bait lane.",
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 0
+        },
+        "p1": {
+          "x": 7.8,
+          "y": -39.2
+        },
+        "p2": {
+          "x": 33.3,
+          "y": -22.2
+        },
+        "p3": {
+          "x": 39.2,
+          "y": 7.8
+        },
+        "p4": {
+          "x": 22.2,
+          "y": 33.3
+        },
+        "p5": {
+          "x": -7.8,
+          "y": 39.2
+        },
+        "p6": {
+          "x": -33.3,
+          "y": 22.2
+        },
+        "p7": {
+          "x": -39.2,
+          "y": -7.8
+        },
+        "p8": {
+          "x": -22.2,
+          "y": -33.3
+        },
+        "target0": {
+          "x": 7.8,
+          "y": -39.2,
+          "hidden": true
+        },
+        "target1": {
+          "x": 33.3,
+          "y": -22.2,
+          "hidden": true
+        },
+        "target2": {
+          "x": 39.2,
+          "y": 7.8,
+          "hidden": true
+        },
+        "target3": {
+          "x": 22.2,
+          "y": 33.3,
+          "hidden": true
+        },
+        "target4": {
+          "x": -7.8,
+          "y": 39.2,
+          "hidden": true
+        },
+        "target5": {
+          "x": -33.3,
+          "y": 22.2,
+          "hidden": true
+        },
+        "target6": {
+          "x": -39.2,
+          "y": -7.8,
+          "hidden": true
+        },
+        "target7": {
+          "x": -22.2,
+          "y": -33.3,
+          "hidden": true
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 0,
+            "y": -60
+          },
+          "r": 10,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 42.4,
+            "y": -42.4
+          },
+          "r": 10,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 60,
+            "y": 0
+          },
+          "r": 10,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 42.4,
+            "y": 42.4
+          },
+          "r": 10,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 0,
+            "y": 60
+          },
+          "r": 10,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -42.4,
+            "y": 42.4
+          },
+          "r": 10,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -60,
+            "y": 0
+          },
+          "r": 10,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -42.4,
+            "y": -42.4
+          },
+          "r": 10,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 23,
+            "y": -55.4
+          },
+          "r": 10,
+          "tone": "red",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 55.4,
+            "y": -23
+          },
+          "r": 10,
+          "tone": "red",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 55.4,
+            "y": 23
+          },
+          "r": 10,
+          "tone": "red",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 23,
+            "y": 55.4
+          },
+          "r": 10,
+          "tone": "red",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -23,
+            "y": 55.4
+          },
+          "r": 10,
+          "tone": "red",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -55.4,
+            "y": 23
+          },
+          "r": 10,
+          "tone": "red",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -55.4,
+            "y": -23
+          },
+          "r": 10,
+          "tone": "red",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -23,
+            "y": -55.4
+          },
+          "r": 10,
+          "tone": "red",
+          "steady": true
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "order": "violet"
+          },
+          "caption": "“Violet death crashes down, burning red”: violet first, red second."
+        },
+        {
+          "when": {
+            "order": "red"
+          },
+          "caption": "“Red blood bursts forth, and violet chaos writhes!”: red first, violet second."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": "Bait lines between puddles",
+      "caption": "Everyone baits a line away from the puddles. These lanes lock before you dodge.",
+      "actors": {
+        "p1": {
+          "x": 7.8,
+          "y": -39.2,
+          "color": null
+        },
+        "p2": {
+          "x": 33.3,
+          "y": -22.2,
+          "color": null
+        },
+        "p3": {
+          "x": 39.2,
+          "y": 7.8,
+          "color": null
+        },
+        "p4": {
+          "x": 22.2,
+          "y": 33.3,
+          "color": null
+        },
+        "p5": {
+          "x": -7.8,
+          "y": 39.2,
+          "color": null
+        },
+        "p6": {
+          "x": -33.3,
+          "y": 22.2,
+          "color": null
+        },
+        "p7": {
+          "x": -39.2,
+          "y": -7.8,
+          "color": null
+        },
+        "p8": {
+          "x": -22.2,
+          "y": -33.3,
+          "color": null
+        }
+      },
+      "cases": [
+        {
+          "when": {
+            "order": "violet"
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 7.8,
+                "y": -39.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 33.3,
+                "y": -22.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 39.2,
+                "y": 7.8
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 22.2,
+                "y": 33.3
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -7.8,
+                "y": 39.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -33.3,
+                "y": 22.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -39.2,
+                "y": -7.8
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -22.2,
+                "y": -33.3
+              },
+              "width": 6,
+              "extend": true
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "red"
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 7.8,
+                "y": -39.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 33.3,
+                "y": -22.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 39.2,
+                "y": 7.8
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 22.2,
+                "y": 33.3
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -7.8,
+                "y": 39.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -33.3,
+                "y": 22.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -39.2,
+                "y": -7.8
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -22.2,
+                "y": -33.3
+              },
+              "width": 6,
+              "extend": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Dodge the line attacks",
+      "caption": "Step sideways as small red oval projectiles travel from Blatt along the locked lanes. They miss the players and the puddles.",
+      "moveMs": 650,
+      "effects": [
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target0",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target1",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target2",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target3",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target4",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target5",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target6",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target7",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "order": "violet"
+          },
+          "actors": {
+            "p1": {
+              "x": 0,
+              "y": -42
+            },
+            "p2": {
+              "x": 29.7,
+              "y": -29.7
+            },
+            "p3": {
+              "x": 42,
+              "y": 0
+            },
+            "p4": {
+              "x": 29.7,
+              "y": 29.7
+            },
+            "p5": {
+              "x": 0,
+              "y": 42
+            },
+            "p6": {
+              "x": -29.7,
+              "y": 29.7
+            },
+            "p7": {
+              "x": -42,
+              "y": 0
+            },
+            "p8": {
+              "x": -29.7,
+              "y": -29.7
+            }
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "red"
+          },
+          "actors": {
+            "p1": {
+              "x": 16.1,
+              "y": -38.8
+            },
+            "p2": {
+              "x": 38.8,
+              "y": -16.1
+            },
+            "p3": {
+              "x": 38.8,
+              "y": 16.1
+            },
+            "p4": {
+              "x": 16.1,
+              "y": 38.8
+            },
+            "p5": {
+              "x": -16.1,
+              "y": 38.8
+            },
+            "p6": {
+              "x": -38.8,
+              "y": 16.1
+            },
+            "p7": {
+              "x": -38.8,
+              "y": -16.1
+            },
+            "p8": {
+              "x": -16.1,
+              "y": -38.8
+            }
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Take color 1",
+      "caption": "Move into the announced puddle color before the arena-wide attack.",
+      "moveMs": 600,
+      "cases": [
+        {
+          "when": {
+            "order": "violet"
+          },
+          "actors": {
+            "p1": {
+              "x": 0,
+              "y": -60,
+              "color": "dark"
+            },
+            "p2": {
+              "x": 42.4,
+              "y": -42.4,
+              "color": "dark"
+            },
+            "p3": {
+              "x": 60,
+              "y": 0,
+              "color": "dark"
+            },
+            "p4": {
+              "x": 42.4,
+              "y": 42.4,
+              "color": "dark"
+            },
+            "p5": {
+              "x": 0,
+              "y": 60,
+              "color": "dark"
+            },
+            "p6": {
+              "x": -42.4,
+              "y": 42.4,
+              "color": "dark"
+            },
+            "p7": {
+              "x": -60,
+              "y": 0,
+              "color": "dark"
+            },
+            "p8": {
+              "x": -42.4,
+              "y": -42.4,
+              "color": "dark"
+            }
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "red"
+          },
+          "actors": {
+            "p1": {
+              "x": 23,
+              "y": -55.4,
+              "color": "red"
+            },
+            "p2": {
+              "x": 55.4,
+              "y": -23,
+              "color": "red"
+            },
+            "p3": {
+              "x": 55.4,
+              "y": 23,
+              "color": "red"
+            },
+            "p4": {
+              "x": 23,
+              "y": 55.4,
+              "color": "red"
+            },
+            "p5": {
+              "x": -23,
+              "y": 55.4,
+              "color": "red"
+            },
+            "p6": {
+              "x": -55.4,
+              "y": 23,
+              "color": "red"
+            },
+            "p7": {
+              "x": -55.4,
+              "y": -23,
+              "color": "red"
+            },
+            "p8": {
+              "x": -23,
+              "y": -55.4,
+              "color": "red"
+            }
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Arena-wide color attack",
+      "caption": "Blatt’s attack flashes across the arena in the announced color. The matching buff protects every player.",
+      "moveMs": 0,
+      "holdMs": 1000,
+      "cases": [
+        {
+          "when": {
+            "order": "violet"
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 0
+              },
+              "r": 100,
+              "tone": "dark",
+              "pulse": true
+            },
+            {
+              "kind": "ring",
+              "at": {
+                "x": 0,
+                "y": 0
+              },
+              "r": 100,
+              "durMs": 700,
+              "tone": "purple"
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "red"
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 0
+              },
+              "r": 100,
+              "tone": "red",
+              "pulse": true
+            },
+            {
+              "kind": "ring",
+              "at": {
+                "x": 0,
+                "y": 0
+              },
+              "r": 100,
+              "durMs": 700
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": "Bait lines between puddles",
+      "caption": "Everyone baits a line away from the puddles. These lanes lock before you dodge.",
+      "actors": {
+        "p1": {
+          "x": 7.8,
+          "y": -39.2,
+          "color": null
+        },
+        "p2": {
+          "x": 33.3,
+          "y": -22.2,
+          "color": null
+        },
+        "p3": {
+          "x": 39.2,
+          "y": 7.8,
+          "color": null
+        },
+        "p4": {
+          "x": 22.2,
+          "y": 33.3,
+          "color": null
+        },
+        "p5": {
+          "x": -7.8,
+          "y": 39.2,
+          "color": null
+        },
+        "p6": {
+          "x": -33.3,
+          "y": 22.2,
+          "color": null
+        },
+        "p7": {
+          "x": -39.2,
+          "y": -7.8,
+          "color": null
+        },
+        "p8": {
+          "x": -22.2,
+          "y": -33.3,
+          "color": null
+        }
+      },
+      "cases": [
+        {
+          "when": {
+            "order": "violet"
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 7.8,
+                "y": -39.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 33.3,
+                "y": -22.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 39.2,
+                "y": 7.8
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 22.2,
+                "y": 33.3
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -7.8,
+                "y": 39.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -33.3,
+                "y": 22.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -39.2,
+                "y": -7.8
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -22.2,
+                "y": -33.3
+              },
+              "width": 6,
+              "extend": true
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "red"
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 7.8,
+                "y": -39.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 33.3,
+                "y": -22.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 39.2,
+                "y": 7.8
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": 22.2,
+                "y": 33.3
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -7.8,
+                "y": 39.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -33.3,
+                "y": 22.2
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -39.2,
+                "y": -7.8
+              },
+              "width": 6,
+              "extend": true
+            },
+            {
+              "kind": "lane",
+              "from": "boss",
+              "to": {
+                "x": -22.2,
+                "y": -33.3
+              },
+              "width": 6,
+              "extend": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": "Dodge the line attacks",
+      "caption": "Step sideways as small red oval projectiles travel from Blatt along the locked lanes. They miss the players and the puddles.",
+      "moveMs": 650,
+      "effects": [
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target0",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target1",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target2",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target3",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target4",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target5",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target6",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        },
+        {
+          "kind": "line",
+          "from": "boss",
+          "to": "target7",
+          "extend": true,
+          "castMs": 3000,
+          "result": "miss",
+          "projectile": true
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "order": "violet"
+          },
+          "actors": {
+            "p1": {
+              "x": 16.1,
+              "y": -38.8
+            },
+            "p2": {
+              "x": 38.8,
+              "y": -16.1
+            },
+            "p3": {
+              "x": 38.8,
+              "y": 16.1
+            },
+            "p4": {
+              "x": 16.1,
+              "y": 38.8
+            },
+            "p5": {
+              "x": -16.1,
+              "y": 38.8
+            },
+            "p6": {
+              "x": -38.8,
+              "y": 16.1
+            },
+            "p7": {
+              "x": -38.8,
+              "y": -16.1
+            },
+            "p8": {
+              "x": -16.1,
+              "y": -38.8
+            }
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "red"
+          },
+          "actors": {
+            "p1": {
+              "x": 0,
+              "y": -42
+            },
+            "p2": {
+              "x": 29.7,
+              "y": -29.7
+            },
+            "p3": {
+              "x": 42,
+              "y": 0
+            },
+            "p4": {
+              "x": 29.7,
+              "y": 29.7
+            },
+            "p5": {
+              "x": 0,
+              "y": 42
+            },
+            "p6": {
+              "x": -29.7,
+              "y": 29.7
+            },
+            "p7": {
+              "x": -42,
+              "y": 0
+            },
+            "p8": {
+              "x": -29.7,
+              "y": -29.7
+            }
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": "Take color 2",
+      "caption": "Move into the announced puddle color before the arena-wide attack.",
+      "moveMs": 600,
+      "cases": [
+        {
+          "when": {
+            "order": "violet"
+          },
+          "actors": {
+            "p1": {
+              "x": 23,
+              "y": -55.4,
+              "color": "red"
+            },
+            "p2": {
+              "x": 55.4,
+              "y": -23,
+              "color": "red"
+            },
+            "p3": {
+              "x": 55.4,
+              "y": 23,
+              "color": "red"
+            },
+            "p4": {
+              "x": 23,
+              "y": 55.4,
+              "color": "red"
+            },
+            "p5": {
+              "x": -23,
+              "y": 55.4,
+              "color": "red"
+            },
+            "p6": {
+              "x": -55.4,
+              "y": 23,
+              "color": "red"
+            },
+            "p7": {
+              "x": -55.4,
+              "y": -23,
+              "color": "red"
+            },
+            "p8": {
+              "x": -23,
+              "y": -55.4,
+              "color": "red"
+            }
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": 55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": 23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -55.4,
+                "y": -23
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -23,
+                "y": -55.4
+              },
+              "r": 10,
+              "tone": "red",
+              "steady": true
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "red"
+          },
+          "actors": {
+            "p1": {
+              "x": 0,
+              "y": -60,
+              "color": "dark"
+            },
+            "p2": {
+              "x": 42.4,
+              "y": -42.4,
+              "color": "dark"
+            },
+            "p3": {
+              "x": 60,
+              "y": 0,
+              "color": "dark"
+            },
+            "p4": {
+              "x": 42.4,
+              "y": 42.4,
+              "color": "dark"
+            },
+            "p5": {
+              "x": 0,
+              "y": 60,
+              "color": "dark"
+            },
+            "p6": {
+              "x": -42.4,
+              "y": 42.4,
+              "color": "dark"
+            },
+            "p7": {
+              "x": -60,
+              "y": 0,
+              "color": "dark"
+            },
+            "p8": {
+              "x": -42.4,
+              "y": -42.4,
+              "color": "dark"
+            }
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": -60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 60
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": 42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -60,
+                "y": 0
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            },
+            {
+              "kind": "puddle",
+              "at": {
+                "x": -42.4,
+                "y": -42.4
+              },
+              "r": 10,
+              "tone": "dark",
+              "steady": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": "Arena-wide color attack",
+      "caption": "Blatt’s attack flashes across the arena in the announced color. The matching buff protects every player.",
+      "moveMs": 0,
+      "holdMs": 1000,
+      "cases": [
+        {
+          "when": {
+            "order": "violet"
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 0
+              },
+              "r": 100,
+              "tone": "red",
+              "pulse": true
+            },
+            {
+              "kind": "ring",
+              "at": {
+                "x": 0,
+                "y": 0
+              },
+              "r": 100,
+              "durMs": 700
+            }
+          ]
+        },
+        {
+          "when": {
+            "order": "red"
+          },
+          "effects": [
+            {
+              "kind": "puddle",
+              "at": {
+                "x": 0,
+                "y": 0
+              },
+              "r": 100,
+              "tone": "dark",
+              "pulse": true
+            },
+            {
+              "kind": "ring",
+              "at": {
+                "x": 0,
+                "y": 0
+              },
+              "r": 100,
+              "durMs": 700,
+              "tone": "purple"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "order",
+      "label": "Spoken order",
+      "choices": [
+        {
+          "id": "violet",
+          "label": "Violet → red"
+        },
+        {
+          "id": "red",
+          "label": "Red → violet"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "id": "bargott-limit-cut",
+  "title": "Numbered rolls: one example route",
+  "caption": "Player positions follow the supplied diagram. Bombs use one illustrative diamond layout: outer cardinals and inner intercardinals. Exact positions vary; align each roll through its bomb.",
+  "actors": [
+    {
+      "id": "boss",
+      "kind": "boss",
+      "label": "Boss",
+      "small": true
+    },
+    {
+      "id": "p1",
+      "kind": "player",
+      "label": "1",
+      "role": "tank"
+    },
+    {
+      "id": "p2",
+      "kind": "player",
+      "label": "2",
+      "role": "healer"
+    },
+    {
+      "id": "p3",
+      "kind": "player",
+      "label": "3",
+      "role": "dps"
+    },
+    {
+      "id": "p4",
+      "kind": "player",
+      "label": "4",
+      "role": "dps"
+    },
+    {
+      "id": "p5",
+      "kind": "player",
+      "label": "5",
+      "role": "dps"
+    },
+    {
+      "id": "p6",
+      "kind": "player",
+      "label": "6",
+      "role": "dps"
+    },
+    {
+      "id": "p7",
+      "kind": "player",
+      "label": "7",
+      "role": "dps"
+    },
+    {
+      "id": "p8",
+      "kind": "player",
+      "label": "8",
+      "role": "dps"
+    },
+    {
+      "id": "b0",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b1",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b2",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b3",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b4",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b5",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b6",
+      "kind": "add",
+      "label": "B"
+    },
+    {
+      "id": "b7",
+      "kind": "add",
+      "label": "B"
+    }
+  ],
+  "stops": [
+    {
+      "id": "1",
+      "label": "Take numbered spots",
+      "caption": "1 SW, 2 NW, 3 center, 4 S, 5 E, 6 N, 7 NE, 8 SE. Bargott starts in the middle.",
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 0
+        },
+        "p1": {
+          "x": -128,
+          "y": 128
+        },
+        "p2": {
+          "x": -128,
+          "y": -128
+        },
+        "p3": {
+          "x": 0,
+          "y": 0
+        },
+        "p4": {
+          "x": 0,
+          "y": 128
+        },
+        "p5": {
+          "x": 128,
+          "y": 0
+        },
+        "p6": {
+          "x": 0,
+          "y": -128
+        },
+        "p7": {
+          "x": 128,
+          "y": -128
+        },
+        "p8": {
+          "x": 128,
+          "y": 128
+        },
+        "b0": {
+          "x": -64,
+          "y": 64
+        },
+        "b1": {
+          "x": -128,
+          "y": 0
+        },
+        "b2": {
+          "x": -64,
+          "y": -64
+        },
+        "b3": {
+          "x": 0,
+          "y": 128
+        },
+        "b4": {
+          "x": 64,
+          "y": 64
+        },
+        "b5": {
+          "x": 64,
+          "y": -64
+        },
+        "b6": {
+          "x": 0,
+          "y": -128
+        },
+        "b7": {
+          "x": 128,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "2",
+      "label": "Aim 1",
+      "caption": "Player 1 holds the bait position. Check the roll path before Bargott moves.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": {
+            "x": -128,
+            "y": 128
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Roll 1",
+      "caption": "Bargott rolls to player 1.",
+      "moveMs": 1000,
+      "actors": {
+        "boss": {
+          "x": -128,
+          "y": 128,
+          "facing": 225
+        },
+        "b0": {
+          "dead": true
+        }
+      }
+    },
+    {
+      "id": "4",
+      "label": "Aim 2",
+      "caption": "Player 2 holds the bait position. Check the roll path before Bargott moves.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": {
+            "x": -128,
+            "y": -128
+          }
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "Roll 2",
+      "caption": "Bargott rolls to player 2.",
+      "moveMs": 1000,
+      "actors": {
+        "boss": {
+          "x": -128,
+          "y": -128,
+          "facing": 0
+        },
+        "b1": {
+          "dead": true
+        }
+      }
+    },
+    {
+      "id": "6",
+      "label": "Aim 3",
+      "caption": "Player 3 holds the bait position. Check the roll path before Bargott moves.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": "Roll 3",
+      "caption": "Bargott rolls to player 3.",
+      "moveMs": 1000,
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 0,
+          "facing": 135
+        },
+        "b2": {
+          "dead": true
+        }
+      }
+    },
+    {
+      "id": "8",
+      "label": "Aim 4",
+      "caption": "Player 4 holds the bait position. Check the roll path before Bargott moves.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": {
+            "x": 0,
+            "y": 128
+          }
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "label": "Roll 4",
+      "caption": "Bargott rolls to player 4.",
+      "moveMs": 1000,
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 128,
+          "facing": 180
+        },
+        "b3": {
+          "dead": true
+        }
+      }
+    },
+    {
+      "id": "10",
+      "label": "Aim 5",
+      "caption": "Player 5 holds the bait position. Check the roll path before Bargott moves.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": {
+            "x": 128,
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "label": "Roll 5",
+      "caption": "Bargott rolls to player 5.",
+      "moveMs": 1000,
+      "actors": {
+        "boss": {
+          "x": 128,
+          "y": 0,
+          "facing": 45
+        },
+        "b4": {
+          "dead": true
+        }
+      }
+    },
+    {
+      "id": "12",
+      "label": "Aim 6",
+      "caption": "Player 6 holds the bait position. Check the roll path before Bargott moves.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": {
+            "x": 0,
+            "y": -128
+          }
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "label": "Roll 6",
+      "caption": "Bargott rolls to player 6. This path breaks the inner northeast and outer north bombs.",
+      "moveMs": 1000,
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": -128,
+          "facing": 315
+        },
+        "b5": {
+          "dead": true
+        },
+        "b6": {
+          "dead": true
+        }
+      }
+    },
+    {
+      "id": "14",
+      "label": "Aim 7",
+      "caption": "Player 7 holds the bait position. Check the roll path before Bargott moves.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": {
+            "x": 128,
+            "y": -128
+          }
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "label": "Roll 7",
+      "caption": "Bargott rolls to player 7. This roll repositions him for the final east bomb.",
+      "moveMs": 1000,
+      "actors": {
+        "boss": {
+          "x": 128,
+          "y": -128,
+          "facing": 90
+        }
+      }
+    },
+    {
+      "id": "16",
+      "label": "Aim 8",
+      "caption": "Player 8 holds the bait position. Check the roll path before Bargott moves.",
+      "effects": [
+        {
+          "kind": "arrow",
+          "from": "boss",
+          "to": {
+            "x": 128,
+            "y": 128
+          }
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "label": "Roll 8",
+      "caption": "Bargott rolls to player 8.",
+      "moveMs": 1000,
+      "actors": {
+        "boss": {
+          "x": 128,
+          "y": 128,
+          "facing": 180
+        },
+        "b7": {
+          "dead": true
+        }
+      }
+    },
+    {
+      "id": "18",
+      "label": "Bombs cleared",
+      "caption": "Aim to destroy every bomb. Event only: missing one or two is survivable."
+    }
+  ],
+  "grid": 5,
+  "gridLines": false
+}

@@ -8,8 +8,8 @@ import { catalog } from './helpers';
 const validateCatalog = (c: unknown, assetExists?: AssetCheck) => new CatalogValidator(assetExists).validate(c);
 const clone = () => structuredClone(catalog);
 describe('content validation', () => {
-  test('loads the content library', () => { expect(catalog.raids.map(r => r.id)).toEqual(['deus-research-base', 'draupnir', 'ferocious-den', 'fire-temple', 'krao-cave', 'ludra', 'shattered-arkanis', 'uruguru-canyon', 'vakron-sky-island']); expect(catalog.raids.map(r => r.encounters.length)).toEqual([3, 3, 3, 3, 3, 3, 3, 3, 3]); });
-  test('supports a new game without component changes', () => { const c = clone(); c.games.push({ id: 'another-game', name: 'Another game', tagline: 'Another guide' }); const raid = structuredClone(c.raids[0]); raid.gameId = 'another-game'; delete raid.tags; c.raids.push(raid); expect(() => validateCatalog(c)).not.toThrow(); });
+  test('loads the content library', () => { expect(catalog.raids.map(r => r.id)).toEqual(['bargott', 'deus-research-base', 'draupnir', 'ferocious-den', 'fire-temple', 'krao-cave', 'ludra', 'shattered-arkanis', 'uruguru-canyon', 'vakron-sky-island']); expect(catalog.raids.map(r => r.encounters.length)).toEqual([3, 3, 3, 3, 3, 3, 3, 3, 3, 3]); });
+  test('supports a new game without component changes', () => { const c = clone(); c.games.push({ id: 'another-game', name: 'Another game', tagline: 'Another guide' }); const raid = structuredClone(c.raids.find(r => r.id === 'deus-research-base')!); raid.gameId = 'another-game'; delete raid.tags; c.raids.push(raid); expect(() => validateCatalog(c)).not.toThrow(); });
   test.each([
     ['unknown game', (c: Catalog) => { c.raids[0].gameId = 'missing'; }],
     ['duplicate raid', (c: Catalog) => { c.raids.push(c.raids[0]); }],
@@ -39,7 +39,7 @@ describe('content validation', () => {
     ['bad published date', (c: Catalog) => { c.raids[0].published = '2026-13-01'; }],
     ['tag group without tags', (c: Catalog) => { c.games[0].tagGroups![0].tags = []; }],
   ])('rejects %s', (_name, mutate) => { const c = clone(); mutate(c); expect(() => validateCatalog(c)).toThrow(); });
-  test('accepts mechanic tags and variants on the raid', () => { const c = clone(); const p = c.raids[0].encounters[0].strategies[0].phases[0]; p.tags = ['t4']; p.variants = [{ tag: 't3', text: 'Two players are marked.' }]; expect(() => validateCatalog(c)).not.toThrow(); });
+  test('accepts mechanic tags and variants on the raid', () => { const c = clone(); const p = c.raids.find(r => r.id === 'deus-research-base')!.encounters[0].strategies[0].phases[0]; p.tags = ['t4']; p.variants = [{ tag: 't3', text: 'Two players are marked.' }]; expect(() => validateCatalog(c)).not.toThrow(); });
   test('rejects missing asset files', () => { const c = clone(); c.raids[0].image = '/assets/favicon.svg'; expect(() => validateCatalog(c, () => false)).toThrow('missing asset'); });
   test('accepts omitted optional media', () => { const c = clone(); delete c.raids[0].image; const s = c.raids[0].encounters[0].strategies[0]; delete s.videos; delete s.boards; delete s.diagrams; expect(() => validateCatalog(c)).not.toThrow(); });
 });

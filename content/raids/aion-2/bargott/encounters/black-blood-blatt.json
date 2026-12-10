@@ -1,0 +1,66 @@
+{
+  "id": "black-blood-blatt",
+  "name": "Black Blood Blatt",
+  "subtitle": "Boss 2",
+  "strategies": [
+    {
+      "id": "event",
+      "name": "Event",
+      "tags": [
+        "event"
+      ],
+      "updated": "2026-12-10",
+      "overview": "Black Blood Blatt is the second boss of the Bargott event raid. His mechanics are covered below.",
+      "reminders": [],
+      "phases": [
+        {
+          "id": "colors",
+          "title": "Color order",
+          "summary": "The boss's spoken line tells you which puddle color protects against each hit.",
+          "steps": [
+            "Blatt jumps to the middle and spawns red and violet puddles. ‘Violet death crashes down, burning red’ means violet → red. ‘Red blood bursts forth, and violet chaos writhes!’ means red → violet.",
+            "Each player is targeted by a line AoE. Stand between puddles and aim the line away from them.",
+            "After baiting the line, take the first announced color as the lethal AoE charges.",
+            "Bait the next line away from the puddles, then take the second announced color for the next lethal AoE.",
+            "Two players can share one puddle's buff, but the pickup timing is tight."
+          ],
+          "animations": [
+            "blatt-colors"
+          ]
+        },
+        {
+          "id": "persistent-puddles",
+          "title": "Persistent puddles",
+          "repeats": true,
+          "summary": "After the color mechanic, keep the arena clear by collecting the continuing puddle spawns.",
+          "steps": [
+            "Pick up the puddles that continue spawning after the color mechanic so they do not clutter the arena.",
+            "Assign one puddle per player. Taking two kills you; do not sweep through multiple puddles."
+          ]
+        },
+        {
+          "id": "slimes",
+          "title": "Slime barriers",
+          "hp": [
+            {
+              "from": 40
+            }
+          ],
+          "hpApprox": true,
+          "summary": "Keep four slimes alive through two red/green attack pairs, then kill them for protection from the final attack.",
+          "steps": [
+            "Blatt jumps to the center and becomes untargetable. Four slimes appear at the intercardinals. Split into four pairs, with at least two players per slime.",
+            "Approaching a slime tethers you to it, preventing you from leaving its blue circle. Commit to your assigned slime.",
+            "Bait the first red attacks away from your slime. The following green attack always targets the slime. All players can help intercept: step onto the line between Blatt and the slime to take the heal instead of letting it reach the slime.",
+            "Repeat: bait the second red attacks away, then block the second green heal.",
+            "As Blatt casts the final lethal attack, kill your slime and stand in the blue barrier it creates. Killing early leaves no barrier for the final attack; failing to kill the slime also leaves your pair unprotected.",
+            "Depending on attack speed, damage the slime during the sequence so you can finish it in time, but keep it alive until the final cast."
+          ],
+          "animations": [
+            "blatt-slimes"
+          ]
+        }
+      ]
+    }
+  ]
+}
