@@ -20,8 +20,9 @@
 <style>
   .tag-filters {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 40px;
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
@@ -54,13 +55,21 @@
     color: #a3e3d0;
   }
   .clear-filters {
-    align-self: flex-start;
+    margin-left: auto;
     background: none;
     padding: 0;
     font-size: .8125rem;
     color: var(--accent);
   }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
+    .tag-filters {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .clear-filters {
+      margin-left: 0;
+      align-self: flex-start;
+    }
     .tag-row > .field-label {
       width: 100%;
       min-width: 0;

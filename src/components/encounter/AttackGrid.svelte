@@ -37,7 +37,7 @@
 <style>
   .attack-grid {
     display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(auto-fill,minmax(min(340px,100%),1fr));
     gap: 16px;
   }
   .attack-card {
@@ -63,10 +63,5 @@
   .pill.unlock {
     border-color: #7a4a46;
     color: #e9a49c;
-  }
-  @media (max-width: 760px) {
-    .attack-grid {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

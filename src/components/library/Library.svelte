@@ -135,20 +135,10 @@
   .empty-state .button {
     margin-top: 20px;
   }
-  @media (min-width: 1500px) {
-    .hero-copy {
-      padding: 65px 0;
-    }
+  .hero-copy p {
+    max-width: var(--measure);
   }
-  @media (max-width: 1050px) {
-    .hero-stats {
-      gap: 14px;
-    }
-    .results-heading .muted {
-      display: none;
-    }
-  }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .hero-copy {
       padding: 45px 0 35px;
     }
@@ -156,17 +146,11 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-    .library-toolbar {
-      align-items: stretch;
-      flex-direction: column;
-      gap: 12px;
-    }
     .search {
       max-width: none;
     }
-    .library-note {
-      padding: 30px 0;
-      gap: 15px;
+    .results-heading .muted {
+      display: none;
     }
   }
 </style>

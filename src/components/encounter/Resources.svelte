@@ -53,7 +53,7 @@
     border-radius: 6px;
     margin-top: 16px;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .resource-empty {
       padding: 20px;
       align-items: start;

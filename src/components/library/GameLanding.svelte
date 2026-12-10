@@ -55,7 +55,7 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .game-landing {
       padding-bottom: 40px;
     }

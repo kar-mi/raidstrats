@@ -4,17 +4,18 @@
   import Glyph from '../ui/Glyph.svelte';
   import Select from '../ui/Select.svelte';
 
-  let { encounter, game, view, onselect }: { encounter: Encounter; game: Game; view: StrategyView; onselect: (id: string) => void } = $props();
+  /** `rail`: render the compact, stacked picker used in the desktop side rail. */
+  let { encounter, game, view, onselect, rail = false }: { encounter: Encounter; game: Game; view: StrategyView; onselect: (id: string) => void; rail?: boolean } = $props();
   const options = $derived(encounter.strategies.map(s => ({ value: s.id, label: StrategyView.label(s, game) })));
 </script>
 
-<div class="strategy-bar">
+<div class="strategy-bar" class:rail>
   {#if encounter.strategies.length > 1}
     <div class="strategy-picker"><span aria-hidden="true">Strategy</span><Select label="Strategy" value={view.strategy.id} {options} onchange={onselect}/></div>
   {:else}
     <span class="strategy-name"><Glyph name="book" size={17}/>{StrategyView.label(view.strategy, game)}</span>
   {/if}
-  <span>Updated <time datetime={view.strategy.updated}>{view.updated}</time></span>
+  <span class="strategy-updated">Updated <time datetime={view.strategy.updated}>{view.updated}</time></span>
 </div>
 
 <style>
@@ -39,14 +40,46 @@
     gap: 10px;
     align-items: center;
   }
-  @media (max-width: 1050px) {
+  .strategy-updated {
+    font-size: .75rem;
+    color: #8298a7;
+  }
+  .rail {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin: 9px 0 24px;
+    padding: 0 0 20px;
+    border-top: 0;
+  }
+  .rail .strategy-picker {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .rail .strategy-picker > span {
+    color: #728998;
+    font-size: .6875rem;
+    letter-spacing: .1em;
+    font-weight: 650;
+    text-transform: uppercase;
+  }
+  .rail .strategy-picker :global(.select) {
+    width: 100%;
+  }
+  .rail .strategy-picker :global(.select-list) {
+    left: auto;
+    right: 0;
+  }
+  .rail .strategy-name {
+    font-size: .875rem;
+  }
+  @media (max-width: 899px) {
     .strategy-bar {
       align-items: start;
       flex-direction: column;
       gap: 12px;
     }
-  }
-  @media (max-width: 760px) {
     .strategy-picker {
       flex-wrap: wrap;
     }

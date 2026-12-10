@@ -76,7 +76,7 @@
     font-size: .875rem;
     color: #d9b8b2;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .timeline-entry {
       grid-template-columns: 1fr;
       gap: 12px;

@@ -79,7 +79,7 @@
     color: #d0e1e8;
     background: #17232b;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .dialog-toolbar {
       font-size: .8125rem;
     }

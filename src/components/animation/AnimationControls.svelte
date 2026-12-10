@@ -55,7 +55,7 @@
   }
   .anim-controls {
     width: 100%;
-    max-width: 520px;
+    max-width: var(--anim-max);
     display: flex;
     flex-wrap: wrap;
     gap: 12px 18px;

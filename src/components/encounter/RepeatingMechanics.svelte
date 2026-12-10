@@ -36,7 +36,7 @@
     gap: 14px 24px;
     flex-wrap: wrap;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 899px) {
     .mechanic {
       padding: 18px;
     }

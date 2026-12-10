@@ -19,7 +19,7 @@
 <style>
   .anim-caption {
     width: 100%;
-    max-width: 520px;
+    max-width: var(--anim-max);
     margin: 14px 0 12px;
     display: grid;
     padding: 12px 14px;
