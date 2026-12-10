@@ -1,31 +1,8 @@
 /** Generates the animations in content/raids/aion-2/deus-research-base/animations. Run: bun scripts/gen-deus.ts */
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { contentDir } from '../src/paths';
 import type { ActorState, AnimActor, AnimCase, AnimEffect, MechanicAnimation, Point } from '../src/types';
+import { boss, place, PLAYER_IDS as ids, PLAYERS, polar, pt, saveAnimations } from './lib/anim';
 
-const r1 = (v: number) => Math.round(v * 10) / 10 + 0;
-const pt = (x: number, y: number): Point => ({ x: r1(x), y: r1(y) });
-const polar = (deg: number, r: number) => pt(Math.sin((deg * Math.PI) / 180) * r, -Math.cos((deg * Math.PI) / 180) * r);
 const ORIGIN = pt(0, 0);
-
-const boss = (label: string): AnimActor => ({ id: 'boss', kind: 'boss', label, small: true });
-const PLAYERS: AnimActor[] = [
-  { id: 'tank', kind: 'player', label: 'T', role: 'tank' },
-  { id: 'healer', kind: 'player', label: 'H', role: 'healer' },
-  { id: 'melee', kind: 'player', label: 'M', role: 'dps' },
-  { id: 'range1', kind: 'player', label: 'R1', role: 'dps' },
-  { id: 'range2', kind: 'player', label: 'R2', role: 'dps' },
-];
-const ids = PLAYERS.map(p => p.id);
-/** Positions in the order tank, healer, melee, range1, range2. */
-const place = (spots: Point[]): Record<string, ActorState> => Object.fromEntries(ids.map((id, i) => [id, spots[i]]));
-
-function save(a: MechanicAnimation): void {
-  const dir = resolve(contentDir, 'raids/aion-2/deus-research-base/animations');
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(resolve(dir, `${a.id}.json`), `${JSON.stringify(a, null, 2)}\n`);
-}
 
 /** Atiel faces the tank, with the group spread around. */
 const ATIEL = [pt(0, 24), pt(-34, 30), pt(22, 20), pt(-40, -30), pt(42, -24)];
@@ -92,5 +69,5 @@ function tetherSharedHit(): MechanicAnimation {
   };
 }
 
-save(tetherSharedHit());
+saveAnimations('aion-2/deus-research-base', tetherSharedHit());
 console.log('wrote the Deus Research Base animations');

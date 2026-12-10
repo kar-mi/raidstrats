@@ -1,19 +1,11 @@
 import { describe, expect, test } from 'bun:test';
-import { loadCatalog } from '../src/content/ContentLoader';
 import { FrameResolver, type Frame } from '../src/lib/animation/FrameResolver';
 import type { BandEffect, ConeEffect, MechanicAnimation, Point } from '../src/types';
 import { lineEnd } from '../src/lib/animation/geometry';
+import { animationsOf, apart, bearing, BOSS, dist, PLAYERS, TOKEN } from './helpers';
 
-const catalog = await loadCatalog();
-const rahu = catalog.raids.find(r => r.id === 'ludra')!.encounters.find(e => e.id === 'rahu')!;
-const animations = rahu.strategies[0].phases.flatMap(p => p.animations ?? []);
+const animations = animationsOf('ludra', 'rahu');
 const get = (id: string) => animations.find(a => a.id === id)!;
-const PLAYERS = ['tank', 'healer', 'melee', 'range1', 'range2'];
-const TOKEN = 6.5;
-const BOSS = 10;
-const bearing = (from: Point, to: Point) => (Math.atan2(to.x - from.x, from.y - to.y) * 180) / Math.PI;
-const apart = (a: number, b: number) => Math.abs(((a - b + 540) % 360 + 360) % 360 - 180);
-const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 /** How far a point is outside a wedge from `from` centred on bearing `deg`, `half` degrees either side; negative inside. */
 const wedgeClearance = (from: Point, p: Point, deg: number, half: number) => {
   const over = apart(bearing(from, p), deg) - half;

@@ -1,6 +1,6 @@
 import type { MechanicAnimation, PlayerColor, Point } from '../../types';
 import { FrameResolver, type Choices, type Frame } from './FrameResolver';
-import { FrameTimeline } from './Timeline';
+import { FrameTimeline } from './FrameTimeline';
 import { lerp } from './geometry';
 
 /** Far enough past every frame's end that it renders fully played. */

@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import type { LineEffect, Point } from '../../../types';
-  import type { LineState } from '../../../lib/animation/Timeline';
+  import type { LineState } from '../../../lib/animation/FrameTimeline';
   import { lerp, lineEnd } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 

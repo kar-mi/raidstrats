@@ -1,13 +1,11 @@
 import { describe, expect, test } from 'bun:test';
-import { loadCatalog } from '../src/content/ContentLoader';
 import { CatalogValidator } from '../src/content/CatalogValidator';
 import type { AssetCheck } from '../src/content/Validator';
-import { ApiRouter } from '../src/server/ApiRouter';
 import { CatalogIndex, publishedOnly } from '../src/lib/CatalogIndex';
 import type { AnimEffect, Catalog, MechanicAnimation } from '../src/types';
+import { catalog } from './helpers';
 
 const validateCatalog = (c: unknown, assetExists?: AssetCheck) => new CatalogValidator(assetExists).validate(c);
-const catalog = await loadCatalog();
 const clone = () => structuredClone(catalog);
 describe('content validation', () => {
   test('loads the content library', () => { expect(catalog.raids.map(r => r.id)).toEqual(['deus-research-base', 'draupnir', 'ferocious-den', 'fire-temple', 'krao-cave', 'ludra', 'shattered-arkanis', 'uruguru-canyon', 'vakron-sky-island']); expect(catalog.raids.map(r => r.encounters.length)).toEqual([3, 3, 3, 3, 3, 3, 3, 3, 3]); });
@@ -45,20 +43,23 @@ describe('content validation', () => {
   test('rejects missing asset files', () => { const c = clone(); c.raids[0].image = '/assets/favicon.svg'; expect(() => validateCatalog(c, () => false)).toThrow('missing asset'); });
   test('accepts omitted optional media', () => { const c = clone(); delete c.raids[0].image; const s = c.raids[0].encounters[0].strategies[0]; delete s.videos; delete s.boards; delete s.diagrams; expect(() => validateCatalog(c)).not.toThrow(); });
 });
-describe('read API', () => {
-  const call = (path: string, method = 'GET') => new ApiRouter(new CatalogIndex(catalog)).handle(new Request(`http://localhost${path}`, { method }));
-  test('returns library, raid, and encounter', async () => { expect((await call('/api/library').json()).games[0].id).toBe('aion-2'); expect((await call('/api/games/aion-2/raids/ludra').json()).id).toBe('ludra'); expect((await call('/api/games/aion-2/raids/ludra/encounters/rahu').json()).id).toBe('rahu'); });
-  test('returns consistent errors for unknown resources', async () => { for (const path of ['/api/nope', '/api/games/nope/raids/ludra', '/api/games/aion-2/raids/ludra/encounters/nope']) { const r = call(path); expect(r.status).toBe(404); expect((await r.json()).error.code).toBe('NOT_FOUND'); } });
-  test('production serves only published raids', async () => {
-    const published = publishedOnly(catalog);
-    expect(published.raids.length).toBeGreaterThan(0);
-    expect(published.raids.every(r => r.status === 'published')).toBe(true);
-    const draft = catalog.raids.find(r => r.status === 'draft')!;
-    const prod = new ApiRouter(new CatalogIndex(published));
-    expect(prod.handle(new Request(`http://localhost/api/games/${draft.gameId}/raids/${draft.id}`)).status).toBe(404);
-    expect(prod.handle(new Request('http://localhost/api/games/aion-2/raids/ludra')).status).toBe(200);
+describe('catalog index', () => {
+  const index = new CatalogIndex(catalog);
+  test('finds games, raids, and encounters', () => {
+    expect(index.game('aion-2')?.id).toBe('aion-2');
+    expect(index.raid('aion-2', 'ludra')?.id).toBe('ludra');
+    expect(index.encounter(index.raid('aion-2', 'ludra'), 'rahu')?.id).toBe('rahu');
+    expect(index.raid('nope', 'ludra')).toBeUndefined();
+    expect(index.encounter(index.raid('aion-2', 'ludra'), 'nope')).toBeUndefined();
   });
-  test('rejects writes', async () => { const r = call('/api/library', 'POST'); expect(r.status).toBe(405); expect(r.headers.get('Allow')).toBe('GET'); expect((await r.json()).error.code).toBe('METHOD_NOT_ALLOWED'); });
+  test('the production build ships only published raids', () => {
+    const published = new CatalogIndex(publishedOnly(catalog));
+    expect(published.catalog.raids.length).toBeGreaterThan(0);
+    expect(published.catalog.raids.every(r => r.status === 'published')).toBe(true);
+    const draft = catalog.raids.find(r => r.status === 'draft')!;
+    expect(published.raid(draft.gameId, draft.id)).toBeUndefined();
+    expect(published.raid('aion-2', 'ludra')).toBeDefined();
+  });
 });
 describe('mechanic animations', () => {
   const find = (c: Catalog) => c.raids.flatMap(r => r.encounters).flatMap(e => e.strategies).flatMap(s => s.phases).find(p => p.animations?.some(a => a.id === 'feeding-time-flow'))!;

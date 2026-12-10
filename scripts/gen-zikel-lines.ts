@@ -1,12 +1,9 @@
 /** Generates content/raids/aion-2/ludra/animations/zikel-lines-movement.json. Run: bun scripts/gen-zikel-lines.ts */
 import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { Grid } from '../src/lib/animation/Grid';
-import { contentDir } from '../src/paths';
+import { animationFile, pt } from './lib/anim';
 
 type P = { x: number; y: number };
-const r1 = (v: number) => Math.round(v * 10) / 10 + 0;
-const pt = (x: number, y: number): P => ({ x: r1(x), y: r1(y) });
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const dir = (deg: number): P => ({ x: Math.cos(rad(deg)), y: Math.sin(rad(deg)) });
 const dot = (a: P, b: P) => a.x * b.x + a.y * b.y;
@@ -201,5 +198,5 @@ function print(v: unknown, indent: string, prefix: string): string {
   if (Array.isArray(v)) return `[\n${v.map(x => inner + print(x, inner, '')).join(',\n')}\n${indent}]`;
   return `{\n${Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${print(x, inner, JSON.stringify(k) + ': ')}`).join(',\n')}\n${indent}}`;
 }
-writeFileSync(resolve(contentDir, 'raids/aion-2/ludra/animations/zikel-lines-movement.json'), print(animation, '', '') + '\n');
+writeFileSync(animationFile('aion-2/ludra', 'zikel-lines-movement'), print(animation, '', '') + '\n');
 console.log(warn.length ? warn.join('\n') : 'all positions clear');

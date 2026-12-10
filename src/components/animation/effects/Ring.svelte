@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import type { RingEffect } from '../../../types';
-  import type { Moment } from '../../../lib/animation/Timeline';
+  import type { Moment } from '../../../lib/animation/FrameTimeline';
   import { palette } from '../../../lib/animation/palette';
 
   let { effect, moment }: { effect: RingEffect; moment: Moment } = $props();

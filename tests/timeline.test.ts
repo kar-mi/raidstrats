@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import type { AnimEffect } from '../src/types';
 import type { Frame } from '../src/lib/animation/FrameResolver';
-import { BEAM_MS, CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS, TORNADO_MS, TORNADO_WARN_MS } from '../src/lib/animation/Timeline';
+import { BEAM_MS, CHARGE_MS, FADE_MS, FLASH_MS, FrameTimeline, RING_MS, SWEEP_MS, TORNADO_MS, TORNADO_WARN_MS } from '../src/lib/animation/FrameTimeline';
 import { Grid } from '../src/lib/animation/Grid';
 import { bandPoints, bandStrip, bearing, conePath, donutPath, lineEnd, outsideBandPath, sweepSegments } from '../src/lib/animation/geometry';
 

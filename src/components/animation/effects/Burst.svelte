@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import type { Point } from '../../../types';
-  import type { Moment } from '../../../lib/animation/Timeline';
+  import type { Moment } from '../../../lib/animation/FrameTimeline';
   import { palette } from '../../../lib/animation/palette';
 
   let { at, moment }: { at: Point; moment: Moment } = $props();

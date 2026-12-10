@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import type { LightningEffect } from '../../../types';
-  import type { Moment } from '../../../lib/animation/Timeline';
+  import type { Moment } from '../../../lib/animation/FrameTimeline';
   import { bandBolts, bandPoints, bandStrip, outsideBandPath, stretch } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 

@@ -1,11 +1,7 @@
 /** Generates content/raids/aion-2/ludra/animations/colors-variations.json. Run: bun scripts/gen-colors-variations.ts */
-import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { contentDir } from '../src/paths';
 import type { ActorState, AnimCase, AnimEffect, AnimStop, MechanicAnimation, Point } from '../src/types';
+import { pt, r1, saveAnimations } from './lib/anim';
 
-const r1 = (v: number) => Math.round(v * 10) / 10 + 0;
-const pt = (x: number, y: number): Point => ({ x: r1(x), y: r1(y) });
 const mirror = (p: Point): Point => pt(-p.x, p.y);
 
 const red = ['p1', 'p2', 'p3', 'p4', 'p5'];
@@ -143,6 +139,4 @@ const animation: MechanicAnimation = {
   stops,
 };
 
-const out = resolve(contentDir, 'raids/aion-2/ludra/animations/colors-variations.json');
-writeFileSync(out, JSON.stringify(animation, null, 2) + '\n');
-console.log(`wrote ${out}`);
+saveAnimations('aion-2/ludra', animation);

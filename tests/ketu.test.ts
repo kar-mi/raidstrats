@@ -1,19 +1,13 @@
 import { describe, expect, test } from 'bun:test';
-import { loadCatalog } from '../src/content/ContentLoader';
 import { CatalogValidator } from '../src/content/CatalogValidator';
 import { FrameResolver, type Frame } from '../src/lib/animation/FrameResolver';
-import { FrameTimeline } from '../src/lib/animation/Timeline';
+import { FrameTimeline } from '../src/lib/animation/FrameTimeline';
 import { lerp, ease } from '../src/lib/animation/geometry';
 import type { AnimEffect, MechanicAnimation, Point } from '../src/types';
+import { animationsOf, apart, bearingOf as bearing, catalog, PLAYERS, TOKEN } from './helpers';
 
-const catalog = await loadCatalog();
-const ketu = catalog.raids.find(r => r.id === 'ludra')!.encounters.find(e => e.id === 'ketu')!;
-const animations = ketu.strategies[0].phases.flatMap(p => p.animations ?? []);
+const animations = animationsOf('ludra', 'ketu');
 const get = (id: string) => animations.find(a => a.id === id)!;
-const PLAYERS = ['tank', 'healer', 'melee', 'range1', 'range2'];
-const TOKEN = 6.5;
-const bearing = (p: Point) => (Math.atan2(p.x, -p.y) * 180) / Math.PI;
-const apart = (a: number, b: number) => Math.abs(((a - b + 540) % 360 + 360) % 360 - 180);
 /** How far a point is outside a slice from the middle; negative inside. */
 const clearance = (p: Point, deg: number, half = 15) => {
   const over = apart(bearing(p), deg) - half;

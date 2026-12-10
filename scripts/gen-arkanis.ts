@@ -1,35 +1,6 @@
 /** Generates the animations in content/raids/aion-2/shattered-arkanis/animations. Run: bun scripts/gen-arkanis.ts */
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { contentDir } from '../src/paths';
 import type { ActorState, AnimActor, AnimCase, AnimEffect, AnimStop, MechanicAnimation, PlayerColor, Point } from '../src/types';
-
-const r1 = (v: number) => Math.round(v * 10) / 10 + 0;
-const pt = (x: number, y: number): Point => ({ x: r1(x), y: r1(y) });
-const polar = (deg: number, r: number) => pt(Math.sin((deg * Math.PI) / 180) * r, -Math.cos((deg * Math.PI) / 180) * r);
-/** The point `length` from `from` on the way to `to`. */
-const toward = (from: Point, to: Point, length: number) => {
-  const d = Math.hypot(to.x - from.x, to.y - from.y);
-  return pt(from.x + ((to.x - from.x) / d) * length, from.y + ((to.y - from.y) / d) * length);
-};
-
-const boss = (label: string): AnimActor => ({ id: 'boss', kind: 'boss', label, small: true });
-const PLAYERS: AnimActor[] = [
-  { id: 'tank', kind: 'player', label: 'T', role: 'tank' },
-  { id: 'healer', kind: 'player', label: 'H', role: 'healer' },
-  { id: 'melee', kind: 'player', label: 'M', role: 'dps' },
-  { id: 'range1', kind: 'player', label: 'R1', role: 'dps' },
-  { id: 'range2', kind: 'player', label: 'R2', role: 'dps' },
-];
-const ids = PLAYERS.map(p => p.id);
-/** Positions in the order tank, healer, melee, range1, range2. */
-const place = (spots: Point[]): Record<string, ActorState> => Object.fromEntries(ids.map((id, i) => [id, spots[i]]));
-
-function save(a: MechanicAnimation): void {
-  const dir = resolve(contentDir, 'raids/aion-2/shattered-arkanis/animations');
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(resolve(dir, `${a.id}.json`), `${JSON.stringify(a, null, 2)}\n`);
-}
+import { boss, place, PLAYER_IDS as ids, PLAYERS, polar, pt, saveAnimations, toward } from './lib/anim';
 
 function blades(): MechanicAnimation {
   const A = pt(-65, -45), B = pt(65, -45);
@@ -281,7 +252,5 @@ function crystal(): MechanicAnimation {
   };
 }
 
-save(blades());
-save(colors());
-save(crystal());
+saveAnimations('aion-2/shattered-arkanis', blades(), colors(), crystal());
 console.log('wrote the Shattered Arkanis animations');

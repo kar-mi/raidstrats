@@ -13,6 +13,9 @@ const SHORT_ID = /^[a-z0-9]+$/;
 const ASSET = /^\/assets\/[a-zA-Z0-9_./-]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** "a", "a or b", "a, b or c". */
+const listWords = (words: readonly string[]) => words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} or ${words.at(-1)}`;
+
 export class Validator {
   constructor(private readonly assetExists: AssetCheck = () => true) {}
 
@@ -130,7 +133,8 @@ export class Validator {
     if (value !== undefined) this.boolean(value, path);
   }
 
-  oneOf<T extends string>(value: unknown, allowed: readonly T[], path: string, message: string): T {
+  /** One of `allowed`; the default message lists them, e.g. "expected red, blue or dark". */
+  oneOf<T extends string>(value: unknown, allowed: readonly T[], path: string, message = `expected ${listWords(allowed)}`): T {
     if (!allowed.includes(value as T)) this.fail(path, message);
     return value as T;
   }

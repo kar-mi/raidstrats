@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import type { SweepEffect } from '../../../types';
-  import type { Moment } from '../../../lib/animation/Timeline';
+  import type { Moment } from '../../../lib/animation/FrameTimeline';
   import { sweepSegments } from '../../../lib/animation/geometry';
   import { palette } from '../../../lib/animation/palette';
 
