@@ -1,6 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import type { Encounter, Game, Raid, Strategy } from '../../types';
+  import type { CatalogIndex } from '../../lib/CatalogIndex';
+  import { EncounterSearch } from '../../lib/EncounterSearch';
   import { EncounterMedia } from '../../lib/EncounterMedia.svelte';
   import { ScrollSpy } from '../../lib/ScrollSpy.svelte';
   import { StrategyView } from '../../lib/StrategyView';
@@ -9,6 +11,7 @@
   import AttackGrid from './AttackGrid.svelte';
   import { MediaQuery } from 'svelte/reactivity';
   import EncounterPager from './EncounterPager.svelte';
+  import EncounterSearchBox from './EncounterSearchBox.svelte';
   import EncounterSidebar from './EncounterSidebar.svelte';
   import EncounterToc from './EncounterToc.svelte';
   import FightTimeline from './FightTimeline.svelte';
@@ -20,7 +23,9 @@
   import StrategyBar from './StrategyBar.svelte';
 
   // App re-mounts this component (via {#key}) whenever the encounter changes.
-  let { raid, encounter, game }: { raid: Raid; encounter: Encounter; game: Game } = $props();
+  let { index, raid, encounter, game }: { index: CatalogIndex; raid: Raid; encounter: Encounter; game: Game } = $props();
+  // Searches every encounter of this game, not just this raid.
+  const search = $derived(new EncounterSearch(index.raidsFor(game.id)));
 
   const fromUrl = (): Strategy => encounter.strategies.find(s => s.id === new URLSearchParams(location.search).get('strategy')) ?? encounter.strategies[0];
   let strategy = $state.raw(fromUrl());
@@ -64,7 +69,10 @@
     <article class="guide-content">
       <div class="guide-top">
         <div class="eyebrow">ENCOUNTER GUIDE <span class="eyebrow-divider">/</span> {raidType ?? raid.difficulty ?? 'Raid'}</div>
-        <EncounterPager {raid} {encounter} compact/>
+        <div class="guide-tools">
+          <EncounterSearchBox {search} raidId={raid.id}/>
+          <EncounterPager {raid} {encounter} compact/>
+        </div>
       </div>
       <h1>{encounter.name}</h1>
       <p class="encounter-subtitle">{encounter.subtitle}</p>
@@ -152,6 +160,11 @@
     gap: 16px;
     min-height: 32px;
   }
+  .guide-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
   .eyebrow-divider {
     color: #526779;
   }
@@ -186,6 +199,14 @@
     .guide-content {
       width: 100%;
       padding-top: 0;
+    }
+    .guide-top {
+      flex-wrap: wrap;
+    }
+    .guide-tools {
+      flex: 1 1 100%;
+      order: -1;
+      margin-bottom: 14px;
     }
   }
 </style>

@@ -117,14 +117,8 @@ svg {
   align-items: center;
   gap: 10px;
 }
-.small-rule {
-  display: inline-block;
-  width: 22px;
-  height: 1px;
-  background: var(--accent);
-}
 .hero-copy h1 {
-  margin: 22px 0;
+  margin: 0 0 22px;
 }
 .hero-copy h1 span {
   color: #8e9eac;

@@ -4,7 +4,7 @@
  */
 import type { ActorState, AnimActor, AnimCase, AnimEffect, AnimStop, MechanicAnimation, PlayerColor, Point, PuddleEffect } from '../../src/types';
 import { Grid } from '../../src/lib/animation/Grid';
-import { bearingTo, boss, polar, pt, saveAnimations } from './anim';
+import { bearingTo, polar, pt, saveAnimations } from './anim';
 
 const ORIGIN = pt(0, 0);
 /** The square Bargott arena: a 5×5 grid with its wall at ±151.2. Grid lines are hidden. */
@@ -32,7 +32,7 @@ const lanes = (spots: Point[], width = 6): AnimEffect[] => spots.map(to => ({ ki
 
 type Layout = Partial<Pick<MechanicAnimation, 'grid' | 'gridLines' | 'options'>>;
 const animation = (id: string, title: string, caption: string, extra: AnimActor[] = [], layout: Layout = {}): MechanicAnimation =>
-  ({ id, title, caption, ...layout, actors: [boss('Boss'), ...PLAYERS, ...extra], stops: [] });
+  ({ id, title, caption, ...layout, actors: [{ id: 'boss', kind: 'boss', label: 'Boss' }, ...PLAYERS, ...extra], stops: [] });
 /** Appends a stop, numbering it after the ones before. */
 const add = (a: MechanicAnimation, stop: Omit<AnimStop, 'id'>) => { a.stops.push({ id: String(a.stops.length + 1), ...stop }); };
 
