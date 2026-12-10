@@ -5,7 +5,7 @@
   import { Grid } from '../../lib/animation/Grid';
   import { palette } from '../../lib/animation/palette';
 
-  let { grid, uid, view = 120, radius = 100, floor }: { grid?: Grid; uid: string; view?: number; radius?: number; floor?: Snippet } = $props();
+  let { grid, lines = true, uid, view = 120, radius = 100, floor }: { grid?: Grid; lines?: boolean; uid: string; view?: number; radius?: number; floor?: Snippet } = $props();
   const H = Grid.HALF;
   const W = $derived(grid?.wall ?? H);
 </script>
@@ -22,8 +22,10 @@
   <rect x={-W} y={-W} width={W * 2} height={W * 2} fill={palette.floor}/>
   {@render floor?.()}
   <g fill="none" stroke={palette.arenaLine} stroke-width=".5">
+    {#if lines}
     {#each grid.innerLines() as v}<path d="M{v} {-H}V{H}M{-H} {v}H{H}"/>{/each}
     <rect x={-H} y={-H} width={H * 2} height={H * 2} stroke-width=".9"/>
+    {/if}
     <rect x={-W} y={-W} width={W * 2} height={W * 2} stroke={palette.gridBorder} stroke-width="1.2"/>
   </g>
   <g class="compass" fill={palette.compass} aria-hidden="true"><text y={-W - 6}>N</text><text x={W + 8} y="3">E</text><text y={W + 12}>S</text><text x={-W - 8} y="3">W</text></g>
