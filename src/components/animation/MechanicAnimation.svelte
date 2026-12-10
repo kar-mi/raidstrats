@@ -62,7 +62,7 @@
 
 <div class="anim" class:anim-large={large}>
   <svg viewBox="{-view} {-view} {view * 2} {view * 2}" role="img" aria-label="{animation.title}: top-down view of the arena. {frame.caption}">
-    <Arena {grid} lines={animation.gridLines !== false} {uid} {view} radius={animation.radius}>
+    <Arena {grid} lines={animation.gridLines !== false} border={animation.border} {uid} {view} radius={animation.radius}>
       {#snippet floor()}
         {#each frame.effects as e}
           {#if e.kind === 'tiles' && e.tone !== 'bait' && grid}<Tiles effect={e} {grid} alpha={moment.effectAlpha}/>
