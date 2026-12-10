@@ -19,10 +19,10 @@
           "summary": "The boss's spoken line tells you which puddle color protects against each hit.",
           "steps": [
             "Blatt jumps to the middle and spawns red and violet puddles. ‘Violet death crashes down, burning red’ means violet → red. ‘Red blood bursts forth, and violet chaos writhes!’ means red → violet.",
-            "Each of the ten players is targeted by a line AoE. Stand between a violet and a red puddle and aim the line away from them. In the example, players 9 and 10 bait farther out on the same lanes as players 1 and 5.",
-            "After baiting the line, take the first announced color as the lethal AoE charges.",
-            "Bait the next line away from the puddles, then take the second announced color for the next lethal AoE.",
-            "Puddles can be shared: in the example, two or three players take each puddle's buff together. The pickup timing is tight."
+            "Each of the ten players is targeted by a line AoE. Sixteen small puddles spawn almost touching, alternating violet and red. Each player stands in their own small gap between two puddles so the line passes between them.",
+            "After baiting, dodge the line without touching a puddle: the gaps are too small to sidestep, so step inward (or outward) off the ring. Then step into the first announced color as the lethal AoE charges.",
+            "Bait the next line through your gap again. The first color is gone now, so sidestep along the ring into the empty space, then take the second announced color for the next lethal AoE.",
+            "Puddles can be shared: with ten players and eight puddles of each color, two puddles of each color are taken by two neighbours. The pickup timing is tight."
           ],
           "animations": [
             "blatt-colors"

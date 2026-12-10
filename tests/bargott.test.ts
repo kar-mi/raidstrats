@@ -50,7 +50,10 @@ test.each(['violet', 'red'])('all ten players bait, dodge, and take matching buf
       if (frame.label === 'Bait lines between puddles') expect(dist(player, target)).toBeLessThan(.1);
       if (frame.label === 'Dodge the line attacks') {
         const distanceFromLine = Math.abs(player.x * target.y - player.y * target.x) / Math.hypot(target.x, target.y);
-        expect(distanceFromLine).toBeGreaterThan(8);
+        expect(distanceFromLine).toBeGreaterThan(4);
+        for (const e of frame.effects) {
+          if (e.kind === 'puddle' && e.steady && typeof e.at !== 'string') expect(dist(player, e.at)).toBeGreaterThan(e.r ?? 0);
+        }
       }
       if (frame.label === 'Arena-wide color attack') {
         const pulse = frame.effects.find(e => e.kind === 'puddle' && e.pulse)!;
