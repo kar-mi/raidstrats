@@ -108,7 +108,7 @@ Terminator Bargott
 
       the idea is to bait the boss, so he rolls into the bomb and breaking it
       there is a set pattern to ensure that each bomb will always get broken
-      seen in notes/bargotlimitcut.png
+      seen in public/assets/bargott-limit-cut.png
 
       if 1 or 2 bombs is missed, you will still survive
 

@@ -1,10 +1,10 @@
 /**
- * Generates the animations in content/raids/aion-2/bargott/animations. Run: bun scripts/gen-bargott.ts
+ * Generates the animations in content/raids/aion-2/bargott/animations. Run: bun scripts/gen/bargott.ts
  * Layouts are examples, not measured arena coordinates.
  */
-import type { ActorState, AnimActor, AnimCase, AnimEffect, AnimStop, MechanicAnimation, PlayerColor, Point, PuddleEffect } from '../src/types';
-import { Grid } from '../src/lib/animation/Grid';
-import { bearingTo, boss, polar, pt, saveAnimations } from './lib/anim';
+import type { ActorState, AnimActor, AnimCase, AnimEffect, AnimStop, MechanicAnimation, PlayerColor, Point, PuddleEffect } from '../../src/types';
+import { Grid } from '../../src/lib/animation/Grid';
+import { bearingTo, boss, polar, pt, saveAnimations } from './anim';
 
 const ORIGIN = pt(0, 0);
 /** The square Bargott arena: a 5×5 grid with its wall at ±151.2. Grid lines are hidden. */

@@ -1,6 +1,6 @@
-/** Generates the animations in content/raids/aion-2/shattered-arkanis/animations. Run: bun scripts/gen-arkanis.ts */
-import type { ActorState, AnimActor, AnimCase, AnimEffect, AnimStop, MechanicAnimation, PlayerColor, Point } from '../src/types';
-import { boss, place, PLAYER_IDS as ids, PLAYERS, polar, pt, saveAnimations, toward } from './lib/anim';
+/** Generates the animations in content/raids/aion-2/shattered-arkanis/animations. Run: bun scripts/gen/arkanis.ts */
+import type { ActorState, AnimActor, AnimCase, AnimEffect, AnimStop, MechanicAnimation, PlayerColor, Point } from '../../src/types';
+import { boss, place, PLAYER_IDS as ids, PLAYERS, polar, pt, saveAnimations, toward } from './anim';
 
 function blades(): MechanicAnimation {
   const A = pt(-65, -45), B = pt(65, -45);

@@ -1,6 +1,6 @@
-/** Generates the animations in content/raids/aion-2/deus-research-base/animations. Run: bun scripts/gen-deus.ts */
-import type { ActorState, AnimActor, AnimCase, AnimEffect, MechanicAnimation, Point } from '../src/types';
-import { boss, place, PLAYER_IDS as ids, PLAYERS, polar, pt, saveAnimations } from './lib/anim';
+/** Generates the animations in content/raids/aion-2/deus-research-base/animations. Run: bun scripts/gen/deus.ts */
+import type { ActorState, AnimActor, AnimCase, AnimEffect, MechanicAnimation, Point } from '../../src/types';
+import { boss, place, PLAYER_IDS as ids, PLAYERS, polar, pt, saveAnimations } from './anim';
 
 const ORIGIN = pt(0, 0);
 
