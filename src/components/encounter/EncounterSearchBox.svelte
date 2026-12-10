@@ -176,9 +176,6 @@
     color: var(--accent);
   }
   .meta {
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
     font-size: .75rem;
     color: var(--muted);
     overflow: hidden;
@@ -186,7 +183,7 @@
     text-overflow: ellipsis;
   }
   .kind {
-    flex: none;
+    margin-right: 8px;
     font-size: .6875rem;
     letter-spacing: .08em;
     text-transform: uppercase;

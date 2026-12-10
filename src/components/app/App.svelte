@@ -57,7 +57,7 @@
   <NotFound {index} game={route.game} raid={route.raid}/>
 {:else if route.encounter && route.raid && route.game}
   {#key route.encounter.id}
-    <EncounterPage raid={route.raid} encounter={route.encounter} game={route.game}/>
+    <EncounterPage {index} raid={route.raid} encounter={route.encounter} game={route.game}/>
   {/key}
 {:else if route.game}
   <Library {index} game={route.game}/>
