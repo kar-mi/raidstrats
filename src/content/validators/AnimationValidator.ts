@@ -1,4 +1,4 @@
-import { ACTOR_KINDS, PLAYER_COLORS, ROLES } from '../../types';
+import { ACTOR_KINDS, CAST_UNITS, PLAYER_COLORS, ROLES } from '../../types';
 import type { Obj, Validator } from '../Validator';
 import { EffectValidator } from './EffectValidator';
 
@@ -83,6 +83,7 @@ class StopValidator {
     this.v.text(c.label, `${path}.label`);
     this.effects.actor(c.under, `${path}.under`);
     this.v.optionalBoolean(c.above, `${path}.above`);
+    if (c.unit !== undefined) this.v.oneOf(c.unit, CAST_UNITS, `${path}.unit`);
     const total = this.v.positive(c.totalS, `${path}.totalS`);
     for (const key of ['fromS', 'toS']) {
       const s = this.v.number(c[key], `${path}.${key}`);

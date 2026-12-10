@@ -16,7 +16,7 @@
 
 {#if effect.projectile}
   <line x1={from.x} y1={from.y} x2={end.x} y2={end.y} stroke={color} stroke-width="1" stroke-opacity=".35"/>
-  <ellipse cx={tip.x} cy={tip.y} rx="3" ry="1.5" transform="rotate({angle} {tip.x} {tip.y})" fill={color} stroke={outline} stroke-width=".5" opacity={Math.max(.3, Math.min(1, state.casting * 2 + state.flash))}/>
+  <ellipse cx={tip.x} cy={tip.y} rx="1.6" ry=".8" transform="rotate({angle} {tip.x} {tip.y})" fill={color} stroke={outline} stroke-width=".5" opacity={Math.max(.3, Math.min(1, state.casting * 2 + state.flash))}/>
 {:else}
 <line x1={from.x} y1={from.y} x2={end.x} y2={end.y} stroke={palette.danger} stroke-width="10" stroke-opacity={state.glow}/>
 <line x1={from.x} y1={from.y} x2={tip.x} y2={tip.y} stroke={palette.danger} stroke-width="10" stroke-opacity={state.casting}/>

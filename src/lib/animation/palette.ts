@@ -18,6 +18,7 @@ export const palette = {
   flash: '#ffffff',
   miss: '#b5413d',
   bait: '#f2c94c',
+  baitPale: '#fff4c2',
   safe: '#3f6bd6',
   safeLight: '#9db8ff',
   boss: { fill: '#26343d', stroke: '#5b7078', text: '#b7c6cb' },
@@ -35,6 +36,10 @@ export const palette = {
   telegraph: '#c9971c',
   crystal: { fill: '#2fae66', stroke: '#a5f3c4' },
   barrier: { fill: '#2f7bff', stroke: '#5cb8ff' },
+  boulder: { fill: '#657179', stroke: '#c0c9cd', crack: '#929fa7', rubble: '#69747a', rubbleStroke: '#9ba6ab' },
+  bomb: { body: '#1f242b', stroke: '#9aa4ad', cap: '#4a525c', fuse: '#c8a46a', spark: '#ffb347', sparkGlow: '#fff1ba', shine: '#ffffff', rubble: '#3a3f47', rubbleStroke: '#8a929b' },
+  /** Numbered overhead bait markers. */
+  marker: { fill: '#352c18', stroke: '#ffd66b', text: '#fff1ba' },
   slice: '#f4f8ff',
   facing: '#ffffff',
   tornado: '#a8e4ec',

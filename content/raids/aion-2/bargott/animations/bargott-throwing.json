@@ -1,7 +1,9 @@
 {
   "id": "bargott-throwing",
   "title": "One-time phase: throw eight bombs north",
-  "caption": "B tokens represent ten available bombs in illustrative positions. Pick up and throw with interact. This mechanic happens once.",
+  "caption": "Ten bombs in illustrative positions. Everyone picks one up with interact and carries it north; eight throws finish the mechanic, so two players keep a spare. This mechanic happens once.",
+  "grid": 5,
+  "gridLines": false,
   "actors": [
     {
       "id": "boss",
@@ -58,54 +60,66 @@
       "role": "dps"
     },
     {
+      "id": "p9",
+      "kind": "player",
+      "label": "9",
+      "role": "dps"
+    },
+    {
+      "id": "p10",
+      "kind": "player",
+      "label": "10",
+      "role": "dps"
+    },
+    {
       "id": "b0",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b1",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b2",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b3",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b4",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b5",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b6",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b7",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b8",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b9",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     }
   ],
   "stops": [
@@ -149,6 +163,14 @@
         "p8": {
           "x": 104,
           "y": 30.4
+        },
+        "p9": {
+          "x": -96,
+          "y": -49.6
+        },
+        "p10": {
+          "x": 96,
+          "y": -49.6
         },
         "b0": {
           "x": -104,
@@ -195,7 +217,7 @@
     {
       "id": "2",
       "label": "Interact: pick up",
-      "caption": "Each player approaches a bomb and presses interact to carry it.",
+      "caption": "All ten players approach a bomb and press interact to carry it.",
       "actors": {
         "p1": {
           "x": -104,
@@ -229,189 +251,286 @@
           "x": 104,
           "y": 8
         },
+        "p9": {
+          "x": -96,
+          "y": -72
+        },
+        "p10": {
+          "x": 96,
+          "y": -72
+        },
         "b0": {
-          "hidden": true
+          "x": -96.8,
+          "y": 94.4
         },
         "b1": {
-          "hidden": true
+          "x": -24.8,
+          "y": 94.4
         },
         "b2": {
-          "hidden": true
+          "x": 47.2,
+          "y": 94.4
         },
         "b3": {
-          "hidden": true
+          "x": 111.2,
+          "y": 94.4
         },
         "b4": {
-          "hidden": true
+          "x": -96.8,
+          "y": -1.6
         },
         "b5": {
-          "hidden": true
+          "x": -32.8,
+          "y": -1.6
         },
         "b6": {
-          "hidden": true
+          "x": 47.2,
+          "y": -1.6
         },
         "b7": {
-          "hidden": true
+          "x": 111.2,
+          "y": -1.6
+        },
+        "b8": {
+          "x": -88.8,
+          "y": -81.6
+        },
+        "b9": {
+          "x": 103.2,
+          "y": -81.6
         }
       }
     },
     {
       "id": "3",
       "label": "Carry north",
-      "caption": "Carry the bombs north toward Bargott.",
+      "caption": "Everyone carries their bomb north toward Bargott.",
       "actors": {
         "p1": {
-          "x": -100.8,
+          "x": -115.2,
           "y": -115.2
         },
         "p2": {
-          "x": -72,
+          "x": -89.6,
           "y": -115.2
         },
         "p3": {
-          "x": -43.2,
+          "x": -64,
           "y": -115.2
         },
         "p4": {
-          "x": -14.4,
+          "x": -38.4,
           "y": -115.2
         },
         "p5": {
-          "x": 14.4,
+          "x": -12.8,
           "y": -115.2
         },
         "p6": {
-          "x": 43.2,
+          "x": 12.8,
           "y": -115.2
         },
         "p7": {
-          "x": 72,
+          "x": 38.4,
           "y": -115.2
         },
         "p8": {
-          "x": 100.8,
+          "x": 64,
           "y": -115.2
+        },
+        "p9": {
+          "x": 89.6,
+          "y": -115.2
+        },
+        "p10": {
+          "x": 115.2,
+          "y": -115.2
+        },
+        "b0": {
+          "x": -108,
+          "y": -124.8
+        },
+        "b1": {
+          "x": -82.4,
+          "y": -124.8
+        },
+        "b2": {
+          "x": -56.8,
+          "y": -124.8
+        },
+        "b3": {
+          "x": -31.2,
+          "y": -124.8
+        },
+        "b4": {
+          "x": -5.6,
+          "y": -124.8
+        },
+        "b5": {
+          "x": 20,
+          "y": -124.8
+        },
+        "b6": {
+          "x": 45.6,
+          "y": -124.8
+        },
+        "b7": {
+          "x": 71.2,
+          "y": -124.8
+        },
+        "b8": {
+          "x": 96.8,
+          "y": -124.8
+        },
+        "b9": {
+          "x": 122.4,
+          "y": -124.8
         }
       }
     },
     {
       "id": "4",
-      "label": "1/8 hits",
-      "caption": "Player 1 presses interact again to throw. Land eight hits in total.",
+      "label": "4/8 hits",
+      "caption": "Players 1–4 press interact again and throw together. Each hit takes a chunk of Bargott’s HP bar.",
+      "moveMs": 600,
+      "holdMs": 600,
+      "cast": {
+        "label": "Hits left",
+        "fromS": 8,
+        "toS": 4,
+        "totalS": 8,
+        "under": "boss",
+        "unit": "hits"
+      },
+      "actors": {
+        "b0": {
+          "x": 0,
+          "y": -156,
+          "dead": true,
+          "hidden": true
+        },
+        "b1": {
+          "x": 0,
+          "y": -156,
+          "dead": true,
+          "hidden": true
+        },
+        "b2": {
+          "x": 0,
+          "y": -156,
+          "dead": true,
+          "hidden": true
+        },
+        "b3": {
+          "x": 0,
+          "y": -156,
+          "dead": true,
+          "hidden": true
+        }
+      },
       "effects": [
         {
           "kind": "shot",
           "from": "p1",
           "to": "boss"
-        }
-      ],
-      "moveMs": 300,
-      "holdMs": 500
-    },
-    {
-      "id": "5",
-      "label": "2/8 hits",
-      "caption": "Player 2 presses interact again to throw. Land eight hits in total.",
-      "effects": [
+        },
         {
           "kind": "shot",
           "from": "p2",
           "to": "boss"
-        }
-      ],
-      "moveMs": 300,
-      "holdMs": 500
-    },
-    {
-      "id": "6",
-      "label": "3/8 hits",
-      "caption": "Player 3 presses interact again to throw. Land eight hits in total.",
-      "effects": [
+        },
         {
           "kind": "shot",
           "from": "p3",
           "to": "boss"
-        }
-      ],
-      "moveMs": 300,
-      "holdMs": 500
-    },
-    {
-      "id": "7",
-      "label": "4/8 hits",
-      "caption": "Player 4 presses interact again to throw. Land eight hits in total.",
-      "effects": [
+        },
         {
           "kind": "shot",
           "from": "p4",
           "to": "boss"
         }
-      ],
-      "moveMs": 300,
-      "holdMs": 500
+      ]
     },
     {
-      "id": "8",
-      "label": "5/8 hits",
-      "caption": "Player 5 presses interact again to throw. Land eight hits in total.",
+      "id": "5",
+      "label": "8/8 hits",
+      "caption": "Players 5–8 throw the next four at the same time. Eight hits finish the mechanic.",
+      "moveMs": 600,
+      "holdMs": 600,
+      "cast": {
+        "label": "Hits left",
+        "fromS": 4,
+        "toS": 0,
+        "totalS": 8,
+        "under": "boss",
+        "unit": "hits"
+      },
+      "actors": {
+        "b4": {
+          "x": 0,
+          "y": -156,
+          "dead": true,
+          "hidden": true
+        },
+        "b5": {
+          "x": 0,
+          "y": -156,
+          "dead": true,
+          "hidden": true
+        },
+        "b6": {
+          "x": 0,
+          "y": -156,
+          "dead": true,
+          "hidden": true
+        },
+        "b7": {
+          "x": 0,
+          "y": -156,
+          "dead": true,
+          "hidden": true
+        }
+      },
       "effects": [
         {
           "kind": "shot",
           "from": "p5",
           "to": "boss"
-        }
-      ],
-      "moveMs": 300,
-      "holdMs": 500
-    },
-    {
-      "id": "9",
-      "label": "6/8 hits",
-      "caption": "Player 6 presses interact again to throw. Land eight hits in total.",
-      "effects": [
+        },
         {
           "kind": "shot",
           "from": "p6",
           "to": "boss"
-        }
-      ],
-      "moveMs": 300,
-      "holdMs": 500
-    },
-    {
-      "id": "10",
-      "label": "7/8 hits",
-      "caption": "Player 7 presses interact again to throw. Land eight hits in total.",
-      "effects": [
+        },
         {
           "kind": "shot",
           "from": "p7",
           "to": "boss"
-        }
-      ],
-      "moveMs": 300,
-      "holdMs": 500
-    },
-    {
-      "id": "11",
-      "label": "8/8 hits",
-      "caption": "Player 8 presses interact again to throw. Land eight hits in total.",
-      "effects": [
+        },
         {
           "kind": "shot",
           "from": "p8",
           "to": "boss"
         }
-      ],
-      "moveMs": 300,
-      "holdMs": 500
+      ]
     },
     {
-      "id": "12",
-      "label": "Eight hits",
-      "caption": "Eight bomb hits finish the mechanic. Event only: two bombs can be missed; two spare bombs remain in this example."
+      "id": "6",
+      "label": "Bargott returns",
+      "caption": "With eight hits landed, the mechanic resolves and Bargott jumps back to the middle of the arena. Leftover bombs are cleared.",
+      "moveMs": 1000,
+      "actors": {
+        "boss": {
+          "x": 0,
+          "y": 0
+        },
+        "b8": {
+          "hidden": true
+        },
+        "b9": {
+          "hidden": true
+        }
+      }
     }
-  ],
-  "grid": 5,
-  "gridLines": false
+  ]
 }

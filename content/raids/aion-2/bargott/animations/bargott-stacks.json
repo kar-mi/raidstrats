@@ -2,6 +2,8 @@
   "id": "bargott-stacks",
   "title": "Jump ring, edge puddles, three stacks",
   "caption": "Bargott faces north for the stack example. Stack positions follow his facing, not fixed arena directions. Circle sizes and timings are schematic.",
+  "grid": 5,
+  "gridLines": false,
   "actors": [
     {
       "id": "boss",
@@ -56,13 +58,26 @@
       "kind": "player",
       "label": "8",
       "role": "dps"
+    },
+    {
+      "id": "p9",
+      "kind": "player",
+      "label": "9",
+      "role": "dps"
+    },
+    {
+      "id": "p10",
+      "kind": "player",
+      "label": "10",
+      "role": "dps"
     }
   ],
   "stops": [
     {
       "id": "1",
       "label": "Jump the ring",
-      "caption": "Bargott jumps to center. Jump over the expanding ring; old puddles still occupy the edge.",
+      "caption": "Bargott jumps to center. Jump over the slow yellow expanding ring; old purple puddles still occupy the edge.",
+      "holdMs": 3700,
       "actors": {
         "boss": {
           "x": 0,
@@ -73,105 +88,341 @@
           "y": -72
         },
         "p2": {
-          "x": 50.9,
-          "y": -50.9
+          "x": 42.3,
+          "y": -58.2
         },
         "p3": {
-          "x": 72,
-          "y": 0
+          "x": 68.5,
+          "y": -22.2
         },
         "p4": {
-          "x": 50.9,
-          "y": 50.9
+          "x": 68.5,
+          "y": 22.2
         },
         "p5": {
+          "x": 42.3,
+          "y": 58.2
+        },
+        "p6": {
           "x": 0,
           "y": 72
         },
-        "p6": {
-          "x": -50.9,
-          "y": 50.9
-        },
         "p7": {
-          "x": -72,
-          "y": 0
+          "x": -42.3,
+          "y": 58.2
         },
         "p8": {
-          "x": -50.9,
-          "y": -50.9
+          "x": -68.5,
+          "y": 22.2
+        },
+        "p9": {
+          "x": -68.5,
+          "y": -22.2
+        },
+        "p10": {
+          "x": -42.3,
+          "y": -58.2
         }
       },
       "effects": [
         {
           "kind": "puddle",
           "at": {
-            "x": -70.4,
-            "y": 121.9
+            "x": -105.6,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -115.4,
-            "y": 80.8
+            "x": -80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -121.9,
-            "y": -70.4
+            "x": -54.4,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -80.8,
-            "y": -115.4
+            "x": 54.4,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 70.4,
-            "y": -121.9
+            "x": 80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 115.4,
-            "y": -80.8
+            "x": 105.6,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 121.9,
-            "y": 70.4
+            "x": 140.8,
+            "y": -115.2
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 80.8,
-            "y": 115.4
+            "x": 140.8,
+            "y": -89.6
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
@@ -181,206 +432,463 @@
             "y": 0
           },
           "r": 160,
-          "durMs": 1600
+          "durMs": 3500,
+          "tone": "yellow"
         }
-      ],
-      "holdMs": 1800
+      ]
     },
     {
       "id": "2",
       "label": "Old puddles explode",
-      "caption": "Wait for old puddles to explode before moving to the edge.",
+      "caption": "Wait for the old purple puddles to explode before moving to the edge.",
       "effects": [
         {
           "kind": "puddle",
           "at": {
-            "x": -70.4,
-            "y": 121.9
+            "x": -105.6,
+            "y": -140.8
           },
-          "r": 24,
-          "steady": true
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -115.4,
-            "y": 80.8
+            "x": -80,
+            "y": -140.8
           },
-          "r": 24,
-          "steady": true
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -121.9,
-            "y": -70.4
+            "x": -54.4,
+            "y": -140.8
           },
-          "r": 24,
-          "steady": true
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -80.8,
-            "y": -115.4
+            "x": 54.4,
+            "y": -140.8
           },
-          "r": 24,
-          "steady": true
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 70.4,
-            "y": -121.9
+            "x": 80,
+            "y": -140.8
           },
-          "r": 24,
-          "steady": true
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 115.4,
-            "y": -80.8
+            "x": 105.6,
+            "y": -140.8
           },
-          "r": 24,
-          "steady": true
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 121.9,
-            "y": 70.4
+            "x": 140.8,
+            "y": -115.2
           },
-          "r": 24,
-          "steady": true
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 80.8,
-            "y": 115.4
+            "x": 140.8,
+            "y": -89.6
           },
-          "r": 24,
-          "steady": true
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -64
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -25.6
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 0
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 25.6
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 64
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 89.6
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 115.2
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": 140.8
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": 140.8
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": 140.8
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": 140.8
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": 140.8
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": 140.8
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 115.2
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 89.6
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 64
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 0
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -25.6
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -89.6
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -115.2
+          },
+          "r": 15.2,
+          "tone": "dark",
+          "pulse": true
         }
       ]
     },
     {
       "id": "3",
-      "label": "Bait new puddles",
-      "caption": "Place new puddles near the edge. Leave direct north and south clear.",
+      "label": "Drop 1",
+      "caption": "Every player is targeted three times. Stand right against the wall to drop the first puddle. Leave direct north and south clear.",
+      "moveMs": 1000,
       "actors": {
         "p1": {
-          "x": -70.4,
-          "y": 121.9
+          "x": -105.6,
+          "y": -140.8
         },
         "p2": {
-          "x": -115.4,
-          "y": 80.8
+          "x": 54.4,
+          "y": -140.8
         },
         "p3": {
-          "x": -121.9,
-          "y": -70.4
+          "x": 140.8,
+          "y": -115.2
         },
         "p4": {
-          "x": -80.8,
-          "y": -115.4
+          "x": 140.8,
+          "y": -25.6
         },
         "p5": {
-          "x": 70.4,
-          "y": -121.9
+          "x": 140.8,
+          "y": 64
         },
         "p6": {
-          "x": 115.4,
-          "y": -80.8
+          "x": 105.6,
+          "y": 140.8
         },
         "p7": {
-          "x": 121.9,
-          "y": 70.4
+          "x": -54.4,
+          "y": 140.8
         },
         "p8": {
-          "x": 80.8,
-          "y": 115.4
+          "x": -140.8,
+          "y": 115.2
+        },
+        "p9": {
+          "x": -140.8,
+          "y": 25.6
+        },
+        "p10": {
+          "x": -140.8,
+          "y": -64
         }
       },
       "effects": [
         {
           "kind": "puddle",
           "at": {
-            "x": -70.4,
-            "y": 121.9
+            "x": -105.6,
+            "y": -140.8
           },
-          "r": 16,
+          "r": 10.4,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -115.4,
-            "y": 80.8
+            "x": 54.4,
+            "y": -140.8
           },
-          "r": 16,
+          "r": 10.4,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -121.9,
-            "y": -70.4
+            "x": 140.8,
+            "y": -115.2
           },
-          "r": 16,
+          "r": 10.4,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -80.8,
-            "y": -115.4
+            "x": 140.8,
+            "y": -25.6
           },
-          "r": 16,
+          "r": 10.4,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 70.4,
-            "y": -121.9
+            "x": 140.8,
+            "y": 64
           },
-          "r": 16,
+          "r": 10.4,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 115.4,
-            "y": -80.8
+            "x": 105.6,
+            "y": 140.8
           },
-          "r": 16,
+          "r": 10.4,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 121.9,
-            "y": 70.4
+            "x": -54.4,
+            "y": 140.8
           },
-          "r": 16,
+          "r": 10.4,
           "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 80.8,
-            "y": 115.4
+            "x": -140.8,
+            "y": 115.2
           },
-          "r": 16,
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 10.4,
           "tone": "bait",
           "steady": true
         }
@@ -388,210 +896,1619 @@
     },
     {
       "id": "4",
-      "label": "Roll and trap",
-      "caption": "Bargott rolls to a random player and traps them. Prepare for three shared hits.",
+      "label": "Drop 2",
+      "caption": "Slide along the wall and drop puddle 2.",
+      "moveMs": 500,
       "actors": {
-        "boss": {
-          "x": 32,
-          "y": 24,
-          "facing": 0
-        },
         "p1": {
-          "x": 32,
-          "y": 24
+          "x": -80,
+          "y": -140.8
+        },
+        "p2": {
+          "x": 80,
+          "y": -140.8
+        },
+        "p3": {
+          "x": 140.8,
+          "y": -89.6
+        },
+        "p4": {
+          "x": 140.8,
+          "y": 0
+        },
+        "p5": {
+          "x": 140.8,
+          "y": 89.6
+        },
+        "p6": {
+          "x": 80,
+          "y": 140.8
+        },
+        "p7": {
+          "x": -80,
+          "y": 140.8
+        },
+        "p8": {
+          "x": -140.8,
+          "y": 89.6
+        },
+        "p9": {
+          "x": -140.8,
+          "y": 0
+        },
+        "p10": {
+          "x": -140.8,
+          "y": -89.6
         }
       },
       "effects": [
         {
           "kind": "puddle",
           "at": {
-            "x": -70.4,
-            "y": 121.9
+            "x": -105.6,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -115.4,
-            "y": 80.8
+            "x": -80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -121.9,
-            "y": -70.4
+            "x": 54.4,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -80.8,
-            "y": -115.4
+            "x": 80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 70.4,
-            "y": -121.9
+            "x": 140.8,
+            "y": -115.2
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 115.4,
-            "y": -80.8
+            "x": 140.8,
+            "y": -89.6
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 121.9,
-            "y": 70.4
+            "x": 140.8,
+            "y": -25.6
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 80.8,
-            "y": 115.4
+            "x": 140.8,
+            "y": 0
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         }
       ]
     },
     {
       "id": "5",
-      "label": "1: northeast",
-      "caption": "Stack northeast, farther diagonally outward.",
+      "label": "Drop 3",
+      "caption": "Slide along the wall and drop puddle 3.",
+      "moveMs": 500,
       "actors": {
         "p1": {
-          "x": 32,
-          "y": 24
+          "x": -54.4,
+          "y": -140.8
         },
         "p2": {
-          "x": 73.6,
-          "y": -30.4
+          "x": 105.6,
+          "y": -140.8
         },
         "p3": {
-          "x": 83.2,
-          "y": -30.4
+          "x": 140.8,
+          "y": -64
         },
         "p4": {
-          "x": 64,
-          "y": -20.8
+          "x": 140.8,
+          "y": 25.6
         },
         "p5": {
-          "x": 73.6,
-          "y": -20.8
+          "x": 140.8,
+          "y": 115.2
         },
         "p6": {
-          "x": 83.2,
-          "y": -20.8
+          "x": 54.4,
+          "y": 140.8
         },
         "p7": {
-          "x": 64,
-          "y": -11.2
+          "x": -105.6,
+          "y": 140.8
         },
         "p8": {
-          "x": 73.6,
-          "y": -11.2
+          "x": -140.8,
+          "y": 64
+        },
+        "p9": {
+          "x": -140.8,
+          "y": -25.6
+        },
+        "p10": {
+          "x": -140.8,
+          "y": -115.2
         }
       },
       "effects": [
         {
           "kind": "puddle",
           "at": {
-            "x": -70.4,
-            "y": 121.9
+            "x": -105.6,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -115.4,
-            "y": 80.8
+            "x": -80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -121.9,
-            "y": -70.4
+            "x": -54.4,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -80.8,
-            "y": -115.4
+            "x": 54.4,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 70.4,
-            "y": -121.9
+            "x": 80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 115.4,
-            "y": -80.8
+            "x": 105.6,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 121.9,
-            "y": 70.4
+            "x": 140.8,
+            "y": -115.2
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 80.8,
-            "y": 115.4
+            "x": 140.8,
+            "y": -89.6
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "bait",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 73.6,
-            "y": -20.8
+            "x": 140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "bait",
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": "Regroup",
+      "caption": "The new puddles stay on the wall until the next jump ring. Move back toward the middle.",
+      "actors": {
+        "p1": {
+          "x": 32,
+          "y": 24
+        },
+        "p2": {
+          "x": 37.6,
+          "y": -51.8
+        },
+        "p3": {
+          "x": 60.9,
+          "y": -19.8
+        },
+        "p4": {
+          "x": 60.9,
+          "y": 19.8
+        },
+        "p5": {
+          "x": 37.6,
+          "y": 51.8
+        },
+        "p6": {
+          "x": 0,
+          "y": 64
+        },
+        "p7": {
+          "x": -37.6,
+          "y": 51.8
+        },
+        "p8": {
+          "x": -60.9,
+          "y": 19.8
+        },
+        "p9": {
+          "x": -60.9,
+          "y": -19.8
+        },
+        "p10": {
+          "x": -37.6,
+          "y": -51.8
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": "Roll and trap",
+      "caption": "Bargott rolls to a random player (here player 1) and traps them. Prepare for three shared hits.",
+      "actors": {
+        "boss": {
+          "x": 32,
+          "y": 24,
+          "facing": 0
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": "1: northeast",
+      "caption": "Stack northeast, close to Bargott.",
+      "actors": {
+        "p1": {
+          "x": 32,
+          "y": 24
+        },
+        "p2": {
+          "x": 51.2,
+          "y": -17.6
+        },
+        "p3": {
+          "x": 60.8,
+          "y": -17.6
+        },
+        "p4": {
+          "x": 70.4,
+          "y": -17.6
+        },
+        "p5": {
+          "x": 51.2,
+          "y": -8
+        },
+        "p6": {
+          "x": 60.8,
+          "y": -8
+        },
+        "p7": {
+          "x": 70.4,
+          "y": -8
+        },
+        "p8": {
+          "x": 51.2,
+          "y": 1.6
+        },
+        "p9": {
+          "x": 60.8,
+          "y": 1.6
+        },
+        "p10": {
+          "x": 70.4,
+          "y": 1.6
+        }
+      },
+      "effects": [
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": -140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 60.8,
+            "y": -8
           },
           "r": 27.2,
           "steady": true
@@ -599,7 +2516,7 @@
       ]
     },
     {
-      "id": "6",
+      "id": "9",
       "label": "2: northwest",
       "caption": "Move together to northwest, slightly farther north.",
       "actors": {
@@ -609,111 +2526,347 @@
         },
         "p2": {
           "x": 6.4,
-          "y": -36.8
+          "y": -28.8
         },
         "p3": {
           "x": 16,
-          "y": -36.8
+          "y": -28.8
         },
         "p4": {
-          "x": -3.2,
-          "y": -27.2
+          "x": 25.6,
+          "y": -28.8
         },
         "p5": {
           "x": 6.4,
-          "y": -27.2
+          "y": -19.2
         },
         "p6": {
           "x": 16,
-          "y": -27.2
+          "y": -19.2
         },
         "p7": {
-          "x": -3.2,
-          "y": -17.6
+          "x": 25.6,
+          "y": -19.2
         },
         "p8": {
           "x": 6.4,
-          "y": -17.6
+          "y": -9.6
+        },
+        "p9": {
+          "x": 16,
+          "y": -9.6
+        },
+        "p10": {
+          "x": 25.6,
+          "y": -9.6
         }
       },
       "effects": [
         {
           "kind": "puddle",
           "at": {
-            "x": -70.4,
-            "y": 121.9
+            "x": -105.6,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -115.4,
-            "y": 80.8
+            "x": -80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -121.9,
-            "y": -70.4
+            "x": -54.4,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -80.8,
-            "y": -115.4
+            "x": 54.4,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 70.4,
-            "y": -121.9
+            "x": 80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 115.4,
-            "y": -80.8
+            "x": 105.6,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 121.9,
-            "y": 70.4
+            "x": 140.8,
+            "y": -115.2
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 80.8,
-            "y": 115.4
+            "x": 140.8,
+            "y": -89.6
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 6.4,
-            "y": -27.2
+            "x": 140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 16,
+            "y": -19.2
           },
           "r": 27.2,
           "steady": true
@@ -721,7 +2874,7 @@
       ]
     },
     {
-      "id": "7",
+      "id": "10",
       "label": "3: north",
       "caption": "Move together to north. This circle overlaps the previous northwest circle.",
       "actors": {
@@ -730,31 +2883,39 @@
           "y": 24
         },
         "p2": {
-          "x": 32,
+          "x": 22.4,
           "y": -25.6
         },
         "p3": {
-          "x": 41.6,
+          "x": 32,
           "y": -25.6
         },
         "p4": {
-          "x": 22.4,
-          "y": -16
+          "x": 41.6,
+          "y": -25.6
         },
         "p5": {
-          "x": 32,
+          "x": 22.4,
           "y": -16
         },
         "p6": {
-          "x": 41.6,
+          "x": 32,
           "y": -16
         },
         "p7": {
+          "x": 41.6,
+          "y": -16
+        },
+        "p8": {
           "x": 22.4,
           "y": -6.4
         },
-        "p8": {
+        "p9": {
           "x": 32,
+          "y": -6.4
+        },
+        "p10": {
+          "x": 41.6,
           "y": -6.4
         }
       },
@@ -762,73 +2923,301 @@
         {
           "kind": "puddle",
           "at": {
-            "x": -70.4,
-            "y": 121.9
+            "x": -105.6,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -115.4,
-            "y": 80.8
+            "x": -80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -121.9,
-            "y": -70.4
+            "x": -54.4,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": -80.8,
-            "y": -115.4
+            "x": 54.4,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 70.4,
-            "y": -121.9
+            "x": 80,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 115.4,
-            "y": -80.8
+            "x": 105.6,
+            "y": -140.8
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 121.9,
-            "y": 70.4
+            "x": 140.8,
+            "y": -115.2
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
           "kind": "puddle",
           "at": {
-            "x": 80.8,
-            "y": 115.4
+            "x": 140.8,
+            "y": -89.6
           },
-          "r": 17.6,
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": 54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -54.4,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -80,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -105.6,
+            "y": 140.8
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": 0
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -25.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -64
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -89.6
+          },
+          "r": 10.4,
+          "tone": "dark",
+          "steady": true
+        },
+        {
+          "kind": "puddle",
+          "at": {
+            "x": -140.8,
+            "y": -115.2
+          },
+          "r": 10.4,
+          "tone": "dark",
           "steady": true
         },
         {
@@ -843,8 +3232,8 @@
         {
           "kind": "puddle",
           "at": {
-            "x": 6.4,
-            "y": -27.2
+            "x": 16,
+            "y": -19.2
           },
           "r": 27.2,
           "tone": "bait",
@@ -852,7 +3241,5 @@
         }
       ]
     }
-  ],
-  "grid": 5,
-  "gridLines": false
+  ]
 }

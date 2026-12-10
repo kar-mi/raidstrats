@@ -58,6 +58,18 @@
       "role": "dps"
     },
     {
+      "id": "p9",
+      "kind": "player",
+      "label": "9",
+      "role": "dps"
+    },
+    {
+      "id": "p10",
+      "kind": "player",
+      "label": "10",
+      "role": "dps"
+    },
+    {
       "id": "b0",
       "kind": "boulder",
       "label": "Boulder"
@@ -134,6 +146,14 @@
         "p8": {
           "x": 8,
           "y": 61
+        },
+        "p9": {
+          "x": -24,
+          "y": 52
+        },
+        "p10": {
+          "x": 22,
+          "y": 52
         },
         "b0": {
           "x": -65,
@@ -329,57 +349,65 @@
       "id": "10",
       "label": "Klawfly returns to center",
       "caption": "After the fourth jump, Klawfly jumps back to the middle before charging the lethal attack.",
+      "moveMs": 900,
       "actors": {
         "boss": {
           "x": 0,
           "y": 0
         }
-      },
-      "moveMs": 900
+      }
     },
     {
       "id": "11",
       "label": "Hide behind the boulder",
-      "caption": "Players 1–7 hide behind the inner boulder, with it between them and Klawfly. Player 8 stays exposed as a failure example.",
+      "caption": "Everyone except player 8 hides behind the inner boulder, with it between them and Klawfly. Player 8 stays exposed as a failure example.",
       "actors": {
         "p1": {
-          "x": -75,
+          "x": -77,
           "y": 22.5
         },
         "p2": {
-          "x": -69,
+          "x": -71.5,
           "y": 22.5
         },
         "p3": {
-          "x": -63,
+          "x": -66,
           "y": 22.5
         },
         "p4": {
-          "x": -57,
+          "x": -60.5,
           "y": 22.5
         },
         "p5": {
-          "x": -75,
-          "y": 29.5
+          "x": -55,
+          "y": 22.5
         },
         "p6": {
-          "x": -69,
+          "x": -77,
           "y": 29.5
         },
         "p7": {
-          "x": -63,
+          "x": -71.5,
           "y": 29.5
         },
         "p8": {
           "x": 40,
           "y": 48
+        },
+        "p9": {
+          "x": -60.5,
+          "y": 29.5
+        },
+        "p10": {
+          "x": -55,
+          "y": 29.5
         }
       }
     },
     {
       "id": "12",
       "label": "Lethal attack breaks the boulders",
-      "caption": "The final hit breaks both remaining boulders. Players 1–7 survive behind cover; exposed player 8 dies.",
+      "caption": "The final hit breaks both remaining boulders. The sheltered players survive behind cover; exposed player 8 dies.",
       "moveMs": 0,
       "holdMs": 1500,
       "actors": {
@@ -409,7 +437,7 @@
     {
       "id": "13",
       "label": "Cover saves the party",
-      "caption": "Both remaining boulders are broken. The seven sheltered players survived; player 8 died outside cover."
+      "caption": "Both remaining boulders are broken. The nine sheltered players survived; player 8 died outside cover."
     }
   ]
 }

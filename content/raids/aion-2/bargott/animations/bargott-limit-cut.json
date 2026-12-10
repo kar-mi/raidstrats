@@ -1,7 +1,9 @@
 {
   "id": "bargott-limit-cut",
   "title": "Numbered rolls: one example route",
-  "caption": "Player positions follow the supplied diagram. Bombs use one illustrative diamond layout: outer cardinals and inner intercardinals. Exact positions vary; align each roll through its bomb.",
+  "caption": "Gold overhead numbers show the roll order. Player positions follow the supplied diagram; players 9 and 10 have no number and wait off the roll paths. Bombs use one illustrative diamond layout: outer cardinals and inner intercardinals. Exact positions vary; align each roll through its bomb.",
+  "grid": 5,
+  "gridLines": false,
   "actors": [
     {
       "id": "boss",
@@ -58,51 +60,63 @@
       "role": "dps"
     },
     {
+      "id": "p9",
+      "kind": "player",
+      "label": "9",
+      "role": "dps"
+    },
+    {
+      "id": "p10",
+      "kind": "player",
+      "label": "10",
+      "role": "dps"
+    },
+    {
       "id": "b0",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b1",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b2",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b3",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b4",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b5",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b6",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     },
     {
       "id": "b7",
-      "kind": "add",
-      "label": "B"
+      "kind": "bomb",
+      "label": "Bomb"
     }
   ],
   "stops": [
     {
       "id": "1",
       "label": "Take numbered spots",
-      "caption": "1 SW, 2 NW, 3 center, 4 S, 5 E, 6 N, 7 NE, 8 SE. Bargott starts in the middle.",
+      "caption": "1 SW, 2 NW, 3 center, 4 S, 5 E, 6 N, 7 NE, 8 SE. Players 9 and 10 stay clear of the paths. Bargott starts in the middle.",
       "actors": {
         "boss": {
           "x": 0,
@@ -110,35 +124,51 @@
         },
         "p1": {
           "x": -128,
-          "y": 128
+          "y": 128,
+          "marker": 1
         },
         "p2": {
           "x": -128,
-          "y": -128
+          "y": -128,
+          "marker": 2
         },
         "p3": {
           "x": 0,
-          "y": 0
+          "y": 0,
+          "marker": 3
         },
         "p4": {
           "x": 0,
-          "y": 128
+          "y": 128,
+          "marker": 4
         },
         "p5": {
           "x": 128,
-          "y": 0
+          "y": 0,
+          "marker": 5
         },
         "p6": {
           "x": 0,
-          "y": -128
+          "y": -128,
+          "marker": 6
         },
         "p7": {
           "x": 128,
-          "y": -128
+          "y": -128,
+          "marker": 7
         },
         "p8": {
           "x": 128,
-          "y": 128
+          "y": 128,
+          "marker": 8
+        },
+        "p9": {
+          "x": -40,
+          "y": 120
+        },
+        "p10": {
+          "x": 96,
+          "y": 104
         },
         "b0": {
           "x": -64,
@@ -200,6 +230,9 @@
           "y": 128,
           "facing": 225
         },
+        "p1": {
+          "marker": null
+        },
         "b0": {
           "dead": true
         }
@@ -230,6 +263,9 @@
           "x": -128,
           "y": -128,
           "facing": 0
+        },
+        "p2": {
+          "marker": null
         },
         "b1": {
           "dead": true
@@ -262,6 +298,9 @@
           "y": 0,
           "facing": 135
         },
+        "p3": {
+          "marker": null
+        },
         "b2": {
           "dead": true
         }
@@ -292,6 +331,9 @@
           "x": 0,
           "y": 128,
           "facing": 180
+        },
+        "p4": {
+          "marker": null
         },
         "b3": {
           "dead": true
@@ -324,6 +366,9 @@
           "y": 0,
           "facing": 45
         },
+        "p5": {
+          "marker": null
+        },
         "b4": {
           "dead": true
         }
@@ -354,6 +399,9 @@
           "x": 0,
           "y": -128,
           "facing": 315
+        },
+        "p6": {
+          "marker": null
         },
         "b5": {
           "dead": true
@@ -388,6 +436,9 @@
           "x": 128,
           "y": -128,
           "facing": 90
+        },
+        "p7": {
+          "marker": null
         }
       }
     },
@@ -417,6 +468,9 @@
           "y": 128,
           "facing": 180
         },
+        "p8": {
+          "marker": null
+        },
         "b7": {
           "dead": true
         }
@@ -427,7 +481,5 @@
       "label": "Bombs cleared",
       "caption": "Aim to destroy every bomb. Event only: missing one or two is survivable."
     }
-  ],
-  "grid": 5,
-  "gridLines": false
+  ]
 }
