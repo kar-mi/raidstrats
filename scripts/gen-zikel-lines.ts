@@ -195,6 +195,7 @@ const animation = {
   id: 'zikel-lines-movement',
   title: 'Zikel lines: movement',
   grid: 6,
+  gridLines: false,
   caption: 'The square phase 2 arena, with Ludra north. Yellow: the next line, filling in. Purple: lightning damage. Purple walls: laser sweeps; stand two to a gap, with red and blue on opposite sides. In the fight, the laser walls are thinner than drawn here.',
   options: [
     { id: 'mode', label: 'Mode', shared: true, choices: [{ id: 'normal', label: 'Normal' }, { id: 'hard', label: 'Hard' }] },

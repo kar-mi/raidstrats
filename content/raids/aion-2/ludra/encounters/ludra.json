@@ -164,7 +164,7 @@
           "hpApprox": true,
           "summary": "The same as the first orb pattern, with different spots and expanding rings at the same time. Below 50%, this can repeat if damage is low, at unknown HP. Follow the animation below.",
           "steps": [
-            "Red orb middle north, with blue orbs in line on its left and right, plus blue orbs south left and south right.",
+            "Blue orbs on the four corners, partway in from the walls, with the red orb between the two north blue orbs.",
             "The main tank blocks the red orb, and one player soaks each blue orb.",
             "Jump over the two expanding rings from Ludra, left then right, without leaving your orb."
           ],
