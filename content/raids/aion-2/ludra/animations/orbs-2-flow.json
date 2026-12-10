@@ -2,8 +2,9 @@
   "id": "orbs-2-flow",
   "title": "Orbs (phase 2): step by step",
   "grid": 6,
+  "border": "purple",
   "gridLines": false,
-  "caption": "Top-down view of the square phase 2 arena with Ludra north. Red: the orb the tank blocks. Blue: orbs a player must soak. Red rings: jump rings from Ludra's hands. Soakers here are examples.",
+  "caption": "Top-down view of the square phase 2 arena with Ludra north. Red: the orb the tank blocks. Blue: orbs a player must soak. Purple rings: jump rings from Ludra's hands. Soakers here are examples.",
   "actors": [
     { "id": "ludra", "kind": "boss", "label": "Ludra" },
     { "id": "p1", "kind": "player", "label": "1", "role": "dps" },
@@ -65,8 +66,8 @@
         { "kind": "orb", "at": { "x": 84, "y": -84 } },
         { "kind": "orb", "at": { "x": -84, "y": 84 } },
         { "kind": "orb", "at": { "x": 84, "y": 84 } },
-        { "kind": "ring", "at": { "x": -30, "y": -126 }, "r": 250, "durMs": 5000 },
-        { "kind": "ring", "at": { "x": 30, "y": -126 }, "r": 250, "durMs": 5000, "delayMs": 400 }
+        { "kind": "ring", "at": { "x": -30, "y": -126 }, "r": 250, "durMs": 5000, "tone": "purple" },
+        { "kind": "ring", "at": { "x": 30, "y": -126 }, "r": 250, "durMs": 5000, "delayMs": 400, "tone": "purple" }
       ]
     },
     {

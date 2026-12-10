@@ -119,6 +119,6 @@ export interface AnimStop {
   variants?: AnimVariant[];
 }
 
-/** `grid` swaps the round arena for an N×N square grid. `gridLines: false` keeps the square arena but hides the grid lines and inner square. */
+/** `grid` swaps the round arena for an N×N square grid. `gridLines: false` keeps the square arena but hides the grid lines and inner square. `border: 'purple'` swaps the square arena's red wall for a thinner purple one. */
 /** `radius` sizes a round arena (default 100) without changing the view, e.g. to leave room outside it. */
-export interface MechanicAnimation { id: string; title: string; caption: string; grid?: number; gridLines?: boolean; radius?: number; options?: AnimOption[]; actors: AnimActor[]; stops: AnimStop[] }
+export interface MechanicAnimation { id: string; title: string; caption: string; grid?: number; gridLines?: boolean; border?: 'purple'; radius?: number; options?: AnimOption[]; actors: AnimActor[]; stops: AnimStop[] }

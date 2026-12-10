@@ -121,6 +121,7 @@ const animation: MechanicAnimation = {
   id: 'colors-variations',
   title: 'Colors: variations',
   grid: 6,
+  border: 'purple',
   gridLines: false,
   caption: 'The square phase 2 arena. Red and blue rings: player colors. Purple line: laser breath. Pick a variant to see where each color goes.',
   options: [{
