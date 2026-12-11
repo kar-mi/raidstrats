@@ -629,10 +629,6 @@ footer {
 .not-found > * {
   position: relative;
 }
-.not-found-games svg {
-  color: var(--accent-fg);
-  flex: none;
-}
 .encounter-page {
   padding-top: 32px;
 }
