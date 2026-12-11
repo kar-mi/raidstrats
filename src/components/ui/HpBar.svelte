@@ -26,7 +26,7 @@
   .hp {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
   .inline {
     flex-direction: row;
@@ -39,15 +39,14 @@
   .hp-track {
     position: relative;
     height: 8px;
-    border-radius: 2px;
-    background: #1a2129;
-    border: 1px solid #34414b;
+    border-radius: var(--radius);
+    background: var(--control-bg);
     overflow: hidden;
   }
   .hp-fill {
     position: absolute;
     inset: 0 auto 0 0;
-    background: #5a2b2f;
+    background: color-mix(in srgb, var(--danger-fg) 25%, var(--control-bg));
   }
   .hp-window {
     position: absolute;
@@ -65,7 +64,7 @@
   }
   .hp-label {
     font-size: .75rem;
-    color: #d39a93;
+    color: var(--danger-fg);
     font-variant-numeric: tabular-nums;
   }
 </style>

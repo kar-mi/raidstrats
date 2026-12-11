@@ -15,7 +15,7 @@
 
 <main id="main" class="status-page not-found">
   <div class="not-found-code" aria-hidden="true">404</div>
-  <span class="eyebrow">404 / OFF THE MAP</span>
+  <span class="eyebrow">404 · Off the map</span>
   <h1>Page not found.</h1>
   <p>This guide may have moved, or the link is incomplete.</p>
   <p class="not-found-path">No page at <code>{path}</code></p>
@@ -42,33 +42,31 @@
     top: 40px;
     right: 32px;
     font-size: clamp(7rem,22vw,15rem);
-    font-weight: 800;
-    letter-spacing: -.08em;
+    font-weight: 600;
     line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px #26313c;
+    color: var(--bg-subtle);
     pointer-events: none;
     user-select: none;
   }
   .not-found-path {
-    margin-top: 10px;
+    margin-top: 8px;
     font-size: .8125rem;
-    color: var(--muted);
+    color: var(--fg-muted);
     overflow-wrap: anywhere;
   }
   .not-found-path code {
     font-family: ui-monospace,SFMono-Regular,Consolas,monospace;
-    color: #c4d2dc;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    font-size: .75rem;
+    color: var(--fg);
+    background: var(--neutral-muted);
+    border-radius: var(--radius);
     padding: 2px 6px;
   }
   .not-found-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
+    gap: 8px;
+    margin-top: 24px;
   }
   .status-page .not-found-actions .button {
     margin-top: 0;

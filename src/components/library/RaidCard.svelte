@@ -11,7 +11,7 @@
 <a class="raid-card" href={raidEntryPath(raid)}>
   <div class="card-art">
     {#if raid.image}<img src={raid.image} alt="" loading="lazy"/>{:else}<div class="art-placeholder"></div>{/if}
-    {#if raid.status === 'draft'}<span class="draft-badge">DRAFT</span>{/if}
+    {#if raid.status === 'draft'}<span class="draft-badge">Draft</span>{/if}
     <span class="card-game">{game.name}</span>
   </div>
   <div class="card-content">
@@ -26,33 +26,33 @@
 <style>
   .draft-badge {
     position: absolute;
-    top: 16px;
-    left: 18px;
-    background: #101a23b8;
-    border: 1px solid #a2c0cb33;
-    border-radius: 4px;
-    padding: 5px 8px;
-    letter-spacing: .09em;
-    font-size: .625rem;
-    color: #ccdbdf;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 7px;
+    background: var(--bg);
+    border: 1px solid color-mix(in srgb, var(--attention-fg) 50%, transparent);
+    border-radius: var(--radius-full);
+    font-size: .75rem;
+    font-weight: 500;
+    color: var(--attention-fg);
     z-index: 1;
   }
   .card-published {
     font-size: .75rem;
-    color: #8da3b2;
+    color: var(--fg-muted);
   }
   .card-meta {
     display: flex;
     justify-content: space-between;
     font-size: .75rem;
-    color: #8da3b2;
-    margin-bottom: 13px;
-  }
-  .card-meta > span:first-child {
-    color: #8ed7c2;
+    color: var(--fg-muted);
+    margin-bottom: 8px;
   }
   .card-index {
-    color: #657e8b;
+    color: var(--fg-subtle);
     font-variant-numeric: tabular-nums;
   }
 </style>

@@ -20,25 +20,25 @@
   .anim-caption {
     width: 100%;
     max-width: var(--anim-max);
-    margin: 14px 0 12px;
+    margin: 12px 0;
     display: grid;
-    padding: 12px 14px;
-    background: #16222b;
-    border: 1px solid #24333e;
-    border-radius: 6px;
+    padding: 8px 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
   }
   .anim-caption > p:not(.sr-only) {
     grid-area: 1/1;
     margin: 0;
-    color: #b8c9d2;
+    color: var(--fg-muted);
     font-size: .8125rem;
-    line-height: 1.6;
+    line-height: 1.5;
   }
   .anim-caption-sizer {
     visibility: hidden;
   }
   .anim-caption strong {
-    color: #e9eef2;
+    color: var(--fg);
     font-weight: 600;
   }
 </style>

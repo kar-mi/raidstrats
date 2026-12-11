@@ -130,12 +130,12 @@
 
 <style>
   .anim {
-    background: #101820;
+    background: var(--bg); /* dark in both themes; matches the arena's palette.background */
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 16px 16px 0;
-    color: #dce8ed;
+    color: var(--fg);
   }
   .anim-large {
     padding-top: 0;

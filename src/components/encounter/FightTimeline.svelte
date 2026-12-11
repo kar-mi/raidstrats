@@ -39,42 +39,43 @@
   .timeline-entry {
     display: grid;
     grid-template-columns: 150px minmax(0,1fr);
-    gap: 26px;
-    scroll-margin-top: 25px;
+    gap: 24px;
+    scroll-margin-top: 24px;
   }
   .timeline-marker {
     padding-top: 4px;
   }
   .timeline-body {
     position: relative;
-    padding: 0 0 38px 28px;
-    border-left: 1px solid #2c3a46;
+    padding: 0 0 40px 24px;
+    border-left: 2px solid var(--border);
   }
   .timeline-body:before {
     content: '';
     position: absolute;
     left: -7px;
-    top: 5px;
-    width: 13px;
-    height: 13px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     background: var(--bg);
-    border: 2px solid #e0605c;
+    border: 2px solid var(--danger-fg);
   }
   .timeline-entry:last-child .timeline-body {
     padding-bottom: 0;
   }
+  /* Flash (danger). */
   .unlocks {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     align-items: flex-start;
-    margin-top: 20px;
-    padding: 12px 14px;
-    border: 1px solid #4a3634;
-    border-radius: 5px;
-    background: #2a1a1830;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 1px solid color-mix(in srgb, var(--danger-fg) 40%, transparent);
+    border-radius: var(--radius);
+    background: var(--danger-muted);
     font-size: .875rem;
-    color: #d9b8b2;
+    color: var(--fg);
   }
   @media (max-width: 899px) {
     .timeline-entry {
@@ -82,11 +83,11 @@
       gap: 12px;
     }
     .timeline-marker {
-      padding-left: 28px;
+      padding-left: 24px;
       max-width: 220px;
     }
     .timeline-body {
-      padding-bottom: 30px;
+      padding-bottom: 32px;
     }
   }
 </style>

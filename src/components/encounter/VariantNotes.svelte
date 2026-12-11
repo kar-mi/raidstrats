@@ -11,17 +11,18 @@
 {/each}
 
 <style>
+  /* Flash (attention). */
   .variant {
     display: flex;
-    gap: 12px;
+    gap: 8px;
     align-items: baseline;
-    margin: 14px 0 0;
-    padding: 11px 14px;
-    border: 1px solid #5c4a2c;
-    border-radius: 5px;
-    background: #2a221430;
+    margin: 12px 0 0;
+    padding: 8px 12px;
+    border: 1px solid color-mix(in srgb, var(--attention-fg) 40%, transparent);
+    border-radius: var(--radius);
+    background: var(--attention-muted);
     font-size: .875rem;
-    color: #e0cfae;
+    color: var(--fg);
   }
   .variant .pill {
     flex-shrink: 0;

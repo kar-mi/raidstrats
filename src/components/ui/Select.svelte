@@ -116,65 +116,68 @@
     min-width: 160px;
     max-width: 100%;
   }
+  /* Button with a chevron. */
   .select-trigger {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     width: 100%;
-    background: #17212a;
-    border: 1px solid #31414c;
-    border-radius: 6px;
-    padding: 11px 12px 11px 14px;
+    height: var(--control-md);
+    background: var(--control-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 8px 0 12px;
     font-size: .875rem;
-    color: #e9eef2;
+    font-weight: 500;
+    color: var(--fg);
     text-align: left;
     cursor: pointer;
-    transition: border-color .15s;
   }
   .select-trigger:hover,
   .select.open .select-trigger {
-    border-color: #4a6a66;
+    background: var(--control-bg-hover);
   }
   .select-value {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* Action menu overlay. */
   .select-list {
     position: absolute;
     z-index: 20;
-    top: calc(100% + 6px);
+    top: calc(100% + 4px);
     left: 0;
     min-width: 100%;
     max-width: min(480px,calc(100vw - 32px));
     max-height: min(320px,60vh);
     overflow: auto;
     margin: 0;
-    padding: 5px;
+    padding: 8px;
     list-style: none;
-    background: var(--panel);
-    border: 1px solid #31414c;
-    border-radius: 8px;
-    box-shadow: 0 12px 32px #0009;
+    background: var(--bg-overlay);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-overlay);
   }
   .select-list li {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    padding: 9px 10px;
-    border-radius: 5px;
+    gap: 12px;
+    min-height: var(--control-md);
+    padding: 0 8px;
+    border-radius: var(--radius);
     font-size: .875rem;
-    color: #c5d0d9;
+    color: var(--fg);
     cursor: pointer;
     white-space: nowrap;
   }
   .select-list li.active {
-    background: #1b302c;
-    color: #a3e3d0;
+    background: var(--neutral-muted);
   }
   .select-list li[aria-selected=true] {
-    color: #a3e3d0;
+    font-weight: 600;
   }
 </style>

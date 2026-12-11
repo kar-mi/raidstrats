@@ -70,20 +70,24 @@
 <style>
   .skip-link {
     position: fixed;
-    left: 20px;
+    left: 16px;
     top: -100px;
     z-index: 20;
-    background: var(--accent);
-    color: #10251f;
-    padding: 12px;
+    display: inline-flex;
+    align-items: center;
+    height: var(--control-md);
+    padding: 0 12px;
+    background: var(--accent-emphasis);
+    color: var(--fg-on-emphasis);
+    border-radius: var(--radius);
+    font-weight: 500;
   }
   .skip-link:focus {
-    top: 10px;
+    top: 8px;
   }
   .footer-brand {
-    font-size: 1.1rem;
-    letter-spacing: -.06em;
-    color: #b4c2cd;
+    font-size: .875rem;
     font-weight: 600;
+    color: var(--fg-muted);
   }
 </style>

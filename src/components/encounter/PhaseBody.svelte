@@ -33,15 +33,15 @@
   .steps {
     padding-left: 24px;
     margin: 0;
-    color: #b3c2cc;
-    font-size: .9375rem;
-    line-height: 1.8;
+    color: var(--fg);
+    font-size: 1rem;
+    line-height: 1.6;
   }
   .role-notes {
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(min(280px,100%),1fr));
-    gap: 14px;
-    margin: 24px 0;
+    gap: 12px;
+    margin: 20px 0;
   }
   .phase-summary,
   .steps,
@@ -50,26 +50,32 @@
   }
   .phase-related {
     font-size: .875rem;
-    margin: 6px 0 14px;
+    margin: 4px 0 12px;
   }
   .phase-summary {
-    font-size: .9375rem;
-    margin: 14px 0 6px;
+    font-size: 1rem;
+    color: var(--fg);
+    margin: 12px 0 4px;
   }
   .anim-actions {
     display: flex;
-    gap: 8px;
+    gap: 4px;
     flex-shrink: 0;
   }
   .anim-actions :global(.anim-action) {
-    display: flex;
-    background: #1c2a34;
-    border: 1px solid #455a67;
-    border-radius: 5px;
-    padding: 7px;
-    color: #c8d7df;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-md);
+    height: var(--control-md);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius);
+    color: var(--fg-muted);
   }
   .anim-actions :global(.anim-action:hover) {
-    background: #26394a;
+    background: var(--neutral-muted);
+    color: var(--fg);
   }
 </style>

@@ -23,22 +23,21 @@
 
 <style>
   .mechanic {
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
     margin-top: 16px;
-    background: #121921;
   }
   .mechanic-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px 24px;
+    gap: 12px 24px;
     flex-wrap: wrap;
   }
   @media (max-width: 899px) {
     .mechanic {
-      padding: 18px;
+      padding: 16px;
     }
   }
 </style>

@@ -43,41 +43,47 @@
 <style>
   .image-dialog {
     padding: 0;
-    border: 1px solid #526470;
-    border-radius: 9px;
-    background: #101820;
-    color: #dce8ed;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-overlay);
+    color: var(--fg);
+    box-shadow: var(--shadow-overlay);
     max-width: min(1050px,94vw);
     max-height: 92vh;
   }
   .image-dialog::backdrop {
-    background: #04090de8;
-    backdrop-filter: blur(5px);
+    background: rgb(0 0 0 / .8);
   }
   .dialog-toolbar {
-    padding: 14px 18px;
+    padding: 8px 8px 8px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 16px;
     font-size: .875rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-muted);
   }
   .dialog-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 4px;
   }
   .dialog-actions :global(.copy-link) {
     display: inline-flex;
-    padding: 5px;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-md);
+    height: var(--control-md);
+    padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--radius);
     background: none;
-    color: #8aa4b0;
+    color: var(--fg-muted);
   }
   .dialog-actions :global(.copy-link:hover) {
-    color: #d0e1e8;
-    background: #17232b;
+    color: var(--fg);
+    background: var(--neutral-muted);
   }
   @media (max-width: 899px) {
     .dialog-toolbar {

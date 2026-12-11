@@ -27,35 +27,39 @@
 
 <style>
   .resources {
-    border-top: 1px solid var(--line);
-    margin-top: 35px;
-    padding-top: 30px;
+    margin-top: 40px;
   }
+  /* Blankslate. */
   .resource-empty {
     display: flex;
-    gap: 20px;
+    gap: 16px;
     align-items: center;
-    border: 1px dashed #34434e;
-    padding: 25px;
-    border-radius: 6px;
-    color: #748d9e;
+    border: 1px dashed var(--border);
+    padding: 20px;
+    border-radius: var(--radius);
+    color: var(--fg-muted);
   }
   .videos {
     display: grid;
-    gap: 18px;
+    gap: 16px;
   }
   .board-link {
     display: flex;
     align-items: center;
-    gap: 15px;
-    border: 1px solid var(--line);
-    padding: 20px;
-    border-radius: 6px;
+    gap: 12px;
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: var(--radius);
     margin-top: 16px;
+    transition: border-color .12s;
+  }
+  .board-link:hover {
+    border-color: var(--fg-subtle);
+    color: inherit;
   }
   @media (max-width: 899px) {
     .resource-empty {
-      padding: 20px;
+      padding: 16px;
       align-items: start;
     }
   }

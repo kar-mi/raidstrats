@@ -27,27 +27,33 @@
 
 <style>
   .video-card {
-    border: 1px solid var(--line);
-    border-radius: 7px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .video-load {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 16px;
     width: 100%;
     min-height: 180px;
-    background: #17232e;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+  }
+  .video-load:hover {
+    background: var(--control-bg);
   }
   .video-load > span {
     font-size: 1rem;
+    font-weight: 600;
   }
   .video-load small {
     display: block;
     font-size: .75rem;
-    color: var(--muted);
-    margin-top: 8px;
+    font-weight: 400;
+    color: var(--fg-muted);
+    margin-top: 4px;
   }
   .video-card iframe {
     display: block;
@@ -56,10 +62,10 @@
     border: 0;
   }
   .video-details {
-    padding: 18px;
+    padding: 12px 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .video-details > a {
     display: flex;
@@ -68,11 +74,11 @@
     gap: 12px;
   }
   .video-details .phase-reference {
-    color: var(--accent);
+    color: var(--accent-fg);
     font-size: .8125rem;
   }
   .embed-help {
     font-size: .8125rem;
-    padding: 12px 18px;
+    padding: 8px 16px;
   }
 </style>
