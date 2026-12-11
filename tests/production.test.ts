@@ -10,7 +10,6 @@ test('the static build serves the app, assets, and published catalog from every 
   const library = await Bun.file(resolve(distDir, 'library.json')).json() as Catalog;
   expect(library.raids.length).toBeGreaterThan(0);
   expect(library.raids.every(r => r.status === 'published')).toBe(true);
-  expect(await Bun.file(resolve(distDir, '_redirects')).text()).toContain('/ /games/aion-2 302');
 
   const server = Bun.spawn([process.execPath, 'src/server/main.ts', '--dist'], {
     cwd: root, env: { ...process.env, HOST: '127.0.0.1', PORT: '0' }, stdout: 'pipe', stderr: 'inherit',
@@ -27,7 +26,7 @@ test('the static build serves the app, assets, and published catalog from every 
     const origin = output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
     expect(origin).toBeDefined();
     // Every page, known or not, gets the app's HTML; the app renders its own not-found view.
-    const pages = ['/games/aion-2', '/games/aion-2/', '/games/aion-2/raids/ludra', '/games/aion-2/raids/ludra/encounters/rahu?strategy=standard', '/games/aion-2/raids/nope', '/games/aion-2/extra/deep/path'];
+    const pages = ['/', '/sanctuary', '/sanctuary/ludra', '/sanctuary/ludra/rahu?strategy=standard', '/sanctuary/nope', '/games/aion-2/raids/ludra/encounters/rahu', '/extra/deep/path/here'];
     for (const path of pages) {
       const pageUrl = `${origin}${path}`;
       const page = await fetch(pageUrl);
@@ -43,7 +42,7 @@ test('the static build serves the app, assets, and published catalog from every 
         expect(response.headers.get('Content-Type')).toContain(asset.endsWith('.css') ? 'text/css' : 'javascript');
       }
     }
-    const home = await (await fetch(`${origin}/games/aion-2`)).text();
+    const home = await (await fetch(`${origin}/`)).text();
     const icons = [...home.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)].map(m => m[1]);
     expect(icons.length).toBe(2);
     for (const icon of icons) {

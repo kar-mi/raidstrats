@@ -3,7 +3,7 @@ import { EncounterSearch } from '../src/lib/EncounterSearch';
 import type { Raid, Strategy } from '../src/types';
 
 const strategy = (s: Partial<Strategy>): Strategy => ({ id: 's', name: 'S', overview: '', reminders: [], updated: '2026-01-01', phases: [], ...s });
-const raid = (id: string, encounters: Raid['encounters']): Raid => ({ id, gameId: 'g', name: id.toUpperCase(), description: '', status: 'published', encounters });
+const raid = (id: string, encounters: Raid['encounters']): Raid => ({ id, gameId: 'g', name: id.toUpperCase(), description: '', status: 'published', type: 'sanctuary', encounters });
 
 const raids: Raid[] = [
   raid('ludra', [{ id: 'ketu', name: 'Ketu', subtitle: 'The gazer', strategies: [
@@ -17,9 +17,9 @@ const search = new EncounterSearch(raids);
 describe('EncounterSearch', () => {
   test('links mechanics and attacks to their anchors, with ?strategy= only for non-default strategies', () => {
     const hrefs = search.entries.map(e => e.href);
-    expect(hrefs).toContain('/games/g/raids/ludra/encounters/ketu#phase-orbs');
-    expect(hrefs).toContain('/games/g/raids/ludra/encounters/ketu#attack-swipe');
-    expect(hrefs).toContain('/games/g/raids/ludra/encounters/ketu?strategy=alt#phase-gaze');
+    expect(hrefs).toContain('/sanctuary/ludra/ketu#phase-orbs');
+    expect(hrefs).toContain('/sanctuary/ludra/ketu#attack-swipe');
+    expect(hrefs).toContain('/sanctuary/ludra/ketu?strategy=alt#phase-gaze');
   });
 
   test('lists a mechanic shared by several strategies once', () => {

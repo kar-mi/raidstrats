@@ -14,8 +14,8 @@ export class RaidValidator {
   validate(value: unknown, path: string): void {
     const r = this.v.object(value, path);
     this.v.slug(r.id, `${path}.id`);
-    const gameTags = this.games.get(r.gameId as string);
-    if (!gameTags) return this.v.fail(`${path}.gameId`, 'unknown game');
+    const game = this.games.get(r.gameId as string);
+    if (!game) return this.v.fail(`${path}.gameId`, 'unknown game');
     const key = `${r.gameId}/${r.id}`;
     if (this.seen.has(key)) this.v.fail(path, `duplicate raid ${key}`);
     this.seen.add(key);
@@ -26,8 +26,11 @@ export class RaidValidator {
     else if (status === 'published') this.v.fail(`${path}.published`, 'a published raid needs its YYYY-MM-DD published date');
     if (r.image !== undefined) this.v.asset(r.image, `${path}.image`);
     this.v.optionalText(r.difficulty, `${path}.difficulty`);
-    this.v.tags(r.tags, `${path}.tags`, gameTags, 'game');
+    this.v.tags(r.tags, `${path}.tags`, game.tags, 'game');
     const raidTags = new Set((r.tags as string[] | undefined) ?? []);
+    if (game.types && [...raidTags].filter(t => game.types!.tags.has(t)).length !== 1) {
+      this.v.fail(`${path}.tags`, `a raid needs exactly one ${game.types.name} tag (it starts the raid's URL)`);
+    }
     this.v.entries(r.encounters, `${path}.encounters`, true).forEach((e, ei) => {
       const ep = `${path}.encounters[${ei}]`;
       this.v.text(e.name, `${ep}.name`);

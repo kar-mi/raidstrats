@@ -66,6 +66,8 @@ export interface Raid {
   /** First publish date, YYYY-MM-DD. Required once published. */
   published?: string;
   tags?: string[];
+  /** Its tag from the game's first tag group, which starts its URL. Filled in by CatalogIndex, not written in raid.json. */
+  type?: string;
   encounters: Encounter[];
 }
 

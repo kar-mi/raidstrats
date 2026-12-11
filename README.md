@@ -48,7 +48,8 @@ Each game can define `tagGroups` in `content/games.json`. Each group has an `id`
 - A raid lists its tag IDs in `tags`, for example `["sanctuary", "normal", "hard"]`. Tag a raid with every difficulty it supports rather than creating one raid per difficulty.
 - A strategy can list `tags` when it applies to one difficulty only, for example `["hard"]`. Strategy tags must also appear on the raid. Tagged strategies show their tag names in the strategy picker.
 - A phase or attack can carry its own difficulty tags. Use `tags` when the whole mechanic only exists in that mode, for example `"tags": ["hard"]`; it shows a "Hard only" pill. Use `variants` when a shared mechanic changes in a mode, for example `"variants": [{ "tag": "hard", "text": "Only the glowing stone is safe." }]`; each shows as a labelled note under the steps or description. Both must use tags on the raid. This lets one strategy cover normal and hard mode, as in the Conquest dungeons.
-- The raid library shows one row of filter chips per group. Chips in the same group are combined with OR, and different groups with AND. Filters are kept in the URL, for example `/games/aion-2?type=sanctuary&difficulty=hard`. Once a filter is active, untagged raids are hidden.
+- The raid library shows one row of filter chips per group. Chips in the same group are combined with OR, and different groups with AND. Filters are kept in the URL, for example `/?type=sanctuary&difficulty=hard`. Once a filter is active, untagged raids are hidden.
+- Every raid needs exactly one tag from the game's first group (its type). The type starts the raid's URL, for example `/sanctuary/ludra`. A first-group tag cannot be named `assets` or `games`.
 - Raids are listed in the tag order of the game's first group (for Aion 2, Type: Sanctuary, then Transcendence, then Conquest). Raids of the same type keep folder order, and untagged raids come last.
 
 Strategies have `id`, `name`, `overview`, `reminders`, `updated`, and ordered `phases`. Each phase has `id`, `title`, `summary`, and `steps`; optional `roleNotes` contain `role` and `text`. `diagrams` can belong to a phase or to the strategy overview. See `src/types/` for all interfaces.
@@ -91,10 +92,13 @@ Replace these placeholder URLs before publishing. `phaseId` is optional and must
 
 ## Routes
 
-- `/` and `/games` — redirect to the home game (`HOME_GAME_ID` in `src/lib/routes.ts`) while the game list is closed.
-- `/games/:game` — searchable raid library for one game, with no game dropdown.
-- `/games/:game/raids/:raid` — opens the raid's first encounter (raids have no page of their own).
-- `/games/:game/raids/:raid/encounters/:encounter` — encounter; `?strategy=<id>` selects a strategy; `#phase-<id>` links to a phase.
+Each game is served on its own subdomain (e.g. `aion2.raidstrats.info`), so paths never name the game. The site's game is `siteGameId()` in `src/lib/routes.ts`.
+
+- `/` — searchable raid library for the site's game.
+- `/:type` — the library filtered to that type, e.g. `/sanctuary` → `/?type=sanctuary`.
+- `/:type/:raid` — opens the raid's first encounter (raids have no page of their own), e.g. `/sanctuary/ludra`.
+- `/:type/:raid/:encounter` — encounter, e.g. `/sanctuary/ludra/ludra`; `?strategy=<id>` selects a strategy; `#phase-<id>` links to a phase.
+- `/games/:game[/raids/:raid[/encounters/:encounter]]` — old links; the app rewrites them to the paths above.
 - `/library.json` — the full catalog (`games`, `raids`) the app loads.
 
 Unknown strategy query values fall back to the first strategy. Missing optional media produces a text-only layout.
