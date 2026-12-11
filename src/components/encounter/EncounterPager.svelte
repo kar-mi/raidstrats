@@ -30,39 +30,42 @@
 {/if}
 
 <style>
+  /* Button group: joined 32px buttons. */
   .stepper {
     display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--panel);
+    align-items: stretch;
+    height: var(--control-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--control-bg);
     font-size: .8125rem;
+    overflow: hidden;
   }
   .stepper a,
   .stepper .off {
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 30px;
-    font-size: 1.1rem;
+    width: 30px;
+    font-size: 1rem;
     line-height: 1;
   }
   .stepper a {
-    color: #c8d7df;
+    color: var(--fg);
   }
   .stepper a:hover {
-    background: #1b302c;
-    color: var(--accent);
+    background: var(--control-bg-hover);
+    color: var(--fg);
   }
   .stepper .off {
-    color: #3a4a56;
+    color: var(--fg-subtle);
   }
   .count {
+    display: grid;
+    place-items: center;
     padding: 0 8px;
-    color: var(--muted);
+    color: var(--fg-muted);
     font-variant-numeric: tabular-nums;
-    border-inline: 1px solid var(--line);
-    line-height: 30px;
+    border-inline: 1px solid var(--border);
   }
   .pager {
     display: grid;
@@ -73,24 +76,24 @@
   .pager a {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 18px 20px;
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    background: var(--panel);
-    transition: border-color .2s;
+    gap: 2px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color .12s;
   }
   .pager a:hover {
-    border-color: #547b72;
+    border-color: var(--fg-subtle);
+    color: inherit;
   }
   .pager a span {
-    font-size: 1.05rem;
-    font-weight: 580;
-    color: #e9eef2;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent-fg);
   }
   .pager small {
     font-size: .75rem;
-    color: var(--muted);
+    color: var(--fg-muted);
   }
   .pager .next {
     grid-column: 2;

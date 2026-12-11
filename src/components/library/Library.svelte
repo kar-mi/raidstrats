@@ -70,79 +70,83 @@
 
 <style>
   .library-hero {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--border-muted);
   }
   .hero-copy {
-    padding: 60px 0 48px;
+    padding: 48px 0 40px;
   }
   .hero-stats {
     display: flex;
-    gap: 25px;
-    margin-top: 31px;
-    color: #899aa8;
-    font-size: .8125rem;
+    gap: 16px;
+    margin-top: 24px;
+    color: var(--fg-muted);
+    font-size: .875rem;
     align-items: center;
   }
   .library-toolbar {
     display: flex;
-    gap: 18px;
+    gap: 16px;
     align-items: center;
-    padding: 18px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    padding: 0 0 12px;
   }
+  /* Large text input. */
   .search {
     display: flex;
     align-items: center;
-    gap: 12px;
-    color: #758b9b;
-    max-width: 390px;
+    gap: 8px;
+    color: var(--fg-muted);
+    max-width: 420px;
     width: 100%;
-    border: 1px solid var(--line);
-    padding: 0 14px;
-    border-radius: 6px;
-    background: #111820;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-inset);
   }
   .search:focus-within {
-    border-color: var(--accent);
+    border-color: var(--accent-fg);
+    box-shadow: inset 0 0 0 1px var(--accent-fg);
   }
   .results-heading {
     display: flex;
     justify-content: space-between;
-    margin: 25px 0 19px;
-    font-size: .8125rem;
-    color: #aebbc5;
+    margin: 16px 0 12px;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--fg);
     gap: 16px;
   }
   .results-heading .muted {
-    color: #748795;
+    color: var(--fg-muted);
+    font-weight: 400;
     margin-left: 8px;
   }
   .library-note {
     display: flex;
     align-items: center;
     gap: 20px;
-    padding: 40px 0 50px;
-    color: #749c92;
+    padding: 32px 0 40px;
+    color: var(--fg-muted);
   }
+  /* Blankslate. */
   .empty-state {
     text-align: center;
-    padding: 70px 20px;
-    border: 1px dashed var(--line);
-    border-radius: 8px;
+    padding: 64px 20px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
   }
   .empty-state .button {
-    margin-top: 20px;
+    margin-top: 16px;
   }
   .hero-copy p {
     max-width: var(--measure);
   }
   @media (max-width: 899px) {
     .hero-copy {
-      padding: 45px 0 35px;
+      padding: 40px 0 32px;
     }
     .hero-stats {
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .search {

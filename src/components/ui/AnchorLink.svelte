@@ -28,17 +28,19 @@
   .anchor-link {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     vertical-align: middle;
-    margin-left: 8px;
-    padding: 3px 5px;
+    margin-left: 6px;
+    height: 24px;
+    padding: 0 6px;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--radius);
     background: none;
-    color: #6c8792;
+    color: var(--fg-muted);
     font-size: .75rem;
+    font-weight: 400;
     opacity: 0;
-    transition: opacity .15s;
+    transition: opacity .12s;
   }
   :global(:hover) > .anchor-link,
   .anchor-link:focus-visible,
@@ -46,11 +48,11 @@
     opacity: 1;
   }
   .anchor-link:hover {
-    color: #d0e1e8;
-    background: #17232b;
+    color: var(--fg);
+    background: var(--neutral-muted);
   }
   .anchor-link.copied {
-    color: #a3e3d0;
+    color: var(--accent-fg);
   }
   @media (hover: none) {
     .anchor-link {

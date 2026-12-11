@@ -9,7 +9,7 @@
 
 <main id="main" class="library game-landing">
   <section aria-labelledby="games-heading">
-    <div class="section-heading"><div><span class="eyebrow">THE FIELD GUIDES</span><h1 id="games-heading">Choose your game</h1></div></div>
+    <div class="section-heading"><div><span class="eyebrow">Field guides</span><h1 id="games-heading">Choose your game</h1></div></div>
     <div class="raid-grid game-grid">
       {#each index.games as game (game.id)}
         {@const raids = index.raidsFor(game.id)}
@@ -17,7 +17,7 @@
         <a class="raid-card game-card" href={gamePath(game.id)}>
           <div class="card-art">
             {#if artwork}<img src={artwork} alt=""/>{:else}<div class="art-placeholder"></div>{/if}
-            <span class="card-game">RAID FIELD GUIDE</span>
+            <span class="card-game">Raid field guide</span>
           </div>
           <div class="card-content">
             <h3>{game.name}</h3>
@@ -32,12 +32,8 @@
 
 <style>
   .game-landing {
-    min-height: calc(100vh - 166px);
+    min-height: calc(100vh - 160px);
     padding-bottom: 64px;
-  }
-  .section-heading h1 {
-    font-size: 1.85rem;
-    letter-spacing: -.035em;
   }
   .game-grid {
     grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr));
@@ -49,7 +45,7 @@
     min-height: 0;
   }
   .game-card .card-content h3 {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
   }
   .game-card .card-bottom {
     gap: 16px;

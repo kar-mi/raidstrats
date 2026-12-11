@@ -1,7 +1,17 @@
 <script lang="ts">
   import type { Game } from '../../types';
+  import { currentTheme, setTheme } from '../../lib/theme';
+  import Glyph from '../ui/Glyph.svelte';
 
   let { home, game }: { home: string; game?: Game } = $props();
+
+  let theme = $state(currentTheme());
+  const next = $derived(theme === 'dark' ? 'light' : 'dark');
+
+  function toggleTheme() {
+    theme = next;
+    setTheme(theme);
+  }
 </script>
 
 <header class="topbar">
@@ -9,49 +19,42 @@
     <span>raid<span class="brand-light">strats</span></span>
     {#if game}<span class="brand-sep" aria-hidden="true">—</span><span class="brand-game">{game.name}</span>{/if}
   </a>
+  <button class="icon-button theme-toggle" onclick={toggleTheme} aria-label="Switch to {next} theme" title="Switch to {next} theme"><Glyph name={theme === 'dark' ? 'sun' : 'moon'} size={18}/></button>
 </header>
 
 <style>
   .topbar {
-    height: 64px;
-    border-bottom: 1px solid var(--line);
+    height: 56px;
+    border-bottom: 1px solid var(--border-muted);
     display: flex;
     align-items: center;
     gap: 40px;
     padding: 0 var(--page-pad);
-    background: #0e141a;
+    background: var(--bg-inset);
+  }
+  .theme-toggle {
+    margin-left: auto;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 11px;
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -.055em;
+    gap: 8px;
+    min-width: 0;
+    font-size: 1rem;
+    font-weight: 600;
     white-space: nowrap;
   }
   .brand-light {
     font-weight: 400;
-    color: #b6c3cd;
-  }
-  @media (max-width: 899px) {
-    .brand {
-      font-size: 1.25rem;
-    }
-  }
-  .brand {
-    min-width: 0;
+    color: var(--fg-muted);
   }
   .brand-sep {
-    font-weight: 300;
-    color: #4d5f6c;
-    letter-spacing: 0;
-    margin: 0 2px;
+    color: var(--fg-subtle);
+    font-weight: 400;
   }
   .brand-game {
-    font-weight: 550;
-    letter-spacing: -.03em;
-    color: var(--accent);
+    font-weight: 400;
+    color: var(--fg-muted);
     overflow: hidden;
     text-overflow: ellipsis;
   }

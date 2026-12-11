@@ -22,44 +22,52 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 40px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
+    gap: 8px 32px;
+    padding: 4px 0 12px;
+    border-bottom: 1px solid var(--border-muted);
   }
   .tag-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   .tag-row > .field-label {
-    min-width: 88px;
-    font-size: .8125rem;
+    min-width: 80px;
   }
+  /* Small toggle buttons. */
   .tag-chip {
-    background: #111820;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 14px;
+    height: var(--control-sm);
+    padding: 0 10px;
+    background: var(--control-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     font-size: .8125rem;
-    color: #aebfca;
-    transition: border-color .2s,background .2s;
+    font-weight: 500;
+    color: var(--fg);
   }
   .tag-chip:hover {
-    border-color: #547b72;
-    color: #d4e3e7;
+    background: var(--control-bg-hover);
   }
-  .tag-chip[aria-pressed=true] {
-    background: #1b302c;
-    border-color: var(--accent);
-    color: #a3e3d0;
+  .tag-chip[aria-pressed=true],
+  .tag-chip[aria-pressed=true]:hover {
+    background: var(--accent-muted);
+    border-color: var(--accent-emphasis);
+    color: var(--accent-fg);
   }
+  /* Invisible button. */
   .clear-filters {
     margin-left: auto;
+    height: var(--control-sm);
+    padding: 0 8px;
     background: none;
-    padding: 0;
+    border-radius: var(--radius);
     font-size: .8125rem;
-    color: var(--accent);
+    font-weight: 500;
+    color: var(--accent-fg);
+  }
+  .clear-filters:hover {
+    background: var(--neutral-muted);
   }
   @media (max-width: 899px) {
     .tag-filters {

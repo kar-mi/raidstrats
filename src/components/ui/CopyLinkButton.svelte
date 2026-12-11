@@ -25,6 +25,6 @@
 
 <style>
   .copied {
-    color: #a3e3d0;
+    color: var(--accent-fg);
   }
 </style>

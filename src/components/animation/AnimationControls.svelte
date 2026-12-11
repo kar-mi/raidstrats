@@ -58,27 +58,29 @@
     max-width: var(--anim-max);
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 18px;
+    gap: 12px 16px;
     align-items: flex-start;
     justify-content: space-between;
-    padding: 4px 0 16px;
+    padding: 0 0 16px;
   }
   .anim-buttons {
     display: flex;
-    gap: 6px;
+    gap: 4px;
   }
   .anim-buttons button {
-    background: #24333e;
-    border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: var(--control-md);
+    height: var(--control-md);
     padding: 0;
+    background: var(--control-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--fg);
   }
   .anim-buttons button:hover:not(:disabled) {
-    background: #2e414f;
+    background: var(--control-bg-hover);
   }
   .anim-stops {
     list-style: none;
@@ -86,7 +88,7 @@
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
   }
   .anim-stops li {
     display: flex;
@@ -95,22 +97,28 @@
     gap: 4px;
   }
   .anim-chip {
-    background: #1c2a34;
-    border: 1px solid #455a67;
-    border-radius: 999px;
-    min-width: 38px;
-    height: 38px;
-    font-weight: 600;
-    color: #c8d7df;
+    min-width: var(--control-md);
+    height: var(--control-md);
+    padding: 0 8px;
+    background: var(--control-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
   }
-  .anim-chip.current {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0d1a16;
+  .anim-chip:hover:not(:disabled) {
+    background: var(--control-bg-hover);
+  }
+  .anim-chip.current,
+  .anim-chip.current:hover:not(:disabled) {
+    background: var(--accent-emphasis);
+    border-color: rgb(240 246 252 / .1);
+    color: var(--fg-on-emphasis);
   }
   .anim-variants {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
   }
 </style>

@@ -24,15 +24,9 @@
   }
   .reminders {
     margin-top: 24px;
-    padding: 22px 24px;
-    border: 1px solid #2d4941;
-    border-left: 3px solid #83d6bd;
-    border-radius: 5px;
-    background: #15241f60;
-  }
-  @media (max-width: 899px) {
-    .reminders {
-      padding: 20px;
-    }
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-width: var(--measure);
   }
 </style>

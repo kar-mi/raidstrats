@@ -41,27 +41,22 @@
     gap: 16px;
   }
   .attack-card {
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     overflow: hidden;
-    scroll-margin-top: 25px;
+    scroll-margin-top: 24px;
   }
   .attack-body {
-    padding: 18px 20px 20px;
+    padding: 12px 16px 16px;
   }
   .attack-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .attack-meta .pill {
-    font-size: .6875rem;
-    padding: 3px 8px;
+    gap: 6px;
+    margin-bottom: 8px;
   }
   .pill.unlock {
-    border-color: #7a4a46;
-    color: #e9a49c;
+    border-color: color-mix(in srgb, var(--danger-fg) 50%, transparent);
+    color: var(--danger-fg);
   }
 </style>

@@ -34,72 +34,69 @@
     max-width: var(--anim-max);
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
-    padding: 2px 0 12px;
-    border-bottom: 1px solid #24333e;
+    gap: 8px 16px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--border-muted);
     margin-bottom: 12px;
   }
   .anim-option {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
   }
   .anim-option-label {
-    font-size: .6875rem;
+    font-size: .75rem;
     font-weight: 600;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: #8ea3ae;
-    margin-right: 2px;
+    color: var(--fg-muted);
+    margin-right: 4px;
   }
   .anim-switch {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 4px 6px;
+    padding: 4px;
     background: none;
     border: 0;
+    border-radius: var(--radius);
     font-size: .75rem;
-    color: #8ea3ae;
+    color: var(--fg-muted);
   }
   .anim-switch .active {
-    color: #dce8ed;
+    color: var(--fg);
     font-weight: 600;
   }
+  /* Toggle switch: rounded-rectangle track, square knob. */
   .anim-switch .track {
     position: relative;
-    width: 34px;
-    height: 18px;
-    border-radius: 999px;
-    background: #24333e;
-    border: 1px solid #455a67;
-    transition: background .15s;
+    width: 32px;
+    height: 20px;
+    border-radius: var(--radius);
+    background: var(--control-bg);
+    border: 1px solid var(--border);
+    transition: background .12s, border-color .12s;
   }
   .anim-switch .track.on {
-    background: #5c4a2c;
-    border-color: #c99a4a;
+    background: var(--accent-emphasis);
+    border-color: var(--accent-emphasis);
   }
   .anim-switch .knob {
     position: absolute;
     top: 2px;
     left: 2px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #c8d7df;
-    transition: transform .15s;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: var(--fg-muted);
+    transition: transform .12s;
   }
   .anim-switch .track.on .knob {
-    transform: translateX(16px);
-    background: #e0cfae;
-  }
-  .anim-switch:focus-visible {
-    outline: 2px solid var(--accent);
-    border-radius: 5px;
+    transform: translateX(12px);
+    background: var(--fg-on-emphasis);
   }
   .anim-option .anim-sub {
-    padding: 5px 10px;
+    height: var(--control-sm);
+    padding: 0 10px;
     font-size: .75rem;
   }
 </style>

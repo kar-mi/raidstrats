@@ -19,7 +19,7 @@
 
 <div class="phase-nav">
   {@render children?.()}
-  <span class="eyebrow">IN THIS STRATEGY</span>
+  <span class="eyebrow">In this strategy</span>
   <nav aria-label="On this page" bind:this={nav}>
     <ul class="toc">
       {#each view.toc as entry (entry.id)}
@@ -44,10 +44,8 @@
     padding-bottom: 24px;
   }
   .phase-nav > .eyebrow {
-    color: #728998;
-    font-size: .6875rem;
-    letter-spacing: .1em;
-    margin-bottom: 15px;
+    padding: 0 8px;
+    margin-bottom: 6px;
   }
   .toc,
   .toc-children {
@@ -56,43 +54,55 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
   }
   .toc a {
+    position: relative;
     display: block;
-    padding: 9px 10px;
+    padding: 5px 8px;
+    margin-left: 8px;
     font-size: .8125rem;
-    color: #91a7b5;
-    line-height: 1.5;
-    border-radius: 4px;
-    border-left: 2px solid transparent;
+    color: var(--fg-muted);
+    line-height: 1.4;
+    border-radius: var(--radius);
   }
   .toc a:hover {
-    background: #17232b;
-    color: #d0e1e8;
+    background: var(--neutral-muted);
+    color: var(--fg);
   }
   .toc a.inside {
-    color: #c8d7df;
+    color: var(--fg);
   }
   .toc a.active {
-    color: #a3e3d0;
-    background: #16262a;
-    border-left-color: #87ddc7;
+    color: var(--fg);
+    font-weight: 600;
+    background: var(--neutral-muted);
+  }
+  .toc a.active::after {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: calc(50% - 10px);
+    width: 4px;
+    height: 20px;
+    border-radius: var(--radius);
+    background: var(--accent-emphasis);
   }
   .toc-children {
-    margin: 2px 0 6px 10px;
-    border-left: 1px solid #22303a;
+    margin: 1px 0 4px 16px;
+    padding-left: 4px;
+    border-left: 1px solid var(--border-muted);
   }
   .toc-children a {
     font-size: .75rem;
-    padding: 5px 10px 5px 12px;
-    color: #7f96a4;
-    line-height: 1.4;
-    border-radius: 0 4px 4px 0;
-    margin-left: -1px;
+    padding: 4px 8px;
+    margin-left: 4px;
   }
-  .toc-children a.active {
-    color: #a3e3d0;
+  .toc-children a.active::after {
+    left: -9px;
+    width: 3px;
+    top: calc(50% - 8px);
+    height: 16px;
   }
   @media (max-width: 899px) {
     .toc-children {

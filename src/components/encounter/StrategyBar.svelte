@@ -23,46 +23,45 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    border-block: 1px solid var(--line);
-    padding: 17px 0;
-    margin-top: 27px;
+    gap: 16px;
+    border-block: 1px solid var(--border-muted);
+    padding: 12px 0;
+    margin-top: 20px;
   }
   .strategy-picker {
-    font-size: .8125rem;
-    color: #91a6b5;
+    font-size: .875rem;
+    color: var(--fg-muted);
     display: flex;
-    gap: 13px;
+    gap: 8px;
     align-items: center;
   }
   .strategy-name {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
+    font-weight: 600;
   }
   .strategy-updated {
     font-size: .75rem;
-    color: #8298a7;
+    color: var(--fg-muted);
   }
   .rail {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    margin: 9px 0 24px;
-    padding: 0 0 20px;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0 0 16px;
     border-top: 0;
   }
   .rail .strategy-picker {
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: 6px;
   }
   .rail .strategy-picker > span {
-    color: #728998;
-    font-size: .6875rem;
-    letter-spacing: .1em;
-    font-weight: 650;
-    text-transform: uppercase;
+    color: var(--fg-muted);
+    font-size: .75rem;
+    font-weight: 600;
   }
   .rail .strategy-picker :global(.select) {
     width: 100%;
@@ -78,7 +77,7 @@
     .strategy-bar {
       align-items: start;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
     .strategy-picker {
       flex-wrap: wrap;

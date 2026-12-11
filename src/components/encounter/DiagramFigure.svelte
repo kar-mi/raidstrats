@@ -18,7 +18,7 @@
 <style>
   .diagram-image {
     display: block;
-    background: #101820;
+    background: var(--bg-inset);
     padding: 0;
     position: relative;
     width: 100%;
@@ -30,13 +30,19 @@
   }
   .expand-icon {
     position: absolute;
-    right: 14px;
-    bottom: 14px;
-    background: #1c2a34;
-    border: 1px solid #455a67;
-    border-radius: 5px;
-    padding: 8px;
-    display: flex;
-    color: #c8d7df;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-md);
+    height: var(--control-md);
+    background: var(--control-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--fg);
+  }
+  .diagram-image:hover .expand-icon {
+    background: var(--control-bg-hover);
   }
 </style>

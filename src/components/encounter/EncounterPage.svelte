@@ -68,7 +68,7 @@
 
     <article class="guide-content">
       <div class="guide-top">
-        <div class="eyebrow">ENCOUNTER GUIDE <span class="eyebrow-divider">/</span> {raidType ?? raid.difficulty ?? 'Raid'}</div>
+        <div class="eyebrow">Encounter guide <span class="eyebrow-divider">·</span> {raidType ?? raid.difficulty ?? 'Raid'}</div>
         <div class="guide-tools">
           <EncounterSearchBox {search} raidId={raid.id}/>
           <EncounterPager {raid} {encounter} compact/>
@@ -118,23 +118,23 @@
   }
   .guide-rail {
     position: sticky;
-    top: 28px;
-    max-height: calc(100vh - 56px);
+    top: 24px;
+    max-height: calc(100vh - 48px);
     scrollbar-width: thin;
-    scrollbar-color: #2c3a46 transparent;
+    scrollbar-color: var(--control-bg-hover) transparent;
   }
   .rail-left {
-    padding-right: 23px;
-    border-right: 1px solid var(--line);
-    min-height: min(650px, calc(100vh - 56px));
+    padding-right: 16px;
+    border-right: 1px solid var(--border-muted);
+    min-height: min(650px, calc(100vh - 48px));
     overflow-y: auto;
     overscroll-behavior: contain;
   }
   .rail-right {
     display: flex;
     flex-direction: column;
-    padding-left: 23px;
-    border-left: 1px solid var(--line);
+    padding-left: 16px;
+    border-left: 1px solid var(--border-muted);
   }
   .rail-scroll {
     min-height: 0;
@@ -144,14 +144,14 @@
     scrollbar-color: inherit;
   }
   .guide-content {
-    padding: 8px 0 60px;
+    padding: 0 0 56px;
   }
   .guide-content > h1,
   .encounter-subtitle {
     max-width: var(--measure);
   }
   .encounter-subtitle {
-    font-size: .9375rem;
+    font-size: 1rem;
   }
   .guide-top {
     display: flex;
@@ -163,16 +163,19 @@
   .guide-tools {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
   }
   .eyebrow-divider {
-    color: #526779;
+    color: var(--fg-subtle);
   }
   .back-library {
     display: inline-block;
     font-size: .875rem;
-    color: var(--accent);
-    margin-top: 35px;
+    color: var(--accent-fg);
+    margin-top: 32px;
+  }
+  .back-library:hover {
+    text-decoration: underline;
   }
   @media (max-width: 1100px) {
     .guide-layout {
@@ -184,7 +187,7 @@
     .guide-layout {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
     .rail-left {
       position: static;
@@ -193,7 +196,7 @@
       overflow-y: visible;
       padding: 0 0 16px;
       border-right: 0;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--border-muted);
       width: 100%;
     }
     .guide-content {
@@ -206,7 +209,7 @@
     .guide-tools {
       flex: 1 1 100%;
       order: -1;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
   }
 </style>
