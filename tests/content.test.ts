@@ -14,6 +14,8 @@ describe('content validation', () => {
     ['unknown game', (c: Catalog) => { c.raids[0].gameId = 'missing'; }],
     ['duplicate raid', (c: Catalog) => { c.raids.push(c.raids[0]); }],
     ['unknown raid tag', (c: Catalog) => { c.raids[0].tags = ['legendary']; }],
+    ['raid without a type tag', (c: Catalog) => { c.raids[0].tags = ['normal']; }],
+    ['raid with two type tags', (c: Catalog) => { c.raids[0].tags = ['sanctuary', 'conquest']; }],
     ['invalid date', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].updated = '2026-02-30'; }],
     ['unsafe URL', (c: Catalog) => { c.raids[0].encounters[0].strategies[0].videos = [{ title: 'Bad URL', url: 'javascript:alert(1)' }]; }],
     ['asset traversal', (c: Catalog) => { c.raids[0].image = '/assets/../private.svg'; }],

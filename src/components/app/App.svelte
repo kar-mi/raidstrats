@@ -1,16 +1,12 @@
 <script lang="ts">
   import type { Catalog } from '../../types';
   import { CatalogIndex } from '../../lib/CatalogIndex';
-  import { gameIdFromPath, gamePath, HOME_GAME_ID, isHomeRedirect, LIBRARY_PATH, parseRoute, raidEntryPath } from '../../lib/routes';
+  import { gamePath, legacyRedirect, LIBRARY_PATH, parseRoute, raidEntryPath, typePath } from '../../lib/routes';
   import EncounterPage from '../encounter/EncounterPage.svelte';
-  import GameLanding from '../library/GameLanding.svelte';
   import Library from '../library/Library.svelte';
   import NotFound from './NotFound.svelte';
   import StatusPage from './StatusPage.svelte';
   import TopBar from './TopBar.svelte';
-
-  // The game list is closed for now: the root and /games show the home game. Static hosts may not apply dist/_redirects.
-  if (isHomeRedirect(location.pathname)) history.replaceState(history.state, '', gamePath(HOME_GAME_ID) + location.search + location.hash);
 
   let index = $state.raw<CatalogIndex>();
   let error = $state('');
@@ -27,19 +23,27 @@
     return () => controller.abort();
   });
 
+  /** Swaps the address bar to `to`, keeping the query and hash unless `to` brings its own query. */
+  function redirect(to: string) {
+    history.replaceState(history.state, '', to + (to.includes('?') ? '' : location.search) + location.hash);
+  }
+
   const route = $derived.by(() => {
     if (!index) return undefined;
+    // Old `/games/aion-2/raids/…/encounters/…` links (bookmarks, chat) move to the short form.
+    const legacy = legacyRedirect(location.pathname, index);
+    if (legacy) redirect(legacy);
     const r = parseRoute(location.pathname, index);
-    if (!r.valid || !r.raid || r.encounter) return r;
-    // A bare raid URL (old links, bookmarks) opens the raid's first encounter.
-    const to = raidEntryPath(r.raid);
-    history.replaceState(history.state, '', to + location.search + location.hash);
-    return parseRoute(to, index);
+    if (!r.valid || r.encounter) return r;
+    // A bare raid URL opens the raid's first encounter; a bare type URL shows the library filtered to it.
+    if (r.raid) redirect(raidEntryPath(r.raid));
+    else if (r.type && r.game) redirect(typePath(r.game, r.type));
+    else return r;
+    return parseRoute(location.pathname, index);
   });
 
-  // Inside a game, every "home" link stays within that game; other games are never linked from it.
-  const pathGameId = gameIdFromPath(location.pathname);
-  const home = $derived(route?.game ? gamePath(route.game.id) : pathGameId && !index ? gamePath(pathGameId) : gamePath(HOME_GAME_ID));
+  // Each game has its own subdomain, so home is always the site root.
+  const home = gamePath();
 
   $effect(() => {
     if (!route) return;
@@ -61,8 +65,6 @@
   {/key}
 {:else if route.game}
   <Library {index} game={route.game}/>
-{:else}
-  <GameLanding {index}/>
 {/if}
 
 <footer><a class="footer-brand" href={home}>raidstrats</a></footer>
